@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 508" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">이미지 경량화와 정적 분석 파이프라인</title><desc id="dd">앱 코드와 Dockerfile, Pod YAML 에서 시작해 1단계 베이스 선택(distroless/nodejs26 등)과 node:26-alpine digest 고정, 2단계 멀티 스테이지 빌드(517MB에서 distroless/static 19.8MB)와 ubuntu:24.04 단일 RUN 정리(246MB에서 147MB), 3단계 Hadolint(info 이상 위반 시 exit 1)와 Kubesec(score 0 이하 시 exit 2) 정적 분석 게이트로 이어지는 파이프라인이며, 하단 띠에 06-02 범위인 CVE 스캔과 이미지 서명을 분리해 보여 준다.</desc>
+<rect width="920" height="508" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CKS STUDY GUIDE · 06-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">이미지 경량화와 정적 분석 파이프라인</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">베이스 고정(§1) · 멀티 스테이지(§2) · 정적 분석(§3)으로 배포 전에 크기와 결함을 줄입니다</text>
+<text x="24" y="104" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">시작: 앱 코드 · Dockerfile · Pod YAML 준비</text>
+<path d="M 290 238 L 326 238" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M 594 238 L 630 238" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="24" y="120" width="264" height="236" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="36" y="132" width="64" height="24" rx="9" fill="#6A95D822" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="68" y="148" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#6A95D8">1 · §1</text>
+<text x="112" y="149" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">베이스 선택·고정</text>
+<line x1="36" y1="166" x2="276" y2="166" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="40" y="194" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#E3B341">node:latest</text>
+<text x="272" y="194" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#E3B341">1.78GB</text>
+<text x="40" y="224" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">node:26-alpine</text>
+<text x="272" y="224" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">256MB</text>
+<text x="40" y="254" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">distroless/nodejs26</text>
+<text x="272" y="254" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">254MB · 셸 0</text>
+<rect x="36" y="280" width="240" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="156" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">node:26-alpine digest 고정</text>
+<text x="156" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">@sha256:c6ad9e9c...</text>
+<rect x="328" y="120" width="264" height="236" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<rect x="340" y="132" width="64" height="24" rx="9" fill="#F08A5922" stroke="#F08A59" stroke-width="0.9"/>
+<text x="372" y="148" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#F08A59">2 · §2</text>
+<text x="416" y="149" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">멀티 스테이지·RUN</text>
+<line x1="340" y1="166" x2="580" y2="166" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="340" y="178" width="240" height="48" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="352" y="198" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">golang 빌드 단계</text>
+<text x="568" y="198" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">517MB</text>
+<text x="352" y="216" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">컴파일러 · 테스트 도구</text>
+<path d="M 364 228 L 364 256" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="380" y="246" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">COPY --from=build</text>
+<rect x="340" y="258" width="240" height="48" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="352" y="278" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">distroless/static 실행</text>
+<text x="568" y="278" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">19.8MB</text>
+<text x="352" y="296" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">실행 파일 1개만 복사</text>
+<text x="460" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">ubuntu:24.04 단일 RUN: 246→147MB</text>
+<rect x="632" y="120" width="264" height="236" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="644" y="132" width="64" height="24" rx="9" fill="#6A95D822" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="676" y="148" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#6A95D8">3 · §3</text>
+<text x="720" y="149" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">정적 분석 게이트</text>
+<line x1="644" y1="166" x2="884" y2="166" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="644" y="178" width="240" height="76" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="656" y="200" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Dockerfile → hadolint</text>
+<text x="656" y="222" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#3FB98C">통과: info 이상 0건 · exit 0</text>
+<text x="656" y="242" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F0616D">차단: 태그 누락(DL3006) · exit 1</text>
+<rect x="644" y="264" width="240" height="76" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="656" y="286" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Pod YAML → kubesec</text>
+<text x="656" y="308" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#3FB98C">통과: score &gt; 0 · exit 0</text>
+<text x="656" y="328" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F0616D">차단: score ≤ 0 · exit 2</text>
+<rect x="24" y="376" width="872" height="64" rx="8" fill="#E3B3410A" stroke="#E3B341" stroke-width="0.9" stroke-dasharray="5 4"/>
+<text x="40" y="400" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">이 편의 범위 밖 · 06-02 연계</text>
+<text x="40" y="424" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">패키지 CVE(Trivy) · 이미지 서명 · 허용 레지스트리 → 06-02</text>
+<line x1="12" y1="460" x2="872" y2="460" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="482" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="472" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">핵심 경량화(§2)</text>
+<rect x="238" y="472" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="260" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">단계·입력</text>
+<rect x="338" y="472" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="360" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">축소·통과</text>
+<rect x="438" y="472" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="460" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">위험·범위 밖</text>
+<rect x="557" y="472" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="579" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">CI 차단</text>
+</svg>

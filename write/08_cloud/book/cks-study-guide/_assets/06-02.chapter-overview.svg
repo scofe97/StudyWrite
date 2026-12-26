@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 528" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">이미지 공급망 3관문 방어</title><desc id="dd">변조·미승인 레지스트리·알려진 CVE 유입 위협에 대비해 1절 무결성·서명, 2절 허용 레지스트리 어드미션, 3절 Trivy 취약점 스캔 세 관문이 각자 차단하는 위협과 남은 한계를 보이고, 실행 뒤 보완(07-01)을 하단에 배치한 계층도이다.</desc>
+<rect width="880" height="528" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CKS STUDY GUIDE · 06-02</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">이미지 공급망 3관문 방어</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">세 관문이 배포 전 위협을 각자 거르고, 실행 뒤 이상 행위는 07-01 이 보완합니다</text>
+<rect x="24" y="96" width="832" height="36" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="440.0" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">유입 위협: 태그 변조 · 미승인 외부 이미지 · 알려진 CRITICAL CVE</text>
+<rect x="24" y="148" width="832" height="76" rx="8" fill="#161B22" stroke="#6A95D866" stroke-width="1.1"/>
+<rect x="36" y="170" width="96" height="32" rx="6" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="84" y="191" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">§1 무결성</text>
+<text x="148" y="180" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">다이제스트 고정 · 서명 검증</text>
+<text x="148" y="204" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">image@sha256:… · Cosign / Notation</text>
+<line x1="440" y1="160" x2="440" y2="212" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="648" y1="160" x2="648" y2="212" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="454" y="178" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">차단 위협</text>
+<text x="454" y="202" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">태그 재지정 · 변조 이미지</text>
+<text x="662" y="178" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">남은 한계</text>
+<text x="662" y="202" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">미승인 레지스트리 · 내장 CVE</text>
+<rect x="24" y="236" width="832" height="76" rx="8" fill="#161B22" stroke="#6A95D866" stroke-width="1.1"/>
+<rect x="36" y="258" width="96" height="32" rx="6" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="84" y="279" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">§2 어드미션</text>
+<text x="148" y="268" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">허용 레지스트리 정책 강제</text>
+<text x="148" y="292" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Gatekeeper · Kyverno · ImagePolicyWebhook</text>
+<line x1="440" y1="248" x2="440" y2="300" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="648" y1="248" x2="648" y2="300" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="454" y="266" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">차단 위협</text>
+<text x="454" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">미승인 레지스트리 차단</text>
+<text x="662" y="266" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">남은 한계</text>
+<text x="662" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">defaultAllow: true · CVE</text>
+<rect x="24" y="324" width="832" height="76" rx="8" fill="#161B22" stroke="#6A95D866" stroke-width="1.1"/>
+<rect x="36" y="346" width="96" height="32" rx="6" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="84" y="367" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">§3 취약점</text>
+<text x="148" y="356" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">이미지 CVE 스캔 · 교체</text>
+<text x="148" y="380" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">trivy image --severity CRITICAL</text>
+<line x1="440" y1="336" x2="440" y2="388" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="648" y1="336" x2="648" y2="388" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="454" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">차단 위협</text>
+<text x="454" y="378" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">알려진 고위험 패키지</text>
+<text x="662" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">남은 한계</text>
+<text x="662" y="378" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">제로데이 · 실행 중 변조</text>
+<rect x="24" y="416" width="832" height="44" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="40" y="443" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">실행 뒤 보완</text>
+<text x="152" y="443" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">런타임 이상 행위 탐지(Falco) · 불변 컨테이너 · 감사 로그 → 07-01 연계</text>
+<line x1="12" y1="480" x2="832" y2="480" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="502" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="492" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="114" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">배포 전 관문</text>
+<rect x="213" y="492" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="235" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">차단 위협</text>
+<rect x="314" y="492" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="336" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">위협·남은 한계</text>
+<rect x="447" y="492" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="469" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">실행 뒤 보완</text>
+</svg>
