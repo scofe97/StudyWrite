@@ -12,7 +12,7 @@
 <rect width="960" height="368" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 01-05 OVERVIEW</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">빌드 캐시와 원격 레지스트리·PV 관리 지도</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">1절 캐시 소멸 원인에서 출발해 3절 원격 캐시 구성과 5절 PV·GC 회수까지 차례로 짚습니다</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">1절 캐시 소멸 원인에서 출발해 3절 원격 캐시 구성과 5절 PV·GC 회수까지 차례로 짚습니다</text>
 <rect x="20" y="152" width="184" height="40" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <rect x="204" y="152" width="184" height="40" fill="#1B222C" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <rect x="388" y="152" width="184" height="40" fill="#F08A5922"/>
@@ -68,11 +68,11 @@
 <line x1="12" y1="320" x2="912" y2="320" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="342" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="100" y="332" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
-<text x="122" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">문제 원인</text>
-<rect x="209" y="332" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="231" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">구조·호환</text>
-<rect x="318" y="332" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="340" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 전환</text>
-<rect x="427" y="332" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="449" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">용량 회수</text>
+<text x="122" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">문제 원인</text>
+<rect x="208" y="332" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="230" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">구조·호환</text>
+<rect x="316" y="332" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="338" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 전환</text>
+<rect x="424" y="332" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="446" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">용량 회수</text>
 </svg>

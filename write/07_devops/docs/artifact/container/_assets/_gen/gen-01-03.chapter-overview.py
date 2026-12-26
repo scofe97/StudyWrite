@@ -1,100 +1,92 @@
 # 타입 스펙: type-process
-# 01-03.chapter-overview — 두 문제에서 세 축, 6종 빌더 비교와 실행 환경별 선택 흐름
+# 01-03.chapter-overview — 두 문제에서 세 분류 축, 6종 빌더 비교와 환경별 선택·분업 흐름
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, PAPER2, KR, MONO
 
-W, H = 960, 410
+W, H = 960, 468
 
 d = D(W, H, "CONTAINER · 01-03 OVERVIEW",
       "이미지 빌더 선정과 아키텍처 흐름",
-      "두 문제와 세 축 기준에서 6종 빌더 비교와 실행 환경별 선택 흐름",
-      lead="문제 정의에서 분류 축, 도구 비교를 거쳐 환경별 선택에 이르는 4단계 흐름")
+      "두 문제에서 세 분류 축과 6종 빌더 지형을 거쳐 환경별 선택과 분업에 이르는 4단계 흐름",
+      lead="문제 정의에서 세 분류 축과 도구 지형을 거쳐 환경별 선택과 분업에 이르는 4단계 흐름")
 
-steps = ("1 문제", "2 세 축", "3 비교", "4 선택과 한계")
-col_w = 210
-gap = 24
-start_x = 24
-y_top = 114
-h_box = 88
-y_mid = 222
-h_mid = 88
+col_w = 212
+gap = 28
+start_x = 16
+panel_y = 116
+panel_h = 276
+inner_pad = 10
+inner_w = col_w - inner_pad * 2
+mid_y = panel_y + panel_h // 2
 
-# 4개 단계 박스
-# 1단계: 문제 (01-01, 01-02)
-x0 = start_x
-d.t(x0 + col_w // 2, y_top - 12, "1단계: 문제 정의", 14, MUTED, KR, "middle", 600)
-d.tone(x0, y_top, col_w, h_box, WARN, 6, "12", 1.2)
-d.t(x0 + col_w // 2, y_top + 28, "데몬 권한 상승", 13, WARN, KR, "middle", 600)
-d.t(x0 + col_w // 2, y_top + 50, "소켓 공유 시 호스트 장악", 12, INK, KR, "middle")
-d.t(x0 + col_w // 2, y_top + 70, "01-01 컨테이너 안 빌드", 11, SOFT, KR, "middle")
+# 단계별 데이터: (제목, 색, [(카드제목, 줄1, 줄2_또는_None), ...])
+cols = [
+    ("1단계 · 문제 정의", WARN, [
+        ("데몬 권한 상승", "소켓 공유 시 호스트 장악", "특권 컨테이너 위험"),
+        ("비특권 환경 제약", "마운트 · chroot 제한", "user namespace 필요"),
+    ]),
+    ("2단계 · 세 분류 축", INFO, [
+        ("축 1 · 데몬 유무", "상주 · 임시 · 무데몬", None),
+        ("축 2 · 기본 실행 권한", "root · rootless · PSS", None),
+        ("축 3 · Dockerfile 유무", "범용 셸 · 소스 감지", None),
+    ]),
+    ("3단계 · 도구 지형", ACC, [
+        ("Dockerfile 기반 4종", "Docker · BuildKit", "Buildah · Kaniko(보관)"),
+        ("Dockerfile 없는 2종", "Jib (JVM 플러그인)", "Buildpacks · kpack"),
+    ]),
+    ("4단계 · 선택과 분업", OK, [
+        ("환경별 빌더 선택", "VM · Pod · 보안 정책", "언어 · Dockerfile 유무"),
+        ("오케스트레이터 분업", "빌더: OCI 이미지 생성", "조율 · 스캔 · 서명 분리"),
+    ]),
+]
 
-d.tone(x0, y_mid, col_w, h_mid, WARN, 6, "12", 1.2)
-d.t(x0 + col_w // 2, y_mid + 28, "rootless 환경 제약", 13, WARN, KR, "middle", 600)
-d.t(x0 + col_w // 2, y_mid + 50, "새 네임스페이스와 권한", 12, INK, KR, "middle")
-d.t(x0 + col_w // 2, y_mid + 70, "01-02 rootless 조건", 11, SOFT, KR, "middle")
+for idx, (hdr, color, cards) in enumerate(cols):
+    x = start_x + idx * (col_w + gap)
+    cx = x + col_w // 2
+    d.t(cx, panel_y - 12, hdr, 14, color if idx == 2 else MUTED, KR, "middle", 600)
 
-# 화살표 1 -> 2 (상단)
-d.arrow([(x0 + col_w + 2, y_top + h_box // 2), (x0 + col_w + gap - 2, y_top + h_box // 2)], MUTED, "ar", 1.3)
-# 화살표 1 -> 2 (하단)
-d.arrow([(x0 + col_w + 2, y_mid + h_mid // 2), (x0 + col_w + gap - 2, y_mid + h_mid // 2)], MUTED, "ar", 1.3)
+    # 단계 컨테이너 패널 (3단계 focal 강조)
+    if idx == 2:
+        d.box(x, panel_y, col_w, panel_h, fill=PAPER2, stroke=ACC, sw=1.4, r=8)
+    else:
+        d.box(x, panel_y, col_w, panel_h, fill=PAPER2, stroke=RULE, sw=0.9, r=8)
 
-# 2단계: 세 축
-x1 = x0 + col_w + gap
-d.t(x1 + col_w // 2, y_top - 12, "2단계: 세 가지 축", 14, MUTED, KR, "middle", 600)
-d.tone(x1, y_top, col_w, h_box, INFO, 6, "12", 1.2)
-d.t(x1 + col_w // 2, y_top + 28, "데몬 유무 · rootless", 13, INFO, KR, "middle", 600)
-d.t(x1 + col_w // 2, y_top + 50, "백그라운드 데몬 의존성", 12, INK, KR, "middle")
-d.t(x1 + col_w // 2, y_top + 70, "비특권 사용자 실행 여부", 11, SOFT, KR, "middle")
+    ix = x + inner_pad
+    if len(cards) == 2:
+        card_h, card_gap = 112, 16
+        y0 = panel_y + 18
+        for j, (t0, t1, t2) in enumerate(cards):
+            cy_top = y0 + j * (card_h + card_gap)
+            op = "16" if idx == 2 else "12"
+            sw = 1.3 if idx == 2 else 1.1
+            d.tone(ix, cy_top, inner_w, card_h, color, 6, op, sw)
+            d.t(cx, cy_top + 32, t0, 14, color, KR, "middle", 600)
+            d.t(cx, cy_top + 62, t1, 13, INK, KR, "middle")
+            if t2:
+                d.t(cx, cy_top + 88, t2, 13, MUTED, KR, "middle")
+    else:
+        card_h, card_gap = 72, 12
+        y0 = panel_y + 18
+        for j, (t0, t1, _) in enumerate(cards):
+            cy_top = y0 + j * (card_h + card_gap)
+            d.tone(ix, cy_top, inner_w, card_h, color, 6, "12", 1.1)
+            d.t(cx, cy_top + 28, t0, 13, color, KR, "middle", 600)
+            d.t(cx, cy_top + 54, t1, 13, INK, KR, "middle")
 
-d.tone(x1, y_mid, col_w, h_mid, INFO, 6, "12", 1.2)
-d.t(x1 + col_w // 2, y_mid + 28, "Dockerfile 필요 여부", 13, INFO, KR, "middle", 600)
-d.t(x1 + col_w // 2, y_mid + 50, "명세 파일 필요성", 12, INK, KR, "middle")
-d.t(x1 + col_w // 2, y_mid + 70, "소스 감지 및 언어 플러그인", 11, SOFT, KR, "middle")
-
-# 화살표 2 -> 3 (상단)
-d.arrow([(x1 + col_w + 2, y_top + h_box // 2), (x1 + col_w + gap - 2, y_top + h_box // 2)], MUTED, "ar", 1.3)
-# 화살표 2 -> 3 (하단)
-d.arrow([(x1 + col_w + 2, y_mid + h_mid // 2), (x1 + col_w + gap - 2, y_mid + h_mid // 2)], MUTED, "ar", 1.3)
-
-# 3단계: 도구 지형 (6종 도구)
-x2 = x1 + col_w + gap
-d.t(x2 + col_w // 2, y_top - 12, "3단계: 도구 지형", 14, MUTED, KR, "middle", 600)
-d.tone(x2, y_top, col_w, h_box, ACC, 6, "12", 1.2)
-d.t(x2 + col_w // 2, y_top + 28, "범용 빌더 4종", 13, ACC, KR, "middle", 600)
-d.t(x2 + col_w // 2, y_top + 50, "Docker · BuildKit", 12, INK, KR, "middle")
-d.t(x2 + col_w // 2, y_top + 70, "Buildah · Kaniko(보관)", 11, SOFT, KR, "middle")
-
-d.tone(x2, y_mid, col_w, h_mid, ACC, 6, "12", 1.2)
-d.t(x2 + col_w // 2, y_mid + 28, "특화·다언어 빌더", 13, ACC, KR, "middle", 600)
-d.t(x2 + col_w // 2, y_mid + 50, "Jib (JVM 최적화)", 12, INK, KR, "middle")
-d.t(x2 + col_w // 2, y_mid + 70, "Buildpacks (소스 감지)", 11, SOFT, KR, "middle")
-
-# 화살표 3 -> 4 (상단)
-d.arrow([(x2 + col_w + 2, y_top + h_box // 2), (x2 + col_w + gap - 2, y_top + h_box // 2)], MUTED, "ar", 1.3)
-# 화살표 3 -> 4 (하단)
-d.arrow([(x2 + col_w + 2, y_mid + h_mid // 2), (x2 + col_w + gap - 2, y_mid + h_mid // 2)], MUTED, "ar", 1.3)
-
-# 4단계: 선택과 한계
-x3 = x2 + col_w + gap
-d.t(x3 + col_w // 2, y_top - 12, "4단계: 선택과 분업", 14, MUTED, KR, "middle", 600)
-d.tone(x3, y_top, col_w, h_box, OK, 6, "12", 1.2)
-d.t(x3 + col_w // 2, y_top + 28, "환경별 도구 선택", 13, OK, KR, "middle", 600)
-d.t(x3 + col_w // 2, y_top + 50, "VM · 일반 Pod · 엄격 Pod", 12, INK, KR, "middle")
-d.t(x3 + col_w // 2, y_top + 70, "언어 및 Dockerfile 유무", 11, SOFT, KR, "middle")
-
-d.tone(x3, y_mid, col_w, h_mid, OK, 6, "12", 1.2)
-d.t(x3 + col_w // 2, y_mid + 28, "오케스트레이터 분업", 13, OK, KR, "middle", 600)
-d.t(x3 + col_w // 2, y_mid + 50, "빌더: 이미지 생성 전담", 12, INK, KR, "middle")
-d.t(x3 + col_w // 2, y_mid + 70, "오케스트레이터: 파이프라인 조율", 11, SOFT, KR, "middle")
+    # 열 단위 단일 화살표 (행간 가짜 인과 제거)
+    if idx < len(cols) - 1:
+        ax1 = x + col_w + 2
+        ax2 = x + col_w + gap - 2
+        d.arrow([(ax1, mid_y), (ax2, mid_y)], MUTED, "ar", 1.4)
 
 # 범례
-LEG_Y = 346
+LEG_Y = 416
 d.legend(LEG_Y, [
-    ("문제 배경", WARN),
-    ("분류 축", INFO),
-    ("도구 지형 (focal)", ACC),
-    ("선택 및 분업", OK),
+    ("문제 정의", WARN),
+    ("세 분류 축", INFO),
+    ("도구 지형", ACC),
+    ("선택과 분업", OK),
 ])
 
 out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-03.chapter-overview.svg")

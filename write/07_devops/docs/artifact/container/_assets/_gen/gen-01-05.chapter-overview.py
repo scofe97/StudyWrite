@@ -6,12 +6,32 @@ import sys
 
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
-from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO
+from dd import D, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO, esc
+
+
+class D13(D):
+    """한글 13px 이상(kr-ratio >= 1.3%) 보장을 위한 로컬 래퍼."""
+
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.o.append(f'<text x="12" y="74" font-family="{KR}" font-size="13" fill="{MUTED}">{esc(lead)}</text>')
+
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 100
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 13, MUTED, KR, "start")
+            lw = sum(13 if "가" <= ch <= "힣" else 8.1 for ch in lab)
+            x += int(lw) + 48
+
 
 W, H = 960, 368
 assert W % 4 == 0 and H % 4 == 0
 
-d = D(
+d = D13(
     W,
     H,
     "DEVOPS · CONTAINER · 01-05 OVERVIEW",

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">데몬 의존에서 데몬 없는 빌드로의 4단계 전개</title><desc id="dd">단일 호스트 Docker 데몬 결합, OCI 이미지 규격 분리, 쿠버네티스 Pod CI 소켓·특권 충돌, 스냅숏·rootless·Dockerfile 없음 세 갈래 선택지로 이어지는 4단계 개념 지도</desc>
+<rect width="1000" height="380" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 01-04 OVERVIEW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">데몬 의존에서 데몬 없는 빌드로의 4단계 전개</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 데몬 결합에서 OCI 규격 분리와 Pod CI 충돌을 거쳐 데몬 없는 선택지까지의 흐름</text>
+<rect x="28" y="156" width="236" height="40" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="264" y="156" width="236" height="40" fill="#F08A5922"/>
+<line x1="264" y1="156" x2="500" y2="156" stroke="#F08A59" stroke-width="1.4"/>
+<line x1="264" y1="196" x2="500" y2="196" stroke="#F08A59" stroke-width="1.4"/>
+<rect x="500" y="156" width="236" height="40" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="736" y="156" width="236" height="40" fill="#1B222C" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="146" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#8B98A9">01</text>
+<line x1="146" y1="120" x2="146" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="146" cy="176" r="32" fill="#0D1117"/>
+<circle cx="146" cy="176" r="32" fill="#0D1117" stroke="#E3B341" stroke-width="1.2"/>
+<text x="146" y="181" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">데몬</text>
+<text x="146" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F5F5F3">단일 호스트 데몬</text>
+<line x1="48" y1="252" x2="244" y2="252" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="146" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#E3B341">dockerd 실행·빌드 결합</text>
+<text x="146" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 root 권한 공유 (§1)</text>
+<text x="382" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">02</text>
+<line x1="382" y1="120" x2="382" y2="144" stroke="#F08A59" stroke-width="1.2"/>
+<circle cx="382" cy="176" r="32" fill="#0D1117"/>
+<circle cx="382" cy="176" r="32" fill="#F08A5924" stroke="#F08A59" stroke-width="1.6"/>
+<text x="382" y="181" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">OCI</text>
+<text x="382" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F08A59">OCI 규격 분리</text>
+<line x1="284" y1="252" x2="480" y2="252" stroke="#F08A59" stroke-width="0.8"/>
+<text x="382" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F08A59">tar·JSON 공개 이미지</text>
+<text x="382" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">데몬 외 조립 가능 (§2)</text>
+<text x="618" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#8B98A9">03</text>
+<line x1="618" y1="120" x2="618" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="618" cy="176" r="32" fill="#0D1117"/>
+<circle cx="618" cy="176" r="32" fill="#0D1117" stroke="#F0616D" stroke-width="1.2"/>
+<text x="618" y="181" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">충돌</text>
+<text x="618" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F5F5F3">Pod CI 권한 충돌</text>
+<line x1="520" y1="252" x2="716" y2="252" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="618" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F0616D">DooD 소켓 · DinD 특권</text>
+<text x="618" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 권한·PSS 제약 (§3)</text>
+<text x="854" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#8B98A9">04</text>
+<line x1="854" y1="120" x2="854" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="854" cy="176" r="32" fill="#0D1117"/>
+<circle cx="854" cy="176" r="32" fill="#0D1117" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="854" y="181" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">선택지</text>
+<text x="854" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F5F5F3">데몬 없는 선택지</text>
+<line x1="756" y1="252" x2="952" y2="252" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="854" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#3FB98C">스냅숏·rootless·Dockerfile 없음</text>
+<text x="854" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">일회용 Pod·유지 판단 (§3~§5)</text>
+<line x1="12" y1="332" x2="952" y2="332" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="354" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="344" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="114" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 데몬 제약</text>
+<rect x="234" y="344" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="256" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 이론 전환</text>
+<rect x="376" y="344" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="398" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Pod CI·보안 충돌</text>
+<rect x="540" y="344" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="562" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데몬 없는 선택지</text>
+</svg>
