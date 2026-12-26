@@ -37,7 +37,7 @@ ROW_STRIDE = 64
 COLUMNS = [
     "적용 상황",
     "공유 NS",
-    "트래픽 영향",
+    "영향 범위",
     "RBAC · PSA",
     "사후 정리",
 ]
@@ -50,26 +50,27 @@ MODES = [
 
 # cells[row][col] = (line1, line2, state)
 # state: "focal" | "ok" | "warn" | "bad" | "info"
+# 색 의미 단일 축: focal=격리 핵심, info=적용 대상·공유 범위, ok=독립 생성·정리, warn=권한·자원 주의, bad=고권한·잔존 위험
 GRID = [
     [
         ("distroless", "실행 중 파드", "info"),
-        ("Net·IPC·PID", "/proc/pid/root", "ok"),
+        ("Net·IPC·PID", "--target 시 PID", "info"),
         ("원본 파드 공유", "limits 미적용", "warn"),
-        ("ephemeral patch", "PSA 동일 적용", "warn"),
+        ("ephemeral patch", "네임스페이스 PSA", "warn"),
         ("개별 삭제 불가", "파드 교체 필요", "bad"),
     ],
     [
-        ("CrashLoop", "격리 재현", "ok"),
+        ("CrashLoop", "격리 재현", "info"),
         ("복제본 내부", "PID 기본 공유", "info"),
-        ("트래픽 격리", "라벨 자동 제거", "focal"),
-        ("pods create", "PSA 동일 적용", "ok"),
+        ("라벨 제거 격리", "대상 지정 시 적용", "focal"),
+        ("pods create", "네임스페이스 PSA", "ok"),
         ("복제본 삭제", "delete pod", "ok"),
     ],
     [
         ("노드·데몬", "SSH 대체", "info"),
-        ("Host Net·PID·IPC", "루트 FS /host", "warn"),
+        ("Host NS·/host", "general·sysadmin", "warn"),
         ("노드 자원 공유", "파드와 무관", "warn"),
-        ("Host NS·경로", "PSA privileged", "bad"),
+        ("privileged 요구", "general·sysadmin", "bad"),
         ("자동 삭제 없음", "수동 delete", "bad"),
     ],
 ]
@@ -87,17 +88,46 @@ def is_ascii(text):
     return all(ord(ch) < 128 or ch in "·/<>" for ch in text)
 
 
+def text_w(txt, size):
+    return sum(size if "가" <= ch <= "힣" else size * 0.62 for ch in str(txt))
+
+
+class D13(D):
+    """공용 dd.py 를 건드리지 않고 범례 한글을 13px 로 올린 로컬 서브클래스."""
+
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 96
+        for lab, c in items:
+            s.o.append(
+                f'<rect x="{x}" y="{y + 11}" width="14" height="12" rx="2" '
+                f'fill="{c}22" stroke="{c}" stroke-width="1.1"/>'
+            )
+            s.t(x + 22, y + 22, lab, 13, MUTED, KR, "start")
+            x += 40 + int(text_w(lab, 13))
+
+
 def col_x(j):
     return LEFT_PAD + COMP_COL_W + COMP_ROLE_GAP + j * (ROLE_COL_W + ROLE_COL_GAP)
 
 
-d = D(
+d = D13(
     W,
     H,
     "KUBERNETES · KUBECTL DEBUG MODES",
     "kubectl debug 세 가지 모드 비교 격자",
-    "Ephemeral Container, 파드 복제, 노드 디버그 세 모드의 적용 상황, 네임스페이스 공유, 운영 트래픽 영향, RBAC·PSA 요구, 사후 정리를 비교한다.",
-    lead="파드 복제(--copy-to)는 기본적으로 라벨을 제거해 운영 Service 트래픽에서 디버그 복제본을 격리합니다",
+    "Ephemeral Container, 파드 복제, 노드 디버그 세 모드의 적용 상황, 공유 네임스페이스, 영향 범위, RBAC·PSA 요구, 사후 정리를 비교한다.",
+    lead=None,
+)
+d.t(
+    12,
+    74,
+    "파드 복제(--copy-to)는 --container·--image 지정 시 라벨을 제거해 운영 Service 트래픽에서 격리합니다",
+    13,
+    MUTED,
+    KR,
+    "start",
 )
 
 # Header row
@@ -144,9 +174,9 @@ d.legend(
     LEGEND_Y,
     [
         ("격리 핵심", ACC),
-        ("독립 정리", OK),
-        ("적용 대상", INFO),
-        ("제약·주의", WARN),
+        ("대상·공유 범위", INFO),
+        ("독립 생성·정리", OK),
+        ("권한·자원 주의", WARN),
         ("고권한·잔존", BAD),
     ],
 )

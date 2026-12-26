@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 596" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="p_svc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#445E86"/></marker>
+<marker id="p_sel" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2D725C"/></marker>
+<marker id="p_pod" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8E5840"/></marker>
+<marker id="p_pvc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#876F33"/></marker>
+</defs>
+<title id="dt">StatefulSet · Service · Pod · PVC 필드 연결</title><desc id="dd">StatefulSet의 metadata.name, serviceName, selector, volumeClaimTemplates가 headless Service, 생성된 Pod(자동 생성 DNS), 전용 PVC로 연결되는 관계도.</desc>
+<rect width="960" height="596" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES IN ACTION · 16-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">StatefulSet · Service · Pod · PVC 필드 연결</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">같은 색 테두리가 연결 쌍 · 화살표는 참조·생성 방향(점선은 자동 생성 DNS)</text>
+<rect x="516" y="96" width="384" height="153" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="536" y="117" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Service (headless) · quiz-pods</text>
+<rect x="524" y="130.0" width="368" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="536.0" y="143" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">metadata.name: quiz-pods</text>
+<text x="536.0" y="165" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<text x="549.2" y="187" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">clusterIP: None</text>
+<text x="549.2" y="209" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">publishNotReadyAddresses: true</text>
+<rect x="524" y="218.0" width="368" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="549.2" y="231" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">selector: { app: quiz }</text>
+<rect x="516" y="268" width="384" height="161" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="536" y="289" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Pod · quiz-0</text>
+<rect x="524" y="302.0" width="368" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="536.0" y="315" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">metadata.name: quiz-0</text>
+<rect x="524" y="324.0" width="368" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="536.0" y="337" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">labels: { app: quiz }</text>
+<rect x="524" y="346.0" width="368" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="536.0" y="359" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">volumes[].claimName: db-data-quiz-0</text>
+<line x1="524" y1="370" x2="892" y2="370" stroke="rgba(191,192,192,0.22)" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="536.0" y="389" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">자동 생성 DNS (YAML 필드 아님)</text>
+<rect x="524" y="398.0" width="368" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="536.0" y="411" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">quiz-0.quiz-pods.kiada.svc.cluster.local</text>
+<rect x="516" y="448" width="384" height="87" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="536" y="469" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">PVC · db-data-quiz-0</text>
+<rect x="524" y="482.0" width="368" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="536.0" y="495" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">metadata.name: db-data-quiz-0</text>
+<text x="536.0" y="517" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">accessModes: [ReadWriteOnce]</text>
+<rect x="24" y="96" width="288" height="263" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.4"/>
+<text x="44" y="117" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">StatefulSet · quiz</text>
+<rect x="32" y="130.0" width="272" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="44.0" y="143" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">metadata.name: quiz</text>
+<text x="44.0" y="165" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<rect x="32" y="174.0" width="272" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="57.2" y="187" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">serviceName: quiz-pods</text>
+<text x="57.2" y="209" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">selector.matchLabels:</text>
+<rect x="32" y="218.0" width="272" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="70.4" y="231" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">app: quiz</text>
+<text x="57.2" y="253" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">template:</text>
+<rect x="32" y="262.0" width="272" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="70.4" y="275" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">labels: { app: quiz }</text>
+<rect x="32" y="284.0" width="272" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="70.4" y="297" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">volumeMounts[].name: db-data</text>
+<text x="57.2" y="319" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">volumeClaimTemplates:</text>
+<rect x="32" y="328.0" width="272" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="70.4" y="341" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">metadata.name: db-data</text>
+<path d="M 304 139 L 344 139 L 344 311 L 522 311" fill="none" stroke="#8E5840" stroke-width="1.4" marker-end="url(#p_pod)"/>
+<text x="322" y="133" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">1</text>
+<text x="502" y="305" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">N</text>
+<path d="M 304 183 L 376 183 L 376 139 L 522 139" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_svc)"/>
+<path d="M 376 183 L 376 407 L 522 407" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_svc)" stroke-dasharray="4 3"/>
+<text x="502" y="133" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">1</text>
+<path d="M 304 227 L 412 227 L 412 333 L 522 333" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_sel)"/>
+<path d="M 304 271 L 412 271" fill="none" stroke="#2D725C" stroke-width="1.4"/>
+<path d="M 892 227 L 932 227 L 932 333 L 894 333" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_sel)"/>
+<path d="M 304 293 L 448 293 L 448 355 L 522 355" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#p_pvc)"/>
+<path d="M 304 337 L 448 337" fill="none" stroke="#876F33" stroke-width="1.4"/>
+<path d="M 448 337 L 480 337 L 480 491 L 522 491" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#p_pvc)"/>
+<text x="502" y="485" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">N</text>
+<path d="M 892 355 L 932 355 L 932 491 L 894 491" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#p_pvc)"/>
+<line x1="12" y1="552" x2="912" y2="552" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="574" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="564" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">serviceName</text>
+<rect x="287" y="564" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="309" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">selector</text>
+<rect x="435" y="564" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="457" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Pod 이름</text>
+<rect x="557" y="564" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="579" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">PVC 템플릿</text>
+</svg>

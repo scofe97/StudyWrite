@@ -1,44 +1,76 @@
-# 16-01 §3 — ready 와 DNS 가 서로를 기다린다
-# 부팅 시점 분산 시스템의 순환이라 사슬이 아니라 고리로 그린다. 고리를 끊는 필드 한 줄이
-# focal 이고, 12-02 의 SNI 고리와 같은 형태로 맞춰 읽는 사람이 패턴을 알아보게 한다.
-# 타입 스펙: type-dependency.md — 세 노드가 서로를 기다려 고리가 닫힌다 — 트리로 못 그리는 순환이라 dependency 다.
-#           오른쪽 칸이 그 고리를 끊는 한 줄이다.
-import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, BAD, MUTED, SOFT, INK, KR, MONO
-import ddx
+# 16-01 §3 — 부팅 순환 교착과 publishNotReadyAddresses 해제
+# 기본값(false)에서 DNS 미등록 → rs.initiate 실패 → NotReady 유지 → DNS 미등록 순환을
+# 시계방향 인과 고리로 보이고, publishNotReadyAddresses: true 후 운영자 rs.initiate 실행으로
+# 교착을 푸는 구조를 대조한다.
+# 타입 스펙: type-dependency — 세 상태가 서로를 막는 순환 의존 고리와 차단 장치.
+import sys
+sys.path.insert(0, ".")
+from dd import D, ACC, OK, BAD, INFO, MUTED, SOFT, PAPER2, RULE, KR, MONO
 
-d = D(1180, 620, "KUBERNETES IN ACTION · 16-01",
-      "ready 가 되려면 DNS 가, DNS 가 생기려면 ready 가",
-      "기본값에서는 ready 인 파드만 DNS 에 오른다. 그런데 여기서는 그 조건이 스스로를 막는다 — "
-      "멤버들이 서로를 찾아야 비로소 각자 준비를 마치기 때문이다.",
-      "publishNotReadyAddresses 를 빼면 이 예제는 부팅되지 않는다")
+W, H = 920, 520
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 16-01",
+    "부팅 순환 교착과 DNS 공개 해제",
+    "기본값에서는 Ready 파드만 DNS에 등록돼 초기화와 Ready가 서로를 막는다. publishNotReadyAddresses: true로 DNS를 먼저 연 뒤 사람이 rs.initiate를 실행해 교착을 푼다.",
+    "publishNotReadyAddresses 미설정 시 부팅 실패 경로와 수동 초기화 해제 흐름",
+)
 
-ddx.band(d, 100, 452, "닫힌 고리", x=24, w=680)
-CY = [("DNS 레코드가 없다", "ready 인 파드가 없으니", 364, 190),
-      ("rs.initiate 실패", "Host not found", 570, 320),
-      ("파드가 ready 가 아니다", "MongoDB ping 이 실패한다", 190, 320)]
-for t, s, cx, cy in CY:
-    ddx.node(d, cx, cy, t, s, 236, 84, BAD)
-# 박스: A(246~482 x 148~232) · B(452~688 x 278~362) · C(72~308 x 278~362)
-# 고리는 비스듬히 잇지 않고 y=252 통로를 양쪽으로 나눠 쓴다. 두 가로 구간(190~300 · 430~570)은
-# 겹치지 않고, 가운데 라벨(x 304~424)도 비켜 간다.
-d.path("M 300 232 L 300 252 L 190 252 L 190 274", BAD, 1.5, m="bad")   # A → C
-d.path("M 312 320 L 446 320", BAD, 1.5, m="bad")                       # C → B
-d.path("M 570 278 L 570 252 L 430 252 L 430 236", BAD, 1.5, m="bad")   # B → A
-d.t(364, 268, "화살표는 '막는다'", 10, SOFT, KR)
-d.t(364, 414, "아무도 먼저 ready 가 될 수 없다", 11, BAD, KR)
+# 왼쪽 밴드: 닫힌 순환 교착
+d.box(24, 96, 548, 360, PAPER2, RULE, 0.9, 8)
+d.t(40, 120, "기본값 (false) · 닫힌 순환 교착", 13, SOFT, KR, "start", 600)
 
-ddx.band(d, 100, 452, "고리를 끊는 한 줄", x=724, w=432)
-ddx.node(d, 940, 268, "publishNotReadyAddresses", "true", 380, 88, focal=True)
-d.t(940, 200, "기본값은 false 라 빼기 쉽다", 11, MUTED, KR)
-d.t(940, 350, "아직 준비되지 않았어도", 11, ACC, KR)
-d.t(940, 370, "주소는 공개하라", 11, ACC, KR)
-d.t(940, 412, "생성 즉시 DNS 레코드가 생긴다", 11, SOFT, KR)
 
-d.t(24, 500, "부팅 시점의 분산 시스템에서는 이런 순환이 예외가 아니다. 멤버들이 서로를 찾아야 각자 준비를 마치므로, "
-             "아무도 먼저 준비될 수 없는 상태가 자연스럽게 만들어진다.", 11, MUTED, KR, "start")
-d.t(24, 522, "12-02 의 SNI 닭과 달걀도 같은 모양이었다 — 순서를 앞으로 당기거나, 조건을 한 칸 느슨하게 해야 풀린다.",
-     11, MUTED, KR, "start")
-d.legend(548, [("닫힌 고리", BAD), ("고리를 끊는 자리", ACC)])
+def bad_node(cx, cy, t1, t2, mono_sub=False):
+    nw, nh = 204, 64
+    d.box(cx - nw // 2, cy - nh // 2, nw, nh, PAPER2, BAD, 1.2, 6)
+    d.t(cx, cy - 4, t1, 13, BAD, KR, "middle", 600)
+    d.t(cx, cy + 18, t2, 11 if mono_sub else 12, MUTED, MONO if mono_sub else KR, "middle")
+
+
+# A(상단), B(우하), C(좌하) — 시계방향 인과: A → B → C → A
+bad_node(298, 200, "DNS 레코드 없음", "Ready 파드 0개")
+bad_node(450, 368, "rs.initiate 실패", "Host not found", mono_sub=True)
+bad_node(146, 368, "파드 NotReady 유지", "MongoDB ping 실패")
+
+# 직각 화살표 3개 (대각선 금지)
+# 1) A(298, 232) → B(450, 336)
+d.arrow([(356, 232), (356, 268), (450, 268), (450, 332)], BAD, "bad", 1.5)
+d.t(462, 304, "1 조회 불가", 12, BAD, KR, "start", 600)
+
+# 2) B(348, 368) → C(248, 368)
+d.arrow([(344, 368), (252, 368)], BAD, "bad", 1.5)
+d.t(298, 354, "2 미초기화", 12, BAD, KR, "middle", 600)
+
+# 3) C(146, 336) → A(240, 232)
+d.arrow([(146, 336), (146, 268), (240, 268), (240, 236)], BAD, "bad", 1.5)
+d.t(134, 304, "3 Ready 미달", 12, BAD, KR, "end", 600)
+
+d.t(298, 304, "순환 교착", 12, BAD, KR, "middle", 600)
+
+# 오른쪽 밴드: 고리 차단 장치 (focal 1곳) + 운영자 수동 rs.initiate + Ready 달성
+d.box(592, 96, 304, 360, PAPER2, RULE, 0.9, 8)
+d.t(608, 120, "해제 장치 · DNS 공개 후 수동 초기화", 13, SOFT, KR, "start", 600)
+
+rcx = 744
+d.o.append(f'<rect x="{rcx - 132}" y="140" width="264" height="60" rx="6" fill="{ACC}12" stroke="{ACC}" stroke-width="1.4"/>')
+d.t(rcx, 166, "publishNotReadyAddresses: true", 12, ACC, MONO, "middle", 600)
+d.t(rcx, 188, "생성 즉시 파드별 DNS 공개", 12, ACC, KR, "middle")
+
+d.arrow([(rcx, 204), (rcx, 240)], OK, "ok", 1.5)
+d.t(rcx + 14, 226, "1 DNS 등록", 12, OK, KR, "start", 600)
+
+d.box(rcx - 132, 244, 264, 60, PAPER2, INFO, 1.2, 6)
+d.t(rcx, 270, "사람이 rs.initiate 실행", 13, INFO, KR, "middle", 600)
+d.t(rcx, 292, "세 멤버 DNS 조회 · 등록", 12, MUTED, KR, "middle")
+
+d.arrow([(rcx, 308), (rcx, 344)], OK, "ok", 1.5)
+d.t(rcx + 14, 330, "2 초기화 완료", 12, OK, KR, "start", 600)
+
+d.box(rcx - 132, 348, 264, 60, PAPER2, OK, 1.2, 6)
+d.t(rcx, 374, "리플리카 셋 정상 가동", 13, OK, KR, "middle", 600)
+d.t(rcx, 396, "프로브 통과 · 2/2 Ready", 12, MUTED, KR, "middle")
+
+d.legend(476, [("부팅 순환 교착", BAD), ("고리 차단 필드", ACC), ("수동 초기화", INFO), ("교착 해소 결과", OK)])
 d.save("16-01-not-ready-addresses.svg")
 print("ok")

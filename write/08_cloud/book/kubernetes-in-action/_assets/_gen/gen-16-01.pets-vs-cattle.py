@@ -1,34 +1,67 @@
-# 16-01 §2 — 소프트웨어에서는 이야기가 조금 다르다
-# 비유만 그리면 "그래서 뭐"로 끝난다. 본문이 "같은 신원과 같은 상태를 줄 수 있다면 대체가
-# 성립한다"로 비유를 되받으므로, 그 되받는 줄이 도식 안에 있어야 한다.
-# 타입 스펙: type-dp-security-matrix.md — 행은 두 관점(Cattle · Pets), 열은 무엇으로 보나 · 교체하면 · 쿠버네티스에서 · 대체가
-#           성립하려면. 마지막 열이 판정이다.
-import sys; sys.path.insert(0, ".")
-from dd import D, INFO, OK, WARN, MUTED, SOFT, INK, KR
-import ddx
+# 16-01 §2 — Cattle 대 Pets 교체 조건 비교
+# 본문이 Pets vs Cattle 비유를 소프트웨어 신원 복원 조건으로 되받는 구조를 2x4 행렬로 보인다.
+# 타입 스펙: type-dp-security-matrix — 행은 관점(Cattle·Pets), 열은 비교 축 4종, 마지막 열이 판정 축.
+import sys
+sys.path.insert(0, ".")
+from dd import D, INFO, OK, INK, MUTED, SOFT, PAPER2, RULE, KR
 
-d = D(1200, 600, "KUBERNETES IN ACTION · 16-01",
-      "교체가 자명한가, 신원을 되돌려야 하는가",
-      "소는 구별 없는 개체라 교체가 자명하다. 애완동물은 같은 이름을 줘도 원래처럼 행동하지 않는다. "
-      "다만 소프트웨어에서는 신원과 상태를 함께 되돌릴 수 있어 사정이 다르다.",
-      "StatefulSet 은 원래 PetSet 이라 불렸다")
+W, H = 920, 404
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 16-01",
+    "Cattle 대 Pets — 교체 조건 비교",
+    "Deployment 파드는 구별 없이 교체되는 소(Cattle)이고, StatefulSet 파드는 이름·PVC·DNS를 되돌려 받는 애완동물(Pets)이다.",
+    "StatefulSet은 원래 PetSet이라 불렸습니다",
+)
 
-ddx.matrix(
-    d, x0=24, hdr_y=148, row_h=96, gap=12, focal_col=3,
-    cols=[(230, "무엇으로 보나"), (280, "교체하면"), (300, "쿠버네티스에서"), (330, "대체가 성립하려면")],
-    rows=[
-        ([("Cattle — 소", "구별 없는 개체"), ("알아채지 못한다", "이전과 같지 않아도 된다"),
-          ("Deployment 의 파드", "stateless 워크로드"),
-          ("아무 조건도 없다", "그래서 교체가 자명하다")], INFO),
-        ([("Pets — 애완동물", "이름과 개성이 있다"), ("같지 않다", "같은 이름을 줘도 다르다"),
-          ("StatefulSet 의 파드", "stateful 워크로드"),
-          ("같은 이름 · 같은 볼륨 · 같은 주소", "셋을 되돌려 줘야 한다")], OK),
-    ])
+cols = [
+    (168, "관점"),
+    (200, "교체 영향"),
+    (212, "쿠버네티스 대상"),
+    (256, "대체 성립 조건"),
+]
+rows = [
+    (
+        [
+            ("Cattle (소)", "구별 없는 개체"),
+            ("영향 없음", "다른 개체로 대체"),
+            ("Deployment 파드", "stateless 워크로드"),
+            ("조건 없음", "즉시 교체 가능"),
+        ],
+        INFO,
+    ),
+    (
+        [
+            ("Pets (애완동물)", "고유 이름 · 상태"),
+            ("단순 대체 불가", "기존 상태 유실"),
+            ("StatefulSet 파드", "stateful 워크로드"),
+            ("신원 3요소 복원", "ordinal · PVC · DNS 유지"),
+        ],
+        OK,
+    ),
+]
 
-d.t(24, 412, "그래서 StatefulSet 이 하는 일은 애완동물을 소로 바꾸는 것이 아니라, 애완동물의 신원을 "
-             "교체 인스턴스에 그대로 넘겨주는 것이다.", 11, MUTED, KR, "start")
-d.t(24, 434, "이름은 ordinal 이, 볼륨은 전용 PVC 가, 주소는 headless Service 의 DNS 레코드가 맡는다 — §3~§5 가 그 셋을 차례로 세운다.",
-     11, MUTED, KR, "start")
-d.legend(464, [("교체가 자명하다", INFO), ("신원을 되돌려야 한다", OK)])
+x0, hdr_y, row_h, gap, focal_col = 24, 120, 96, 12, 3
+xs = []
+cx = x0
+for cw, name in cols:
+    xs.append((cx, cw))
+    d.t(cx + cw // 2, hdr_y, name, 12, SOFT, KR, "middle", 600)
+    cx += cw + gap
+
+for r, (cells, rc) in enumerate(rows):
+    yy = hdr_y + 20 + r * (row_h + gap)
+    for i, (bx, bw) in enumerate(xs):
+        hit = (i == focal_col)
+        d.o.append(
+            f'<rect x="{bx}" y="{yy}" width="{bw}" height="{row_h}" rx="6" '
+            f'fill="{rc + "14" if hit else PAPER2}" stroke="{rc if hit else RULE}" '
+            f'stroke-width="{1.4 if hit else 1.1}"/>'
+        )
+        t1, t2 = cells[i]
+        d.t(bx + 18, yy + 38, t1, 13, rc if hit else INK, KR, "start", 600)
+        d.t(bx + 18, yy + 64, t2, 12, MUTED, KR, "start")
+
+d.legend(360, [("즉시 교체 (Cattle)", INFO), ("신원 복원 (Pets)", OK)])
 d.save("16-01-pets-vs-cattle.svg")
 print("ok")

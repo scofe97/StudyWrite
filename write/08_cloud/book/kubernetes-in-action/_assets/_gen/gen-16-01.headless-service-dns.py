@@ -1,45 +1,66 @@
-# 16-01 §3 — 대응표에 줄이 늘어난다
-# 본문이 "DNS 의 이름-IP 대응표에 줄이 늘어난다"로 세 단계를 갈라 설명한다. 그러니 구조도가
-# 아니라 실제 레코드 줄이 몇 개인지가 보이는 표여야 한다.
-# 타입 스펙: type-dp-security-matrix.md — 행은 물어보는 이름, 열은 돌아오는 값. 세 구간이 보통 Service · headless · StatefulSet
-#           세 경우이고, 이름 하나에 줄이 늘어나는 것이 논지다.
-import sys; sys.path.insert(0, ".")
-from dd import D, ACC, INFO, OK, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
-import ddx
+# 16-01 §3 — Service 유형별 DNS 이름-IP 대응표
+# 본문이 ClusterIP → headless → StatefulSet 결합 3단계로 DNS 대응표 줄이 늘어나는 구조를 보인다.
+# 타입 스펙: type-dp-security-matrix — 행은 조회 도메인 이름, 열은 반환 IP. 3단계 비교 격자.
+import sys
+sys.path.insert(0, ".")
+from dd import D, ACC, INFO, MUTED, SOFT, PAPER2, RULE, KR, MONO
 
-d = D(1220, 660, "KUBERNETES IN ACTION · 16-01",
-      "이름-IP 대응표에 줄이 늘어난다",
-      "보통의 Service 는 줄이 하나뿐이고 그 하나가 가상 IP 를 가리킨다. headless 로 바꾸면 그 줄이 "
-      "파드 IP 전부를 가리키고, StatefulSet 과 묶으면 파드마다 줄이 하나씩 더 생긴다.",
-      "quiz-pods · clusterIP: None")
+W, H = 920, 560
+d = D(
+    W, H,
+    "KUBERNETES IN ACTION · 16-01",
+    "Service 유형별 DNS 이름-IP 대응표",
+    "일반 ClusterIP는 가상 IP 1줄, headless는 소속 파드 IP 목록, StatefulSet 결합은 파드별 개별 DNS 레코드를 추가한다.",
+    "기본값은 Ready 파드만 등록 · quiz-pods는 publishNotReadyAddresses: true로 미준비 파드 포함",
+)
 
-def stage(y0, h, label, lines, c, focal):
-    ddx.band(d, y0, y0 + h, label, x=24, w=1172, focal=focal, bar=ACC if focal else None)
-    for i, (name, val) in enumerate(lines):
-        y = y0 + 56 + i * 26
-        d.t(70, y, name, 11, c if i == 0 or focal else MUTED, MONO, "start")
-        d.t(700, y, "→", 11, SOFT, MONO)
-        d.t(750, y, val, 11, MUTED, MONO, "start")
 
-stage(100, 96, "① 보통의 ClusterIP Service — 줄 하나", [
-    ("quiz-pods.kiada.svc.cluster.local", "10.96.0.42        (Service 가상 IP)"),
-], INFO, False)
+def stage(y0, bh, title, rows, col, focal, note=None):
+    d.box(24, y0, 872, bh, PAPER2, RULE, 0.9, 8)
+    if focal:
+        d.o.append(f'<rect x="24" y="{y0}" width="4" height="{bh}" rx="2" fill="{ACC}"/>')
+    d.t(40, y0 + 24, title, 13, ACC if focal else SOFT, KR, "start", 600)
+    if note:
+        d.t(880, y0 + 24, note, 12, MUTED, KR, "end")
+    for i, (name, val, is_kr) in enumerate(rows):
+        yy = y0 + 54 + i * 26
+        if name:
+            d.t(48, yy, name, 11, col if (i == 0 or focal) else MUTED, MONO, "start")
+        d.t(418, yy, "→", 12, SOFT, MONO, "middle")
+        d.t(446, yy, val, 12 if is_kr else 11, MUTED, KR if is_kr else MONO, "start")
 
-stage(212, 148, "② headless 로 바꾸면 — 같은 줄이 파드 IP 전부를 가리킨다", [
-    ("quiz-pods.kiada.svc.cluster.local", "10.244.1.9"),
-    ("", "10.244.2.4"),
-    ("", "10.244.3.7"),
-], INFO, False)
 
-stage(376, 176, "③ StatefulSet 과 묶으면 — 파드마다 줄이 하나씩 더", [
-    ("quiz-0.quiz-pods.kiada.svc.cluster.local", "10.244.1.9"),
-    ("quiz-1.quiz-pods.kiada.svc.cluster.local", "10.244.2.4"),
-    ("quiz-2.quiz-pods.kiada.svc.cluster.local", "10.244.3.7"),
-    ("quiz-pods.kiada.svc.cluster.local", "세 IP 전부  (②의 줄도 그대로)"),
-], ACC, True)
+stage(
+    96, 80,
+    "1. ClusterIP Service · 가상 IP 1줄",
+    [("quiz-pods.kiada.svc.cluster.local", "10.96.0.42  (가상 IP)", True)],
+    INFO, False,
+)
 
-d.t(24, 596, "③ 의 줄들이 안정된 네트워크 신원이다. 파드가 교체돼도 이름이 같으므로, 다른 멤버와 클라이언트가 "
-             "번호로 특정 멤버를 부를 수 있다.", 11, MUTED, KR, "start")
-d.legend(618 - 4, [("기존 줄", INFO), ("늘어난 줄", ACC)])
+stage(
+    192, 128,
+    "2. headless Service (clusterIP: None) · 소속 파드 IP 목록",
+    [
+        ("quiz-pods.kiada.svc.cluster.local", "10.244.1.5", False),
+        ("", "10.244.2.7", False),
+        ("", "10.244.3.9", False),
+    ],
+    INFO, False,
+    note="기본 Ready 파드 · 옵션 시 미준비 포함",
+)
+
+stage(
+    336, 160,
+    "3. StatefulSet 결합 · 파드별 레코드 추가",
+    [
+        ("quiz-0.quiz-pods.kiada.svc.cluster.local", "10.244.1.5", False),
+        ("quiz-1.quiz-pods.kiada.svc.cluster.local", "10.244.2.7", False),
+        ("quiz-2.quiz-pods.kiada.svc.cluster.local", "10.244.3.9", False),
+        ("quiz-pods.kiada.svc.cluster.local", "세 IP 전체 (2단계 유지)", True),
+    ],
+    ACC, True,
+)
+
+d.legend(516, [("기존 레코드", INFO), ("파드별 추가 레코드", ACC)])
 d.save("16-01-headless-service-dns.svg")
 print("ok")

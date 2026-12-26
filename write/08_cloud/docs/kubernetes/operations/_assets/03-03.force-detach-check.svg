@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 720" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">RWO 강제 Detach 전 데이터 무결성 확인 분기</title><desc id="dd">NotReady 노드에 RWO 볼륨이 묶였을 때 이전 노드의 전원 차단(shutdown·power off) 또는 펜싱 확인을 필수 전제로 두고, 미확인 시 전원 차단 후 1번으로 돌아가거나 확인 불가 시 즉시 중단하며, 확인된 경우에만 일시 장애는 out-of-service taint 로, 영구 폐기는 kubectl delete node 로 안전하게 Detach 하는 흐름을 보인다.</desc>
+<rect width="920" height="720" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES · RWO FORCE DETACH SAFETY CHECK</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">RWO 강제 Detach 전 데이터 무결성 확인 분기</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전원 차단(shutdown·power off) 또는 펜싱이 확인된 경우에만 taint 나 노드 삭제로 Detach 합니다</text>
+<line x1="276" y1="136" x2="276" y2="172" stroke="#6A95D8" stroke-width="1.5"/>
+<path d="M 276 172 L 276 238" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 400 276 L 558 276" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 708 236 L 708 202" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 586 172 L 282 172" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 708 316 L 708 378" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 276 312 L 276 370" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 168 404 L 140 404 L 140 494" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 384 404 L 412 404 L 412 494" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<line x1="140" y1="556" x2="140" y2="580" stroke="#3FB98C" stroke-width="1.4"/>
+<line x1="412" y1="556" x2="412" y2="580" stroke="#3FB98C" stroke-width="1.4"/>
+<line x1="140" y1="580" x2="412" y2="580" stroke="#3FB98C" stroke-width="1.4"/>
+<path d="M 276 580 L 276 602" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="130" y="92" width="292" height="44" rx="20" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="276.0" y="119.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: NotReady 노드 RWO 정체</text>
+<rect x="586" y="144" width="244" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="708.0" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2a 전원 차단·펜싱 실행</text>
+<text x="708.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">완료 후 1번 재확인</text>
+<polygon points="276,240 400,276 276,312 152,276" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="276" y="273" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 전원 차단·펜싱 확인?</text>
+<text x="276" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">콘솔 · IPMI</text>
+<polygon points="708,236 856,276 708,316 560,276" fill="#161B22" stroke="#E3B341" stroke-width="1.2"/>
+<text x="708" y="273" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 전원 차단·펜싱 가능?</text>
+<text x="708" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">마운트 확인 대체 불가</text>
+<polygon points="276,372 384,404 276,436 168,404" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="276" y="409" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3 노드 영구 폐기?</text>
+<rect x="576" y="380" width="264" height="60" rx="20" fill="#F0616D16" stroke="#F0616D" stroke-width="1.5"/>
+<text x="708.0" y="404" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">강제 삭제·Detach 중단</text>
+<text x="708.0" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">확인 불가 · 이중 쓰기 방지</text>
+<rect x="24" y="496" width="232" height="60" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="140.0" y="520" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">4a out-of-service taint</text>
+<text x="140.0" y="540" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">nodeshutdown:NoExecute</text>
+<rect x="296" y="496" width="232" height="60" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="412.0" y="520" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">4b kubectl delete node</text>
+<text x="412.0" y="540" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">강제 파드 삭제보다 우선</text>
+<rect x="96" y="604" width="360" height="52" rx="20" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.5"/>
+<text x="276.0" y="628" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">안전 Detach · 새 노드 마운트</text>
+<text x="276.0" y="648" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">4a 는 복구 후 taint 수동 제거</text>
+<circle cx="276" cy="172" r="4" fill="#E3B341"/>
+<circle cx="276" cy="580" r="4" fill="#3FB98C"/>
+<text x="480" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">아니오 · 미확인</text>
+<text x="720" y="222" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">예 · 제어 가능</text>
+<text x="431" y="160" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">차단 완료 → 1번</text>
+<text x="720" y="352" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">아니오 · 확인 불가</text>
+<text x="264" y="346" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예 · Stopped</text>
+<text x="152" y="476" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">아니오 · 일시 장애</text>
+<text x="424" y="476" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예 · 영구 폐기</text>
+<line x1="12" y1="676" x2="872" y2="676" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="698" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="687" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="698" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 안전 분기</text>
+<rect x="230" y="687" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="252" y="698" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">점검·판정</text>
+<rect x="330" y="687" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="352" y="698" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">임시 조치·확인</text>
+<rect x="464" y="687" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="486" y="698" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">강제 중단</text>
+<rect x="564" y="687" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="586" y="698" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">안전 복구</text>
+</svg>
