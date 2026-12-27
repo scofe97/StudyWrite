@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">정상 프로파일에서 eBPF 차단과 드리프트 방지까지 5단계 지도</title><desc id="dd">13-01 전체 지도. 01 이미지 프로파일(5축 정상 경계)에서 02 eBPF 관측과 BPF LSM 동기 차단, 핵심 판단 03 런타임 도구 비교와 경보 5대 딜레마, 04 스캔 파일 지문 기반 드리프트 방지, 05 배포 전·정적·런타임·감사 다층 보호 통합으로 이어지는 5단계다.</desc>
+<rect width="920" height="444" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">STEPS · 13-01 OVERVIEW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">정상 프로파일에서 eBPF 차단과 드리프트 방지까지 5단계 지도</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">왼쪽 01부터 오른쪽 05까지 절 순서대로 읽습니다. 핵심 설계 분기는 03 도구·경보 판단입니다.</text>
+<rect x="40" y="176" width="168" height="48" fill="#161B22"/>
+<line x1="40" y1="176" x2="208" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="40" y1="224" x2="208" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="208" y="176" width="168" height="48" fill="#1D2430"/>
+<line x1="208" y1="176" x2="376" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="208" y1="224" x2="376" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="376" y="176" width="168" height="48" fill="#F08A591C"/>
+<line x1="376" y1="176" x2="544" y2="176" stroke="#F08A59" stroke-width="1.4"/>
+<line x1="376" y1="224" x2="544" y2="224" stroke="#F08A59" stroke-width="1.4"/>
+<rect x="544" y="176" width="168" height="48" fill="#1D2430"/>
+<line x1="544" y1="176" x2="712" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="544" y1="224" x2="712" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="712" y="176" width="168" height="48" fill="#161B22"/>
+<line x1="712" y1="176" x2="880" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="712" y1="224" x2="880" y2="224" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="124" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">01</text>
+<line x1="124" y1="136" x2="124" y2="164" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="124" cy="200" r="32" fill="#0D1117" stroke="none"/>
+<circle cx="124" cy="200" r="32" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="124" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">5축</text>
+<text x="124" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">§1</text>
+<text x="124" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">이미지 프로파일</text>
+<text x="124" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">productsearch 기준</text>
+<text x="124" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">네트워크·실행·UID</text>
+<text x="292" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">02</text>
+<line x1="292" y1="136" x2="292" y2="164" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="292" cy="200" r="32" fill="#0D1117" stroke="none"/>
+<circle cx="292" cy="200" r="32" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="292" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">eBPF</text>
+<text x="292" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">§2</text>
+<text x="292" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">관측 · LSM 차단</text>
+<text x="292" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">tracepoint 경보</text>
+<text x="292" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">BPF LSM -EPERM</text>
+<text x="460" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">03</text>
+<line x1="460" y1="136" x2="460" y2="164" stroke="#F08A59" stroke-width="1.2"/>
+<circle cx="460" cy="200" r="32" fill="#0D1117" stroke="none"/>
+<circle cx="460" cy="200" r="32" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
+<text x="460" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">강제</text>
+<text x="460" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">§3</text>
+<text x="460" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">도구 · 경보 판단</text>
+<text x="460" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Falco · Tetragon</text>
+<text x="460" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">예방 vs 5대 딜레마</text>
+<text x="628" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">04</text>
+<line x1="628" y1="136" x2="628" y2="164" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="628" cy="200" r="32" fill="#0D1117" stroke="none"/>
+<circle cx="628" cy="200" r="32" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="628" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">지문</text>
+<text x="628" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">§4</text>
+<text x="628" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">드리프트 방지</text>
+<text x="628" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">스캔 해시 대조</text>
+<text x="628" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">읽기 전용 루트 FS</text>
+<text x="796" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">05</text>
+<line x1="796" y1="136" x2="796" y2="164" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<circle cx="796" cy="200" r="32" fill="#0D1117" stroke="none"/>
+<circle cx="796" cy="200" r="32" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="796" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">다층</text>
+<text x="796" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">§5</text>
+<text x="796" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">보호 계층 통합</text>
+<text x="796" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">PSA · 정적 격리</text>
+<text x="796" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">차단 · 불변 감사</text>
+<line x1="12" y1="388" x2="872" y2="388" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="410" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="399" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="410" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">순차 보호 단계 (§1·2·4·5)</text>
+<rect x="309" y="399" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="331" y="410" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">핵심 판단 분기 (§3 도구·경보)</text>
+</svg>
