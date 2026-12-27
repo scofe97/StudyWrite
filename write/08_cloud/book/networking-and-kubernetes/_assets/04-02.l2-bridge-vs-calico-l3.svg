@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 832" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">같은 노드 Pod 간 L2 브리지와 Calico L3 배선 비교</title><desc id="dd">같은 노드의 Pod A(10.244.242.66)가 Pod B(10.244.242.67)로 패킷을 보낼 때의 경유 단계 비교다. 좌측 L2 브리지 배선은 Pod A eth0 에서 vethA 를 거쳐 L2 브리지(docker0·cni0)가 같은 서브넷 L2 스위칭으로 호스트 IP 라우팅 없이 vethB 와 Pod B eth0 로 전달한다. 우측 Calico L3 배선은 브리지 없이 Pod A 가 기본 게이트웨이 169.254.1.1 의 MAC 을 ARP 로 묻고 caliA(proxy_arp=1, IP 없음)가 대리 응답한 뒤 호스트 커널 L3 라우팅(FIB 10.244.242.67/32 조회)을 거쳐 caliB 와 Pod B eth0 로 전달한다.</desc>
+<rect width="1000" height="832" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · L2 BRIDGE VS CALICO L3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">같은 노드 Pod 간 L2 브리지와 Calico L3 배선 비교</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">시작: 같은 노드 패킷 10.244.242.66 → 10.244.242.67 · L2 스위칭과 호스트 L3 라우팅의 경유 차이</text>
+<rect x="24" y="92" width="464" height="36" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="256" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">L2 브리지 배선 (docker0 · cni0)</text>
+<rect x="24" y="136" width="464" height="636" rx="8" fill="#ffffff04" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="512" y="92" width="464" height="36" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="744" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">Calico L3 배선 (브리지 없음)</text>
+<rect x="512" y="136" width="464" height="636" rx="8" fill="#ffffff04" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="40" y="264" width="432" height="372" rx="8" fill="#ffffff06" stroke="#8B98A9" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="52" y="284" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">호스트 커널 (root netns)</text>
+<rect x="528" y="264" width="432" height="372" rx="8" fill="#ffffff06" stroke="#8B98A9" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="540" y="284" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">호스트 커널 (root netns)</text>
+<path d="M 256 212 L 256 302" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<path d="M 744 212 L 744 302" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<path d="M 256 360 L 256 418" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<path d="M 744 360 L 744 418" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<path d="M 256 504 L 256 562" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<path d="M 744 504 L 744 562" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<path d="M 256 620 L 256 698" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<path d="M 744 620 L 744 698" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<rect x="58" y="148" width="396" height="64" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="256" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Pod A 네임스페이스 · eth0</text>
+<text x="256" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">10.244.242.66 · 같은 서브넷</text>
+<rect x="58" y="304" width="396" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="256" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">vethA</text>
+<text x="256" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">브리지 슬레이브 포트</text>
+<rect x="58" y="420" width="396" height="84" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="256" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">L2 브리지 (docker0 · cni0)</text>
+<text x="256" y="468" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">같은 서브넷 L2 스위칭</text>
+<text x="256" y="490" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 IP 라우팅 미경유</text>
+<rect x="58" y="564" width="396" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="256" y="586" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">vethB</text>
+<text x="256" y="608" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">브리지 슬레이브 포트</text>
+<rect x="58" y="700" width="396" height="60" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="256" y="724" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Pod B 네임스페이스 · eth0</text>
+<text x="256" y="746" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">10.244.242.67</text>
+<rect x="546" y="148" width="396" height="64" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="744" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Pod A 네임스페이스 · eth0</text>
+<text x="744" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">10.244.242.66 · 기본 게이트웨이 169.254.1.1</text>
+<rect x="546" y="304" width="396" height="56" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="744" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">caliA</text>
+<text x="744" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">proxy_arp=1 · IP 없음</text>
+<rect x="546" y="420" width="396" height="84" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.6"/>
+<text x="744" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">호스트 커널 L3 라우팅</text>
+<text x="744" y="468" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">FIB /32 조회 (LPM)</text>
+<text x="744" y="490" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">10.244.242.67/32 → caliB</text>
+<rect x="546" y="564" width="396" height="56" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="744" y="586" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">caliB</text>
+<text x="744" y="608" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 veth · IP 없음</text>
+<rect x="546" y="700" width="396" height="60" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="744" y="724" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Pod B 네임스페이스 · eth0</text>
+<text x="744" y="746" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">10.244.242.67</text>
+<circle cx="256" cy="236" r="12" fill="#0D1117" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="256" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">1</text>
+<text x="276" y="240" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">veth 전송</text>
+<circle cx="744" cy="236" r="12" fill="#0D1117" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="744" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">1</text>
+<text x="764" y="240" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">ARP · 송신</text>
+<circle cx="256" cy="384" r="12" fill="#0D1117" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="256" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">2</text>
+<text x="276" y="388" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">브리지 입력</text>
+<circle cx="744" cy="384" r="12" fill="#0D1117" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="744" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">2</text>
+<text x="764" y="388" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">커널 IP 전달</text>
+<circle cx="256" cy="528" r="12" fill="#0D1117" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="256" y="532" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">3</text>
+<text x="276" y="532" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">vethB 출력</text>
+<circle cx="744" cy="528" r="12" fill="#0D1117" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="744" y="532" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">3</text>
+<text x="764" y="532" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">caliB 출력</text>
+<circle cx="256" cy="664" r="12" fill="#0D1117" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="256" y="668" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">4</text>
+<text x="276" y="668" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">veth 수신</text>
+<circle cx="744" cy="664" r="12" fill="#0D1117" stroke="#3FB98C" stroke-width="1.4"/>
+<text x="744" y="668" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">4</text>
+<text x="764" y="668" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">veth 수신</text>
+<line x1="12" y1="788" x2="952" y2="788" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="810" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="800" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="810" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">L2 브리지 경로</text>
+<rect x="261" y="800" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="283" y="810" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Calico L3 경로</text>
+<rect x="461" y="800" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="483" y="810" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">호스트 L3 라우팅 (focal)</text>
+</svg>
