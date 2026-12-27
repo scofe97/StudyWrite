@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">리버스 프록시 뒤 Crumb 해시 계산과 403 발생·통과 흐름</title><desc id="dd">외부 API 클라이언트가 리버스 프록시·Ingress 를 거쳐 Crumb 을 발급받은 뒤 다음 POST 요청에서 클라이언트 IP 가 IP A 에서 IP B 로 바뀔 때, 구 기본 경로(상단 A1~A3: user;IP A;S1 발급 후 user;IP B;S1 재계산 불일치로 403 No valid crumb 차단)와 2.555.1+ 코어 기본 경로(하단 B1~B3: user;S1 만 해시해 IP 변동과 무관하게 C1 일치로 200 OK 통과)를 상하 대조한 데이터 흐름</desc>
+<rect width="960" height="508" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · DEFAULTCRUMBISSUER PROXY IP &amp; 403 FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">리버스 프록시 뒤 Crumb 해시 계산과 403 발생·통과 흐름</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">2.555.1+ 코어는 기본 DefaultCrumbIssuer 에서 IP 를 빼므로 JCasC crumbIssuer 절을 지워도 프록시 연동이 유지됩니다</text>
+<text x="16" y="104" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 외부 클라이언트 · 리버스 프록시 · Jenkins POST</text>
+<rect x="218" y="124" width="36" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="236" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">01</text>
+<text x="236" y="159" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">Crumb 발급</text>
+<rect x="426" y="124" width="36" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="444" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">02</text>
+<text x="444" y="159" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">POST 전송</text>
+<rect x="634" y="124" width="36" height="18" rx="9" fill="#F08A5928" stroke="#F08A59" stroke-width="1.2"/>
+<text x="652" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">03</text>
+<text x="652" y="159" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">해시 재계산</text>
+<rect x="842" y="124" width="36" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="860" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">04</text>
+<text x="860" y="159" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">필터 판정</text>
+<rect x="16" y="172" width="928" height="116" fill="#F5F5F305"/>
+<line x1="16" y1="172" x2="944" y2="172" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="16" y1="436" x2="944" y2="436" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="136" y1="172" x2="136" y2="436" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="152" y1="304" x2="336" y2="304" stroke="#F08A59" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="548" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2.555.1+ 코어 기본 · IP 해시 제거 (사용자명·세션 ID만 사용)</text>
+<line x1="760" y1="304" x2="944" y2="304" stroke="#F08A59" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="76" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">구 기본</text>
+<text x="76" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">IP 포함</text>
+<text x="76" y="256" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">A1 ~ A3</text>
+<text x="76" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2.555.1+ 기본</text>
+<text x="76" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">IP 제외 (ON)</text>
+<text x="76" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">B1 ~ B3</text>
+<path d="M 320 230 L 358 230" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="340" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">A1</text>
+<path d="M 528 230 L 566 230" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="548" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">A2</text>
+<path d="M 736 230 L 774 230" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="756" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">A3</text>
+<path d="M 320 378 L 358 378" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="340" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">B1</text>
+<path d="M 528 378 L 566 378" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="548" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">B2</text>
+<path d="M 736 378 L 774 378" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="756" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">B3</text>
+<rect x="152" y="192" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="152" y="192" width="168" height="76" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="236" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Crumb 발급 (IP A)</text>
+<text x="236" y="237" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">user;IP A;S1</text>
+<text x="236" y="257" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">hash -&gt; C1</text>
+<rect x="360" y="192" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="360" y="192" width="168" height="76" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="444" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">프록시 IP 변동</text>
+<text x="444" y="237" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">POST · C1 · S1</text>
+<text x="444" y="257" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">IP A -&gt; IP B</text>
+<rect x="568" y="192" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="568" y="192" width="168" height="76" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="652" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">IP 포함 재계산</text>
+<text x="652" y="237" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">user;IP B;S1</text>
+<text x="652" y="257" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">C2 != C1 불일치</text>
+<rect x="776" y="192" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="776" y="192" width="168" height="76" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="860" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">403 요청 차단</text>
+<text x="860" y="237" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">No valid crumb</text>
+<text x="860" y="257" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">CrumbFilter 거부</text>
+<rect x="152" y="340" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="152" y="340" width="168" height="76" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="236" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Crumb 발급 (IP A)</text>
+<text x="236" y="385" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">user;S1 (IP 제외)</text>
+<text x="236" y="405" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">hash -&gt; C1</text>
+<rect x="360" y="340" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="360" y="340" width="168" height="76" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="444" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">프록시 IP 변동</text>
+<text x="444" y="385" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">POST · C1 · S1</text>
+<text x="444" y="405" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">IP A -&gt; IP B</text>
+<rect x="568" y="340" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="568" y="340" width="168" height="76" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.5"/>
+<text x="652" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">세션만 재계산</text>
+<text x="652" y="385" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">user;S1 (IP 무시)</text>
+<text x="652" y="405" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">C1 == C1 일치</text>
+<rect x="776" y="340" width="168" height="76" rx="6" fill="#0D1117"/>
+<rect x="776" y="340" width="168" height="76" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="860" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">200 OK 통과</text>
+<text x="860" y="385" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Crumb 검증 성공</text>
+<text x="860" y="405" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">POST 정상 처리</text>
+<line x1="12" y1="460" x2="936" y2="460" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="482" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="471" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">발급·전달</text>
+<rect x="196" y="471" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="218" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">프록시 IP 변동</text>
+<rect x="333" y="471" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="355" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">IP 제외 재계산</text>
+<rect x="470" y="471" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="492" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">403 차단</text>
+<rect x="568" y="471" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="590" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">200 통과</text>
+</svg>

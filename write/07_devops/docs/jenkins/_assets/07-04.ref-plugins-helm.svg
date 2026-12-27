@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 992" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Helm init 컨테이너와 copy_reference_file() 플러그인 복사 분기</title><desc id="dd">Pod 기동 시 Helm init 컨테이너(apply_config.sh)의 overwritePlugins·installPlugins·overwritePluginsFromImage 처리와 본 컨테이너 copy_reference_file()의 PVC 파일 존재·.version_from_image 표지·TRY_UPGRADE_IF_NO_MARKER 조건별 INSTALLED·UPGRADED·SKIPPED 실제 결과를 추적하는 흐름도</desc>
+<rect width="960" height="992" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · HELM INIT &amp; COPY_REFERENCE_FILE FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Helm init 컨테이너와 copy_reference_file() 플러그인 복사 분기</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예는 오른쪽 분기, 아니오는 아래로 내려가며 표지 없는 기존 PVC 의 SKIPPED 함정을 짚습니다</text>
+<rect x="20" y="156" width="920" height="324" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="524" y="178" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">1단계 · Helm init (apply_config.sh)</text>
+<rect x="20" y="496" width="920" height="424" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="524" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">2단계 · Docker (jenkins.sh-&gt;copy_reference_file)</text>
+<rect x="52" y="96" width="336" height="40" rx="20" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="220" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: Pod 기동 (ref -&gt; 영속 PVC)</text>
+<path d="M 220 136 L 220 188" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<path d="M 388 224 L 522 224" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="456" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">예</text>
+<path d="M 220 258 L 220 300" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<text x="206" y="276" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">아니오</text>
+<path d="M 560 252 L 560 280 L 226 280" fill="none" stroke="#E3B341" stroke-width="1.2" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 388 336 L 522 336" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="456" y="324" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">예 (빈 목록)</text>
+<path d="M 220 370 L 220 406" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<text x="206" y="392" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">아니오</text>
+<path d="M 560 364 L 560 472 L 226 472" fill="none" stroke="#E3B341" stroke-width="1.2" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 220 456 L 220 524" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<path d="M 388 560 L 522 560" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="456" y="548" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예</text>
+<path d="M 220 594 L 220 632" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<text x="234" y="614" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">아니오</text>
+<path d="M 388 668 L 522 668" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="456" y="656" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예</text>
+<path d="M 220 702 L 220 740" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="234" y="722" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">아니오 (UI PVC)</text>
+<path d="M 388 776 L 522 776" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="456" y="764" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">예 (값 있음)</text>
+<path d="M 220 810 L 220 846" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="234" y="830" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">미설정 (기본)</text>
+<polygon points="220,190 388,224 220,258 52,224" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="220" y="229" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 overwritePlugins: true?</text>
+<rect x="524" y="196" width="404" height="56" rx="6" fill="#0D1117"/>
+<rect x="524" y="196" width="404" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<text x="540" y="219" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">1a PVC plugins/* 전체 삭제</text>
+<text x="540" y="241" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">installPlugins 무관 · 수동본 소실</text>
+<circle cx="220" cy="280" r="4" fill="#8B98A9"/>
+<polygon points="220,302 388,336 220,370 52,336" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="220" y="341" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 installPlugins 비어 있음?</text>
+<rect x="524" y="308" width="404" height="56" rx="6" fill="#0D1117"/>
+<rect x="524" y="308" width="404" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<text x="540" y="331" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2a FromImage 무동작</text>
+<text x="540" y="353" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">폐쇄망 []·false · ref 그대로 전달</text>
+<rect x="52" y="408" width="336" height="48" rx="6" fill="#0D1117"/>
+<rect x="52" y="408" width="336" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="220" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2b 온라인 목록 다운로드 (init)</text>
+<text x="220" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">FromImage=true 덮음 · false 보존</text>
+<circle cx="220" cy="472" r="4" fill="#8B98A9"/>
+<polygon points="220,526 388,560 220,594 52,560" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="220" y="565" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3 PVC 미존재 또는 .override?</text>
+<rect x="524" y="532" width="404" height="56" rx="6" fill="#0D1117"/>
+<rect x="524" y="532" width="404" height="56" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="540" y="555" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3a INSTALLED</text>
+<text x="540" y="577" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">복사 + .version_from_image 생성</text>
+<polygon points="220,634 388,668 220,702 52,668" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="220" y="673" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4 .version_from_image 있음?</text>
+<rect x="524" y="640" width="404" height="56" rx="6" fill="#0D1117"/>
+<rect x="524" y="640" width="404" height="56" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="540" y="663" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4a UPGRADED 또는 SKIPPED</text>
+<text x="540" y="685" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">수동 수정 없고 상위 버전만 갱신</text>
+<polygon points="220,742 388,776 220,810 52,776" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="220" y="781" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">5 TRY_UPGRADE_IF_NO_MARKER?</text>
+<rect x="524" y="748" width="404" height="56" rx="6" fill="#0D1117"/>
+<rect x="524" y="748" width="404" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<text x="540" y="771" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5a 상위 버전 덮기 시도</text>
+<text x="540" y="793" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">bash -n(false 참) · 의존성 혼재</text>
+<rect x="36" y="848" width="368" height="56" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.3"/>
+<text x="220" y="871" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">5b 무오류 SKIPPED (옛 .jpi 잔존)</text>
+<text x="220" y="892" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">3조건 불일치 · 무로그 · plugins/ 정리</text>
+<line x1="12" y1="944" x2="936" y2="944" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="966" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="955" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="118" y="966" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 반영</text>
+<rect x="196" y="955" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="218" y="966" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">차트 처리</text>
+<rect x="296" y="955" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="318" y="966" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">주의·함정</text>
+<rect x="396" y="955" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="418" y="966" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 분기 (표지)</text>
+<rect x="546" y="955" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="568" y="966" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">조용한 누락</text>
+</svg>
