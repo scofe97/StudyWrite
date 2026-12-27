@@ -8,7 +8,8 @@ related:
   - ../../k8s-keywords.md
   - ../../../02_os/network-keywords.md
   - ../karpenter/README.md
-updated: 2026-12-27
+  - ../../book/networking-and-kubernetes/06-01.AWS%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%82%B9%EA%B3%BC%20EKS%20%E2%80%94%20VPC%20%EB%B6%80%ED%92%88%EC%9C%BC%EB%A1%9C%20%EC%A1%B0%EB%A6%BD%ED%95%98%EB%8A%94%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md
+updated: 2026-12-28
 ---
 
 # 클라우드 공급자 운영
@@ -22,7 +23,7 @@ updated: 2026-12-27
 > 문서 번호는 신원 기반에서 네트워크, 데이터·복구, 비용, 관측·자동화로 이어지는 읽기 순서입니다. 01~04장은 정본 6편과 후속 후보를 함께 묶고, 05장은 예정 자리입니다.
 
 - **01 신원·권한·보안**: IAM 6단계 판정(RCP·SCP·Permission Boundary)과 역할·STS 를 [01-01](01-01.AWS%20IAM%20정책·역할·STS.md)에서 다룹니다. 후속 후보는 `AWS CloudTrail`, `AWS KMS·Secrets Manager`, `AWS GuardDuty·Security Hub·Inspector·Config` 입니다.
-- **02 네트워크·보안 접속**: 멀티 VPC·TGW·PrivateLink·Direct Connect 는 [02-01](02-01.AWS%20VPC·Transit%20Gateway·PrivateLink.md)에서 다룹니다. GCP IAP·AWS SSM 터널과 폐쇄망 경유·비운영 비용 방어는 [02-02](02-02.GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md)에 둡니다. 단일 VPC 기초·ALB/NLB/GWLB·NAT 포트 고갈·Route 53 은 후속 후보입니다.
+- **02 네트워크·보안 접속**: 멀티 VPC·TGW·PrivateLink·Direct Connect 는 [02-01](02-01.AWS%20VPC·Transit%20Gateway·PrivateLink.md)에서 다룹니다. GCP IAP·AWS SSM 터널과 폐쇄망 경유·비운영 비용 방어는 [02-02](02-02.GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md)에 둡니다. ALB/NLB/GWLB·NAT 포트 고갈·Route 53 은 `02-03` 이후 후속 후보입니다.
 - **03 데이터·저장소·재해 복구**: 4대 DR 등급과 RDS Multi-AZ·PITR·페일오버는 [03-01](03-01.AWS%20DR·Multi-Region·RDS%20PITR.md)에서 다룹니다. 후속 후보는 `AWS S3·EBS`, `AWS ElastiCache`, `GCP BigQuery·Cloud Composer` 입니다.
 - **04 비용·FinOps**: AWS 태그·약정(SP/RI)·이그레스·스토리지 절감은 [04-01](04-01.AWS%20비용%20최적화·태깅.md)에서 다룹니다. OpenCost 배분과 파드 `requests` 적정화는 [04-02](04-02.K8s%20FinOps·OpenCost·Right-sizing.md)에서 이어 갑니다.
 - **05 관측·운영 자동화 (예정)**: `AWS CloudWatch` 지표·로그·경보와 `AWS boto3 운영 자동화` 안전성을 다룰 예정 자리입니다.
@@ -34,6 +35,7 @@ updated: 2026-12-27
 > 공급자 API·설정·과금 모델과 FinOps 만 이곳이 정본입니다. 일반 원리, 거버넌스, 쿠버네티스 내부 신원·노드 제어는 이웃 폴더가 맡습니다.
 
 - 온프레미스·커널·일반 네트워크 원리는 [02_os/docs/network/](../../../02_os/docs/network/README.md)가 맡습니다.
+- 단일 VPC·서브넷·보안 그룹·NACL 기초와 EKS 네트워킹 조립은 [networking-and-kubernetes/06-01](../../book/networking-and-kubernetes/06-01.AWS%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%82%B9%EA%B3%BC%20EKS%20%E2%80%94%20VPC%20%EB%B6%80%ED%92%88%EC%9C%BC%EB%A1%9C%20%EC%A1%B0%EB%A6%BD%ED%95%98%EB%8A%94%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md)이 맡습니다.
 - SSO·SCIM·PAM·Bastion 일반 통제는 [02_os/docs/identity-access/](../../../02_os/docs/identity-access/README.md)가 맡습니다.
 - 인증 심사 증적과 정기 권한 검토 기준은 [07_devops/docs/governance/](../../../07_devops/docs/governance/README.md)가 맡습니다.
 - K8s 워크로드 신원(IRSA·Pod Identity)과 RBAC·감사 정책은 [../kubernetes/](../kubernetes/README.md)의 `security/` 묶음이 맡습니다.
@@ -68,8 +70,8 @@ updated: 2026-12-27
 | 사용량 추적·빌링 미터링·사용량 기반 과금 (`k8s` 7단계 L234 · 선택) | 이미 있음 | `04-02` §2·§4 · `04-01` §2 |
 | FinOps·리소스 태깅·코스트 할당·차지백·쇼백 (`k8s` 7단계 L235 · 선택) | 이미 있음 | `04-01` §1·§2 · `04-02` §4 |
 | 이그레스 비용 (`k8s` 7단계 L236 · 선택) | 이미 있음 | `04-01` §4 · `04-02` §1 |
-| VPC·서브넷·라우트 테이블·IGW·NAT GW (`network` 5단계 L215 · 필수) | 후보 | 02장 단일 VPC 기초 후보; 현행은 `book/networking-and-kubernetes/06-01` |
-| Security Group·NACL — stateful·stateless (`network` 5단계 L216 · 필수) | 후보 | 02장 단일 VPC 기초 후보; 현행은 `book/networking-and-kubernetes/06-01` |
+| VPC·서브넷·라우트 테이블·IGW·NAT GW (`network` 5단계 L215 · 필수) | 다른 곳 정본 | `book/networking-and-kubernetes/06-01` |
+| Security Group·NACL — stateful·stateless (`network` 5단계 L216 · 필수) | 다른 곳 정본 | `book/networking-and-kubernetes/06-01` |
 | IDS·IPS·DDoS 완화·AWS Shield 참조 (`network` 5단계 L218 · 추천) | 범위 밖 | 네트워크 보안 원리는 `02_os/book/cntd_computer-networking-top-down/08-05` |
 | 클라우드 로드밸런서 — L4·L7 (`network` 5단계 L224 · 필수) | 후보 | 02장 ALB/NLB/GWLB 후보; 현행은 `book/networking-and-kubernetes/06-01` |
 | 3사 기본값의 갈림 (`network` 5단계 L225 · 추천) | 범위 밖 | AWS·GCP·Azure 개관은 `book/networking-and-kubernetes/06-02` |
