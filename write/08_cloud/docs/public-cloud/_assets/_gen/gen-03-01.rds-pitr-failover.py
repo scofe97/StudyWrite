@@ -21,7 +21,7 @@ except ModuleNotFoundError:
     sys.modules["dd"] = _mod
     from dd import Seq, PAPER, PAPER2, INK, MUTED, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 984, 852
+W, H = 984, 884
 assert W % 4 == 0 and H % 4 == 0
 
 
@@ -62,7 +62,11 @@ class KrSeq(Seq):
     def state(self, a, txt, y, c):
         x = self.LX[a]
         sz = 13 if has_kr(txt) else 11
-        w = sum(sz if "가" <= ch <= "힣" else sz * 0.62 for ch in str(txt)) + 18
+        w = sum(sz if "가" <= ch <= "힣" else sz * 0.64 for ch in str(txt)) + 20
+        self.o.append(
+            f'<rect x="{x - w / 2:.1f}" y="{y - 12}" width="{w:.1f}" height="24" rx="4" '
+            f'fill="{PAPER}" stroke="none"/>'
+        )
         self.o.append(
             f'<rect x="{x - w / 2:.1f}" y="{y - 12}" width="{w:.1f}" height="24" rx="4" '
             f'fill="{c}22" stroke="{c}" stroke-width="1.1"/>'
@@ -75,8 +79,9 @@ d = KrSeq(
     H,
     "RDS SEQUENCE · MULTI-AZ AUTO-FAILOVER VS PITR RECOVERY",
     "RDS Multi-AZ 자동 페일오버와 논리 삭제 PITR 복구 흐름",
-    "상단 ALT 구간은 AZ-a Primary 장애 시 동기 Standby 가 자동 승격하고 DNS CNAME 이 갱신되는 흐름(RPO=0, RTO 60~120초)을, "
-    "하단 ALT 구간은 14:00 DROP TABLE 사고 시 03:00 스냅샷과 03:00~13:59 S3 WAL·binlog 로 신규 RDS 인스턴스를 생성해 전환하는 흐름을 보인다.",
+    "평시 Primary 쓰기 트리거에서 시작해 1 동기 물리 복제와 2 Standby 기준 S3 스냅샷(I/O 격리)·5분 로그 적재가 이어진다. "
+    "상단 ALT 구간(3a~6a)은 AZ-a Primary 장애 시 동기 Standby가 자동 승격하고 DNS CNAME이 갱신되는 흐름(RPO=0, RTO 60~120초)을, "
+    "하단 ALT 구간(3b~7b)은 14:00 DROP TABLE 사고 시 삭제가 Standby에 복제된 뒤 03:00 스냅샷과 13:59까지 S3 로그로 신규 RDS를 복원·검증해 전환하는 흐름을 보인다.",
     lead="물리 장애는 Multi-AZ 가 DNS CNAME 으로 자동 승격하지만, 논리 삭제는 즉시 복제되어 PITR 로 새 DB 를 복원해야 합니다",
 )
 
@@ -88,10 +93,16 @@ lanes = [
     ("신규 RDS", "PITR 복원 DB"),
 ]
 d.lanes(lanes, y0=100, lane_w=164)
-d.rails(784)
+d.rails(816)
+
+# 시작 트리거 배지 (Primary 레인 위, 불투명 바탕 + 레인 헤더 12px · 활성 막대 20px 여백)
+px = d.LX["Primary"]
+d.o.append(f'<rect x="{px - 68}" y="160" width="136" height="24" rx="12" fill="{PAPER}" stroke="none"/>')
+d.o.append(f'<rect x="{px - 68}" y="160" width="136" height="24" rx="12" fill="{INFO}18" stroke="{INFO}" stroke-width="1.0"/>')
+d.t(px, 176, "시작: 평시 쓰기", 13, INK, KR, "middle", 600)
 
 # Combined fragment ALT (상단: Multi-AZ 물리 장애 / 하단: 논리 삭제 PITR)
-FX, FY, FW, FH = 28, 268, 928, 504
+FX, FY, FW, FH = 28, 300, 928, 504
 d.o.append(
     f'<rect x="{FX}" y="{FY}" width="{FW}" height="{FH}" rx="4" '
     f'fill="{INK}0A" stroke="{INK}38" stroke-width="1"/>'
@@ -104,41 +115,41 @@ d.t(FX + 22, FY + 13, "ALT", 8, MUTED, MONO, "middle", 600)
 
 # Guard 1 & Divider & Guard 2 (레인 x=116 과 x=304 사이 빈 구간 x=132 에 배치)
 d.t(132, FY + 16, "[Multi-AZ 물리 장애]", 13, OK, KR, "start", 600)
-DIV_Y = 496
+DIV_Y = 528
 d.line(FX + 8, DIV_Y, FX + FW - 8, DIV_Y, f"{INK}33", 1.0, "4 3")
 d.t(132, DIV_Y + 20, "[논리 삭제 · PITR]", 13, ACC, KR, "start", 600)
 
 # Activation bars (ALT 테두리·구분선·상태 칩과 겹치지 않게 구간 분리)
-d.act("Primary", 172, 248, INFO)
-d.act("Standby", 176, 204, INFO)
-d.act("S3 백업", 220, 248, INFO)
+d.act("Primary", 204, 236, INFO)
+d.act("Standby", 208, 280, INFO)
+d.act("S3 백업", 252, 280, INFO)
 
-d.act("Standby", 384, 472, OK)
-d.act("App · DNS", 396, 472, OK)
+d.act("Standby", 416, 504, OK)
+d.act("App · DNS", 428, 504, OK)
 
-d.act("S3 백업", 628, 660, ACC)
-d.act("신규 RDS", 628, 664, ACC)
-d.act("신규 RDS", 720, 748, WARN)
-d.act("App · DNS", 720, 748, WARN)
+d.act("S3 백업", 660, 692, ACC)
+d.act("신규 RDS", 660, 696, ACC)
+d.act("신규 RDS", 752, 780, WARN)
+d.act("App · DNS", 752, 780, WARN)
 
-# 0. 평시: 동기 복제 + 일간 스냅샷/5분 WAL 아카이브
-d.msg("Primary", "Standby", "동기 물리 복제", 188, INFO, "info", sub="RPO = 0")
-d.msg("Primary", "S3 백업", "스냅샷 · 5분 로그", 232, INFO, "info", sub="03:00 + WAL·binlog")
+# 1~2. 평시: 동기 복제 + Standby 일간 스냅샷/5분 WAL 아카이브
+d.msg("Primary", "Standby", "1 동기 물리 복제", 220, INFO, "info", sub="RPO = 0")
+d.msg("Standby", "S3 백업", "2 스냅샷(Standby)·로그", 264, INFO, "info", sub="03:00 + 5분 WAL·binlog", label_x=586)
 
-# 1. 상단 ALT: Multi-AZ 물리 장애 자동 페일오버
-d.state("Primary", "AZ-a 장애", 316, BAD)
-d.state("Standby", "Primary 자동 승격", 356, OK)
-d.msg("Standby", "App · DNS", "DNS CNAME 갱신", 408, OK, "ok", dash="4 3", sub="RTO 60~120초")
-d.msg("App · DNS", "Standby", "동일 주소 재연결", 456, OK, "ok", sub="TTL 60초 이하")
+# 3a~6a. 상단 ALT: Multi-AZ 물리 장애 자동 페일오버
+d.state("Primary", "3a AZ-a 장애", 348, BAD)
+d.state("Standby", "4a Primary 자동 승격", 388, OK)
+d.msg("Standby", "App · DNS", "5a DNS CNAME 갱신", 440, OK, "ok", dash="4 3", sub="RTO 60~120초")
+d.msg("App · DNS", "Standby", "6a 동일 주소 재연결", 488, OK, "ok", sub="TTL 60초 이하")
 
-# 2. 하단 ALT: 14:00 DROP TABLE 논리 삭제 → PITR 신규 인스턴스 복원
-d.state("Primary", "14:00 DROP TABLE", 544, BAD)
-d.msg("Primary", "Standby", "삭제도 동기 복제", 588, BAD, "bad", dash="4 3", sub="Multi-AZ 방어 불가")
-d.msg("S3 백업", "신규 RDS", "03:00+로그(~13:59)", 644, ACC, "acc", sub="신규 인스턴스 복원")
-d.state("신규 RDS", "원본 유지 · 검증", 692, WARN)
-d.msg("App · DNS", "신규 RDS", "신규 주소 전환", 736, WARN, "warn", sub="검증 후 컷오버", label_x=210)
+# 3b~7b. 하단 ALT: 14:00 DROP TABLE 논리 삭제 → PITR 신규 인스턴스 복원
+d.state("Primary", "3b 14:00 DROP TABLE", 576, BAD)
+d.msg("Primary", "Standby", "4b 삭제도 동기 복제", 620, BAD, "bad", dash="4 3", sub="Multi-AZ 방어 불가")
+d.msg("S3 백업", "신규 RDS", "5b PITR 신규 복원", 676, ACC, "acc", sub="03:00+로그(~13:59)")
+d.state("신규 RDS", "6b 원본 유지·검증", 724, WARN)
+d.msg("App · DNS", "신규 RDS", "7b 신규 주소 전환", 768, WARN, "warn", sub="검증 후 컷오버", label_x=210)
 
-LEG_Y = 804
+LEG_Y = 836
 assert H - LEG_Y == 48
 d.legend(
     LEG_Y,
@@ -151,6 +162,6 @@ d.legend(
     ],
 )
 
-out = ASSETS / "AWS DR·Multi-Region·RDS PITR.rds-pitr-failover.svg"
+out = ASSETS / "03-01.rds-pitr-failover.svg"
 d.save(str(out))
 print("wrote", out)

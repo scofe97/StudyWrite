@@ -5,79 +5,120 @@ status: draft
 related:
   - ../README.md
   - ../../README.md
-  - ../../../07_devops/README.md
-  - ../../../02_os/README.md
-  - ../../../02_os/docs/network/README.md
-  - ../../../02_os/docs/identity-access/README.md
-updated: 2026-12-21
+  - ../../k8s-keywords.md
+  - ../../../02_os/network-keywords.md
+  - ../karpenter/README.md
+updated: 2026-12-27
 ---
 
 # 클라우드 공급자 운영
 
 ---
 
-> 클라우드 공급자의 운영을 각 공급자 공식 문서를 1차 자료로 삼아 다루는 자리입니다. 현재 네트워크·보안 접속·비용·재해 복구 축의 본문 5편이 작성되어 있으며, 나머지 후보는 순차적으로 채웁니다.
+> AWS·GCP·Azure 의 신원, 네트워크, 데이터·재해 복구, 비용, 관측·자동화를 공급자 공식 문서 기준으로 정리하는 자리입니다. 현재 01~04장 6편이 작성되어 있으며, 공급자별 폴더를 나누지 않고 공통 개념 축으로 관리합니다.
 
-## 범위와 경계
+## 번호별 주제
 
-> 퍼블릭 클라우드 운영(AWS·GCP·Azure 의 권한·감사 로그·관리형 DB·네트워크·비용·재해 복구 등)을 맡습니다. AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴더에 두며, 공급자별 폴더는 따로 두지 않습니다.
+> 문서 번호는 신원 기반에서 네트워크, 데이터·복구, 비용, 관측·자동화로 이어지는 읽기 순서입니다. 01~04장은 정본 6편과 후속 후보를 함께 묶고, 05장은 예정 자리입니다.
 
-VPC Peering·Transit Gateway·PrivateLink·Direct Connect 의 AWS 설정·아키텍처는 이 폴더의 `네트워크` 축이 맡습니다. 공급자의 권한·감사 로그·IAM 설정도 여기에 둡니다. 아래 주제는 인접 폴더가 정본을 맡습니다.
-
-| 맡지 않는 것 | 맡는 곳 |
-|---|---|
-| 온프레미스·커널·일반 네트워크 원리(VPC Peering·TGW·PrivateLink·Direct Connect 의 AWS 설정·아키텍처는 이 폴더의 `네트워크` 축이 맡으며 [`network-keywords.md`](../../../02_os/network-keywords.md) 에서 이 폴더의 편으로 링크합니다) | [02_os/docs/network/](../../../02_os/docs/network/README.md) |
-| 인증 심사에 낼 증적을 정하는 일, 무엇을 검토할지 정하는 일 | [07_devops 의 `docs/governance/`](../../../07_devops/docs/governance/README.md) |
-| 계정 생성·회수(SSO·SCIM) | [02_os/docs/identity-access/](../../../02_os/docs/identity-access/README.md) |
+- **01 신원·권한·보안**: IAM 6단계 판정(RCP·SCP·Permission Boundary)과 역할·STS 를 [01-01](01-01.AWS%20IAM%20정책·역할·STS.md)에서 다룹니다. 후속 후보는 `AWS CloudTrail`, `AWS KMS·Secrets Manager`, `AWS GuardDuty·Security Hub·Inspector·Config` 입니다.
+- **02 네트워크·보안 접속**: 멀티 VPC·TGW·PrivateLink·Direct Connect 는 [02-01](02-01.AWS%20VPC·Transit%20Gateway·PrivateLink.md)에서 다룹니다. GCP IAP·AWS SSM 터널과 폐쇄망 경유·비운영 비용 방어는 [02-02](02-02.GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md)에 둡니다. 단일 VPC 기초·ALB/NLB/GWLB·NAT 포트 고갈·Route 53 은 후속 후보입니다.
+- **03 데이터·저장소·재해 복구**: 4대 DR 등급과 RDS Multi-AZ·PITR·페일오버는 [03-01](03-01.AWS%20DR·Multi-Region·RDS%20PITR.md)에서 다룹니다. 후속 후보는 `AWS S3·EBS`, `AWS ElastiCache`, `GCP BigQuery·Cloud Composer` 입니다.
+- **04 비용·FinOps**: AWS 태그·약정(SP/RI)·이그레스·스토리지 절감은 [04-01](04-01.AWS%20비용%20최적화·태깅.md)에서 다룹니다. OpenCost 배분과 파드 `requests` 적정화는 [04-02](04-02.K8s%20FinOps·OpenCost·Right-sizing.md)에서 이어 갑니다.
+- **05 관측·운영 자동화 (예정)**: `AWS CloudWatch` 지표·로그·경보와 `AWS boto3 운영 자동화` 안전성을 다룰 예정 자리입니다.
 
 
 
-## 문서 목록
+## 폴더 경계
 
-> 공급자 공통 개념인 IAM·감사 로그·관리형 DB·재해 복구·네트워크·비용을 축으로 놓고, 다섯 축에 들지 않는 편은 「그 밖」에 모읍니다. 본문 5편이 작성 완료되었고 미작성 후보 8편이 남아 있습니다.
+> 공급자 API·설정·과금 모델과 FinOps 만 이곳이 정본입니다. 일반 원리, 거버넌스, 쿠버네티스 내부 신원·노드 제어는 이웃 폴더가 맡습니다.
 
-아래 표의 「근거가 된 채용공고 갈래」는 각 주제가 핵심 요구사항으로 등장하는 직무 묶음입니다. AWS·Azure 를 묻는 `퍼블릭 클라우드` 와 시니어 직무인 `AWS 인프라·보안`, `EKS 플랫폼`, `플랫폼·SRE` 네 갈래로 나눕니다.
-
-### 작성 완료 (5편)
-
-| 개념 축 | 문서 | 다루는 질문 | 근거가 된 채용공고 갈래 |
-|---|---|---|---|
-| 네트워크 | [`AWS VPC·Transit Gateway·PrivateLink.md`](./AWS%20VPC·Transit%20Gateway·PrivateLink.md) | 멀티 VPC 와 온프레미스 하이브리드 망을 어떻게 사설로 잇고 격리하는가 | 퍼블릭 클라우드, AWS 인프라·보안, 플랫폼·SRE |
-| 네트워크·보안 접속 | [`GCP IAP·AWS SSM 프록시 터널 접속.md`](./GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md) | 퍼블릭 SSH 개방 없이 프라이빗·폐쇄망 VM 에 접속하고 비운영 비용을 어떻게 방어하는가 | 퍼블릭 클라우드, AWS 인프라·보안, 플랫폼·SRE |
-| 비용 | [`AWS 비용 최적화·태깅.md`](./AWS%20비용%20최적화·태깅.md) | AWS 계정·인프라 비용을 소유자별로 어떻게 나누고 줄이는가 | 퍼블릭 클라우드, 플랫폼·SRE(FinOps·태깅) |
-| 비용 | [`K8s FinOps·OpenCost·Right-sizing.md`](./K8s%20FinOps·OpenCost·Right-sizing.md) | 공유 쿠버네티스 클러스터 비용을 파드·팀 단위로 어떻게 배분하고 적정화하는가 | EKS 플랫폼, 플랫폼·SRE(FinOps·빌링) |
-| 관리형 DB·재해 복구 | [`AWS DR·Multi-Region·RDS PITR.md`](./AWS%20DR·Multi-Region·RDS%20PITR.md) | 장애·논리 손상·리전 마비에서 서비스와 RDS 를 어떻게 되살리는가(기존 `AWS RDS 백업·PITR·Multi-AZ.md` 후보 통합 완성) | 퍼블릭 클라우드, AWS 인프라·보안(백업·재해 복구), EKS 플랫폼 |
-
-### 미작성 후보 (8편)
-
-| 개념 축 | 파일명(미작성) | 다루는 질문 | 근거가 된 채용공고 갈래 |
-|---|---|---|---|
-| IAM | `AWS IAM 정책·역할·STS.md` | 요청은 어떤 판정을 거쳐 허용되고, 임시 자격 증명은 어떻게 받는가 | 퍼블릭 클라우드 |
-| 감사 로그 | `AWS CloudTrail.md` | 누가 무엇을 바꿨는지 어떻게 추적하는가 | 퍼블릭 클라우드 |
-| 그 밖 — 저장소 | `AWS S3·EBS.md` | 저장소의 접근 정책과 데이터 보호를 어떻게 운영하는가 | 퍼블릭 클라우드 |
-| 그 밖 — 관측 | `AWS CloudWatch.md` | 지표·로그·알람을 대응으로 어떻게 잇는가 | 퍼블릭 클라우드 |
-| 그 밖 — 키·비밀 | `AWS KMS·Secrets Manager.md` | 키 권한은 어떻게 관리하고 비밀은 어떻게 교체하는가 | AWS 인프라·보안 |
-| 그 밖 — 보안 탐지 | `AWS GuardDuty·Security Hub·Inspector·Config.md` | 탐지 결과를 어떻게 대응 흐름으로 보내는가 | AWS 인프라·보안 |
-| 그 밖 — 캐시 | `AWS ElastiCache.md` (이 목록에서 마지막) | 관리형 캐시의 장애 조치와 용량을 어떻게 다루는가 | EKS 플랫폼 |
-| 그 밖 — 자동화 | `AWS boto3 운영 자동화.md` | 점검 작업을 어떻게 안전한 스크립트로 만드는가 | AWS 인프라·보안 |
+- 온프레미스·커널·일반 네트워크 원리는 [02_os/docs/network/](../../../02_os/docs/network/README.md)가 맡습니다.
+- SSO·SCIM·PAM·Bastion 일반 통제는 [02_os/docs/identity-access/](../../../02_os/docs/identity-access/README.md)가 맡습니다.
+- 인증 심사 증적과 정기 권한 검토 기준은 [07_devops/docs/governance/](../../../07_devops/docs/governance/README.md)가 맡습니다.
+- K8s 워크로드 신원(IRSA·Pod Identity)과 RBAC·감사 정책은 [../kubernetes/](../kubernetes/README.md)의 `security/` 묶음이 맡습니다.
+- EKS 노드 프로비저닝과 Consolidation·Disruption 회수 운영은 [../karpenter/](../karpenter/README.md)가 맡습니다.
 
 
 
-## 쓰는 순서와 파일 규칙
+## 키워드 판정
 
-> 네트워크·보안 접속·비용·재해 복구 5편을 먼저 완성했고, 남은 후보는 IAM·STS → CloudTrail 순서로 채웁니다.
+> `*-keywords.md` 12개 중 관련 행이 있는 8개 전수 행에서 퍼블릭 클라우드·FinOps 및 경계 행 65건을 뽑아 분류했습니다. `GuardDuty·Security Hub·Inspector·Config` 와 `boto3` 는 아직 키워드 표에 행이 없는 기존 README 후보입니다.
 
-- 파일 이름은 공급자 또는 플랫폼 이름(`AWS …`, `GCP …`, `K8s …`)으로 시작합니다. 한 폴더에서 같은 개념의 편이 섞여도 가려집니다.
-- 골라 읽는 단독 편이라 번호를 붙이지 않습니다.
-- 현재 본문 5편과 미작성 후보 8편(총 13편)이며, 이 폴더의 11편째 본문을 쓸 때 묶음 폴더로 나눕니다.
+| 키워드 행 (출처·단계) | 판정 | 근거 |
+|---|---|---|
+| EBS 볼륨 유형 — gp2·gp3·io2·Provisioned IOPS·Instance Store (`k8s` 4단계 L97 · 선택) | 후보 | 03장 `AWS S3·EBS` 후보; `gp2`→`gp3` 단가 비교는 `04-01` §4 수록 |
+| 노드 오토스케일링 두 방식 — Cluster Autoscaler 와 Karpenter (`k8s` 4단계 L113 · 선택) | 다른 곳 정본 | `karpenter/01-01` |
+| CA 가 AZ 를 고르지 못하는 이유 (`k8s` 4단계 L114 · 추천) | 다른 곳 정본 | `karpenter/01-01` |
+| Karpenter NodePool·EC2NodeClass·weight·consolidation (`k8s` 4단계 L115 · 선택) | 다른 곳 정본 | `karpenter/01-01`·`01-02`; 노드 통합 절감 맥락은 `04-02` §4 보조 |
+| overprovisioning — 낮은 PriorityClass 자리 표시 Pod (`k8s` 4단계 L116 · 선택) | 다른 곳 정본 | `karpenter/01-01` §3; 비용 트레이드오프는 `04-02` §4 보조 |
+| 장애 도메인·가용 영역·리전·멀티 AZ·크로스/멀티 리전·지역 복제 (`k8s` 4단계 L118 · 선택) | 이미 있음 | `03-01` §1·§2 |
+| 관리형 K8s 컨트롤 플레인 접근·사람 IAM↔RBAC·Public/Private (`k8s` 6단계 L163 · 추천) | 다른 곳 정본 | `kubernetes/security/01-03`; IAM 정책 평가는 `01-01` 연계 |
+| Secret 관리·외부 저장소 — ESO·Vault·AWS Secrets Manager (`k8s` 6단계 L168 · 추천) | 후보 | 01장 `AWS KMS·Secrets Manager` 후보; 동기화는 `07_devops/docs/secrets/01-02` |
+| 저장 암호화 — EncryptionConfiguration·KMS provider (`k8s` 6단계 L169 · 추천) | 후보 | 01장 `AWS KMS·Secrets Manager` 후보; K8s 연동은 `kubernetes-patterns/25-01` |
+| EKS 워크로드 신원 — IRSA (`k8s` 6단계 L172 · 추천) | 다른 곳 정본 | `kubernetes/security/01-02` |
+| EKS Pod Identity (`k8s` 6단계 L173 · 추천) | 다른 곳 정본 | `kubernetes/security/01-02` |
+| EKS 봉투 암호화·제어부 로깅 (`k8s` 6단계 L174 · 선택) | 후보 | 01장 `AWS KMS·Secrets Manager`·05장 `AWS CloudWatch` 후보 |
+| 감사 로그 — audit policy·로그 백엔드 (`k8s` 6단계 L177 · 추천) | 다른 곳 정본 | `kubernetes/security/05-01` |
+| 시크릿 볼트·동적 시크릿·시크릿 로테이션 (`k8s` 6단계 L191 · 선택) | 다른 곳 정본 | `07_devops/docs/secrets/01-02`·`01-03` |
+| 노드 회수를 막는 PDB·`maxSurge` (`k8s` 7단계 L213 · 추천) | 다른 곳 정본 | `karpenter/01-02` |
+| 관리형 대 자체 운영 — EKS·GKE·AKS 선택 기준 (`k8s` 7단계 L221 · 추천) | 다른 곳 정본 | `kubernetes/operations/05-01` |
+| 액티브-액티브·액티브-패시브·페일오버·페일백·리플리카 승격 (`k8s` 7단계 L228 · 선택) | 이미 있음 | `03-01` §2·§4 |
+| 재해 복구·백업·스냅샷·PITR·RDS 자동 백업·복구 검증 (`k8s` 7단계 L230 · 선택) | 이미 있음 | `03-01` §2~§4 |
+| 사용량 추적·빌링 미터링·사용량 기반 과금 (`k8s` 7단계 L234 · 선택) | 이미 있음 | `04-02` §2·§4 · `04-01` §2 |
+| FinOps·리소스 태깅·코스트 할당·차지백·쇼백 (`k8s` 7단계 L235 · 선택) | 이미 있음 | `04-01` §1·§2 · `04-02` §4 |
+| 이그레스 비용 (`k8s` 7단계 L236 · 선택) | 이미 있음 | `04-01` §4 · `04-02` §1 |
+| VPC·서브넷·라우트 테이블·IGW·NAT GW (`network` 5단계 L215 · 필수) | 후보 | 02장 단일 VPC 기초 후보; 현행은 `book/networking-and-kubernetes/06-01` |
+| Security Group·NACL — stateful·stateless (`network` 5단계 L216 · 필수) | 후보 | 02장 단일 VPC 기초 후보; 현행은 `book/networking-and-kubernetes/06-01` |
+| IDS·IPS·DDoS 완화·AWS Shield 참조 (`network` 5단계 L218 · 추천) | 범위 밖 | 네트워크 보안 원리는 `02_os/book/cntd_computer-networking-top-down/08-05` |
+| 클라우드 로드밸런서 — L4·L7 (`network` 5단계 L224 · 필수) | 후보 | 02장 ALB/NLB/GWLB 후보; 현행은 `book/networking-and-kubernetes/06-01` |
+| 3사 기본값의 갈림 (`network` 5단계 L225 · 추천) | 범위 밖 | AWS·GCP·Azure 개관은 `book/networking-and-kubernetes/06-02` |
+| 클라우드 관리형 DNS — Route 53 도메인 등록·레코드 (`network` 5단계 L226 · 추천) | 후보 | 02장 Route 53 후보; Resolver 양방향은 `02-01` §4 |
+| VPN·사이트 간 연결·IPsec (`network` 5단계 L227 · 추천) | 다른 곳 정본 | `02_os/docs/identity-access/04-01`; AWS 이중화는 `02-01` §4 보조 |
+| SSL VPN·Access Proxy — Teleport·Boundary·Rancher (`network` 5단계 L230 · 추천) | 다른 곳 정본 | `02_os/docs/identity-access/04-01`·`05-01`; 터널은 `02-02` 보조 |
+| Bastion Host·점프 서버·개발망 겸용 횡적 이동 (`network` 5단계 L231 · 추천) | 다른 곳 정본 | `02_os/docs/identity-access/05-01`; IAP·SSM 대안은 `02-02` 보조 |
+| AWS Direct Connect·전용선 (`network` 5단계 L233 · 추천) | 이미 있음 | `02-01` §4 |
+| PrivateLink·VPC endpoint (`network` 5단계 L234 · 추천) | 이미 있음 | `02-01` §3 · `04-01` §4 |
+| GSLB·DNS 로드밸런싱·failover (`network` 5단계 L241 · 추천) | 후보 | 02장 Route 53 라우팅 후보; ARC·DNS TTL 은 `03-01` §4 |
+| VPC 피어링·Transit Gateway (`network` 5단계 L243 · 선택) | 이미 있음 | `02-01` §2 |
+| LB 대상 유형 — instance·ip (`network` 5단계 L244 · 추천) | 후보 | 02장 ALB/NLB 후보 |
+| NAT 게이트웨이 포트 고갈·`ErrorPortAllocation` (`network` 5단계 L245 · 추천) | 후보 | 02장 NAT 포트 고갈 후보 |
+| 로드 밸런싱·NLB·GWLB·ELB·ALB (`network` 5단계 L246 · 선택) | 후보 | 02장 ALB/NLB/GWLB 후보; 현행은 `book/networking-and-kubernetes/06-01` |
+| SCIM 과 계정 수명주기 (`network` 7단계 L304 · 선택) | 다른 곳 정본 | `02_os/docs/identity-access/` |
+| KMS·키 관리 서비스·HSM·키 로테이션 (`network` 8단계 L366 · 선택) | 후보 | 01장 `AWS KMS·Secrets Manager` 후보; 일반 키 수명주기는 `07_devops/docs/secrets/01-03` |
+| 멀티 계정 전략·랜딩 존·OU·SCP·퍼미션 바운더리 (`os` 5단계 L175 · 선택) | 이미 있음 | `01-01` §2; 랜딩 존·계정 벤딩은 `book/cicd_cicd-patterns/10-01` 보조 |
+| 특권 접근 관리·JIT·세션 레코딩·DB 접근 제어 (`os` 5단계 L176 · 선택) | 다른 곳 정본 | `02_os/docs/identity-access/05-01`; 무포트 터널은 `02-02` 보조 |
+| 불변 감사 로그·무결성·보존·아카이빙 (`os` 5단계 L177 · 선택) | 후보 | 01장 `AWS CloudTrail` 후보; 일반 수집·보존은 `06_observability/docs/audit/01-01` |
+| IAM 사용자·역할·신뢰/권한/리소스 정책·STS AssumeRole (`os` 5단계 L179 · 선택) | 이미 있음 | `01-01` §1~§4 |
+| 가용성·확장성·성능·비용 4축 트레이드오프 (`architecture` 1단계 L38 · 필수) | 다른 곳 정본 | `03_architecture/docs/tradeoff/01-01` |
+| SLO·Error Budget·RTO·RPO 하한과 단위 경제 (`architecture` 1단계 L41 · 필수) | 다른 곳 정본 | `03_architecture/docs/tradeoff/01-01` · `06_observability/docs/foundations/01-03`; RTO·RPO 는 `03-01` §1, 단위 경제학은 `04-01` §2 보조 |
+| 재해 복구 토폴로지 4종 (`architecture` 1단계 L42 · 추천) | 이미 있음 | `03-01` §2 |
+| 클라우드 비용 최적화와 FinOps (`architecture` 1단계 L43 · 추천) | 이미 있음 | `04-01` §2~§4 · `04-02` §3 |
+| 클라우드 책임 경계·IaaS·PaaS·SaaS·서버리스 (`architecture` 5단계 L119 · 추천) | 다른 곳 정본 | `03_architecture/book/bytebytego-system-design/06-01`; 점진 배포는 `07_devops/docs/gitops/01-01` |
+| 클라우드와 셀프 호스팅 (`data` 1단계 L29 · 추천) | 다른 곳 정본 | `05_data/book/designing-data-intensive-applications/01-03` |
+| 관리형 인메모리 캐시 — ElastiCache (`data` 1단계 L48 · 선택) | 후보 | 03장 `AWS ElastiCache` 후보 |
+| 분산 FS 와 오브젝트 스토어·S3 호환 (`data` 9단계 L223 · 필수) | 후보 | 03장 `AWS S3·EBS` 후보; S3 클래스는 `04-01` §4 |
+| MapReduce·Airflow(GCP Cloud Composer) (`data` 9단계 L224 · 추천) | 후보 | 03장 `GCP BigQuery·Cloud Composer` 후보 |
+| 데이터 웨어하우스·데이터 레이크·BigQuery (`data` 9단계 L240 · 선택) | 후보 | 03장 `GCP BigQuery·Cloud Composer` 후보 |
+| Loki 와 LogQL·오브젝트 스토리지 백엔드(S3/MinIO) (`observability` 4단계 L80 · 필수) | 다른 곳 정본 | `06_observability/docs/lgtm/02-01` |
+| 인프라 관측 — K8s 수집기와 클라우드 3사 (`observability` 7단계 L143 · 추천) | 다른 곳 정본 | `06_observability/book/observability_with_grafana/07-01` |
+| 클라우드 기본 모니터링 — AWS CloudWatch (`observability` 7단계 L144 · 선택) | 후보 | 05장 `AWS CloudWatch` 후보 |
+| 클라우드 네이티브 레지스트리 — Harbor·AWS ECR (`devops` 3단계 L91 · 추천) | 다른 곳 정본 | `07_devops/docs/artifact/registry/01-01`·`01-03` |
+| 플랫폼 API 로 인프라 요청 — XR·RDS 셀프서비스 (`devops` 7단계 L183 · 추천) | 다른 곳 정본 | `07_devops/docs/iac/03-01` |
+| CI 의 클라우드 접근 — OIDC·IAM Role Trust Policy (`devops` 8단계 L197 · 필수) | 이미 있음 | `01-01` §3·§4; CI 통합은 `07_devops/docs/secrets/01-01` |
+| GitOps 시크릿 관리 패턴과 암호화 키 수명주기 (`devops` 8단계 L205 · 추천) | 다른 곳 정본 | `07_devops/docs/secrets/01-02`·`01-03` |
+| 변경 영향 분석 — PR diff(IAM/RBAC 등) (`devops` 8단계 L227 · 선택) | 다른 곳 정본 | `07_devops/docs/governance/` |
+| 접근 권한 정기 검토 (`devops` 10단계 L268 · 추천) | 다른 곳 정본 | `07_devops/docs/governance/접근 권한 정기 검토.md` |
+| 망분리·망연계 (`devops` 10단계 L270 · 추천) | 다른 곳 정본 | `02_os/docs/proxy/02-03` · `02_os/docs/identity-access/05-01` |
+| 멀티 노드풀과 Spot VM (`ai` 6단계 L121 · 추천) | 이미 있음·다른 곳 정본 | Spot VM 은 `02-02` §4·`04-01` §3 이미 있음, 멀티 노드풀은 `../karpenter/01-01` 다른 곳 정본(`07_devops/book/aic_ai-infra-claude/07-01` 보조) |
+| GPU 워크로드 확장 — KEDA·HPA·Karpenter (`ai` 9단계 L183 · 추천) | 다른 곳 정본 | `keda/01-01` · `karpenter/01-01` |
 
 
 
 ## 관련 문서
 
-> 이 폴더의 계획을 정한 상위 문서와 이웃 폴더입니다.
-
-- [08_cloud/docs MOC](../README.md) — 이 폴더의 개념 축과 문서 목록을 둔 상위 문서
+- [08_cloud/docs MOC](../README.md) — 제품별 폴더 규칙과 전체 문서 목록
 - [08_cloud MOC](../../README.md) — 대분류 지도와 경계 기준
-- [kubernetes/](../kubernetes/README.md) — 쿠버네티스 공식문서 정독
-- [네트워크 개발 키워드](../../../02_os/network-keywords.md) — VPC Peering·Transit Gateway·PrivateLink·Direct Connect 키워드 연결처
+- [k8s-keywords.md](../../k8s-keywords.md) — Kubernetes·FinOps·DR 키워드 연결표
+- [network-keywords.md](../../../02_os/network-keywords.md) — 클라우드 네트워크·보안 접속 키워드 연결표
+- [karpenter/](../karpenter/README.md) — EKS 노드 프로비저닝과 Consolidation·PDB 운영

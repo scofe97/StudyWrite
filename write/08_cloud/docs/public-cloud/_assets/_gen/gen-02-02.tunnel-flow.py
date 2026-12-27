@@ -197,6 +197,6 @@ d.legend(
     ],
 )
 
-out = ASSETS / "GCP IAP·AWS SSM 프록시 터널 접속.tunnel-flow.svg"
+out = ASSETS / "02-02.tunnel-flow.svg"
 d.save(str(out))
 print(f"wrote {out.name}")

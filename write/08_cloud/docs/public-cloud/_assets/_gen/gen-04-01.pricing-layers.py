@@ -114,6 +114,6 @@ d.legend(
     ],
 )
 
-out = ASSETS / "AWS 비용 최적화·태깅.pricing-layers.svg"
+out = ASSETS / "04-01.pricing-layers.svg"
 d.save(str(out))
 print(f"wrote {out.name}")

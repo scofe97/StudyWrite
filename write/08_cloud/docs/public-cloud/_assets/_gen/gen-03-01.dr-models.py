@@ -97,7 +97,7 @@ d = D(
     "AWS DR STRATEGIES · BACKUP TO MULTI-SITE ACTIVE-ACTIVE",
     "AWS 4대 DR 전략의 평시 구성과 RPO·RTO·비용 비교",
     "Backup & Restore, Pilot Light, Warm Standby, Multi-Site Active-Active 네 전략을 평시 데이터, 평시 컴퓨트, 대표 RPO, 대표 RTO, 비용·난이도 다섯 축으로 비교하는 격자다.",
-    lead="RPO·RTO 를 줄일수록 DR 리전의 평시 가동 범위와 데이터 충돌 제어 난이도가 급격히 올라갑니다",
+    lead="RPO·RTO 를 줄일수록 DR 리전의 평시 가동 범위와 데이터 충돌 제어 난이도가 비선형으로 커집니다",
 )
 
 # Component header cell
@@ -168,6 +168,6 @@ d.legend(
     ],
 )
 
-out = ASSETS / "AWS DR·Multi-Region·RDS PITR.dr-models.svg"
+out = ASSETS / "03-01.dr-models.svg"
 d.save(str(out))
 print("wrote", out)

@@ -54,7 +54,7 @@ grid = [
         ("불가", "bad", None),
         ("불가", "bad", None),
         ("양방향", "info", None),
-        ("교차 AZ 전송", "ok", None),
+        ("AZ·리전 간 전송", "ok", None),
         ("소수 VPC", "info", None),
     ],
     [
@@ -163,6 +163,6 @@ d.legend(
     ],
 )
 
-out = os.path.join(ASSETS, "AWS VPC·Transit Gateway·PrivateLink.connect-matrix.svg")
+out = os.path.join(ASSETS, "02-01.connect-matrix.svg")
 d.save(out)
 print("wrote", out)

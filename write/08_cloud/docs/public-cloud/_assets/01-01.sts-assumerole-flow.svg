@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 712" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">STS AssumeRole 임시 자격 증명 발급과 호출 흐름</title><desc id="dd">Account A의 호출 주체가 ExternalId와 Session Policy를 담아 AWS STS에 AssumeRole을 요청하면, STS가 Account A 권한과 Account B 대상 Role의 Trust Policy를 검증한다. A 권한과 B Trust가 모두 허용되는 성공 구간에서만 ASIA 접두사 임시 자격 증명(TTL 기본 1h)과 SessionToken을 발급받아 Account B 대상 API를 호출하고, 대상 API가 2절 평가 순서대로 권한을 자체 평가한 뒤 응답한다. 검증에 실패하면 AccessDenied를 반환하고 후속 API 호출은 실행되지 않는다.</desc>
+<rect width="920" height="712" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">AWS STS · CROSS-ACCOUNT ASSUMEROLE SEQUENCE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">STS AssumeRole 임시 자격 증명 발급과 호출 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">STS가 A 권한과 B Trust·ExternalId를 검증해 단기 자격(TTL 기본 1h)을 발급하면, 호출 주체가 그 자격으로 API를 호출합니다</text>
+<rect x="16" y="100" width="144" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="88" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">호출 주체</text>
+<text x="88" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Account A</text>
+<rect x="232" y="100" width="144" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="304" y="120" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">AWS STS</text>
+<text x="304" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">STS API</text>
+<rect x="448" y="100" width="144" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="520" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">대상 Role</text>
+<text x="520" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Account B</text>
+<rect x="664" y="100" width="144" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="736" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">대상 API</text>
+<text x="736" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">S3 (Account B)</text>
+<line x1="88" y1="150" x2="88" y2="648" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="304" y1="150" x2="304" y2="648" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="520" y1="150" x2="520" y2="648" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="736" y1="150" x2="736" y2="648" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="16" y="156" width="144" height="24" rx="12" fill="#0D1117" stroke="none"/>
+<rect x="16" y="156" width="144" height="24" rx="12" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="88" y="172" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">시작: AssumeRole</text>
+<rect x="64" y="296" width="828" height="340" rx="4" fill="#F5F5F30A" stroke="#F5F5F338" stroke-width="1.0"/>
+<rect x="64" y="296" width="40" height="16" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1.0"/>
+<text x="84" y="307" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="100" y="328" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">[A 권한·B Trust 모두 허용]</text>
+<line x1="72" y1="556" x2="884" y2="556" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="100" y="576" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">[검증 실패]</text>
+<rect x="84" y="200" width="8" height="84" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="84" y="344" width="8" height="200" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="84" y="604" width="8" height="24" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="300" y="204" width="8" height="80" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="300" y="344" width="8" height="68" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="300" y="604" width="8" height="24" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="516" y="252" width="8" height="32" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="516" y="344" width="8" height="24" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="732" y="444" width="8" height="100" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 96 208 L 294 208" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="196" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1 AssumeRole</text>
+<text x="196" y="226" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ExternalId · Policy</text>
+<path d="M 312 260 L 510 260" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="412" y="250" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">2 A 권한·B Trust 검증</text>
+<text x="412" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">sts:ExternalId 대조</text>
+<path d="M 512 356 L 314 356" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<text x="412" y="346" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">3a Trust 허용</text>
+<path d="M 296 392 L 98 392" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="196" y="382" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">4 ASIA… + Token</text>
+<text x="196" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">TTL 기본 1h</text>
+<path d="M 96 448 L 726 448" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="412" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">5 S3 API 호출</text>
+<text x="412" y="466" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ASIA… + SessionToken</text>
+<path d="M 740 484 L 776 484 L 776 508 L 742 508" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="786" y="494" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">6 권한 평가</text>
+<text x="786" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">2절 전체 순서</text>
+<path d="M 728 536 L 98 536" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<text x="412" y="526" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">7 200 OK (허용)</text>
+<path d="M 296 616 L 98 616" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="5 3"/>
+<text x="196" y="606" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">3b AccessDenied</text>
+<line x1="12" y1="664" x2="872" y2="664" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="686" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="676" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="686" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">임시 자격 발급(Focal)</text>
+<rect x="339" y="676" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="361" y="686" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청·호출</text>
+<rect x="448" y="676" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="470" y="686" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">허용·응답</text>
+<rect x="557" y="676" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="579" y="686" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">권한 평가</text>
+<rect x="666" y="676" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="688" y="686" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">검증 실패·거부</text>
+</svg>

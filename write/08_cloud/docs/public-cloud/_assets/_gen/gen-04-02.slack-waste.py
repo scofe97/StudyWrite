@@ -143,6 +143,6 @@ d.legend(
     ],
 )
 
-out = ASSETS / "K8s FinOps·OpenCost·Right-sizing.slack-waste.svg"
+out = ASSETS / "04-02.slack-waste.svg"
 d.save(str(out))
 print(f"wrote {out.name}")

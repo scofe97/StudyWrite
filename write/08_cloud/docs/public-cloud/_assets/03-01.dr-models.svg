@@ -12,7 +12,7 @@
 <rect width="996" height="472" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">AWS DR STRATEGIES · BACKUP TO MULTI-SITE ACTIVE-ACTIVE</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">AWS 4대 DR 전략의 평시 구성과 RPO·RTO·비용 비교</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">RPO·RTO 를 줄일수록 DR 리전의 평시 가동 범위와 데이터 충돌 제어 난이도가 급격히 올라갑니다</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">RPO·RTO 를 줄일수록 DR 리전의 평시 가동 범위와 데이터 충돌 제어 난이도가 비선형으로 커집니다</text>
 <rect x="12" y="92" width="176" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
 <text x="100" y="114" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">DR 전략</text>
 <text x="100" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">평시 상태 축</text>

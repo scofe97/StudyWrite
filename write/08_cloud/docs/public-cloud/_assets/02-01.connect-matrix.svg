@@ -41,7 +41,7 @@
 <rect x="508" y="160" width="140" height="48" rx="4" fill="#6A95D812" stroke="#6A95D8" stroke-width="0.9"/>
 <text x="578.0" y="189" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">양방향</text>
 <rect x="656" y="160" width="140" height="48" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
-<text x="726.0" y="189" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">교차 AZ 전송</text>
+<text x="726.0" y="189" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">AZ·리전 간 전송</text>
 <rect x="804" y="160" width="140" height="48" rx="4" fill="#6A95D812" stroke="#6A95D8" stroke-width="0.9"/>
 <text x="874.0" y="189" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">소수 VPC</text>
 <rect x="12" y="216" width="188" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
