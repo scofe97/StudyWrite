@@ -1,56 +1,97 @@
-# 02-01 §시스템 콜 경로 — 층수 차이가 곧 오버헤드 차이
-# 본문: "VM 에서는 syscall 이 게스트 커널 → 하이퍼바이저 → 물리 CPU 의 세 층을 거치지만,
-#        컨테이너에서는 호스트 커널 하나만 거쳐 물리 CPU 에 닿습니다. 이 층수 차이가 곧
-#        오버헤드 차이입니다 — 대신 VM 은 그 층 덕분에 격리가 더 강합니다."
-# 타입 스펙: type-layers.md — 층이 몇 겹인가가 요점이므로 두 스택을 나란히 세워 겹 수를 센다.
-#           관례대로 층 높이를 일정하게 두고 왼쪽 여백에 방향 표시를 둔다.
-import sys; sys.path.insert(0, ".")
-from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, PAPER, PAPER2, KR, MONO
-import ddx
+# 02-01 §시스템 콜 경로 — VM(일반 syscall 직접 실행 vs I/O·특권 VM Exit) 대 리눅스 네이티브 컨테이너
+# 타입 스펙: type-swimlane — VM 경로(VT-x·AMD-V 2갈래)와 리눅스 네이티브 컨테이너 경로 두 레인을
+#           같은 좌우 축(App → 물리 CPU)에 배치해 VM Exit 발생 지점과 커널 공유 차이를 대조한다.
+import sys
+sys.path.insert(0, ".")
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, PAPER, PAPER2, KR, MONO
 
-W, H = 1000, 682
+W, H = 960, 548
+assert W % 4 == 0 and H % 4 == 0
+
 d = D(W, H, "KUBERNETES IN ACTION · 02-01",
-      "syscall 이 물리 CPU 까지 몇 겹을 지나는가",
-      "VM 의 syscall 은 게스트 커널과 하이퍼바이저를 지나 물리 CPU 에 닿고, 컨테이너의 "
-      "syscall 은 호스트 커널 하나만 지난다. 이 겹 수 차이가 그대로 오버헤드 차이다.",
-      lead="대신 VM 은 그 겹 덕분에 격리가 더 강하다 — 겹이 값이자 비용이다")
+      "syscall 실행 경로 — VM(VT-x·AMD-V) 대 컨테이너",
+      "하드웨어 가상화 VM 은 일반 syscall 과 연산을 게스트 커널(Non-Root Ring 0)에서 물리 CPU 로 직접 실행하고, "
+      "디스크·네트워크 I/O 와 특권 명령에서만 VM Exit 으로 하이퍼바이저를 거친다. "
+      "리눅스 네이티브 컨테이너는 공유 호스트 커널 하나만 거쳐 물리 CPU 에서 실행한다.",
+      lead="시작: 앱의 syscall 요청 — VM 은 I/O·특권 명령에서만 VM Exit 검문소를 거칩니다")
 
-LAYER_H, GAP = 68, 10
-LX, RX, SW = 270, 700, 380
+# ── 좌표 상수 (4의 배수, 2점 화살표 길이 비율 4배 이내 유지) ────────────────
+X_APP, W_APP = 40, 144      # 40..184
+X_GK, W_GK = 276, 160       # 276..436 (A1 간격 84px)
+X_HYP, W_HYP = 520, 164     # 520..684
+X_CPU, W_CPU = 776, 144     # 776..920 (A3 간격 84px, A2a 간격 332px <= 84*4)
 
-ddx.band(d, 104, 626, "겹이 많을수록 오버헤드가 크고 격리가 강하다 — 둘은 같은 축의 양끝이다")
+def node(x, y, w, h, title, sub, c=None, focal=False):
+    if focal:
+        d.tone(x, y, w, h, ACC, r=6, op="18", sw=1.4)
+        tc = ACC
+    elif c:
+        d.tone(x, y, w, h, c, r=6, op="14", sw=1.2)
+        tc = c
+    else:
+        d.box(x, y, w, h, PAPER, RULE, 1.1, 6)
+        tc = INK
+    d.t(x + w // 2, y + h // 2 - 6, title, 14, tc, KR, "middle", 600)
+    fam_sub = MONO if all(ord(ch) < 128 for ch in sub) else KR
+    d.t(x + w // 2, y + h // 2 + 16, sub, 12 if fam_sub == MONO else 13, MUTED, fam_sub, "middle")
 
-def stack(cx, title, layers, tag):
-    d.t(cx, 190, title, 13, INK, KR, "middle", 600)
-    for i, (idx, name, sub, c) in enumerate(layers):
-        y = 212 + i * (LAYER_H + GAP)
-        d.o.append(f'<rect x="{cx-SW//2}" y="{y}" width="{SW}" height="{LAYER_H}" rx="6" '
-                   f'fill="{c}12" stroke="{c}" stroke-width="1.1"/>')
-        d.t(cx - SW // 2 + 16, y + 27, idx, 9, SOFT, MONO, "start")
-        d.t(cx, y + 28, ddx.fit(name, 14, SW - 80, name), 14, c, KR, "middle", 600)
-        d.t(cx, y + 50, ddx.fit(sub, 10, SW - 40, name), 10, SOFT, KR)
-    d.chip(cx, 212 + len(layers) * (LAYER_H + GAP) + 14, tag, MUTED, 11)
+# ── 레인 1: VM 경로 (VT-x · AMD-V 2갈래) ─────────────────────────────────
+d.box(24, 96, 912, 224, PAPER2, RULE, 0.9, 8)
+d.t(40, 120, "A. VM 경로 (VT-x · AMD-V) — 일반 syscall 직접 실행 · I/O·특권만 VM Exit", 13, SOFT, KR, "start", 600)
 
-stack(LX, "VM — 세 겹을 지난다", [
-    ("APP", "App (VM 안)", "syscall 을 낸다", INFO),
-    ("L1", "게스트 커널", "가상 CPU 명령으로 바꾼다", BAD),
-    ("L2", "하이퍼바이저", "가상 → 물리로 중개한다", BAD),
-    ("HW", "물리 CPU", "여기서 실제로 실행된다", MUTED)], "지나는 겹 3")
+Y_VM1, BH = 144, 64         # 상단 행 y=144..208 (중심 176)
+Y_VM2 = 236                 # 하단 행 y=236..300 (중심 268)
+VM1_MY = Y_VM1 + BH // 2    # 176
+VM2_MY = Y_VM2 + BH // 2    # 268
 
-stack(RX, "컨테이너 — 한 겹만 지난다", [
-    ("APP", "App (컨테이너 안)", "격리돼 있지만 그냥 프로세스다", INFO),
-    ("L1", "호스트 커널 (공유)", "물리 CPU 에서 바로 실행된다", OK),
-    ("HW", "물리 CPU", "여기서 실제로 실행된다", MUTED)], "지나는 겹 1")
+node(X_APP, Y_VM1, W_APP, BH, "App (VM)", "시작: syscall 요청", INFO)
+node(X_GK, Y_VM1, W_GK, BH, "게스트 커널", "Non-Root Ring 0", WARN)
+node(X_HYP, Y_VM2, W_HYP, BH, "하이퍼바이저", "Root Ring 0 · 중개", ACC, focal=True)
+node(X_CPU, Y_VM1, W_CPU, Y_VM2 + BH - Y_VM1, "물리 CPU", "명령 · 장치 실행", None)
 
-for cx, n in ((LX, 4), (RX, 3)):
-    for i in range(n - 1):
-        y = 212 + i * (LAYER_H + GAP) + LAYER_H
-        d.path(f"M {cx} {y+2} L {cx} {y+GAP-2}", MUTED, 1.4, m="ar")
+# A1: App (VM) → 게스트 커널
+d.path(f"M {X_APP + W_APP + 4} {VM1_MY} L {X_GK - 4} {VM1_MY}", INFO, 1.6, m="info")
+d.t((X_APP + W_APP + X_GK) // 2, VM1_MY - 14, "A1. syscall", 12, INFO, MONO, "middle", 600)
 
-# VM 스택 4단 + 칩이 547 까지 내려온다
-d.t(36, 578, "CPU 가상화가 없다는 것이 컨테이너가 가벼운 이유이고, CPU 가상화가 있다는 것이 "
-             "VM 이 강하게 격리되는 이유다.", 12, MUTED, KR, "start")
-d.t(36, 602, "같은 사실의 양면이라 한쪽만 골라 가질 수 없다.", 12, MUTED, KR, "start")
-d.legend(642, [("앱", INFO), ("VM 이 더 지나는 겹", BAD), ("컨테이너가 공유하는 커널", OK)])
+# A2a: 일반 syscall · 캐시 히트 → 직접 실행 (VM Exit 없음)
+d.path(f"M {X_GK + W_GK + 4} {VM1_MY} L {X_CPU - 4} {VM1_MY}", OK, 1.6, m="ok")
+d.t((X_GK + W_GK + X_CPU) // 2, VM1_MY - 14, "A2a. 일반 연산·캐시 히트 (VM Exit 없음)", 13, OK, KR, "middle", 600)
+
+# A2b: 디스크·네트워크 I/O · 특권 명령 → VM Exit → 하이퍼바이저
+GK_CX = X_GK + W_GK // 2    # 356
+d.path(f"M {GK_CX} {Y_VM1 + BH + 4} L {GK_CX} {VM2_MY} L {X_HYP - 4} {VM2_MY}", ACC, 1.8, m="acc")
+d.t((GK_CX + X_HYP) // 2, VM2_MY - 14, "A2b. VM Exit", 12, ACC, MONO, "middle", 600)
+d.t((GK_CX + X_HYP) // 2, VM2_MY + 20, "I/O · 특권 명령", 13, MUTED, KR, "middle")
+
+# A3: 하이퍼바이저 → 물리 CPU
+d.path(f"M {X_HYP + W_HYP + 4} {VM2_MY} L {X_CPU - 4} {VM2_MY}", ACC, 1.8, m="acc")
+d.t((X_HYP + W_HYP + X_CPU) // 2, VM2_MY - 14, "A3. 중개", 13, ACC, KR, "middle", 600)
+
+# ── 레인 2: 리눅스 네이티브 컨테이너 경로 ─────────────────────────────────
+d.box(24, 336, 912, 148, PAPER2, RULE, 0.9, 8)
+d.t(40, 360, "B. 컨테이너 경로 (리눅스 네이티브) — 공유 호스트 커널 직행", 13, SOFT, KR, "start", 600)
+
+Y_CTR = 376
+HK_X, HK_W = 376, 208
+CTR_MY = Y_CTR + BH // 2    # 408
+
+node(X_APP, Y_CTR, W_APP, BH, "App (컨테이너)", "격리 프로세스", INFO)
+node(HK_X, Y_CTR, HK_W, BH, "호스트 커널 (공유)", "단일 커널 · Ring 0", OK)
+node(X_CPU, Y_CTR, W_CPU, BH, "물리 CPU", "명령 · 장치 실행", None)
+
+d.path(f"M {X_APP + W_APP + 4} {CTR_MY} L {HK_X - 4} {CTR_MY}", OK, 1.6, m="ok")
+d.t((X_APP + W_APP + HK_X) // 2, CTR_MY - 14, "B1. syscall 직행", 13, OK, KR, "middle", 600)
+
+d.path(f"M {HK_X + HK_W + 4} {CTR_MY} L {X_CPU - 4} {CTR_MY}", OK, 1.6, m="ok")
+d.t((HK_X + HK_W + X_CPU) // 2, CTR_MY - 14, "B2. 직접 실행", 13, OK, KR, "middle", 600)
+
+d.t(480, 466, "macOS · Windows 는 경량 리눅스 VM 내부에서 B 경로 실행 (§4)", 13, MUTED, KR, "middle")
+
+d.legend(500, [
+    ("앱 프로세스", INFO),
+    ("게스트 커널", WARN),
+    ("VM Exit · 중개 (핵심)", ACC),
+    ("직접 실행 · 공유 커널", OK),
+])
 d.save("02-01-syscall-path.svg")
 print("ok syscall-path")
