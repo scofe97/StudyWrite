@@ -172,11 +172,11 @@ updated: 2026-12-21
 | 스택 심볼 해석 — `/proc/PID/maps` · ELF 심볼 · strip 된 바이너리 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | |
 | eBPF 오버헤드 측정 — `kernel.bpf_stats_enabled` | 선택 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [kernel sysctl](https://docs.kernel.org/admin-guide/sysctl/kernel.html) |
 | 제로 트러스트 · 권한 에스컬레이션 | 선택 | [권한 에스컬레이션](../08_cloud/book/container-security/02-01.Linux%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%BD%9C%C2%B7%EA%B6%8C%ED%95%9C%C2%B7capability%20%E2%80%94%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%B3%B4%EC%95%88%EC%9D%98%20%EB%B0%94%EB%8B%A5.md) | |
-| 멀티 계정 전략 · 랜딩 존 · 계정 벤딩 · 조직 단위 · 서비스 컨트롤 정책 · 퍼미션 바운더리 | 선택 | [랜딩 존](../07_devops/book/cicd_cicd-patterns/10-01.Deployment%20Strategies%20Creational%20CICD%20with%20Cloud%20Providers.md) | |
-| 특권 접근 관리 · 저스트 인 타임 접근 · 세션 레코딩 · DB 접근 제어·쿼리 감사(QueryPie) | 선택 | [Bastion·PAM·JIT 횡적 이동 방어](docs/identity-access/05-01.Bastion%C2%B7PAM%C2%B7JIT%20%EC%99%80%20VPC%20%EB%A7%9D%20%EB%B6%84%EB%A6%AC%20%ED%9A%A1%EC%A0%81%20%EC%9D%B4%EB%8F%99%20%EB%B0%A9%EC%96%B4.md) · [lampson-lab](project/lampson-lab/README.md) | |
+| 멀티 계정 전략 · 랜딩 존 · 계정 벤딩 · 조직 단위 · 서비스 컨트롤 정책 · 퍼미션 바운더리 | 선택 | [AWS IAM 정책·역할·STS](../08_cloud/docs/public-cloud/01-01.AWS%20IAM%20%EC%A0%95%EC%B1%85%C2%B7%EC%97%AD%ED%95%A0%C2%B7STS.md) · [랜딩 존](../07_devops/book/cicd_cicd-patterns/10-01.Deployment%20Strategies%20Creational%20CICD%20with%20Cloud%20Providers.md) | |
+| 특권 접근 관리 · 저스트 인 타임 접근 · 세션 레코딩 · DB 접근 제어·쿼리 감사(QueryPie) | 선택 | [Bastion·PAM·JIT 횡적 이동 방어](docs/identity-access/05-01.Bastion%C2%B7PAM%C2%B7JIT%20%EC%99%80%20VPC%20%EB%A7%9D%20%EB%B6%84%EB%A6%AC%20%ED%9A%A1%EC%A0%81%20%EC%9D%B4%EB%8F%99%20%EB%B0%A9%EC%96%B4.md) · [GCP IAP·AWS SSM 프록시 터널 접속](../08_cloud/docs/public-cloud/02-02.GCP%20IAP%C2%B7AWS%20SSM%20%ED%94%84%EB%A1%9D%EC%8B%9C%20%ED%84%B0%EB%84%90%20%EC%A0%91%EC%86%8D.md) · [lampson-lab](project/lampson-lab/README.md) | |
 | 불변 감사 로그 · 로그 무결성 · 로그 보존 정책 · 로그 아카이빙 | 선택 | [불변 감사 로그](../08_cloud/book/cks-study-guide/07-01.%EC%8B%A4%ED%96%89%20%EC%A4%91%EC%9D%B8%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A7%80%EC%BC%9C%EB%B3%B4%EA%B8%B0%20%E2%80%94%20Falco%C2%B7%EB%B6%88%EB%B3%80%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8.md) | |
 | 위협 인텔리전스 · 위협 헌팅 · SIEM · SOAR · 포렌식 | 선택 | | |
-| IAM 사용자 · IAM 역할 · 신뢰 정책 · 권한 정책 · 리소스 기반 정책 · STS AssumeRole | 선택 | | |
+| IAM 사용자 · IAM 역할 · 신뢰 정책 · 권한 정책 · 리소스 기반 정책 · STS AssumeRole | 선택 | [AWS IAM 정책·역할·STS](../08_cloud/docs/public-cloud/01-01.AWS%20IAM%20%EC%A0%95%EC%B1%85%C2%B7%EC%97%AD%ED%95%A0%C2%B7STS.md) | |
 | 침해 지표(IOC) | 선택 | | |
 | 경로 순회와 심볼릭 링크 탈출 — `../` · 허용 디렉터리 밖을 가리키는 링크 · 루트에 묶인 파일 접근 | 추천 | | |
 | 파일 접근 제한과 프로세스 격리의 갈림 — 파일 도구의 경로 검사와 실행한 명령의 OS 수준 격리 | 추천 | | |

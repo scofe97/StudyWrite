@@ -156,8 +156,8 @@ updated: 2026-12-21
 
 | 번호 | 증상 | 출처 | 승격 |
 |------|------|------|------|
-| D-01 | VPC 셋을 연결했는데 A 를 거친 C 통신만 응답이 돌아오지 않습니다 | [AWS VPC·Transit Gateway·PrivateLink](../../08_cloud/docs/public-cloud/AWS%20VPC%C2%B7Transit%20Gateway%C2%B7PrivateLink.md) | |
-| D-02 | 리전 전환을 마쳤는데 복구된 DB 데이터가 목표 시점보다 오래됐습니다 | [AWS DR·Multi-Region·RDS PITR](../../08_cloud/docs/public-cloud/AWS%20DR%C2%B7Multi-Region%C2%B7RDS%20PITR.md) | |
+| D-01 | VPC 셋을 연결했는데 A 를 거친 C 통신만 응답이 돌아오지 않습니다 | [AWS VPC·Transit Gateway·PrivateLink](../../08_cloud/docs/public-cloud/02-01.AWS%20VPC%C2%B7Transit%20Gateway%C2%B7PrivateLink.md) | |
+| D-02 | 리전 전환을 마쳤는데 복구된 DB 데이터가 목표 시점보다 오래됐습니다 | [AWS DR·Multi-Region·RDS PITR](../../08_cloud/docs/public-cloud/03-01.AWS%20DR%C2%B7Multi-Region%C2%B7RDS%20PITR.md) | |
 | D-03 | 노드 CPU 와 메모리는 여유로운데 새 Pod 가 Pending 에서 멈춥니다 | [AWS 네트워킹과 EKS](../../08_cloud/book/networking-and-kubernetes/06-01.AWS%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%82%B9%EA%B3%BC%20EKS%20%E2%80%94%20VPC%20%EB%B6%80%ED%92%88%EC%9C%BC%EB%A1%9C%20%EC%A1%B0%EB%A6%BD%ED%95%98%EB%8A%94%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md) | |
 | D-04 | 같은 매니페스트를 다른 클라우드에 배포했는데 외부 로드밸런서 동작이 달라집니다 | [GCP·Azure와 3사 비교](../../08_cloud/book/networking-and-kubernetes/06-02.GCP%C2%B7Azure%EC%99%80%203%EC%82%AC%20%EB%B9%84%EA%B5%90%20%E2%80%94%20%EA%B0%99%EC%9D%80%20%EB%AC%B8%EC%A0%9C%2C%20%EB%8B%A4%EB%A5%B8%20%EA%B8%B0%EB%B3%B8%EA%B0%92.md) | |
 | D-05 | 외부 라우터에서 클러스터 서비스 VIP 경로가 일부 노드에서만 보입니다 | [BGP 피어 라우터 경로 광고](../../08_cloud/book/cilium-up-and-running/10-02.BGP%20%EB%8A%94%20%ED%94%BC%EC%96%B4%20%EB%9D%BC%EC%9A%B0%ED%84%B0%EC%97%90%20Pod%20%EC%99%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%8C%80%EC%97%AD%20%EA%B2%BD%EB%A1%9C%EB%A5%BC%20%EA%B4%91%EA%B3%A0%ED%95%9C%EB%8B%A4.md) | |

@@ -13,7 +13,7 @@ related:
   - keda/README.md
   - chaos-mesh/README.md
   - cmd/README.md
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 # 08_cloud/docs
@@ -47,7 +47,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 본문 67편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+> 제품별 현재 본문 68편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
 
 ### kubernetes
 
@@ -77,11 +77,12 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | istio | (바로 아래) | 03-01 | [VirtualService 라우팅](istio/03-01.VirtualService%20%EB%9D%BC%EC%9A%B0%ED%8C%85.md) |
 | istio | (바로 아래) | 03-02 | [Gateway·TLS 종료·ext-authz](istio/03-02.Gateway%C2%B7TLS%20%EC%A2%85%EB%A3%8C%C2%B7ext-authz.md) |
 | istio | (바로 아래) | 04-01 | [WasmPlugin 확장](istio/04-01.WasmPlugin%20%ED%99%95%EC%9E%A5.md) |
-| public-cloud | (바로 아래) | 네트워크 | [AWS VPC·Transit Gateway·PrivateLink](public-cloud/AWS%20VPC·Transit%20Gateway·PrivateLink.md) |
-| public-cloud | (바로 아래) | 네트워크·보안 접속 | [GCP IAP·AWS SSM 프록시 터널 접속](public-cloud/GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md) |
-| public-cloud | (바로 아래) | 비용 | [AWS 비용 최적화·태깅](public-cloud/AWS%20비용%20최적화·태깅.md) |
-| public-cloud | (바로 아래) | 비용 | [K8s FinOps·OpenCost·Right-sizing](public-cloud/K8s%20FinOps·OpenCost·Right-sizing.md) |
-| public-cloud | (바로 아래) | 관리형 DB·재해 복구 | [AWS DR·Multi-Region·RDS PITR](public-cloud/AWS%20DR·Multi-Region·RDS%20PITR.md) |
+| public-cloud | (바로 아래) | 01-01 | [AWS IAM 정책·역할·STS](public-cloud/01-01.AWS%20IAM%20정책·역할·STS.md) |
+| public-cloud | (바로 아래) | 02-01 | [AWS VPC·Transit Gateway·PrivateLink](public-cloud/02-01.AWS%20VPC·Transit%20Gateway·PrivateLink.md) |
+| public-cloud | (바로 아래) | 02-02 | [GCP IAP·AWS SSM 프록시 터널 접속](public-cloud/02-02.GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md) |
+| public-cloud | (바로 아래) | 03-01 | [AWS DR·Multi-Region·RDS PITR](public-cloud/03-01.AWS%20DR·Multi-Region·RDS%20PITR.md) |
+| public-cloud | (바로 아래) | 04-01 | [AWS 비용 최적화·태깅](public-cloud/04-01.AWS%20비용%20최적화·태깅.md) |
+| public-cloud | (바로 아래) | 04-02 | [K8s FinOps·OpenCost·Right-sizing](public-cloud/04-02.K8s%20FinOps·OpenCost·Right-sizing.md) |
 | karpenter | (바로 아래) | 01-01 | [Karpenter 아키텍처·NodePool·EC2NodeClass](karpenter/01-01.Karpenter%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7NodePool%C2%B7EC2NodeClass.md) |
 | karpenter | (바로 아래) | 01-02 | [Karpenter Consolidation·Disruption·PDB 운영](karpenter/01-02.Karpenter%20Consolidation%C2%B7Disruption%C2%B7PDB%20%EC%9A%B4%EC%98%81.md) |
 | keda | (바로 아래) | 01-01 | [KEDA 아키텍처·ScaledObject·Scale-to-Zero](keda/01-01.KEDA%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7ScaledObject%C2%B7Scale-to-Zero.md) |
@@ -89,10 +90,10 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ### public-cloud — 공통 개념 축
 
-AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴더에 둡니다. 공급자별 폴더를 따로 두지 않고 공통 개념 축(IAM·감사 로그·관리형 DB·재해 복구·네트워크·비용·그 밖)으로 정리합니다.
+AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴더에 둡니다. 공급자별 폴더 없이 `01`~`05` 장(신원·네트워크·데이터/DR·비용·관측/자동화)으로 묶습니다.
 
-- 현재 본문 5편(네트워크·보안 접속 2·비용 2·관리형 DB·재해 복구 1)이 작성되어 있습니다. 미작성 후보 8편과 상세 규칙은 [`public-cloud/README.md`](public-cloud/README.md) 에서 관리합니다.
-- VPC Peering·Transit Gateway·PrivateLink·Direct Connect 의 AWS 설정·아키텍처는 `public-cloud/` 의 `네트워크` 축이 맡습니다. 온프레미스·커널·일반 네트워크 원리는 [02_os/docs/network/](../../02_os/docs/network/README.md) 가 맡으며, [network-keywords.md](../../02_os/network-keywords.md) 에서 `public-cloud/` 편으로 링크합니다.
+- 현재 01~04장 본문 6편이 작성되어 있습니다. 후속 후보와 8개 `*-keywords.md` 판정표는 [`public-cloud/README.md`](public-cloud/README.md) 가 맡습니다.
+- 멀티 VPC·TGW·PrivateLink·Direct Connect 설정은 `02` 장이 맡습니다. 일반 네트워크 원리는 [02_os/docs/network/](../../02_os/docs/network/README.md) 가 맡습니다.
 - 인증 심사에 낼 증적을 정하는 일은 [07_devops 의 `docs/governance/`](../../07_devops/docs/governance/README.md) 가 맡습니다.
 
 
