@@ -1,16 +1,18 @@
-# 타입 스펙: type-process — 스캐너 한 번의 실행을 패키지 식별 · 피드 대조 · 결과 보고 세 단계로 나누고, 단계마다 결과가 갈리는 지점을 같은 슬롯(이름 · 값 · 오탐/미탐/정책 칩)으로 반복해 다섯 이유를 배치한다. focal 은 올바른 결과 집합이 없다는 결론 띠.
-# 사실 출처: 노트 L154~L162(다섯 이유 표 · 스캐너 자체 버그), L164(올바른 결과 집합은 없다). 세 단계로 묶은 배치는 이 그림의 정리이며 책이 단계를 명시한 것은 아니다.
-# Layout conventions: 열 폭 288 · 칸 사이 24(x=24·336·648), 머리 h=44, 카드 h=104 · stride 116. 모든 좌표 4의 배수.
-import sys, pathlib
+# 타입 스펙: type-process — 스캐너 한 번의 실행을 1 패키지 식별 · 2 피드 대조 · 3 결과 보고 세 단계로 나누고, 단계마다 결과가 갈리는 다섯 구조적 원인을 실선 카드 5장으로 배치한다. 5대 원인 바깥의 추가 요인(도구·피드 결함)은 별도 점선 띠로 분리하고, focal 은 유일한 정답 집합이 없다는 결론 띠다.
+# 사실 출처: 노트 §4(다섯 원인 표 · 문서(-doc) 하위 패키지 · Debian shadow passwd/uidmap · NVD 백포트 · Red Hat OVAL v2 수정분 vs -including-unpatched · 오래된 피드/NVD 선별 보강 · won't fix 정책/VEX · 추가 요인 스캐너 파서/권고 결함 · 유일한 정답 집합 없음).
+# Layout conventions: W=920, 열 폭 272 · 칸 사이 28(x=24·324·624), 머리 h=44, 카드 h=108 · stride 120, 추가 요인 점선 띠 y=408, focal 결론 띠 y=476. 모든 좌표 4의 배수.
+import sys
+import pathlib
+
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
-from dd import D, INK, MUTED, SOFT, ACC, OK, WARN, BAD, INFO, KR, MONO, RULE
+from dd import D, esc, PAPER2, INK, MUTED, SOFT, ACC, WARN, BAD, INFO, KR, MONO, RULE
 
-W, H = 960, 512
-COLX = [24, 336, 648]
-CW = 288
-HY = 100
-CY0, CH, STRIDE = 164, 104, 116
+W, H = 920, 600
+COLX = [24, 324, 624]
+CW = 272
+HY = 104
+CY0, CH, STRIDE = 168, 108, 120
 
 
 def kr(t):
@@ -22,51 +24,114 @@ def fit(t, size, limit):
     assert w <= limit, (t, w, limit)
 
 
-d = D(W, H, "CONTAINER SECURITY · 07-01 §4",
-      "같은 이미지가 스캐너마다 다르게 나오는 이유는 세 단계에 흩어져 있습니다",
-      "스캐너 한 번의 실행을 패키지 식별, 피드 대조, 결과 보고 세 단계로 나누면 패키지 이름과 하위 패키지는 식별 단계에서, "
-      "정보 출처와 낡은 출처는 피드 대조 단계에서, 고치지 않기로 한 취약점은 결과 보고 단계에서 결과가 갈린다.",
-      "오탐은 없는 취약점을 보고하는 것이고, 미탐은 있는 취약점을 놓치는 것입니다.")
+class D12(D):
+    """공용 dd.py 를 수정하지 않고 lead·범례 한글을 12px(폭 920의 1.3%)로 맞춘다."""
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.o.append(f'<text x="12" y="74" font-family="{KR}" font-size="12" fill="{MUTED}">{esc(lead)}</text>')
 
-HEADS = ["패키지 식별", "피드 대조", "결과 보고"]
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 92
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 12}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 12, MUTED, KR, "start")
+            x += 44 + int(sum(12 if "가" <= ch <= "힣" else 7.5 for ch in lab))
+
+
+d = D12(
+    W, H, "PROCESS · 07-01 §4",
+    "같은 이미지가 스캐너마다 다르게 나오는 다섯 원인은 세 단계에 흩어져 있습니다",
+    "동일 컨테이너 이미지를 입력받아 1 패키지 식별, 2 피드 대조, 3 결과 보고 세 단계를 거칠 때 "
+    "하위 패키지·패키지 이름은 식별 단계에서, 정보 출처·피드 신선도는 대조 단계에서, "
+    "수정 포기 정책은 보고 단계에서 오탐·미탐·정책 차이를 만든다. "
+    "별도 추가 요인으로 스캐너 파서 버그와 업스트림 권고 오류가 겹칠 수 있다.",
+    lead="시작: 동일 컨테이너 이미지 입력 → 세 단계의 다섯 구조적 원인과 별도 추가 요인이 결과를 가릅니다.",
+)
+
+HEADS = ["1 패키지 식별", "2 피드 대조", "3 결과 보고"]
 for j, name in enumerate(HEADS):
     x = COLX[j]
-    d.box(x, HY, CW, 44, "#161B22", RULE, 1.0)
+    d.box(x, HY, CW, 44, PAPER2, RULE, 1.0)
     d.t(x + CW / 2, HY + 28, name, 14, INK, KR, "middle", 600)
     if j < 2:
         d.arrow([(x + CW + 2, HY + 22), (COLX[j + 1] - 4, HY + 22)], SOFT, "soft", 1.3)
 
-# (열, 줄, 이름, 값1, 값2, 칩들)
-CARDS = [
-    (0, 0, "하위 패키지", "Ubuntu bind 의 문서 하위 패키지", "전체 설치로 가정", [("오탐", WARN)]),
-    (0, 1, "패키지 이름", "소스 이름 shadow (Debian)", "바이너리 login · passwd · uidmap", [("미탐", BAD)]),
-    (1, 0, "정보 출처", "NVD 만 읽음 · 백포트를 모름", "Red Hat 피드 둘 (OVAL: 수정 있는 것만)", [("오탐", WARN)]),
-    (1, 1, "낡은 출처", "alpine-secdb → aports 로 이전", "옛 피드만 읽으면 갱신을 놓침", [("오탐", WARN), ("미탐", BAD)]),
-    (2, 0, "고치지 않기로 한 것", "수정을 포기한 취약점", "결과에 넣을지는 도구 개발자의 판단", [("정책 차이", INFO)]),
-    (2, 1, "그 밖", "스캐너 자체의 버그", "보안 권고 피드의 결함", [("오탐", WARN), ("미탐", BAD)]),
+
+def badge(right_x, cy, lab, c):
+    bw = int(sum(12 if "가" <= ch <= "힣" else 7.5 for ch in lab)) + 16
+    bx = right_x - bw
+    d.o.append(
+        f'<rect x="{bx}" y="{cy - 11}" width="{bw}" height="22" rx="9" '
+        f'fill="{c}18" stroke="{c}" stroke-width="1.0"/>'
+    )
+    d.t(bx + bw / 2, cy + 4, lab, 12, c, KR, "middle", 600)
+    return bx
+
+
+# 다섯 구조적 원인 (열 0·1은 2장씩, 열 2는 2행 높이 1장)
+CARDS_4 = [
+    (0, 0, "하위 패키지", "문서(-doc) 하위 패키지만 설치", "전체 설치로 과대 가정", [("오탐", WARN)]),
+    (0, 1, "패키지 이름", "Debian 소스 이름 shadow", "바이너리 passwd · uidmap 불일치", [("미탐", BAD)]),
+    (1, 0, "정보 출처", "NVD만 조회 · 백포트 누락", "OVAL 수정분 vs unpatched", [("오탐", WARN), ("범위", INFO)]),
+    (1, 1, "피드 신선도", "중단된 옛 릴리스 피드 조회", "NVD 선별 보강 미등재 공백", [("오탐", WARN), ("미탐", BAD)]),
 ]
-for col, row, name, v1, v2, chips in CARDS:
+
+for col, row, name, v1, v2, badges in CARDS_4:
     x = COLX[col]
     y = CY0 + row * STRIDE
-    fit(name, 14, 150)
-    fit(v1, 12, CW - 24)
-    fit(v2, 12, CW - 24)
-    d.box(x, y, CW, CH, "#161B22", RULE, 1.0)
-    d.t(x + 16, y + 30, name, 14, INK, KR, "start", 600)
-    d.line(x + 16, y + 44, x + CW - 16, y + 44, RULE, 0.8)
-    d.t(x + 16, y + 68, v1, 12, MUTED, kr(v1), "start")
-    d.t(x + 16, y + 90, v2, 12, MUTED, kr(v2), "start")
-    cx = x + CW - 16
-    for lab, c in reversed(chips):
-        w = len(lab) * 12 + 14
-        d.chip(cx - w / 2, y + 24, lab, c, 12)
-        cx -= w + 8
+    d.box(x, y, CW, CH, PAPER2, RULE, 1.0)
+    rx = x + CW - 14
+    for lab, c in reversed(badges):
+        rx = badge(rx, y + 24, lab, c) - 6
+    fit(name, 14, rx - (x + 14) - 4)
+    fit(v1, 12, CW - 28)
+    fit(v2, 12, CW - 28)
+    d.t(x + 14, y + 29, name, 14, INK, KR, "start", 600)
+    d.line(x + 14, y + 46, x + CW - 14, y + 46, RULE, 0.8)
+    d.t(x + 14, y + 70, v1, 12, MUTED, kr(v1), "start")
+    d.t(x + 14, y + 94, v2, 12, MUTED, kr(v2), "start")
 
-# 결론 띠
-BY = 408
-d.tone(24, BY, 912, 48, ACC, 6, "1F", 1.4)
-d.t(480, BY + 30, "같은 이미지 · 다른 결과 · 올바른 결과 집합은 없음", 14, ACC, KR, "middle", 600)
+# 다섯 번째 원인: 열 2 전체 높이 (CH * 2 + 12 = 228)
+x2, y2, h2 = COLX[2], CY0, CH * 2 + 12
+d.box(x2, y2, CW, h2, PAPER2, RULE, 1.0)
+rx = badge(x2 + CW - 14, y2 + 24, "정책", INFO) - 6
+fit("수정 포기 정책", 14, rx - (x2 + 14) - 4)
+d.t(x2 + 14, y2 + 29, "수정 포기 정책", 14, INK, KR, "start", 600)
+d.line(x2 + 14, y2 + 46, x2 + CW - 14, y2 + 46, RULE, 0.8)
+for k, ln in enumerate([
+    "고치지 않기로 한(won't fix)",
+    "미수정 숨김 옵션 기준 차이",
+    "예: Trivy --ignore-unfixed",
+    "VEX 선언 · 예외 관리 차이",
+]):
+    fit(ln, 12, CW - 28)
+    d.t(x2 + 14, y2 + 76 + k * 34, ln, 12, MUTED, kr(ln), "start")
 
-d.legend(472, [("오탐", WARN), ("미탐", BAD), ("정책 차이", INFO), ("결론", ACC)])
+# 별도 추가 요인 띠 (5대 구조적 원인과 분리된 점선 영역)
+AY, AH = 408, 52
+d.o.append(
+    f'<rect x="24" y="{AY}" width="872" height="{AH}" rx="6" '
+    f'fill="{PAPER2}" stroke="{MUTED}" stroke-width="1.0" stroke-dasharray="5 4"/>'
+)
+rx = badge(882, AY + 26, "미탐", BAD) - 6
+rx = badge(rx, AY + 26, "오탐", WARN) - 10
+add_title = "추가 요인 · 도구 · 피드 결함"
+add_desc = "스캐너 파서 버그 · 업스트림 보안 권고 오류 (세 단계 전반)"
+fit(add_title, 13, 230)
+fit(add_desc, 12, rx - 264)
+d.t(40, AY + 31, add_title, 13, INK, KR, "start", 600)
+d.t(264, AY + 31, add_desc, 12, MUTED, KR, "start")
+
+# 결론 띠 (focal)
+BY = 476
+d.tone(24, BY, 872, 48, ACC, 6, "1F", 1.5)
+concl = "같은 이미지 · 다른 결과 · 유일한 정답 집합 없음 (피드 지원 · 예외 관리 · VEX 병행)"
+fit(concl, 14, 844)
+d.t(460, BY + 30, concl, 14, ACC, KR, "middle", 600)
+
+d.legend(544, [("오탐", WARN), ("미탐", BAD), ("정책 · 범위", INFO), ("핵심 결론", ACC)])
 d.save(str(ASSETS / "07-01.scanner-disagreement.svg"))
 print("ok 07-01 scanner-disagreement")

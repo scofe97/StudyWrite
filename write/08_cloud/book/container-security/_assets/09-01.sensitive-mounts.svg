@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 640" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 516" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,64 +8,101 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">마운트한 경로 하나마다 호스트로 나가는 길이 하나씩 생깁니다</title><desc id="dd">침해된 컨테이너가 -v 로 / 를 마운트하면 ls /hostroot/ 에 호스트 루트가 보이고, 그 아래 /etc · /bin 계열 · 로그 디렉토리 · /var/log · /var/run/docker.sock 도 각각 따로 탈출 경로가 된다.</desc>
-<rect width="984" height="640" fill="#0D1117"/>
-<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 09-01 §4</text>
-<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">마운트한 경로 하나마다 호스트로 나가는 길이 하나씩 생깁니다</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">호스트 루트를 마운트하면 아래 경로가 모두 포함되고, 개별 경로만 마운트해도 각자 탈출 경로가 됩니다.</text>
-<rect x="284" y="184" width="272" height="368" rx="8" fill="none" stroke="rgba(191,192,192,0.35)" stroke-width="1.0" stroke-dasharray="6 5"/>
-<text x="300" y="207" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">/ 마운트에 포함</text>
-<line x1="216" y1="326.0" x2="252" y2="326.0" stroke="#8B98A9" stroke-width="1.4"/>
-<line x1="252" y1="142.0" x2="252" y2="510.0" stroke="#8B98A9" stroke-width="1.4"/>
-<path d="M 252 142.0 L 296 142.0" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
-<path d="M 542 142.0 L 604 142.0" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
-<path d="M 252 254.0 L 296 254.0" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
-<path d="M 542 254.0 L 604 254.0" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
-<path d="M 252 318.0 L 296 318.0" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
-<path d="M 542 318.0 L 604 318.0" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
-<path d="M 252 382.0 L 296 382.0" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
-<path d="M 542 382.0 L 604 382.0" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
-<path d="M 252 446.0 L 296 446.0" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
-<path d="M 542 446.0 L 604 446.0" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
-<path d="M 252 510.0 L 296 510.0" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
-<path d="M 542 510.0 L 604 510.0" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
-<rect x="36" y="286.0" width="180" height="80" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
-<text x="126" y="320.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">침해된 컨테이너</text>
-<text x="126" y="344.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">docker run -v</text>
-<rect x="300" y="116" width="240" height="52" rx="6" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
-<text x="420.0" y="147.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">-v /:/hostroot</text>
-<rect x="608" y="116" width="340" height="52" rx="6" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
-<text x="624" y="138" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">호스트 파일시스템 전체 접근</text>
-<text x="624" y="157" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">ls /hostroot/</text>
-<rect x="300" y="228" width="240" height="52" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
-<text x="420.0" y="259.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">/etc</text>
-<rect x="608" y="228" width="340" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
-<text x="624" y="250" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">/etc/passwd 수정</text>
-<text x="624" y="269" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">cron · init · systemd 접근</text>
-<rect x="300" y="292" width="240" height="52" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
-<text x="420.0" y="323.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/bin · /usr/bin · /usr/sbin</text>
-<rect x="608" y="292" width="340" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
-<text x="624" y="314" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">실행 파일 쓰기</text>
-<text x="624" y="333" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">기존 실행 파일 덮어쓰기</text>
-<rect x="300" y="356" width="240" height="52" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
-<text x="420.0" y="387.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 로그 디렉토리</text>
-<rect x="608" y="356" width="340" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
-<text x="624" y="378" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">로그 수정</text>
-<text x="624" y="397" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">자기 행적 삭제</text>
-<rect x="300" y="420" width="240" height="52" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
-<text x="420.0" y="451.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">/var/log · Kubernetes</text>
-<rect x="608" y="420" width="340" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
-<text x="624" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">kubectl logs 권한자에게 호스트 전체</text>
-<text x="624" y="461" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">로그 symlink 의 목적지 변경</text>
-<rect x="300" y="484" width="240" height="52" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
-<text x="420.0" y="515.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">/var/run/docker.sock</text>
-<rect x="608" y="484" width="340" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
-<text x="624" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Docker 데몬(root)에 명령</text>
-<text x="624" y="525" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">root 로 컨테이너 실행</text>
-<line x1="12" y1="584" x2="936" y2="584" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="606" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="596" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="122" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">/ 통째 마운트</text>
-<rect x="248" y="596" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="270" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">개별 경로의 결과</text>
+<title id="dt">민감 마운트 경로별 노출 권한과 방어 매트릭스</title><desc id="dd">호스트 루트(/), /var/run/docker.sock, /etc, /var/log, /proc, /sys 6개 경로를 노출 범위, 탈출 위험, :ro 적용 뒤 남는 위험, 방어 수단 네 축으로 대조한다. docker.sock과 이를 포함한 루트(/)는 :ro 마운트로도 소켓 API 호출이 막히지 않는다.</desc>
+<rect width="920" height="516" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SECURITY MATRIX · 09-01 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">민감 마운트 경로별 노출 권한과 방어 매트릭스</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">경로마다 탈출 방식이 다르며, docker.sock과 루트(/)는 :ro를 붙여도 소켓 접속이 열려 있습니다.</text>
+<rect x="12" y="92" width="208" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="116.0" y="114" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">마운트 경로</text>
+<text x="116.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">호스트 경로</text>
+<rect x="232" y="92" width="148" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="306.0" y="114" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">노출 범위</text>
+<text x="306.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">호스트 자산</text>
+<rect x="396" y="92" width="148" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="470.0" y="114" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">탈출 · 변조</text>
+<text x="470.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">공격 경로</text>
+<rect x="560" y="92" width="148" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="634.0" y="114" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">:ro 붙여도</text>
+<text x="634.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">남는 위험</text>
+<rect x="724" y="92" width="148" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="798.0" y="114" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">방어 · 대체</text>
+<text x="798.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">권장 통제</text>
+<rect x="12" y="156" width="208" height="44" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="182" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/</text>
+<text x="208" y="182" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">루트 전체</text>
+<rect x="232" y="156" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="306.0" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">파일시스템 전체</text>
+<rect x="396" y="156" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="470.0" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">즉시 호스트 장악</text>
+<rect x="560" y="156" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="634.0" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">시크릿·소켓 접속</text>
+<rect x="724" y="156" width="148" height="44" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="798.0" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">PSA 차단</text>
+<rect x="12" y="204" width="208" height="44" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="230" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/var/run/docker.sock</text>
+<text x="208" y="230" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">소켓</text>
+<rect x="232" y="204" width="148" height="44" rx="4" fill="#F08A591C" stroke="#F08A59" stroke-width="1.5"/>
+<text x="306.0" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">호스트 root 등가</text>
+<text x="306.0" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F08A59">데몬 명령 실행</text>
+<rect x="396" y="204" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="470.0" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">root 컨테이너 생성</text>
+<rect x="560" y="204" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="634.0" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">소켓 API 허용</text>
+<rect x="724" y="204" width="148" height="44" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="798.0" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">BuildKit·Buildah</text>
+<rect x="12" y="252" width="208" height="44" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="278" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/etc</text>
+<text x="208" y="278" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">설정·계정</text>
+<rect x="232" y="252" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="306.0" y="278" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">passwd · cron</text>
+<rect x="396" y="252" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="470.0" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">계정·init 변조</text>
+<rect x="560" y="252" width="148" height="44" rx="4" fill="#E3B34112" stroke="#E3B341" stroke-width="0.9"/>
+<text x="634.0" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">설정 파일 노출</text>
+<rect x="724" y="252" width="148" height="44" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="798.0" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">ConfigMap 분리</text>
+<rect x="12" y="300" width="208" height="44" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="326" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/var/log</text>
+<text x="208" y="326" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">K8s 로그</text>
+<rect x="232" y="300" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="306.0" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">로그 symlink</text>
+<rect x="396" y="300" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="470.0" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">kubelet 링크 탈출</text>
+<rect x="560" y="300" width="148" height="44" rx="4" fill="#E3B34112" stroke="#E3B341" stroke-width="0.9"/>
+<text x="634.0" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">타 파드 로그 노출</text>
+<rect x="724" y="300" width="148" height="44" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="798.0" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">전용 NS · :ro</text>
+<rect x="12" y="348" width="208" height="44" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="374" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/proc</text>
+<text x="208" y="374" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">프로세스</text>
+<rect x="232" y="348" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="306.0" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">커널 · 프로세스</text>
+<rect x="396" y="348" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="470.0" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">설정·메모리 변조</text>
+<rect x="560" y="348" width="148" height="44" rx="4" fill="#E3B34112" stroke="#E3B341" stroke-width="0.9"/>
+<text x="634.0" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">호스트 정보 노출</text>
+<rect x="724" y="348" width="148" height="44" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="798.0" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">기본 마스킹</text>
+<rect x="12" y="396" width="208" height="44" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="422" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/sys</text>
+<text x="208" y="422" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">cgroup·장치</text>
+<rect x="232" y="396" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="306.0" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">cgroup · 장치</text>
+<rect x="396" y="396" width="148" height="44" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="470.0" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">커널 제어 변조</text>
+<rect x="560" y="396" width="148" height="44" rx="4" fill="#E3B34112" stroke="#E3B341" stroke-width="0.9"/>
+<text x="634.0" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">장치 정보 노출</text>
+<rect x="724" y="396" width="148" height="44" rx="4" fill="#3FB98C12" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="798.0" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">기본 ro 유지</text>
+<line x1="12" y1="464" x2="872" y2="464" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="486" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="475" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">root 등가 (핵심)</text>
+<rect x="248" y="475" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="270" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">직접 탈출·변조</text>
+<rect x="379" y="475" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="401" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정보 노출 잔존</text>
+<rect x="510" y="475" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="532" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">권장 방어·대체</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,75 +8,77 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">같은 이미지가 스캐너마다 다르게 나오는 이유는 세 단계에 흩어져 있습니다</title><desc id="dd">스캐너 한 번의 실행을 패키지 식별, 피드 대조, 결과 보고 세 단계로 나누면 패키지 이름과 하위 패키지는 식별 단계에서, 정보 출처와 낡은 출처는 피드 대조 단계에서, 고치지 않기로 한 취약점은 결과 보고 단계에서 결과가 갈린다.</desc>
-<rect width="960" height="512" fill="#0D1117"/>
-<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CONTAINER SECURITY · 07-01 §4</text>
-<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">같은 이미지가 스캐너마다 다르게 나오는 이유는 세 단계에 흩어져 있습니다</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">오탐은 없는 취약점을 보고하는 것이고, 미탐은 있는 취약점을 놓치는 것입니다.</text>
-<rect x="24" y="100" width="288" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="168.0" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">패키지 식별</text>
-<path d="M 314 122 L 332 122" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<rect x="336" y="100" width="288" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="480.0" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">피드 대조</text>
-<path d="M 626 122 L 644 122" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<rect x="648" y="100" width="288" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="792.0" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">결과 보고</text>
-<rect x="24" y="164" width="288" height="104" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="40" y="194" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">하위 패키지</text>
-<line x1="40" y1="208" x2="296" y2="208" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="40" y="232" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Ubuntu bind 의 문서 하위 패키지</text>
-<text x="40" y="254" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">전체 설치로 가정</text>
-<rect x="258.0" y="178" width="38.0" height="20" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="0.8"/>
-<text x="277.0" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">오탐</text>
-<rect x="24" y="280" width="288" height="104" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="40" y="310" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">패키지 이름</text>
-<line x1="40" y1="324" x2="296" y2="324" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="40" y="348" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">소스 이름 shadow (Debian)</text>
-<text x="40" y="370" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">바이너리 login · passwd · uidmap</text>
-<rect x="258.0" y="294" width="38.0" height="20" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="0.8"/>
-<text x="277.0" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F0616D">미탐</text>
-<rect x="336" y="164" width="288" height="104" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="352" y="194" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">정보 출처</text>
-<line x1="352" y1="208" x2="608" y2="208" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="352" y="232" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">NVD 만 읽음 · 백포트를 모름</text>
-<text x="352" y="254" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Red Hat 피드 둘 (OVAL: 수정 있는 것만)</text>
-<rect x="570.0" y="178" width="38.0" height="20" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="0.8"/>
-<text x="589.0" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">오탐</text>
-<rect x="336" y="280" width="288" height="104" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="352" y="310" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">낡은 출처</text>
-<line x1="352" y1="324" x2="608" y2="324" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="352" y="348" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">alpine-secdb → aports 로 이전</text>
-<text x="352" y="370" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">옛 피드만 읽으면 갱신을 놓침</text>
-<rect x="570.0" y="294" width="38.0" height="20" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="0.8"/>
-<text x="589.0" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F0616D">미탐</text>
-<rect x="524.0" y="294" width="38.0" height="20" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="0.8"/>
-<text x="543.0" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">오탐</text>
-<rect x="648" y="164" width="288" height="104" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="664" y="194" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">고치지 않기로 한 것</text>
-<line x1="664" y1="208" x2="920" y2="208" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="664" y="232" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">수정을 포기한 취약점</text>
-<text x="664" y="254" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">결과에 넣을지는 도구 개발자의 판단</text>
-<rect x="846.0" y="178" width="74.0" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
-<text x="883.0" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#6A95D8">정책 차이</text>
-<rect x="648" y="280" width="288" height="104" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="664" y="310" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">그 밖</text>
-<line x1="664" y1="324" x2="920" y2="324" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="664" y="348" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">스캐너 자체의 버그</text>
-<text x="664" y="370" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">보안 권고 피드의 결함</text>
-<rect x="882.0" y="294" width="38.0" height="20" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="0.8"/>
-<text x="901.0" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F0616D">미탐</text>
-<rect x="836.0" y="294" width="38.0" height="20" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="0.8"/>
-<text x="855.0" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">오탐</text>
-<rect x="24" y="408" width="912" height="48" rx="6" fill="#F08A591F" stroke="#F08A59" stroke-width="1.4"/>
-<text x="480" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">같은 이미지 · 다른 결과 · 올바른 결과 집합은 없음</text>
-<line x1="12" y1="472" x2="912" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="494" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="484" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
-<text x="122" y="494" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">오탐</text>
-<rect x="170" y="484" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="192" y="494" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">미탐</text>
-<rect x="240" y="484" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="262" y="494" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">정책 차이</text>
-<rect x="349" y="484" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="371" y="494" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">결론</text>
+<title id="dt">같은 이미지가 스캐너마다 다르게 나오는 다섯 원인은 세 단계에 흩어져 있습니다</title><desc id="dd">동일 컨테이너 이미지를 입력받아 1 패키지 식별, 2 피드 대조, 3 결과 보고 세 단계를 거칠 때 하위 패키지·패키지 이름은 식별 단계에서, 정보 출처·피드 신선도는 대조 단계에서, 수정 포기 정책은 보고 단계에서 오탐·미탐·정책 차이를 만든다. 별도 추가 요인으로 스캐너 파서 버그와 업스트림 권고 오류가 겹칠 수 있다.</desc>
+<rect width="920" height="600" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROCESS · 07-01 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">같은 이미지가 스캐너마다 다르게 나오는 다섯 원인은 세 단계에 흩어져 있습니다</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">시작: 동일 컨테이너 이미지 입력 → 세 단계의 다섯 구조적 원인과 별도 추가 요인이 결과를 가릅니다.</text>
+<rect x="24" y="104" width="272" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="160.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">1 패키지 식별</text>
+<path d="M 298 126 L 320 126" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<rect x="324" y="104" width="272" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="460.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">2 피드 대조</text>
+<path d="M 598 126 L 620 126" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<rect x="624" y="104" width="272" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="760.0" y="132" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">3 결과 보고</text>
+<rect x="24" y="168" width="272" height="108" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="242" y="181" width="40" height="22" rx="9" fill="#E3B34118" stroke="#E3B341" stroke-width="1.0"/>
+<text x="262.0" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">오탐</text>
+<text x="38" y="197" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">하위 패키지</text>
+<line x1="38" y1="214" x2="282" y2="214" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="38" y="238" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">문서(-doc) 하위 패키지만 설치</text>
+<text x="38" y="262" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">전체 설치로 과대 가정</text>
+<rect x="24" y="288" width="272" height="108" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="242" y="301" width="40" height="22" rx="9" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="262.0" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">미탐</text>
+<text x="38" y="317" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">패키지 이름</text>
+<line x1="38" y1="334" x2="282" y2="334" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="38" y="358" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Debian 소스 이름 shadow</text>
+<text x="38" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">바이너리 passwd · uidmap 불일치</text>
+<rect x="324" y="168" width="272" height="108" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="542" y="181" width="40" height="22" rx="9" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="562.0" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">범위</text>
+<rect x="496" y="181" width="40" height="22" rx="9" fill="#E3B34118" stroke="#E3B341" stroke-width="1.0"/>
+<text x="516.0" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">오탐</text>
+<text x="338" y="197" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">정보 출처</text>
+<line x1="338" y1="214" x2="582" y2="214" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="338" y="238" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">NVD만 조회 · 백포트 누락</text>
+<text x="338" y="262" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">OVAL 수정분 vs unpatched</text>
+<rect x="324" y="288" width="272" height="108" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="542" y="301" width="40" height="22" rx="9" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="562.0" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">미탐</text>
+<rect x="496" y="301" width="40" height="22" rx="9" fill="#E3B34118" stroke="#E3B341" stroke-width="1.0"/>
+<text x="516.0" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">오탐</text>
+<text x="338" y="317" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">피드 신선도</text>
+<line x1="338" y1="334" x2="582" y2="334" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="338" y="358" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">중단된 옛 릴리스 피드 조회</text>
+<text x="338" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">NVD 선별 보강 미등재 공백</text>
+<rect x="624" y="168" width="272" height="228" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="842" y="181" width="40" height="22" rx="9" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="862.0" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">정책</text>
+<text x="638" y="197" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">수정 포기 정책</text>
+<line x1="638" y1="214" x2="882" y2="214" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="638" y="244" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">고치지 않기로 한(won't fix)</text>
+<text x="638" y="278" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">미수정 숨김 옵션 기준 차이</text>
+<text x="638" y="312" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">예: Trivy --ignore-unfixed</text>
+<text x="638" y="346" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">VEX 선언 · 예외 관리 차이</text>
+<rect x="24" y="408" width="872" height="52" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0" stroke-dasharray="5 4"/>
+<rect x="842" y="423" width="40" height="22" rx="9" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="862.0" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">미탐</text>
+<rect x="796" y="423" width="40" height="22" rx="9" fill="#E3B34118" stroke="#E3B341" stroke-width="1.0"/>
+<text x="816.0" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">오탐</text>
+<text x="40" y="439" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">추가 요인 · 도구 · 피드 결함</text>
+<text x="264" y="439" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">스캐너 파서 버그 · 업스트림 보안 권고 오류 (세 단계 전반)</text>
+<rect x="24" y="476" width="872" height="48" rx="6" fill="#F08A591F" stroke="#F08A59" stroke-width="1.5"/>
+<text x="460" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">같은 이미지 · 다른 결과 · 유일한 정답 집합 없음 (피드 지원 · 예외 관리 · VEX 병행)</text>
+<line x1="12" y1="544" x2="872" y2="544" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="566" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="556" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="114" y="566" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">오탐</text>
+<rect x="160" y="556" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="182" y="566" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">미탐</text>
+<rect x="228" y="556" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="250" y="566" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정책 · 범위</text>
+<rect x="342" y="556" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="364" y="566" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">핵심 결론</text>
 </svg>

@@ -1,14 +1,11 @@
-# 타입 스펙: type-architecture — 두 갈래 흐름(루트 파일시스템 · 설정 정보)이 이미지에서 번들로 풀려 runc 로 모이는 4단 구성. 오른쪽에 실행 시점 덮어쓰기 입력 하나. focal 은 umoci unpack.
-# 사실 출처: 노트 L53~L54(Dockerfile 명령과 두 부분), L56(docker inspect), L60~L72(docker run -e · Pod env · config.json), L84~L95(런타임 번들 · rootfs · config.json · cgroup · namespace).
+# 타입 스펙: type-er — OCI 이미지 아카이브의 해시 참조 구조(index.json → manifest(focal) → config · layers[] L1~L3)와 이미지 바깥의 실행 시점 런타임 번들(config.json · rootfs/) 경계를 분리해 보인다.
+# 사실 출처: 노트 §1(index.json·manifest·config.digest·layers[].digest·L1~L3·docker run -e·Pod env→바깥 번들 config.json, 원본 이미지 불변), §2(runtime-spec 번들 config.json·rootfs).
 import sys, pathlib
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
-from dd import D, INK, MUTED, SOFT, ACC, OK, WARN, BAD, INFO, KR, MONO, PAPER
+from dd import D, esc, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO
 
-W, H = 984, 668
-NW, NH = 232, 64
-XL, XR, XO = 120, 432, 736          # 왼쪽 갈래 · 오른쪽 갈래 · 덮어쓰기 입력
-ROW_Y = [112, 240, 368, 496]        # 명령 · 이미지 · 번들 · 런타임
+W, H = 920, 568
 
 
 def kr(t):
@@ -20,66 +17,162 @@ def fit(t, size, limit):
     assert w <= limit, (t, w, limit)
 
 
-d = D(W, H, "CONTAINER SECURITY · 06-01 §1~2",
-      "런타임은 이미지를 그대로 쓰지 못하고 rootfs 와 config.json 번들로 풉니다",
-      "Dockerfile 의 FROM·ADD·COPY·RUN 은 루트 파일시스템을, USER·EXPOSE·ENV 는 설정 정보를 바꾼다. "
-      "두 부분이 나란히 저장된 이미지를 umoci unpack 으로 풀면 rootfs 디렉토리와 config.json 파일의 번들이 되고, runc 가 그 번들로 컨테이너를 만든다. "
-      "실행 시점의 docker run -e 나 Pod 의 env 값은 config.json 에 들어간다.",
-      lead="왼쪽 칩은 단계, 파랑은 루트 파일시스템 갈래, 노랑은 실행 시점에 덮어쓸 수 있는 설정 갈래입니다.")
+class D12(D):
+    """W=920 에서 kr-ratio 100% 확보를 위해 lead·legend 를 12px 로 상향한 지역 서브클래스."""
+    def __init__(s, w, h, eyebrow, title, desc, lead=None):
+        super().__init__(w, h, eyebrow, title, desc, lead=None)
+        if lead:
+            s.o.append(f'<text x="12" y="74" font-family="{KR}" font-size="12" fill="{MUTED}">{esc(lead)}</text>')
+
+    def legend(s, y, items):
+        s.line(12, y, s.w - 48, y, RULE, 0.8)
+        s.t(12, y + 22, "LEGEND", 8, SOFT, MONO, "start")
+        x = 96
+        for lab, c in items:
+            s.o.append(f'<rect x="{x}" y="{y + 11}" width="14" height="12" rx="2" fill="{c}22" stroke="{c}" stroke-width="1.1"/>')
+            s.t(x + 22, y + 22, lab, 12, MUTED, KR, "start")
+            x += 48 + sum(12 if "가" <= ch <= "힣" else 7.5 for ch in lab)
 
 
-def node(x, y, title, sub, c=None, w=NW):
-    fit(title, 13, w - 16)
-    fit(sub, 12, w - 16)
-    if c:
-        d.tone(x, y, w, NH, c, 6, "14", 1.4 if c == ACC else 1.1)
-    else:
-        d.box(x, y, w, NH)
-    d.t(x + w / 2, y + 27, title, 13, c or INK, kr(title), "middle", 600)
-    d.t(x + w / 2, y + 48, sub, 12, MUTED, kr(sub), "middle")
+def entity(d, x, y, w, h, header, rows, c, focal=False):
+    """ER 두 구획 엔티티 상자: 헤더(32px) + 본문 필드 행."""
+    op = "1A" if focal else "10"
+    sw = 1.6 if focal else 1.1
+    d.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{PAPER2}" stroke="{c}" stroke-width="{sw}"/>')
+    d.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="32" rx="6" fill="{c}{op}" stroke="none"/>')
+    d.line(x, y + 32, x + w, y + 32, c, 0.9)
+    fit(header, 12, w - 20)
+    d.t(x + 12, y + 21, header, 12, c, kr(header), "start", 600)
+    for k, (txt, col) in enumerate(rows):
+        fit(txt, 12, w - 20)
+        d.t(x + 12, y + 54 + k * 24, txt, 12, col, kr(txt), "start")
 
 
-def down(x, y1, y2, label, c=SOFT, m="soft"):
-    d.arrow([(x, y1 + 2), (x, y2 - 4)], c, m, 1.3)
-    if label:
-        d.t(x + 12, (y1 + y2) / 2 + 4, label, 12, MUTED, kr(label), "start", 600)
+d = D12(
+    W, H, "ER · 06-01 §1",
+    "OCI 이미지는 해시로 참조하고, 실행 시 바깥 번들로 풀립니다",
+    "OCI 이미지 아카이브 안에서 index.json이 manifest를 가리키고, manifest가 config.digest와 layers[].digest(L1~L3)를 해시로 참조한다. "
+    "실행 시점에는 원본 이미지를 고치지 않고 바깥 런타임 번들에 config.json(docker run -e·Pod env 덮어쓰기 반영)과 rootfs/를 만든다.",
+    lead="왼쪽 아카이브 안의 해시 참조(실선)와 오른쪽 바깥 런타임 번들 변환(점선)의 경계를 구분해 읽습니다.",
+)
 
+# 왼쪽 구획: OCI 이미지 아카이브 (저장 · 불변)
+d.o.append(f'<rect x="24" y="96" width="580" height="404" rx="8" fill="#12171F" stroke="{INFO}" stroke-opacity="0.45" stroke-width="1.1"/>')
+d.t(40, 118, "OCI 이미지 아카이브 (저장 · 불변)", 12, MUTED, KR, "start", 600)
 
-for y, s in zip(ROW_Y, ("명령", "이미지", "번들", "런타임")):
-    d.chip(60, y + NH / 2, s, MUTED, 12, 8)
+# 오른쪽 구획: 런타임 번들 (실행 시점 · 이미지 바깥)
+d.o.append(f'<rect x="660" y="96" width="236" height="404" rx="8" fill="{OK}0A" stroke="{OK}" stroke-width="1.1" stroke-dasharray="5 4"/>')
+d.t(676, 118, "런타임 번들 (실행 · 이미지 바깥)", 12, OK, KR, "start", 600)
 
-# 1단 — Dockerfile 명령
-node(XL, ROW_Y[0], "FROM·ADD·COPY·RUN", "루트 파일시스템을 바꿈", INFO)
-node(XR, ROW_Y[0], "USER·EXPOSE·ENV", "설정 정보에 영향", WARN)
-# 2단 — OCI 이미지의 두 부분
-node(XL, ROW_Y[1], "루트 파일시스템", "alpine 과 같은 디렉토리 구조", INFO)
-node(XR, ROW_Y[1], "설정 정보", "docker inspect 로 확인", WARN)
-down(XL + NW / 2, ROW_Y[0] + NH, ROW_Y[1], "내용 저장")
-down(XR + NW / 2, ROW_Y[0] + NH, ROW_Y[1], "나란히 저장")
-# 3단 — 풀린 번들
-node(XL, ROW_Y[2], "rootfs/", "배포판 내용", INFO)
-node(XR, ROW_Y[2], "config.json", "cgroup 자원 · namespace 목록", WARN)
-down(XL + NW / 2, ROW_Y[1] + NH, ROW_Y[2], "")
-down(XR + NW / 2, ROW_Y[1] + NH, ROW_Y[2], "")
-# 두 화살표 사이에 놓은 focal 단계
-cx, cy = (XL + NW + XR) / 2, (ROW_Y[1] + NH + ROW_Y[2]) / 2
-d.tone(cx - 56, cy - 14, 112, 28, ACC, 6, "14", 1.4)
-d.t(cx, cy + 5, "umoci unpack", 12, ACC, MONO, "middle", 600)
-d.line(XL + NW / 2, cy, cx - 56, cy, ACC, 1.0, "3 4")
-d.line(cx + 56, cy, XR + NW / 2, cy, ACC, 1.0, "3 4")
+# 엔티티 1: index.json
+entity(
+    d, 40, 132, 204, 88,
+    "ENTRY · index.json",
+    [
+        ("# mediaType (index)", INK),
+        ("→ manifests[].digest", INFO),
+    ],
+    INFO,
+)
 
-# 실행 시점 덮어쓰기 — config.json 으로 들어간다
-node(XO, ROW_Y[2], "Pod env · docker run -e", "값이 config.json 에 들어감")
-d.arrow([(XO - 2, ROW_Y[2] + NH / 2), (XR + NW + 4, ROW_Y[2] + NH / 2)], WARN, "warn", 1.4)
-d.t((XR + NW + XO) / 2, ROW_Y[2] + NH / 2 - 9, "값 교체", 12, WARN, KR, "middle", 600)
+# 엔티티 2: manifest (focal)
+entity(
+    d, 40, 272, 204, 128,
+    "TOC · manifest",
+    [
+        ("# digest (sha256:...)", INK),
+        ("→ config.digest", WARN),
+        ("→ layers[].digest", INFO),
+    ],
+    ACC,
+    focal=True,
+)
 
-# 4단 — runc
-rx = XL + (XR + NW - XL) / 2 - NW / 2   # 두 갈래의 가운데
-node(rx, ROW_Y[3], "runc", "번들로 컨테이너 인스턴스화", OK)
-ytop, ymid = ROW_Y[3], ROW_Y[2] + NH + (ROW_Y[3] - ROW_Y[2] - NH) / 2
-d.arrow([(XL + NW / 2, ROW_Y[2] + NH + 2), (XL + NW / 2, ymid), (rx + 56, ymid), (rx + 56, ytop - 4)], SOFT, "soft", 1.3)
-d.arrow([(XR + NW / 2, ROW_Y[2] + NH + 2), (XR + NW / 2, ymid), (rx + NW - 56, ymid), (rx + NW - 56, ytop - 4)], SOFT, "soft", 1.3)
+# 엔티티 3: config (이미지 설정)
+entity(
+    d, 328, 132, 260, 168,
+    "CONFIG · config",
+    [
+        ("# digest (blobs/sha256/)", INK),
+        ("Env · Cmd · User · Expose", MUTED),
+        ("history[] (created_by)", MUTED),
+        ("rootfs.diff_ids[]", MUTED),
+        ("docker image inspect 대상", WARN),
+    ],
+    WARN,
+)
 
-d.legend(612, [("루트 파일시스템", INFO), ("설정 정보", WARN), ("런타임", OK), ("핵심 접점", ACC)])
+# 엔티티 4: layers[] (L1~L3 통일)
+entity(
+    d, 328, 324, 260, 160,
+    "LAYERS · blobs/sha256/",
+    [
+        ("# digest (변경분 tar · 불변)", MUTED),
+        ("L3  RUN ...", INK),
+        ("L2  COPY app /app", INK),
+        ("L1  FROM alpine (bin/·etc/)", INK),
+    ],
+    INFO,
+)
+
+# 바깥 입력: 실행 시점 덮어쓰기
+d.tone(676, 132, 204, 60, OK, 6, "14", 1.1)
+d.t(688, 156, "실행 시점 덮어쓰기", 12, OK, KR, "start", 600)
+d.t(688, 178, "docker run -e · Pod env", 12, INK, MONO, "start")
+
+# 엔티티 5: 번들 config.json
+entity(
+    d, 676, 248, 204, 112,
+    "BUNDLE · config.json",
+    [
+        ("최종 env · args (덮어씀)", INK),
+        ("linux.namespaces", MUTED),
+        ("linux.resources", MUTED),
+    ],
+    OK,
+)
+
+# 엔티티 6: 번들 rootfs/
+entity(
+    d, 676, 388, 204, 96,
+    "BUNDLE · rootfs/",
+    [
+        ("L1~L3 병합 해제 트리", INK),
+        ("runc 실행 루트 (/)", MUTED),
+    ],
+    OK,
+)
+
+# 관계 1: index.json (1) → manifest (1..*)
+d.arrow([(140, 224), (140, 268)], INFO, "info", 1.4)
+d.t(126, 238, "1", 12, MUTED, MONO, "end")
+d.t(126, 264, "1..*", 12, MUTED, MONO, "end")
+d.t(152, 250, "해시 참조", 12, INFO, KR, "start", 600)
+
+# 관계 2: manifest (1) → config (1)
+d.arrow([(248, 284), (324, 284)], WARN, "warn", 1.4)
+d.t(256, 272, "1", 12, MUTED, MONO, "start")
+d.t(316, 272, "1", 12, MUTED, MONO, "end")
+d.t(286, 304, "config", 12, WARN, MONO, "middle", 600)
+
+# 관계 3: manifest (1) → layers[] (1..*)
+d.arrow([(248, 364), (324, 364)], INFO, "info", 1.4)
+d.t(256, 352, "1", 12, MUTED, MONO, "start")
+d.t(316, 352, "1..*", 12, MUTED, MONO, "end")
+d.t(286, 384, "layers", 12, INFO, MONO, "middle", 600)
+
+# 경계 1: config → 바깥 config.json (점선 변환)
+d.arrow([(592, 276), (672, 276)], OK, "ok", 1.4, dash="5 4")
+d.t(632, 264, "변환", 12, OK, KR, "middle", 600)
+
+# 경계 2: 실행 시점 덮어쓰기 → config.json
+d.arrow([(776, 196), (776, 244)], OK, "ok", 1.4)
+d.t(788, 224, "덮어쓰기", 12, OK, KR, "start", 600)
+
+# 경계 3: layers[] → 바깥 rootfs/ (점선 해제)
+d.arrow([(592, 436), (672, 436)], OK, "ok", 1.4, dash="5 4")
+d.t(632, 424, "해제", 12, OK, KR, "middle", 600)
+
+d.legend(520, [("목차 허브 (핵심)", ACC), ("아카이브·레이어", INFO), ("이미지 설정", WARN), ("바깥 런타임 번들", OK)])
 d.save(str(ASSETS / "06-01.image-anatomy.svg"))
 print("ok 06-01 image-anatomy")
