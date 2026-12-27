@@ -1,14 +1,14 @@
-# 타입 스펙: type-tree — /sys/fs/cgroup 아래 자원 종류별 계층, memory 안의 mkdir 한 cgroup, 커널이 채운 파라미터·통계 파일을 왼쪽 → 오른쪽 트리로 보여 디렉토리 조작이 곧 cgroup 조작임을 보인다. focal 은 mkdir 로 생긴 liz/.
-# 사실 출처: 노트 L55~L69(계층·파일), L77~L82(mkdir 과 커널이 채움), L144~L148(cgroup.procs), L167~L173(docker/<컨테이너 ID>)
-# Layout conventions: 열 폭 [168,168,168,252], 열 간격 52, 노드 높이 52, 파일 행 stride 68(y=128·196·264·332), 모든 좌표 4의 배수. 연결선은 직각 버스.
+# 타입 스펙: type-tree — cgroups v1 기준 /sys/fs/cgroup(tmpfs 루트) 아래 자원 종류별 cgroupfs 계층, memory 안의 mkdir 한 예시 cgroup(예: liz/), 커널이 채운 파라미터·통계 파일(v1 이름 + v2 단일 트리 대응 파일명 memory.max·memory.current·memory.peak v5.19+ 병기)을 왼쪽→오른쪽 트리로 보인다. focal 은 mkdir 로 생긴 예: liz/.
+# 사실 출처: 노트 §2(v1 tmpfs+cgroupfs 계층·의사 파일시스템·파라미터/통계 구분), §3(mkdir memory/liz·커널 파일 생성), §4(cgroup.procs), §5(docker/<ID> cgroupfs 드라이버 기준), §6(v2 단일 트리 대응 memory.max·memory.current·memory.peak 커널 5.19+)
+# Layout conventions: W=944, 4열 폭 [152,152,160,332], 열 간격 36(버스 화살표 길이 16 통일), 노드 높이 64, 파일 행 stride 76(y=136·212·288·364), 모든 좌표 4의 배수.
 import sys, pathlib
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
 from dd import D, INK, MUTED, SOFT, ACC, OK, INFO, KR, MONO
 
-W, H = 984, 476
-NH = 52
-COLS = [(36, 168), (256, 168), (476, 168), (696, 252)]
+W, H = 944, 504
+NH = 64
+COLS = [(20, 152), (208, 152), (396, 160), (592, 332)]
 
 
 def kr(t):
@@ -20,31 +20,34 @@ def fit(t, size, limit):
     assert w <= limit, (t, w, limit)
 
 
-d = D(W, H, "TREE · 03-01 §2~3",
-      "디렉토리를 만들면 커널이 그 안을 cgroup 파일로 채웁니다",
-      "/sys/fs/cgroup 아래에 자원 종류마다 계층이 있고, memory 계층에서 mkdir memory/liz 로 cgroup liz 를 만들면 "
-      "커널이 memory.limit_in_bytes · cgroup.procs 같은 쓰기 파일과 memory.usage_in_bytes · memory.max_usage_in_bytes 같은 읽기 통계 파일을 채운다. "
-      "컨테이너를 시작하면 런타임이 docker 아래에 컨테이너 ID 이름의 cgroup 을 만든다.",
-      lead="디렉토리 하나가 cgroup 하나이고, 값을 쓰는 파일이 곧 조작 수단입니다.")
+d = D(
+    W, H, "TREE · 03-01 §2~3",
+    "디렉토리를 만들면 커널이 cgroup 파일을 채웁니다",
+    "cgroups v1 기준 트리 구조. /sys/fs/cgroup tmpfs 루트 아래 자원별 cgroupfs 계층(pids·memory·cpu·blkio)이 마운트되고, "
+    "memory 계층에서 mkdir memory/liz 로 예시 디렉토리를 만들면 커널이 쓰기 파일(memory.limit_in_bytes·cgroup.procs)과 "
+    "읽기 통계 파일(memory.usage_in_bytes·memory.max_usage_in_bytes)을 채운다. "
+    "cgroups v2 는 단일 트리이며 각 파일은 memory.max·cgroup.procs·memory.current·memory.peak(커널 5.19+)에 대응한다. "
+    "Docker cgroupfs 드라이버는 docker/<컨테이너 ID>/ 디렉토리를 자동 생성한다.",
+    lead="계층은 cgroups v1 기준입니다. v2는 단일 트리이며 오른쪽에 대응 파일명을 함께 적었습니다.",
+)
 
 
-def node(col, y, title, sub, c=None, mono_title=True):
+def node(col, y, title, sub, c=None, title_size=14, mono_title=True):
     x, w = COLS[col]
-    fit(title, 13, w - 16)
-    fit(sub, 12, w - 16)
+    fit(title, title_size, w - 16)
+    fit(sub, 13, w - 16)
     if c:
         d.tone(x, y, w, NH, c, 6, "14" if c != ACC else "1F", 1.6 if c == ACC else 1.1)
     else:
         d.box(x, y, w, NH)
-    d.t(x + w / 2, y + 22, title, 13, c or INK, MONO if mono_title else kr(title), "middle", 600)
-    d.t(x + w / 2, y + 40, sub, 12, MUTED, kr(sub), "middle")
+    d.t(x + w / 2, y + 26, title, title_size, c or INK, MONO if mono_title else kr(title), "middle", 600)
+    d.t(x + w / 2, y + 48, sub, 13, MUTED, kr(sub), "middle")
 
 
 def bus(col_a, ya, col_b, ys, c=SOFT):
-    # 부모 오른쪽 → 가운데 세로 버스 → 자식 왼쪽. 자식마다 짧은 화살표 하나
     xa = COLS[col_a][0] + COLS[col_a][1]
     xb = COLS[col_b][0]
-    xm = xa + 24
+    xm = xa + 16
     d.line(xa, ya, xm, ya, c, 1.2)
     d.line(xm, min(ys + [ya]), xm, max(ys + [ya]), c, 1.2)
     for y in ys:
@@ -52,33 +55,33 @@ def bus(col_a, ya, col_b, ys, c=SOFT):
 
 
 # 열 머리
-d.t(COLS[1][0], 104, "자원 종류마다 계층", 12, MUTED, KR, "start", 600)
-d.t(COLS[2][0], 104, "cgroup = 디렉토리", 12, MUTED, KR, "start", 600)
-d.t(COLS[3][0], 104, "커널이 채운 파일", 12, MUTED, KR, "start", 600)
+d.t(COLS[1][0], 116, "자원별 계층 (v1 cgroupfs)", 13, MUTED, KR, "start", 600)
+d.t(COLS[2][0], 116, "cgroup = 디렉토리", 13, MUTED, KR, "start", 600)
+d.t(COLS[3][0], 116, "커널이 채운 파일 (v1 / v2 대응)", 13, MUTED, KR, "start", 600)
 
-FILE_Y = [128 + 68 * i for i in range(4)]
-CY = [y + NH // 2 for y in FILE_Y]
-MID = (CY[0] + CY[3]) // 2          # 256
+FILE_Y = [136 + 76 * i for i in range(4)]  # 136, 212, 288, 364
+CY = [y + NH // 2 for y in FILE_Y]         # 168, 244, 320, 396
+MID_Y = 252                                # center 284
+MID = MID_Y + NH // 2                      # 284
 
-# 연결선 먼저
-ROOT_Y = MID - NH // 2
-T1 = {"pids": 128, "memory": MID - NH // 2, "etc": 332}
-bus(0, MID, 1, [T1["pids"] + NH // 2, MID, T1["etc"] + NH // 2])
-bus(1, MID, 2, [MID, T1["etc"] + NH // 2])
+# 직각 연결선 먼저 (z-order)
+bus(0, MID, 1, [CY[0], MID, CY[3]])
+bus(1, MID, 2, [MID, CY[3]])
 bus(2, MID, 3, CY)
 
 # 노드
-node(0, ROOT_Y, "/sys/fs/cgroup", "의사 파일시스템")
-node(1, T1["pids"], "pids", "프로세스 개수 제한", mono_title=True)
-node(1, T1["memory"], "memory", "계층의 최상위")
-node(1, T1["etc"], "cpu · blkio …", "그 밖의 종류별 계층")
-node(2, MID - NH // 2, "liz/", "mkdir memory/liz", ACC)
-node(2, T1["etc"], "docker/", "<컨테이너 ID>/ 가 생김")
-node(3, FILE_Y[0], "memory.limit_in_bytes", "쓰기 · 최대 메모리 한도", OK)
-node(3, FILE_Y[1], "cgroup.procs", "쓰기 · PID 배정", OK)
-node(3, FILE_Y[2], "memory.usage_in_bytes", "읽기 · 지금 쓰는 양", INFO)
-node(3, FILE_Y[3], "memory.max_usage_in_bytes", "읽기 · 기록된 최고점", INFO)
+node(0, MID_Y, "/sys/fs/cgroup", "tmpfs 루트 (v1)", title_size=13)
+node(1, FILE_Y[0], "pids", "프로세스 수 제한", title_size=14)
+node(1, MID_Y, "memory", "메모리 최상위", title_size=14)
+node(1, FILE_Y[3], "cpu · blkio …", "기타 자원 계층", title_size=13)
+node(2, MID_Y, "예: liz/", "mkdir memory/liz", ACC, title_size=14, mono_title=False)
+node(2, FILE_Y[3], "docker/", "<ID>/ (cgroupfs)", title_size=14)
 
-d.legend(412, [("mkdir 로 만든 cgroup", ACC), ("쓰기 · 한도와 배정", OK), ("읽기 · 커널이 적는 통계", INFO)])
+node(3, FILE_Y[0], "memory.limit_in_bytes", "쓰기 · 한도 (v2: memory.max)", OK, title_size=13)
+node(3, FILE_Y[1], "cgroup.procs", "쓰기 · PID 배정 (v2 동일)", OK, title_size=13)
+node(3, FILE_Y[2], "memory.usage_in_bytes", "읽기 · 현재 (v2: memory.current)", INFO, title_size=13)
+node(3, FILE_Y[3], "memory.max_usage_in_bytes", "읽기 · 최고 (v2: memory.peak, 5.19+)", INFO, title_size=13)
+
+d.legend(456, [("mkdir 로 만든 예시 cgroup (핵심)", ACC), ("쓰기 · 한도와 배정", OK), ("읽기 · 커널 통계", INFO)])
 d.save(str(ASSETS / "03-01.cgroup-filesystem.svg"))
 print("ok 03-01 cgroup-filesystem")

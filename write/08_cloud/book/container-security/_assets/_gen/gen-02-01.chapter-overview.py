@@ -1,13 +1,11 @@
-# 타입 스펙: type-architecture — 키워드 개념도. 시스템 콜 → 파일 권한 → setuid, 그 후계자 capability, 어긋난 끝의 권한 상승, 막는 세 방법으로 이어지는 3행 × 3열 노드 격자. focal 은 권한 상승.
-# 사실 출처: 노트 L21~L23(핵심 요약), L49~L62(시스템 콜), L74~L86(DAC·s 비트), L94~L105(setuid), L142·L152~L166(capability), L190~L198(권한 상승), L227~L230(해법)
+# 타입 스펙: type-architecture — 02-01 전체 개념 지도. §1 시스템 콜·공유 커널, §2~3 파일 권한·setuid, §4 Linux capability·setcap, §5 컨테이너 권한 상승과 3중 차단을 절별 독립 행과 좌측 흐름 축으로 연결해 배치한다. focal 은 §5 컨테이너 권한 상승.
+# 사실 출처: 노트 핵심 요약·§1(유저 공간·시스템 콜 300여 종·단일 커널), §2~3(DAC rwx·chmod u+s·euid=0·CapBnd 상한), §4(capability 5집합 64비트·setcap cap_net_raw+p·CapPrm→소켓 시 CapEff·getcap), §5(기본 UID 0·탈출 시 호스트 root·비root 잔존 경로·비root·cap drop ALL·no-new-privileges 3중 차단)
 import sys, pathlib
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
-from dd import D, INK, MUTED, SOFT, ACC, OK, BAD, INFO, KR, MONO
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, BAD, INFO, KR, MONO
 
-COL_X, STRIDE, NW, NH = 60, 340, 216, 64
-ROW_Y, ROW_STRIDE = 112, 120
-W, H = 984, 500
+W, H = 920, 648
 
 
 def kr(t):
@@ -19,82 +17,143 @@ def fit(t, size, limit):
     assert w <= limit, (t, w, limit)
 
 
-def nx(j):
-    return COL_X + j * STRIDE
+lead_text = "절 번호별로 층을 나눴습니다. §1~4 커널 권한 장치가 §5 컨테이너 권한 상승과 차단으로 이어집니다."
+fit(lead_text, 12, W - 24)
+
+d = D(
+    W, H, "ARCHITECTURE · 02-01 OVERVIEW",
+    "시스템 콜과 파일 권한 위에 setuid·capability가 얹히고, 어긋나면 권한 상승입니다",
+    "02-01 전체 지도. §1은 유저 공간 앱이 시스템 콜 인터페이스를 거쳐 호스트의 단일 커널에 닿는 구조다. "
+    "§2~3은 rwx 파일 권한(DAC)에 setuid 특수 비트(chmod u+s)가 더해져 실행 시 유효 ID(euid=0)와 CapBnd 내 권한을 승계하는 흐름이다. "
+    "§4는 root 통짜 특권을 5집합·64비트 capability로 쪼개 setcap cap_net_raw+p로 CapPrm에 넣고 소켓을 열 때만 CapEff로 올리는 길이다. "
+    "§5는 §1~4의 권한 경계가 기본 UID 0 컨테이너의 짧은 권한 상승 경로와 비root·cap drop ALL·no-new-privileges 3중 차단 분기로 이어지는 구조다.",
+    lead=lead_text,
+)
 
 
-def ny(i):
-    return ROW_Y + i * ROW_STRIDE
+def sec_badge(yc, label, c=MUTED):
+    d.chip(48, yc, label, c, 12, 6)
 
 
-d = D(W, H, "ARCHITECTURE · 02-01 OVERVIEW",
-      "시스템 콜과 파일 권한 위에 setuid 와 capability 가 얹히고, 어긋나면 권한 상승입니다",
-      "02-01 의 키워드 개념도. 윗줄은 시스템 콜, 파일 권한 DAC, s 비트가 켜지는 setuid 가 이어지는 모습이다. "
-      "가운데 줄은 setuid 를 잘게 쪼갠 capability, 필요 이상 부여하면 닿는 권한 상승, 컨테이너가 기본 root 라 경로가 짧아지는 모습이다. "
-      "아랫줄은 권한 상승을 막는 setcap, no-new-privileges, 비root 실행 세 가지다.",
-      lead="화살표 위 글자는 두 키워드의 관계, 왼쪽 칩은 그 줄을 다루는 절입니다.")
-
-
-def node(i, j, title, sub, c=None):
-    x, y = nx(j), ny(i)
-    fit(title, 13, NW - 16)
-    fit(sub, 12, NW - 16)
-    if c:
-        d.tone(x, y, NW, NH, c, 6, "14", 1.4 if c == ACC else 1.1)
+def card(x, y, w, h, title, subs, c=None, focal=False):
+    fit(title, 14, w - 16)
+    for s in subs:
+        fit(s, 13, w - 16)
+    if focal:
+        d.o.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" '
+            f'fill="{ACC}1F" stroke="{ACC}" stroke-width="1.6"/>'
+        )
+        tcol = ACC
+    elif c:
+        d.tone(x, y, w, h, c, 6, "14", 1.1)
+        tcol = c
     else:
-        d.box(x, y, NW, NH)
-    d.t(x + NW / 2, y + 27, title, 13, c or INK, kr(title), "middle", 600)
-    d.t(x + NW / 2, y + 48, sub, 12, MUTED, kr(sub), "middle")
-
-
-def harrow(i, j, label, back=False):
-    y = ny(i) + NH / 2
-    x1, x2 = nx(j) + NW, nx(j + 1)
-    if back:
-        d.arrow([(x2 - 2, y), (x1 + 4, y)], SOFT, "soft", 1.3)
+        d.box(x, y, w, h)
+        tcol = INK
+    if len(subs) == 1:
+        d.t(x + w / 2, y + 30, title, 14, tcol, kr(title), "middle", 600)
+        d.t(x + w / 2, y + 54, subs[0], 13, MUTED, kr(subs[0]), "middle")
     else:
-        d.arrow([(x1 + 2, y), (x2 - 4, y)], SOFT, "soft", 1.3)
-    d.t((x1 + x2) / 2, y - 9, label, 12, MUTED, kr(label), "middle", 600)
+        d.t(x + w / 2, y + 30, title, 14, tcol, kr(title), "middle", 600)
+        for n, s in enumerate(subs):
+            d.t(x + w / 2, y + 58 + n * 24, s, 13, MUTED, kr(s), "middle")
 
 
-def wrap(i, label):
-    # 오른쪽 끝 노드 아래에서 내려와 왼쪽 끝 노드 위로 들어가는 줄 바꿈 화살표
-    xa, xb = nx(2) + NW / 2, nx(0) + NW / 2
-    y1, y2 = ny(i) + NH, ny(i + 1)
-    ym = y1 + 28
-    d.arrow([(xa, y1 + 2), (xa, ym), (xb, ym), (xb, y2 - 4)], SOFT, "soft", 1.3)
-    d.t((xa + xb) / 2, ym - 7, label, 12, MUTED, kr(label), "middle", 600)
+def row3(y, h, sec, nodes, labels):
+    sec_badge(y + h / 2, sec)
+    xs = [92, 374, 656]
+    w = 236
+    for j, (title, subs, c) in enumerate(nodes):
+        card(xs[j], y, w, h, title, subs, c)
+    for j, lab in enumerate(labels):
+        x1, x2 = xs[j] + w, xs[j + 1]
+        yc = y + h / 2
+        d.arrow([(x1 + 2, yc), (x2 - 4, yc)], SOFT, "soft", 1.3)
+        d.t((x1 + x2) / 2, yc - 10, lab, 12, MUTED, KR, "middle", 600)
 
 
-for i, sec in enumerate(("§1~3", "§4~5", "해법")):
-    d.chip(34, ny(i) + NH / 2 - 4, sec, MUTED, 11, 4)
+# ── Row 1: §1 시스템 콜과 공유 커널 ────────────────────────────────────────
+row3(
+    100, 76, "§1",
+    [
+        ("유저 공간 앱", ["컨테이너 · 호스트 (낮은 권한)"], None),
+        ("시스템 콜 인터페이스", ["300여 종 · glibc · syscall"], INFO),
+        ("공유 호스트 커널", ["권한 검사 · 커널 하나뿐"], None),
+    ],
+    ("호출", "집중"),
+)
+d.line(88, 188, W - 24, 188, RULE, 0.8, "4 4")
 
-node(0, 0, "시스템 콜", "300여 종 · 커널 하나")
-node(0, 1, "파일 권한 · DAC", "rwx 세 묶음")
-node(0, 2, "setuid 비트", "chmod +s · 소유자의 uid")
-harrow(0, 0, "똑같이 필요")
-harrow(0, 1, "추가 권한")
-wrap(0, "잘게 쪼갠 후계자")
+# ── Row 2: §2~3 파일 권한과 setuid ────────────────────────────────────────
+row3(
+    200, 76, "§2~3",
+    [
+        ("파일 권한 (DAC)", ["rwx 세 묶음 · ls -l 확인"], None),
+        ("setuid 특수 비트", ["chmod u+s · 소유자 x→s"], None),
+        ("유효 ID 승계 (EUID)", ["euid=0 · CapBnd 내 전부"], BAD),
+    ],
+    ("확장", "승계"),
+)
+d.line(88, 288, W - 24, 288, RULE, 0.8, "4 4")
 
-node(1, 0, "capability", "setcap cap_net_raw+p", INFO)
-node(1, 1, "권한 상승", "원래 권한을 넘어섬", ACC)
-node(1, 2, "컨테이너는 기본 root", "탈출하면 호스트 root", BAD)
-harrow(1, 0, "과다 부여")
-harrow(1, 1, "경로를 짧게", back=True)
+# ── Row 3: §4 Linux capability ────────────────────────────────────────────
+row3(
+    300, 76, "§4",
+    [
+        ("Linux capability", ["5집합 · 64비트 특권 조각"], INFO),
+        ("최소 권한 부여", ["setcap cap_net_raw+p"], INFO),
+        ("허용(CapPrm)→활성", ["소켓 시 CapEff · getcap"], OK),
+    ],
+    ("분리", "부여"),
+)
+d.line(88, 396, W - 24, 396, RULE, 0.8, "4 4")
 
-# 권한 상승 아래로 내려가 세 해법으로 갈라지는 버스
-bx = nx(1) + NW / 2
-by = ny(1) + NH + 28
-d.line(nx(0) + NW / 2, by, nx(2) + NW / 2, by, SOFT, 1.3)
-d.arrow([(bx, ny(1) + NH + 2), (bx, ny(2) - 4)], SOFT, "soft", 1.3)
-d.arrow([(nx(0) + NW / 2, by), (nx(0) + NW / 2, ny(2) - 4)], SOFT, "soft", 1.3)
-d.arrow([(nx(2) + NW / 2, by), (nx(2) + NW / 2, ny(2) - 4)], SOFT, "soft", 1.3)
-d.t(bx + 12, by - 7, "막는 방법", 12, MUTED, KR, "start", 600)
+# ── 좌측 절간 수직 연결 (§1 → §2~3 → §4 → §5) ──────────────────────────────
+R4_Y, R4_H = 428, 132
+R4_MID = R4_Y + R4_H / 2  # 494
+d.arrow([(48, 150), (48, 224)], SOFT, "soft", 1.3)
+d.arrow([(48, 250), (48, 324)], SOFT, "soft", 1.3)
+d.arrow([(48, 350), (48, R4_MID - 14)], ACC, "acc", 1.5)
 
-node(2, 0, "setcap 한 조각만", "setuid 대신", OK)
-node(2, 1, "no-new-privileges", "--security-opt", OK)
-node(2, 2, "비root 로 실행", "탈출해도 곧바로 root 아님", OK)
+# §1~4 바닥 권한 장치 → §5 핵심 카드 수직 연결
+d.arrow([(262, 380), (262, R4_Y + 4)], ACC, "acc", 1.5)
+d.t(274, 415, "권한 경계 적용", 12, ACC, KR, "start", 600)
 
-d.legend(456, [("권한 상승", ACC), ("위험", BAD), ("해법", OK), ("capability", INFO)])
+# ── Row 4: §5 컨테이너 권한 상승과 차단 분기 ──────────────────────────────
+sec_badge(R4_MID, "§5", ACC)
+card(
+    92, R4_Y + 8, 340, 116,
+    "컨테이너 권한 상승 (핵심)",
+    ["기본 UID 0 → 탈출 즉시 호스트 root", "비root 여도 setuid · 과다 cap 잔존"],
+    focal=True,
+)
+
+# 1→2 직각 분기 버스
+BUS_X = 456
+BX, BW = 500, 392
+Y_TOP, Y_BOT = 436, 500
+BH = 52
+d.line(432, R4_MID, BUS_X, R4_MID, SOFT, 1.3)
+d.line(BUS_X, Y_TOP + BH / 2, BUS_X, Y_BOT + BH / 2, SOFT, 1.3)
+
+d.arrow([(BUS_X, Y_TOP + BH / 2), (BX - 4, Y_TOP + BH / 2)], BAD, "bad", 1.3)
+d.t((BUS_X + BX) / 2, Y_TOP + BH / 2 - 10, "방치", 12, BAD, KR, "middle", 600)
+d.tone(BX, Y_TOP, BW, BH, BAD, 6, "14", 1.1)
+fit("미차단 · 호스트 root 노출", 14, BW - 24)
+fit("기본 root 또는 setuid · 과다 cap 악용", 13, BW - 24)
+d.t(BX + 16, Y_TOP + 22, "미차단 · 호스트 root 노출", 14, BAD, KR, "start", 600)
+d.t(BX + 16, Y_TOP + 42, "기본 root 또는 setuid · 과다 cap 악용", 13, MUTED, KR, "start")
+
+d.arrow([(BUS_X, Y_BOT + BH / 2), (BX - 4, Y_BOT + BH / 2)], OK, "ok", 1.3)
+d.t((BUS_X + BX) / 2, Y_BOT + BH / 2 - 10, "차단", 12, OK, KR, "middle", 600)
+d.tone(BX, Y_BOT, BW, BH, OK, 6, "14", 1.1)
+fit("3중 차단 · 최소 권한 고정", 14, BW - 24)
+fit("비root · cap drop ALL · no-new-privileges", 13, BW - 24)
+d.t(BX + 16, Y_BOT + 22, "3중 차단 · 최소 권한 고정", 14, OK, KR, "start", 600)
+d.t(BX + 16, Y_BOT + 42, "비root · cap drop ALL · no-new-privileges", 13, MUTED, kr("비root · cap drop ALL · no-new-privileges"), "start")
+
+d.legend(604, [("시스템 콜 · capability", INFO), ("권한 상승 위험", BAD), ("컨테이너 경로 (핵심)", ACC), ("최소 권한 · 차단", OK)])
+d.o = [s.replace('font-size="11"', 'font-size="12"') for s in d.o]
 d.save(str(ASSETS / "02-01.chapter-overview.svg"))
-print("ok 02-01 overview")
+print("ok 02-01 chapter-overview")

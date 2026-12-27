@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 556" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 604" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,56 +8,60 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">한도와 배정은 모두 파일 쓰기이고, 한도를 넘으면 커널이 프로세스를 죽입니다</title><desc id="dd">mkdir memory/liz 로 cgroup 을 만들고, echo 100000 &gt; memory.limit_in_bytes 로 한도를 걸면 되읽은 값이 98304 로 페이지 단위에 맞춰진다. echo 29903 &gt; cgroup.procs 로 셸을 배정한 뒤 그 셸에서 ls 를 실행하면 사용 메모리가 한도를 넘어 Killed 만 돌아온다. 한도 이내라면 그대로 실행된다.</desc>
-<rect width="984" height="556" fill="#0D1117"/>
+<title id="dt">파일 쓰기로 한도와 PID를 기록하고 초과 시 커널이 종료합니다</title><desc id="dd">cgroups v1 기준 좌에서 우로 흐르는 cgroup 설정과 강제 흐름도. 상단 준비 존에서 1단계 mkdir memory/liz 로 예시 그룹을 만들고, 2단계 echo 100000 &gt; memory.limit_in_bytes 를 실행하면 커널이 4KiB 페이지 단위로 내림 정렬해 98304 로 저장하며, 3단계 echo 29903 &gt; cgroup.procs 로 셸을 배정한다. 하단 강제 존에서 4단계 셸 안에서 ls 를 실행하면 부모 소속을 물려받아 같은 한도가 적용되고, 5단계 커널 판정 마름모가 사용량과 98304 한도를 비교해 이내면 그대로 실행, swap 미사용 또는 swap 상한 병행 상태에서 초과하면 OOM Killer 가 SIGKILL(종료 코드 137)로 초과 프로세스를 종료한다.</desc>
+<rect width="996" height="604" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · 03-01 §4</text>
-<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">한도와 배정은 모두 파일 쓰기이고, 한도를 넘으면 커널이 프로세스를 죽입니다</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">세 단계에 쓰는 것은 디렉토리 이름과 숫자뿐이고, 강제는 커널이 합니다.</text>
-<path d="M 326 152 L 356 152" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<path d="M 650 152 L 680 152" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<path d="M 828 228 L 828 260" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<rect x="36" y="116" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="52" y="140" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">1</text>
-<text x="180.0" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">cgroup 만들기</text>
-<text x="180.0" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">mkdir memory/liz</text>
-<rect x="360" y="116" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="376" y="140" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">2</text>
-<text x="504.0" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">한도 걸기</text>
-<text x="504.0" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">echo 100000 &gt; memory.limit_in_bytes</text>
-<text x="504.0" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">되읽으면 98304 · 페이지 단위로 맞춤</text>
-<rect x="684" y="116" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="700" y="140" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">3</text>
-<text x="828.0" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">프로세스 배정</text>
-<text x="828.0" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">echo 29903 &gt; cgroup.procs</text>
-<text x="828.0" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">그 셸이 이 cgroup 의 구성원</text>
-<rect x="684" y="264" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="700" y="288" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">4</text>
-<text x="828.0" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">셸에서 실행</text>
-<text x="828.0" y="318" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">ls</text>
-<polygon points="400,244 520,300 400,356 280,300" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
-<text x="400" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">사용 메모리 &gt; 한도?</text>
-<text x="400" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">커널이 판정</text>
-<path d="M 682 300 L 524 300" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<path d="M 400 358 L 400 408" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
-<rect x="420.0" y="366" width="32.0" height="20" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="0.8"/>
-<text x="436" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#F0616D">넘음</text>
-<rect x="280" y="412" width="240" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
-<text x="400.0" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F0616D">Killed</text>
-<text x="400.0" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">ls 만으로도 한도 초과</text>
-<path d="M 278 300 L 196 300" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
-<rect x="228.0" y="270" width="32.0" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.8"/>
-<text x="244" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#3FB98C">이내</text>
-<rect x="36" y="264" width="156" height="72" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
-<text x="114.0" y="294" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">그대로 실행</text>
-<text x="114.0" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">다른 프로세스는 계속</text>
-<line x1="12" y1="512" x2="936" y2="512" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="534" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="524" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="122" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">판정</text>
-<rect x="170" y="524" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="192" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">한도 이내</text>
-<rect x="279" y="524" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="301" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">막다른 길</text>
-<rect x="388" y="524" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="410" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">명령</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">파일 쓰기로 한도와 PID를 기록하고 초과 시 커널이 종료합니다</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">시작: 셸 PID 29903 격리 (v1 기준). 위(1→2→3)에서 값을 파일에 쓰고, 아래(4→5→결과)에서 커널이 강제합니다.</text>
+<rect x="16" y="96" width="964" height="148" rx="8" fill="#ffffff04" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="32" y="120" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">시작: 셸 PID 29903 격리 · 파일 쓰기 3단계 (1 → 2 → 3)</text>
+<path d="M 314 184 L 352 184" fill="none" stroke="#5E6B7E" stroke-width="1.4" marker-end="url(#soft)"/>
+<text x="333.0" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">한도</text>
+<path d="M 638 184 L 676 184" fill="none" stroke="#5E6B7E" stroke-width="1.4" marker-end="url(#soft)"/>
+<text x="657.0" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">배정</text>
+<rect x="32" y="140" width="280" height="88" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="172.0" y="166" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">1. cgroup 생성 (v1)</text>
+<text x="172.0" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">mkdir memory/liz</text>
+<text x="172.0" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예시 그룹 · 커널 파일 생성</text>
+<rect x="356" y="140" width="280" height="88" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="496.0" y="166" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">2. 한도 쓰기 (100000)</text>
+<text x="496.0" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">echo 100000 &gt; memory.limit_in_bytes</text>
+<text x="496.0" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">되읽기 98304 · 4KiB 내림</text>
+<rect x="680" y="140" width="280" height="88" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="820.0" y="166" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">3. PID 배정 (29903)</text>
+<text x="820.0" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">echo 29903 &gt; cgroup.procs</text>
+<text x="820.0" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">98304B 그룹에 셸 편입</text>
+<path d="M 496 246 L 496 284" fill="none" stroke="#5E6B7E" stroke-width="1.4" marker-end="url(#soft)"/>
+<text x="512" y="270" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">설정 완료 (98304B · PID 29903)</text>
+<rect x="16" y="288" width="964" height="252" rx="8" fill="#ffffff04" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="32" y="312" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">강제 적용 · 셸 실행과 커널 판정 (4 → 5 → 결과 · swap 미사용·제한 시)</text>
+<rect x="32" y="380" width="208" height="88" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="136.0" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">4. 셸에서 실행</text>
+<text x="136.0" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">ls (자식 상속)</text>
+<text x="136.0" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">부모 한도 공유 · 메모리 요청</text>
+<path d="M 242 424 L 296 424" fill="none" stroke="#5E6B7E" stroke-width="1.4" marker-end="url(#soft)"/>
+<text x="270.0" y="414" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">판정</text>
+<polygon points="436,372 572,424 436,476 300,424" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
+<text x="436" y="418" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">5. 사용량 &gt; 98304B?</text>
+<text x="436" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">swap 미사용·제한 시 OOM</text>
+<path d="M 436 370 L 436 348 L 680 348" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="628" y="338" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">이내 (통과)</text>
+<path d="M 436 478 L 436 496 L 680 496" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="628" y="486" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">초과 (OOM)</text>
+<rect x="684" y="316" width="280" height="64" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="824.0" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">그대로 실행</text>
+<text x="824.0" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">이웃 프로세스 영향 없음</text>
+<rect x="684" y="464" width="280" height="64" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="824.0" y="490" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F0616D">Killed (OOM Killer)</text>
+<text x="824.0" y="512" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">SIGKILL (137) · 초과 프로세스 종료</text>
+<line x1="12" y1="556" x2="948" y2="556" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="578" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="568" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="578" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">파일 쓰기 명령</text>
+<rect x="248" y="568" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="270" y="578" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">커널 한도 판정 (핵심)</text>
+<rect x="461" y="568" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="483" y="578" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">한도 이내</text>
+<rect x="570" y="568" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="592" y="578" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">OOM 강제 종료</text>
 </svg>

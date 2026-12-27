@@ -1,12 +1,15 @@
-# 타입 스펙: type-swimlane — 가로 레인 셋(전통적 머신 · 컨테이너 · 비root 컨테이너) × 단계 넷(침투 · 권한 상승 · 탈출 · 얻는 권한). 컨테이너 레인의 권한 상승 칸이 건너뛴 칸이다. focal 은 그 칸.
-# 사실 출처: 노트 L188(비특권 침투·root 앱의 알려진 취약점), L190(컨테이너는 기본 root·탈출·호스트 root·추가 상승 불필요), L192(침투 후 권한 상승 단계가 이미 완료), L194~L197(비root 여도 남는 setuid 바이너리·추가 capability)
-# Layout conventions: 레인 라벨 x=36 w=156, 단계 열 x=204·384·564·744 w=152(간격 28), 머리 y=96 h=32, 레인 y=140·244·348(높이 88·88·132). 모든 좌표 4의 배수.
+# 타입 스펙: type-swimlane — 가로 레인 셋(전통적 머신 · 기본 root 컨테이너 · 비root 컨테이너) × 단계 넷(1 침투 · 2 권한 상승 · 3 탈출·차단 · 4 최종 권한). 3레인에서 cap drop ALL(기동 시 제거)과 no-new-privileges(execve 승격 차단)를 함께 보여 차단 통과 뒤에만 초록(OK) 화살표로 전환한다. focal 은 2레인의 건너뛴 권한 상승 칸.
+# 사실 출처: 노트 §5(전통 머신 비특권 침투→root 앱 취약점→euid=0, 기본 root 컨테이너 이미 UID 0→2단계 건너뜀→탈출 즉시 호스트 root, 비root 컨테이너 setuid·과다 cap 잔존 경로 vs cap drop ALL(기동 시 기본 capability 제거) + no-new-privileges(execve 승격 차단)으로 비특권·CapBnd=0 유지)
+# Layout conventions: W=920 H=560. 레인 라벨 x=16 w=124, 4열 x=152·344·536·728 w=168(간격 24, 화살표 18px). 모든 좌표 4의 배수.
 import sys, pathlib
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
-from dd import D, INK, MUTED, SOFT, ACC, WARN, BAD, KR, MONO
+from dd import D, INK, MUTED, SOFT, ACC, OK, WARN, BAD, KR, MONO
 
-W, H = 960, 552
+W, H = 920, 560
+LX, LW = 16, 124
+CX = [152, 344, 536, 728]
+CW, CH = 168, 64
 
 
 def kr(t):
@@ -18,82 +21,117 @@ def fit(t, size, limit):
     assert w <= limit, (t, w, limit)
 
 
-d = D(W, H, "SWIMLANE · 02-01 §5",
-      "전통적 머신은 침투 뒤 권한 상승이 따로 필요하지만, 컨테이너는 그 단계가 이미 끝나 있습니다",
-      "가로 레인 셋과 단계 넷. 전통적 머신은 비특권 사용자로 침투해 root 로 도는 앱의 취약점을 이용해 root 를 얻는다. "
-      "컨테이너는 이미 root 라 권한 상승 칸을 건너뛰고 탈출만 하면 호스트 root 다. 비root 컨테이너에도 setuid 바이너리와 추가 capability 두 경로가 남는다.",
-      lead="컨테이너는 기본이 root 라서 탈출만 하면 호스트에서도 root 이고 더 올릴 권한이 없습니다.")
+lead_text = "기본 root의 짧은 경로와, 비root에서 cap drop ALL·no-new-privileges(NNP)가 막는 지점을 대조합니다."
+fit(lead_text, 12, W - 24)
 
-CX = [204, 384, 564, 744]
-CW, CH = 152, 64
-LX, LW = 36, 156
+d = D(
+    W, H, "SWIMLANE · 02-01 §5",
+    "기본 root는 상승을 건너뛰고, 비root는 cap drop ALL·NNP로 막습니다",
+    "가로 3레인 × 4단계 스윔레인. 1레인 전통적 머신은 비특권 침투 뒤 root 앱 취약점으로 상승해야 euid=0을 얻는다. "
+    "2레인 기본 root 컨테이너는 이미 UID 0이어서 권한 상승 단계를 건너뛰고 탈출하면 곧바로 호스트 root다. "
+    "3레인 비root 컨테이너는 미차단 시 setuid·과다 capability 경로가 남지만, cap drop ALL(기동 시 제거)과 no-new-privileges(execve 승격 차단)를 함께 적용하면 3단계에서 차단되어 euid=1000·CapBnd=0을 유지한다.",
+    lead=lead_text,
+)
 
-# 머리 행
-for j, (num, name) in enumerate((("1", "침투"), ("2", "권한 상승"), ("3", "탈출"), ("4", "얻는 권한"))):
-    d.box(CX[j], 96, CW, 32, "#161B22")
-    d.t(CX[j] + 14, 117, num, 11, SOFT, MONO, "start")
-    d.t(CX[j] + CW / 2 + 6, 117, name, 13, INK, KR, "middle", 600)
+# ── 상단 4단계 머리 행 ────────────────────────────────────────────────────
+for j, (num, name) in enumerate((("1", "침투"), ("2", "권한 상승"), ("3", "탈출 · 차단"), ("4", "최종 권한"))):
+    d.box(CX[j], 96, CW, 36, "#161B22")
+    d.t(CX[j] + 12, 119, num, 12, MUTED, MONO, "start", 600)
+    d.t(CX[j] + CW / 2 + 8, 119, name, 14, INK, KR, "middle", 600)
 
-LANES = [(140, 88, "전통적 머신", ""), (244, 88, "컨테이너", "기본이 root"), (348, 132, "비root 컨테이너", "그래도 남는 경로")]
+# ── 왼쪽 3레인 라벨 ───────────────────────────────────────────────────────
+LANES = [
+    (144, 76, "전통적 머신", "비특권 기본"),
+    (232, 76, "컨테이너", "기본이 UID 0"),
+    (320, 172, "비root 컨테이너", "잔존 vs 차단"),
+]
 for y, h, name, sub in LANES:
-    fit(name, 13, LW - 24)
+    fit(name, 13, LW - 16)
+    fit(sub, 12, LW - 16)
     d.box(LX, y, LW, h)
-    d.t(LX + 16, y + h / 2 + (0 if sub else 5), name, 13, INK, KR, "start", 600)
-    if sub:
-        d.t(LX + 16, y + h / 2 + 20, sub, 12, MUTED, KR, "start")
+    d.t(LX + 12, y + h / 2 - 2, name, 13, INK, KR, "start", 600)
+    d.t(LX + 12, y + h / 2 + 20, sub, 12, MUTED, kr(sub), "start")
 
 
-def cell(j, y, title, sub=None, c=None, dashed=False, h=CH):
+def cell(j, y, title, sub=None, c=None, dashed=False, focal=False, h=CH):
     x = CX[j]
-    fit(title, 13, CW - 16)
+    fit(title, 13, CW - 12)
     if sub:
-        fit(sub, 12, CW - 16)
-    col = c or INK
-    if dashed:
-        d.o.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{h}" rx="6" fill="{c or SOFT}1F" stroke="{c or SOFT}" stroke-width="{1.6 if c == ACC else 1.0}" stroke-dasharray="6 5"/>')
+        fit(sub, 12, CW - 12)
+    if focal:
+        d.o.append(
+            f'<rect x="{x}" y="{y}" width="{CW}" height="{h}" rx="6" '
+            f'fill="{ACC}1F" stroke="{ACC}" stroke-width="1.6" stroke-dasharray="6 5"/>'
+        )
+        tcol = ACC
+    elif dashed:
+        d.o.append(
+            f'<rect x="{x}" y="{y}" width="{CW}" height="{h}" rx="6" '
+            f'fill="{SOFT}12" stroke="{SOFT}" stroke-width="1.0" stroke-dasharray="6 5"/>'
+        )
+        tcol = MUTED
     elif c:
         d.tone(x, y, CW, h, c, 6, "14", 1.1)
+        tcol = c
     else:
         d.box(x, y, CW, h)
-    ty = y + h / 2 - (4 if sub else -5)
-    d.t(x + CW / 2, ty, title, 13, c or INK, kr(title), "middle", 600)
+        tcol = INK
     if sub:
-        d.t(x + CW / 2, ty + 20, sub, 12, MUTED, kr(sub), "middle")
+        d.t(x + CW / 2, y + h / 2 - 4, title, 13, tcol, kr(title), "middle", 600)
+        d.t(x + CW / 2, y + h / 2 + 18, sub, 12, MUTED, kr(sub), "middle")
+    else:
+        d.t(x + CW / 2, y + h / 2 + 5, title, 13, tcol, kr(title), "middle", 600)
 
 
 def harrow(j, y, c=SOFT, mk="soft", dash=None):
     d.arrow([(CX[j] + CW + 2, y), (CX[j + 1] - 4, y)], c, mk, 1.3, dash)
 
 
-# 레인 1: 전통적 머신
-y1 = 140 + 12
-cell(0, y1, "비특권 사용자", "코드 실행 확보")
-cell(1, y1, "root 앱 찾기", "알려진 취약점 이용")
-cell(2, y1, "해당 없음", None, None, True)
-cell(3, y1, "root", "상승 성공", BAD)
+# ── 레인 1: 전통적 머신 ──────────────────────────────────────────────────
+y1 = 150
+cell(0, y1, "비특권 사용자", "UID 1000 침투")
+cell(1, y1, "root 앱 취약점", "별도 상승 필요")
+cell(2, y1, "해당 없음", None, dashed=True)
+cell(3, y1, "호스트 root", "euid=0 획득", BAD)
 for j in range(3):
     harrow(j, y1 + CH / 2, dash="4 4" if j >= 1 else None)
 
-# 레인 2: 컨테이너
-y2 = 244 + 12
-cell(0, y2, "컨테이너 안", "이미 root 로 실행")
-cell(1, y2, "건너뜀", "이미 root", ACC, True)
-cell(2, y2, "컨테이너 탈출", "여전히 필요")
+# ── 레인 2: 컨테이너 (기본 UID 0) ────────────────────────────────────────
+y2 = 238
+cell(0, y2, "컨테이너 내부", "이미 UID 0 실행")
+cell(1, y2, "건너뜀 (핵심)", "이미 root 상태", focal=True)
+cell(2, y2, "컨테이너 탈출", "경계 우회만 필요")
 cell(3, y2, "호스트 root", "추가 상승 불필요", BAD)
 for j in range(3):
     harrow(j, y2 + CH / 2)
 
-# 레인 3: 비root 컨테이너 — 권한 상승 칸에 두 경로
-ya, yb = 348, 420
-cell(0, 384, "비root 로 실행")
-cell(1, ya, "setuid 바이너리", "이미지 속 s 비트", WARN)
-cell(1, yb, "추가 capability", "필요 이상 부여", WARN)
-mid = 384 + CH / 2
-d.line(CX[0] + CW + 2, mid, 370, mid, SOFT, 1.3)
-d.line(370, ya + CH / 2, 370, yb + CH / 2, SOFT, 1.3)
-d.arrow([(370, ya + CH / 2), (CX[1] - 4, ya + CH / 2)], SOFT, "soft", 1.3)
-d.arrow([(370, yb + CH / 2), (CX[1] - 4, yb + CH / 2)], SOFT, "soft", 1.3)
+# ── 레인 3: 비root 컨테이너 (4열 균형 완결) ──────────────────────────────
+ya, yb = 330, 418
+ym = 374
+cell(0, ym, "비root 실행", "UID 1000 침투")
 
-d.legend(508, [("건너뛴 단계", ACC), ("얻는 root", BAD), ("남는 경로", WARN)])
+# Col 0 → Col 1 분기 버스 (두 분기 모두 상승/악용 시도이므로 차단 전까지는 초록 미사용)
+BUS = CX[0] + CW + 8  # 328
+d.line(CX[0] + CW + 2, ym + CH / 2, BUS, ym + CH / 2, SOFT, 1.3)
+d.line(BUS, ya + CH / 2, BUS, yb + CH / 2, SOFT, 1.3)
+d.arrow([(BUS, ya + CH / 2), (CX[1] - 4, ya + CH / 2)], WARN, "warn", 1.3)
+d.arrow([(BUS, yb + CH / 2), (CX[1] - 4, yb + CH / 2)], WARN, "warn", 1.3)
+
+# 상단 행: 미차단 잔존 경로
+cell(1, ya, "setuid · 과다 cap", "상승 여지 잔존", WARN)
+cell(2, ya, "컨테이너 탈출", "상승 권한 유지", WARN)
+cell(3, ya, "확장 권한 노출", "호스트 위험 잔존", BAD)
+harrow(1, ya + CH / 2, WARN, "warn")
+harrow(2, ya + CH / 2, BAD, "bad")
+
+# 하단 행: cap drop ALL + no-new-privileges 차단 경로 (차단 통과 뒤에만 OK 초록 화살표)
+cell(1, yb, "승격 · cap 시도", "setuid · cap 악용", WARN)
+cell(2, yb, "cap drop ALL · NNP", "기동 제거 · 승격 차단", OK)
+cell(3, yb, "비특권 · cap 0", "euid=1000 · CapBnd=0", OK)
+harrow(1, yb + CH / 2, SOFT, "soft")
+harrow(2, yb + CH / 2, OK, "ok")
+
+d.legend(516, [("건너뛴 단계 (핵심)", ACC), ("root · 확장 권한", BAD), ("상승 시도 · 잔존", WARN), ("차단 · 안전 유지", OK)])
+d.o = [s.replace('font-size="11"', 'font-size="12"') for s in d.o]
 d.save(str(ASSETS / "02-01.privilege-escalation.svg"))
 print("ok 02-01 privilege-escalation")

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 552" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 628" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,40 +8,51 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">같은 sleep 프로세스가 안에서는 PID 10, 호스트에서는 PID 30591 로 보입니다</title><desc id="dd">호스트 PID namespace 안에 컨테이너 PID namespace 가 들어 있다. 컨테이너 안에서 ps 로 보면 sleep 1000 은 PID 10 이고, 호스트에서 ps -C sleep 으로 보면 같은 프로세스가 PID 30591 이다. 프로세스는 하나이고 번호만 둘이며, 호스트 접근 권한이 있으면 모든 컨테이너를 관찰하고 영향을 줄 수 있다.</desc>
-<rect width="984" height="552" fill="#0D1117"/>
+<title id="dt">같은 프로세스가 이중 PID 로 보이며 시야는 호스트→컨테이너 단방향입니다</title><desc id="dd">호스트 기본 PID namespace(pid:[4026531836], 고정 상수) 안에 컨테이너 PID namespace 가 중첩되어 있다. 같은 sleep 1000 프로세스가 컨테이너 안 ps 에서는 PID 10, 호스트 ps -C sleep 에서는 예시 PID 23400 으로 보인다. 별도 생명주기 규칙으로 PID 1(bash)이 종료되면 zap_pid_ns_processes 가 namespace 전체에 SIGKILL 을 보낸다. 1 호스트→컨테이너 방향은 가시적이며 kill 도 가능하지만, 2 컨테이너→호스트 방향은 containerd(예시 PID 2153)에 kill -0(신호 미전송·존재·권한만 확인) 실행 시 No such process 로 차단된다. 3 호스트 커널 공유와 3제약(namespace 시야·루트 디렉토리·cgroup 자원) 한계로 호스트가 침해되면 모든 컨테이너가 노출된다.</desc>
+<rect width="920" height="628" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">NESTED · 04-02 §4</text>
-<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">같은 sleep 프로세스가 안에서는 PID 10, 호스트에서는 PID 30591 로 보입니다</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">프로세스는 하나이고 번호만 둘입니다. 그래서 호스트에서 컨테이너가 그대로 보입니다.</text>
-<rect x="36" y="112" width="912" height="332" rx="8" fill="#ffffff06" stroke="#8B98A9" stroke-width="1.2"/>
-<text x="56" y="140" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">호스트 · 기본 PID namespace</text>
-<rect x="84" y="160" width="336" height="244" rx="8" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="104" y="188" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">컨테이너 · 자기 PID namespace</text>
-<path d="M 540 244 L 388 244" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)" stroke-dasharray="5 4"/>
-<text x="464" y="232" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">같은 프로세스</text>
-<path d="M 252 296 L 252 324" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<path d="M 726 296 L 726 324" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<rect x="120" y="200" width="264" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="252" y="234" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">sleep 1000</text>
-<text x="252" y="260" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">컨테이너화된 프로세스 하나</text>
-<text x="252" y="282" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#5E6B7E">docker run --rm -it ubuntu bash</text>
-<text x="120" y="348" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">컨테이너 안 ps</text>
-<text x="120" y="380" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="22" font-weight="600" fill="#F5F5F3">PID 10</text>
-<rect x="540" y="200" width="372" height="96" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
-<text x="560" y="226" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">호스트에서</text>
-<text x="892" y="226" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">ps -C sleep</text>
-<text x="560" y="274" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="22" font-weight="600" fill="#F08A59">PID 30591</text>
-<text x="892" y="274" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">훨씬 큰 번호</text>
-<rect x="540" y="324" width="372" height="80" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
-<text x="560" y="352" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">가상머신과 갈리는 지점</text>
-<text x="560" y="380" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">호스트 접근 = 모든 컨테이너를 관찰·영향</text>
-<text x="492" y="432" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">호스트 커널 공유</text>
-<line x1="12" y1="488" x2="936" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="510" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="500" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="122" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">호스트 시점</text>
-<rect x="222" y="500" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="244" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">컨테이너 namespace</text>
-<rect x="448" y="500" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="470" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">위험</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">같은 프로세스가 이중 PID 로 보이며 시야는 호스트→컨테이너 단방향입니다</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">프로세스는 하나이고 struct pid 가 namespace 마다 번호를 따로 매깁니다. 호스트가 침해되면 위 컨테이너가 모두 노출됩니다.</text>
+<rect x="24" y="96" width="872" height="464" rx="8" fill="#ffffff05" stroke="#F5F5F3" stroke-width="1.2"/>
+<text x="40" y="124" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">호스트 · 기본 PID namespace (pid:[4026531836], 고정 상수)</text>
+<text x="880" y="124" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">kubelet · containerd(예시 PID 2153) 공유</text>
+<rect x="44" y="144" width="336" height="376" rx="8" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="60" y="172" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">컨테이너 · 자기 PID namespace</text>
+<path d="M 536 232 L 386 232" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="460" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">1 가시 · kill 가능</text>
+<text x="460" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">같은 프로세스</text>
+<path d="M 386 428 L 536 428" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)" stroke-dasharray="5 4"/>
+<text x="460" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">2 시야 차단</text>
+<text x="460" y="450" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F0616D">No such process</text>
+<rect x="60" y="184" width="304" height="88" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="212" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">sleep 1000 · 안 PID 10</text>
+<text x="212" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">컨테이너 안 ps 조회 결과</text>
+<text x="212" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">호스트 PID 23400과 동일 프로세스</text>
+<rect x="60" y="284" width="304" height="64" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<text x="212" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">별도 규칙: PID 1 (bash) 종료 시</text>
+<text x="212" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">zap_pid_ns_processes → 전체 SIGKILL</text>
+<rect x="60" y="360" width="304" height="140" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="212" y="388" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F0616D">컨테이너 → 호스트 신호</text>
+<text x="212" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">kill -0 2153</text>
+<text x="212" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">신호 미전송 · 존재·권한만 확인</text>
+<text x="212" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">바깥 PID 미존재 · 차단</text>
+<rect x="540" y="184" width="336" height="104" rx="6" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
+<text x="708" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="16" font-weight="600" fill="#F08A59">호스트 PID 23400</text>
+<text x="708" y="242" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">ps -C sleep · struct pid 이중 번호</text>
+<text x="708" y="270" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트에서 조회 · kill 전송 가능</text>
+<rect x="540" y="360" width="336" height="140" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="708" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">호스트 containerd (예시 PID 2153)</text>
+<text x="708" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">VM 과 갈리는 가시성 경계</text>
+<text x="708" y="464" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 침해 = 모든 컨테이너 노출</text>
+<text x="460" y="544" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">3 커널 공유 한계 · 3제약(namespace 시야 · 루트 디렉토리 · cgroup 자원)</text>
+<line x1="12" y1="580" x2="872" y2="580" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="602" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="592" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="602" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">호스트 가시(핵심)</text>
+<rect x="274" y="592" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="296" y="602" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">컨테이너 PID ns</text>
+<rect x="461" y="592" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="483" y="602" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">PID 1 종료</text>
+<rect x="609" y="592" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="631" y="602" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">차단·노출 위험</text>
 </svg>

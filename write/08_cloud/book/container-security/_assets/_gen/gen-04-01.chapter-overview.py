@@ -1,13 +1,12 @@
-# 타입 스펙: type-architecture — 키워드 개념도. namespace 개관·UTS, PID 두 번의 실패, 루트 변경과 proc 마운트, mount namespace 의 네 줄을 잇는 4행 × 3열 노드 격자. focal 은 ps 가 읽는 /proc.
-# 사실 출처: 노트 L21~L23(핵심 요약), L43~L65(namespace 종류), L95~L104(unshare --uts sh), L120~L146(--pid · --fork · /proc), L174~L206(chroot alpine · mount -t proc), L222~L242(--mount · bind).
+# 타입 스펙: type-architecture — 04-01 전체 개념 지도. §1~2 namespace 8종·UTS 양방향 격리, §3 PID namespace 1차(sh 밖 잔존·-ENOMEM)·2차(ps 노출)·/proc 접점, §4 chroot 탈출 대 pivot_root + umount2(MNT_DETACH)·열린 fd 별도 폐쇄, §5 세 장치 결합과 실제 runc(v1.2.4) 10단계 시스템 콜을 절별 독립 행으로 배치한다. focal 은 §5 runc 10단계 시스템 콜.
+# 사실 출처: 노트 §1(Plan 9·Linux 2.4.19~5.6·namespace 8종·sudo lsns), §2(UTS·unshare --uts --mount --fork·커널 공유), §3(--pid 단독 sh 밖 잔존/PID 1 종료 -ENOMEM·--fork ps 노출·/proc/<pid>), §4(chroot cwd/fd 탈출·pivot_root·umount2 MNT_DETACH·열린 fd 별도 폐쇄), §5(PID·Mount·루트·/proc 결합·docker -v·runc v1.2.4 10단계 시스템 콜)
+# Layout conventions: W=920, 절별 4행 독립 배치, 모든 좌표 4의 배수. 제목 14px·부제 13px·화살표 12px.
 import sys, pathlib
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
-from dd import D, INK, MUTED, SOFT, ACC, OK, WARN, BAD, INFO, KR, MONO
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, KR, MONO
 
-COL_X, STRIDE, NW, NH = 60, 340, 216, 64
-ROW_Y, ROW_STRIDE = 112, 128
-W, H = 984, 664
+W, H = 920, 600
 
 
 def kr(t):
@@ -19,81 +18,101 @@ def fit(t, size, limit):
     assert w <= limit, (t, w, limit)
 
 
-def nx(j):
-    return COL_X + j * STRIDE
+d = D(
+    W, H, "ARCHITECTURE · 04-01 OVERVIEW",
+    "namespace 8종·루트 전환·/proc 마운트를 결합해 격리를 만듭니다",
+    "04-01 전체 지도. §1~2 는 Plan 9 기원의 namespace 8종(Linux 2.4.19~5.6)과 sudo lsns 조회 권한, UTS 양방향 호스트명 격리와 단독 격리 한계다. "
+    "§3 은 unshare --pid 에서 sh 가 밖에 남아 첫 whoami 종료 뒤 -ENOMEM 으로 실패하는 원인과 --fork 뒤 ps 호스트 노출의 원인인 /proc 접점이다. "
+    "§4 는 경로 기준만 바꿔 cwd·fd 탈출이 남는 chroot 와 옛 루트 마운트를 분리해 .. 상승을 차단하는 pivot_root + umount2(MNT_DETACH) 대비이며 열린 fd 는 별도 폐쇄가 필요하다. "
+    "§5 는 PID·Mount·루트·/proc 결합과 실제 런타임 runc v1.2.4 의 10단계 시스템 콜(cgroup → unshare·clone → MS_SLAVE → /proc → pivot_root('.', '.') → umount2 → cap·seccomp → fd 폐쇄 → execve)이다.",
+    lead="절별 독립 흐름입니다. §1~2 기본 격리, §3 PID 실패 추적, §4 루트 전환 보안, §5 결합과 runc 단계로 이어집니다.",
+)
 
 
-def ny(i):
-    return ROW_Y + i * ROW_STRIDE
+def sec_badge(yc, label):
+    d.chip(48, yc, label, MUTED, 11, 6)
 
 
-d = D(W, H, "ARCHITECTURE · 04-01 OVERVIEW",
-      "ps 를 격리하려면 PID namespace 에 새 루트와 proc 마운트를 겹쳐야 합니다",
-      "04-01 의 키워드 개념도. 첫 줄은 namespace 종류 중 UTS 를 unshare --uts sh 로 만들어 호스트명을 바꾸는 흐름이다. "
-      "둘째 줄은 unshare --pid 의 Cannot fork 와 --fork 뒤에도 호스트 프로세스가 보이는 ps 가 /proc 으로 이어지는 흐름이다. "
-      "셋째 줄은 chroot alpine 으로 루트를 바꾼 뒤 mount -t proc proc /proc 를 하면 ps 가 자기 프로세스만 보여 주는 흐름이다. "
-      "넷째 줄은 같은 구조가 mount namespace 의 bind 마운트에도 되풀이되는 흐름이다.",
-      lead="화살표 위 글자는 두 키워드의 관계, 왼쪽 칩은 그 줄을 다루는 절입니다.")
-
-
-def node(i, j, title, sub, c=None):
-    x, y = nx(j), ny(i)
-    fit(title, 13, NW - 16)
-    fit(sub, 12, NW - 16)
-    if c:
-        d.tone(x, y, NW, NH, c, 6, "14", 1.4 if c == ACC else 1.1)
+def card(x, y, w, h, title, subs, c=None, focal=False):
+    fit(title, 14, w - 16)
+    for s in subs:
+        fit(s, 13, w - 16)
+    if focal:
+        d.o.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" '
+            f'fill="{ACC}1F" stroke="{ACC}" stroke-width="1.6"/>'
+        )
+        tcol = ACC
+    elif c:
+        d.tone(x, y, w, h, c, 6, "14", 1.1)
+        tcol = c
     else:
-        d.box(x, y, NW, NH)
-    d.t(x + NW / 2, y + 27, title, 13, c or INK, kr(title), "middle", 600)
-    d.t(x + NW / 2, y + 48, sub, 12, MUTED, kr(sub), "middle")
+        d.box(x, y, w, h)
+        tcol = INK
+    d.t(x + w / 2, y + 28, title, 14, tcol, kr(title), "middle", 600)
+    for n, s in enumerate(subs):
+        d.t(x + w / 2, y + 52 + n * 20, s, 13, MUTED, kr(s), "middle")
 
 
-def harrow(i, j, label):
-    y = ny(i) + NH / 2
-    x1, x2 = nx(j) + NW, nx(j + 1)
-    d.arrow([(x1 + 2, y), (x2 - 4, y)], SOFT, "soft", 1.3)
-    d.t((x1 + x2) / 2, y - 9, label, 12, MUTED, kr(label), "middle", 600)
+def row3_arrows(y, h, labels):
+    yc = y + h / 2
+    for j, lab in enumerate(labels):
+        x1, x2 = X3[j] + W3, X3[j + 1]
+        d.arrow([(x1 + 2, yc), (x2 - 4, yc)], SOFT, "soft", 1.3)
+        d.t((x1 + x2) / 2, yc - 12, lab, 12, MUTED, kr(lab), "middle", 600)
 
 
-def wrap(i, label):
-    # 오른쪽 끝 노드 아래에서 내려와 왼쪽 끝 노드 위로 들어가는 줄 바꿈 화살표
-    xa, xb = nx(2) + NW / 2, nx(0) + NW / 2
-    y1, y2 = ny(i) + NH, ny(i + 1)
-    ym = y1 + 32
-    d.arrow([(xa, y1 + 2), (xa, ym), (xb, ym), (xb, y2 - 4)], SOFT, "soft", 1.3)
-    d.t((xa + xb) / 2, ym - 7, label, 12, MUTED, kr(label), "middle", 600)
+X3 = [92, 374, 656]
+W3 = 236
 
+# ── Row 1: §1~2 namespace 8종과 UTS 격리 ───────────────────────────────────
+R1_Y, R1_H = 100, 84
+sec_badge(R1_Y + R1_H / 2, "§1~2")
+row3_arrows(R1_Y, R1_H, ("분리", "전제"))
+card(X3[0], R1_Y, W3, R1_H, "namespace 8종", ["Plan 9 · Linux 2.4.19~5.6", "sudo lsns 전체 조회"])
+card(X3[1], R1_Y, W3, R1_H, "UTS namespace", ["unshare --uts", "호스트명 양방향 격리"], OK)
+card(X3[2], R1_Y, W3, R1_H, "단독 격리 한계", ["호스트 커널 공유", "자원별 조합 필요"])
 
-for i, sec in enumerate(("§1~2", "§3", "§4~5", "§5")):
-    d.chip(34, ny(i) + NH / 2 - 4, sec, MUTED, 11, 4)
+d.line(12, 196, W - 24, 196, RULE, 0.8, "4 4")
 
-node(0, 0, "namespace 일곱 종류", "볼 수 있는 것을 통제", INFO)
-node(0, 1, "UTS namespace", "unshare --uts sh")
-node(0, 2, "호스트명 격리", "hostname experiment", OK)
-harrow(0, 0, "종류 하나")
-harrow(0, 1, "이름 변경")
-wrap(0, "프로세스 격리로 넘어감")
+# ── Row 2: §3 PID namespace 실패 추적과 /proc ──────────────────────────────
+R2_Y, R2_H = 208, 84
+sec_badge(R2_Y + R2_H / 2, "§3")
+row3_arrows(R2_Y, R2_H, ("보완", "원인"))
+card(X3[0], R2_Y, W3, R2_H, "1차: --pid 단독", ["sh 밖 잔존 · PID 1 종료", "-ENOMEM (Cannot fork)"], BAD)
+card(X3[1], R2_Y, W3, R2_H, "2차: + --fork", ["sh = PID 1 유지", "ps 호스트 노출"], WARN)
+card(X3[2], R2_Y, W3, R2_H, "접점: /proc", ["ps → /proc/<pid>", "별도 /proc 필요"])
 
-node(1, 0, "unshare --pid", "Cannot fork", BAD)
-node(1, 1, "unshare --pid --fork", "ps 가 호스트 전체 출력", WARN)
-node(1, 2, "/proc", "ps 가 읽는 가상 파일", ACC)
-harrow(1, 0, "--fork 추가")
-harrow(1, 1, "원인 추적")
-wrap(1, "루트를 바꿔 /proc 교체")
+d.line(12, 304, W - 24, 304, RULE, 0.8, "4 4")
 
-node(2, 0, "chroot alpine", "새 루트 · pivot_root 가 안전")
-node(2, 1, "mount -t proc proc /proc", "새 루트의 /proc 채움")
-node(2, 2, "ps", "자기 PID namespace 만", OK)
-harrow(2, 0, "루트 변경 후")
-harrow(2, 1, "결과")
-wrap(2, "mount 도 같은 구조")
+# ── Row 3: §4 chroot 탈출 대 pivot_root + umount2 ──────────────────────────
+R3_Y, R3_H = 316, 84
+sec_badge(R3_Y + R3_H / 2, "§4")
+row3_arrows(R3_Y, R3_H, ("대체", "분리"))
+card(X3[0], R3_Y, W3, R3_H, "chroot (기준만)", ["cwd · fd 미변경", "중첩·fchdir 탈출"], WARN)
+card(X3[1], R3_Y, W3, R3_H, "pivot_root", ["/ · cwd 새 루트 이동", "CAP_SYS_ADMIN"], OK)
+card(X3[2], R3_Y, W3, R3_H, "umount2(MNT_DETACH)", ["옛 루트 분리 · .. 차단", "열린 fd 별도 폐쇄"], OK)
 
-node(3, 0, "unshare --mount sh", "mount namespace", INFO)
-node(3, 1, "mount --bind", "source 를 target 에")
-node(3, 2, "호스트에 안 보임", "docker run -v 도 같은 원리", OK)
-harrow(3, 0, "bind 마운트")
-harrow(3, 1, "결과")
+d.line(12, 412, W - 24, 412, RULE, 0.8, "4 4")
 
-d.legend(600, [("실패", BAD), ("누수", WARN), ("핵심 접점", ACC), ("격리 성공", OK), ("namespace", INFO)])
+# ── Row 4: §5 세 장치 결합과 runc 10단계 ───────────────────────────────────
+R4_Y, R4_H = 424, 96
+sec_badge(R4_Y + R4_H / 2, "§5")
+d.arrow([(462, R4_Y + R4_H / 2), (520, R4_Y + R4_H / 2)], SOFT, "soft", 1.3)
+d.t(491, R4_Y + R4_H / 2 - 12, "런타임", 12, MUTED, KR, "middle", 600)
+card(
+    92, R4_Y, 368, R4_H,
+    "PID · Mount · 루트 결합",
+    ["unshare + 루트 + mount -t proc", "호스트 차단 · docker -v 원리"],
+    OK,
+)
+card(
+    524, R4_Y, 368, R4_H,
+    "runc 10단계 (v1.2.4)",
+    ["unshare·clone → MS_SLAVE → … → /proc", 'pivot_root(".",".") → umount2 → … → execve'],
+    focal=True,
+)
+
+d.legend(552, [("실패 (-ENOMEM)", BAD), ("누수·탈출 위험", WARN), ("격리·차단 성공", OK), ("runc 결합 (핵심)", ACC)])
 d.save(str(ASSETS / "04-01.chapter-overview.svg"))
-print("ok 04-01 overview")
+print("ok 04-01 chapter-overview")

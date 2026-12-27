@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 788" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 692" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,64 +8,60 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">같은 ping 을 setuid 는 root 전부로, capability 는 raw 소켓 하나로 동작시킵니다</title><desc id="dd">cp /bin/ping ./myping 으로 복사한 myping 은 Operation not permitted 로 막힌다. 여기서 갈라진다. setuid 길은 chown root 와 chmod +s 로 root 권한 전부를 얻고, capability 길은 setcap cap_net_raw+p 로 CAP_NET_RAW 하나만 얻고 getcap 으로 확인한다.</desc>
-<rect width="960" height="788" fill="#0D1117"/>
+<title id="dt">같은 ping을 setuid는 euid=0으로, setcap은 CapPrm 한 조각으로 돌립니다</title><desc id="dd">일반 사용자(UID 1000)가 cp /bin/ping ./myping으로 복사한 myping은 s 비트가 사라져 Operation not permitted로 막힌다. 분기 마름모 왼쪽 setuid 경로(3a→4a)는 chown root와 chmod u+s로 euid=0과 CapBnd 안의 capability 전부(호스트 기본은 전체)를 얻고 ls -l에 s가 찍힌다. 오른쪽 setcap 경로(3b→4b)는 setcap 'cap_net_raw+p'로 getcap에 cap_net_raw=p가 기록되며, euid=1000을 유지한 채 CapPrm=cap_net_raw만 받고 ping이 소켓을 열 때만 CapEff로 일시 상승하며 getcap 등으로 확인한다.</desc>
+<rect width="920" height="692" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · 02-01 §4</text>
-<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">같은 ping 을 setuid 는 root 전부로, capability 는 raw 소켓 하나로 동작시킵니다</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">두 길 모두 ./myping 10.0.0.1 이 동작하지만, 딸려 오는 권한의 크기가 다릅니다.</text>
-<rect x="336" y="100" width="288" height="56" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="480" y="124" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">복사하면 s 비트가 안 딸려 옴</text>
-<text x="480" y="144" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">cp /bin/ping ./myping</text>
-<path d="M 480 158 L 480 184" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<rect x="312" y="188" width="336" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
-<text x="480" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">./myping 10.0.0.1</text>
-<text x="480" y="242" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">ping: socket: Operation not permitted</text>
-<path d="M 480 262 L 480 296" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<polygon points="480,296 630,348 480,400 330,348" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
-<text x="480" y="346" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">raw 소켓 권한을</text>
-<text x="480" y="366" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">어떻게 줄까?</text>
-<path d="M 328 348 L 204 348 L 204 416" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
-<rect x="241.54" y="338" width="50.92" height="20" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="0.8"/>
-<text x="267.0" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F0616D">setuid</text>
-<path d="M 632 348 L 756 348 L 756 416" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
-<rect x="667.54" y="338" width="50.92" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.8"/>
-<text x="693.0" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#3FB98C">setcap</text>
-<rect x="60" y="420" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="76" y="444" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">1</text>
-<text x="204.0" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">소유자를 root 로</text>
-<text x="204.0" y="474" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">sudo chown root ./myping</text>
-<path d="M 204 494 L 204 520" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<rect x="60" y="524" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="76" y="548" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">2</text>
-<text x="204.0" y="552" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">s 비트 켜기</text>
-<text x="204.0" y="578" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">sudo chmod +s ./myping</text>
-<path d="M 204 598 L 204 624" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
-<rect x="60" y="628" width="288" height="80" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
-<text x="204.0" y="656" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F0616D">root 권한 전부</text>
-<text x="204.0" y="676" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">ls -l 에 s 가 보임</text>
-<text x="204.0" y="694" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">이미지 스캐너가 신고</text>
-<rect x="612" y="420" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="628" y="444" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">1</text>
-<text x="756.0" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">capability 붙이기</text>
-<text x="756.0" y="474" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">sudo setcap 'cap_net_raw+p' ./myping</text>
-<path d="M 756 494 L 756 520" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
-<rect x="612" y="524" width="288" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="628" y="548" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#5E6B7E">2</text>
-<text x="756.0" y="552" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">확인</text>
-<text x="756.0" y="578" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">getcap ./myping</text>
-<path d="M 756 598 L 756 624" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
-<rect x="612" y="628" width="288" height="80" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
-<text x="756.0" y="656" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">CAP_NET_RAW 하나</text>
-<text x="756.0" y="676" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">ls -l 은 -rwxr-xr-x 그대로</text>
-<text x="756.0" y="694" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">확인은 getcap 으로만</text>
-<line x1="12" y1="740" x2="912" y2="740" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="762" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="752" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="122" y="762" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">갈림길</text>
-<rect x="183" y="752" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
-<text x="205" y="762" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">막힘 · 과한 권한</text>
-<rect x="357" y="752" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="379" y="762" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">최소 권한</text>
-<rect x="466" y="752" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="488" y="762" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">명령</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">같은 ping을 setuid는 euid=0으로, setcap은 CapPrm 한 조각으로 돌립니다</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">두 길 모두 ./myping 이 동작하지만, 프로세스가 실제로 들고 도는 euid 와 capability 범위가 다릅니다.</text>
+<rect x="180" y="92" width="560" height="52" rx="20" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="460" y="114" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">시작: 일반 사용자(UID 1000) · cp /bin/ping ./myping</text>
+<text x="460" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">복사 시 소유자 변경 · setuid(s) 비트 소멸</text>
+<path d="M 460 146 L 460 186" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<text x="472" y="171" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">1 실행</text>
+<rect x="180" y="190" width="560" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="460" y="213" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">./myping -c 3 10.0.0.1</text>
+<text x="460" y="236" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">ping: socket: Operation not permitted</text>
+<path d="M 460 248 L 460 288" fill="none" stroke="#5E6B7E" stroke-width="1.3" marker-end="url(#soft)"/>
+<text x="472" y="273" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">2 권한 부여 분기</text>
+<polygon points="460,290 612,332 460,374 308,332" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
+<text x="460" y="329" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">raw 소켓 권한</text>
+<text x="460" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">부여 방식 선택</text>
+<path d="M 306 332 L 224 332 L 224 396" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="266.0" y="318" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">3a setuid</text>
+<path d="M 614 332 L 696 332 L 696 396" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="654.0" y="318" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">3b setcap</text>
+<rect x="40" y="400" width="368" height="84" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="54" y="425" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">3a</text>
+<text x="230.0" y="425" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">root 소유권 + setuid</text>
+<text x="224.0" y="449" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">sudo chown root ./myping</text>
+<text x="224.0" y="471" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">sudo chmod u+s ./myping</text>
+<path d="M 224 486 L 224 526" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="236" y="511" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">4a 실행 시 값</text>
+<rect x="40" y="530" width="368" height="96" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="224.0" y="558" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F0616D">euid=0 · CapBnd 내 전부</text>
+<text x="224.0" y="584" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">호스트 기본은 전체 root 권한 획득</text>
+<text x="224.0" y="608" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ls -l 에 s 표시 · 이미지 스캐너 경고</text>
+<rect x="512" y="400" width="368" height="84" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="526" y="425" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">3b</text>
+<text x="702.0" y="425" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">필요한 capability 만 부착</text>
+<text x="696.0" y="449" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">sudo setcap 'cap_net_raw+p' ./myping</text>
+<text x="696.0" y="471" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">getcap ./myping  →  cap_net_raw=p</text>
+<path d="M 696 486 L 696 526" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="708" y="511" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">4b 실행 시 값</text>
+<rect x="512" y="530" width="368" height="96" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="696.0" y="558" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#3FB98C">euid=1000 · CapPrm=cap_net_raw</text>
+<text x="696.0" y="584" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">소켓 열 때만 CapEff 일시 상승</text>
+<text x="696.0" y="608" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ls -l 변화 없음 · getcap 등으로 확인</text>
+<line x1="12" y1="648" x2="872" y2="648" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="670" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="660" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">분기 (핵심)</text>
+<rect x="235" y="660" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="257" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">거부 오류</text>
+<rect x="344" y="660" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="366" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">과한 setuid</text>
+<rect x="505" y="660" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="527" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">최소 권한</text>
+<rect x="614" y="660" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="636" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">실행 명령</text>
 </svg>

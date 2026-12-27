@@ -1,13 +1,11 @@
-# 타입 스펙: type-architecture — 키워드 개념도. network namespace 의 lo 와 veth 쌍, user namespace 의 uid_map, IPC·cgroup namespace, 호스트에서 본 PID 와 전용 호스트의 네 줄을 잇는 4행 × 3열 노드 격자. focal 은 user namespace.
-# 사실 출처: 노트 L21~L23(핵심 요약), L47~L60(lo 하나·veth 쌍), L83~L105(user namespace·uid_map), L135~L147(IPC·cgroup namespace), L174~L184(PID 10 · 30591), L194~L198(전용 호스트·Thin OS·불변).
+# 타입 스펙: type-architecture — 04-02 전체 개념 지도. §1 network namespace(lo DOWN → veth 쌍 → 격리 라우팅), §2 user namespace(uid_map 0 1000 1·hostUsers: false opt-in → rootless → CVE-2018-18955·EACCES), §3 IPC(Pod 공유·세마포어) · cgroup ns(4.6+), §4~5 이중 PID(10=23400)·단방향 시야 → 호스트 침해 위험 → 전용 호스트·Fedora CoreOS·Photon·Elemental·CIS 를 절별 독립 행으로 분리한다. focal 은 §2 user namespace.
+# 사실 출처: 노트 §1(lo DOWN·ve1 192.168.1.100/24·격리 라우팅), §2(uid_map 0 1000 1·hostUsers: false opt-in·rootless·idmapped mount·CVE-2018-18955·EACCES), §3(Pod 내 IPC 공유·세마포어·cgroup ns 커널 4.6+), §4(PID 10=23400·단방향 시야·커널 공유), §5(전용 호스트·Thin OS·Fedora CoreOS·Photon·Elemental·불변 운영·CIS)
 import sys, pathlib
 ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
-from dd import D, INK, MUTED, SOFT, ACC, OK, WARN, BAD, INFO, KR, MONO
+from dd import D, INK, MUTED, SOFT, RULE, ACC, OK, BAD, INFO, KR, MONO
 
-COL_X, STRIDE, NW, NH = 60, 340, 216, 64
-ROW_Y, ROW_STRIDE = 112, 128
-W, H = 984, 664
+W, H = 920, 580
 
 
 def kr(t):
@@ -19,82 +17,98 @@ def fit(t, size, limit):
     assert w <= limit, (t, w, limit)
 
 
-def nx(j):
-    return COL_X + j * STRIDE
+d = D(
+    W, H, "ARCHITECTURE · 04-02 OVERVIEW",
+    "나머지 namespace 4종과 호스트 시야 한계에서 전용 OS 운영으로 이어집니다",
+    "04-02 전체 지도. §1 은 network namespace 가 DOWN 상태 lo 에서 veth 쌍(ve1: 192.168.1.100/24)과 격리 라우팅 테이블 직결 경로로 이어지는 흐름이다. "
+    "§2 는 user namespace 가 uid_map 0 1000 1 과 Kubernetes hostUsers: false(opt-in)로 컨테이너 root 를 호스트 비특권으로 바꾸며 CVE-2018-18955 와 바인드 마운트 EACCES 제약이 따르는 흐름이다. "
+    "§3 은 Pod 내 공유 메모리·세마포어를 다루는 IPC namespace 와 커널 4.6 이상 cgroup namespace 를 나란히 정리한다. "
+    "§4~5 는 이중 PID(안 10 = 밖 23400)와 호스트→컨테이너 단방향 시야, 호스트 침해 시 전체 노출 위험, 전용 호스트·Fedora CoreOS·Photon·Elemental·CIS 대응으로 이어진다.",
+    lead="절 번호별로 축을 분리했습니다. §3 은 독립된 두 namespace 를 나란히 정리했고, §2 user namespace 가 탈출 피해를 줄이는 핵심입니다.",
+)
 
 
-def ny(i):
-    return ROW_Y + i * ROW_STRIDE
+def sec_badge(y_center, label):
+    d.chip(44, y_center, label, MUTED, 11, 6)
 
 
-d = D(W, H, "ARCHITECTURE · 04-02 OVERVIEW",
-      "user namespace 가 컨테이너 안의 root 를 호스트의 비특권 사용자로 바꿉니다",
-      "04-02 의 키워드 개념도. 첫 줄은 network namespace 가 lo 하나로 시작해 veth 쌍으로 바깥과 이어지는 흐름이다. "
-      "둘째 줄은 user namespace 가 uid_map 의 0 1000 1 로 컨테이너 root 를 호스트의 비특권 사용자에 대응시켜 rootless 컨테이너를 가능하게 하는 흐름이다. "
-      "셋째 줄은 IPC namespace 를 ipcs 로 확인하고 커널 4.6 에서 추가된 cgroup namespace 로 이어지는 흐름이다. "
-      "넷째 줄은 컨테이너 안 PID 10 이 호스트에서 PID 30591 로 보이고, 그래서 컨테이너 전용 호스트를 권하는 흐름이다.",
-      lead="화살표 위 글자는 두 키워드의 관계, 왼쪽 칩은 그 줄을 다루는 절입니다.")
-
-
-def node(i, j, title, sub, c=None):
-    x, y = nx(j), ny(i)
-    fit(title, 13, NW - 16)
-    fit(sub, 12, NW - 16)
-    if c:
-        d.tone(x, y, NW, NH, c, 6, "14", 1.4 if c == ACC else 1.1)
+def card(x, y, w, h, title, subs, c=None, focal=False):
+    fit(title, 14, w - 16)
+    for s in subs:
+        fit(s, 13, w - 16)
+    if focal:
+        d.o.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" '
+            f'fill="{ACC}1F" stroke="{ACC}" stroke-width="1.6"/>'
+        )
+        tcol = ACC
+    elif c:
+        d.tone(x, y, w, h, c, 6, "14", 1.1)
+        tcol = c
     else:
-        d.box(x, y, NW, NH)
-    d.t(x + NW / 2, y + 27, title, 13, c or INK, kr(title), "middle", 600)
-    d.t(x + NW / 2, y + 48, sub, 12, MUTED, kr(sub), "middle")
+        d.box(x, y, w, h)
+        tcol = INK
+    if len(subs) == 1:
+        d.t(x + w / 2, y + 28, title, 14, tcol, kr(title), "middle", 600)
+        d.t(x + w / 2, y + 52, subs[0], 13, MUTED, kr(subs[0]), "middle")
+    else:
+        d.t(x + w / 2, y + 26, title, 14, tcol, kr(title), "middle", 600)
+        for n, s in enumerate(subs):
+            d.t(x + w / 2, y + 48 + n * 20, s, 13, MUTED, kr(s), "middle")
 
 
-def harrow(i, j, label):
-    y = ny(i) + NH / 2
-    x1, x2 = nx(j) + NW, nx(j + 1)
-    d.arrow([(x1 + 2, y), (x2 - 4, y)], SOFT, "soft", 1.3)
-    fit(label, 12, x2 - x1 - 8)
-    d.t((x1 + x2) / 2, y - 9, label, 12, MUTED, kr(label), "middle", 600)
+# ── Row 1: §1 network namespace ───────────────────────────────────────────
+R1_Y, R1_H = 96, 80
+sec_badge(R1_Y + R1_H / 2, "§1")
+X3 = [88, 380, 672]
+W3 = 228
+card(X3[0], R1_Y, W3, R1_H, "network namespace", ["lo 하나 · DOWN 시작", "외부 통신 차단"], INFO)
+card(X3[1], R1_Y, W3, R1_H, "veth 쌍 · 양 끝 UP", ["ve1 ↔ ve2 케이블", "ve1: 192.168.1.100/24"], OK)
+card(X3[2], R1_Y, W3, R1_H, "격리 라우팅 테이블", ["192.168.1.0/24 직결", "호스트 테이블과 별개"])
+for j, lab in enumerate(("쌍 연결", "경로 추가")):
+    x1, x2 = X3[j] + W3, X3[j + 1]
+    yc = R1_Y + R1_H / 2
+    d.arrow([(x1 + 2, yc), (x2 - 4, yc)], SOFT, "soft", 1.3)
+    fit(lab, 12, x2 - x1 - 4)
+    d.t((x1 + x2) / 2, yc - 10, lab, 12, MUTED, KR, "middle", 600)
 
+d.line(12, 188, W - 24, 188, RULE, 0.8, "4 4")
 
-def wrap(i, label):
-    # 오른쪽 끝 노드 아래에서 내려와 왼쪽 끝 노드 위로 들어가는 줄 바꿈 화살표
-    xa, xb = nx(2) + NW / 2, nx(0) + NW / 2
-    y1, y2 = ny(i) + NH, ny(i + 1)
-    ym = y1 + 32
-    d.arrow([(xa, y1 + 2), (xa, ym), (xb, ym), (xb, y2 - 4)], SOFT, "soft", 1.3)
-    d.t((xa + xb) / 2, ym - 7, label, 12, MUTED, kr(label), "middle", 600)
+# ── Row 2: §2 user namespace (focal) ──────────────────────────────────────
+R2_Y, R2_H = 200, 88
+sec_badge(R2_Y + R2_H / 2, "§2")
+card(X3[0], R2_Y, W3, R2_H, "user namespace", ["uid_map: 0 1000 1", "hostUsers: false (opt-in)"], focal=True)
+card(X3[1], R2_Y, W3, R2_H, "호스트 비특권 · rootless", ["탈출 시 UID 1000", "idmapped mount 대응"], OK)
+card(X3[2], R2_Y, W3, R2_H, "경계 취약점 · 제약", ["CVE-2018-18955", "바인드 마운트 EACCES"], BAD)
+for j, lab in enumerate(("매핑", "제약")):
+    x1, x2 = X3[j] + W3, X3[j + 1]
+    yc = R2_Y + R2_H / 2
+    d.arrow([(x1 + 2, yc), (x2 - 4, yc)], SOFT, "soft", 1.3)
+    d.t((x1 + x2) / 2, yc - 10, lab, 12, MUTED, KR, "middle", 600)
 
+d.line(12, 300, W - 24, 300, RULE, 0.8, "4 4")
 
-for i, sec in enumerate(("§1", "§2", "§3", "§4~5")):
-    d.chip(34, ny(i) + NH / 2 - 4, sec, MUTED, 11, 4)
+# ── Row 3: §3 IPC · cgroup namespace ──────────────────────────────────────
+R3_Y, R3_H = 312, 88
+sec_badge(R3_Y + R3_H / 2, "§3")
+card(88, R3_Y, 384, R3_H, "IPC (Pod 공유 · 세마포어)", ["컨테이너 공유 메모리 격리", "Pod 제로카피 · 세마포어 동기화"], INFO)
+card(516, R3_Y, 384, R3_H, "cgroup ns (커널 4.6+)", ["cgroup FS의 chroot 시야", "uname -r · 하위 트리만 노출"], INFO)
+d.line(494, R3_Y + 8, 494, R3_Y + R3_H - 8, RULE, 1.0, "4 4")
 
-node(0, 0, "network namespace", "인터페이스·라우팅 격리", INFO)
-node(0, 1, "lo 하나", "그마저 DOWN", BAD)
-node(0, 2, "veth 쌍", "ve1 · ve2", OK)
-harrow(0, 0, "시작 상태")
-harrow(0, 1, "케이블 연결")
-wrap(0, "ID 시야로 넘어감")
+d.line(12, 412, W - 24, 412, RULE, 0.8, "4 4")
 
-node(1, 0, "user namespace", "컨테이너 root → 비특권", ACC)
-node(1, 1, "uid_map", "0 1000 1")
-node(1, 2, "rootless 컨테이너", "탈출해도 비특권", OK)
-harrow(1, 0, "매핑 파일")
-harrow(1, 1, "결과")
-wrap(1, "나머지 두 namespace")
+# ── Row 4: §4~5 호스트 시야와 전용 OS ─────────────────────────────────────
+R4_Y, R4_H = 424, 88
+sec_badge(R4_Y + R4_H / 2, "§4~5")
+card(X3[0], R4_Y, W3, R4_H, "이중 PID · 단방향 시야", ["안 PID 10 = 밖 23400", "호스트→컨테이너 단방향"], INFO)
+card(X3[1], R4_Y, W3, R4_H, "호스트 침해 = 전체 노출", ["커널 공유 · VM과 차이", "호스트 → 컨테이너 kill"], BAD)
+card(X3[2], R4_Y, W3, R4_H, "전용 호스트 · Thin OS", ["Fedora CoreOS·Photon", "Elemental · 불변 · CIS"], OK)
+for j, lab in enumerate(("가시성", "대응")):
+    x1, x2 = X3[j] + W3, X3[j + 1]
+    yc = R4_Y + R4_H / 2
+    d.arrow([(x1 + 2, yc), (x2 - 4, yc)], SOFT, "soft", 1.3)
+    d.t((x1 + x2) / 2, yc - 10, lab, 12, MUTED, KR, "middle", 600)
 
-node(2, 0, "IPC namespace", "공유 메모리·메시지 큐", INFO)
-node(2, 1, "ipcs", "자기 IPC 객체만 보임")
-node(2, 2, "cgroup namespace", "커널 4.6 부터", INFO)
-harrow(2, 0, "확인")
-harrow(2, 1, "다음 namespace")
-wrap(2, "시선을 호스트로")
-
-node(3, 0, "PID 10 = 30591", "안과 밖의 번호", INFO)
-node(3, 1, "VM 과 다른 가시성", "호스트 접근 = 전체 노출", BAD)
-node(3, 2, "전용 호스트", "Thin OS · 불변 운영", OK)
-harrow(3, 0, "호스트에서 보임")
-harrow(3, 1, "그래서")
-
-d.legend(600, [("격리 조각", INFO), ("한계·위험", BAD), ("핵심 접점", ACC), ("해결", OK)])
+d.legend(536, [("격리 메커니즘", INFO), ("핵심 (user ns)", ACC), ("연결 · 대응", OK), ("한계 · 위험", BAD)])
 d.save(str(ASSETS / "04-02.chapter-overview.svg"))
 print("ok 04-02 overview")
