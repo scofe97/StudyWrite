@@ -49,3 +49,15 @@
 |---|---|---|
 | [`cicd-jenkins-upgrade`](tracks/cicd-jenkins-upgrade/goal.md) | 1~2주 | Jenkins `2.462.3` → `2.580.3` 업그레이드 4축 · 백업·R2/R3 롤백 · 데이터 이관 · 설치 환경 리허설 |
 | [`cicd-gitlab-upgrade`](tracks/cicd-gitlab-upgrade/goal.md) | 2주 | GitLab `17.8.5` → `18.10.8`(연습 목표) 연습 · `19.7.0` 경로 참고 · 필수 정지점(`17.8.7`) · 백업 3요소 · 롤백 복원 · 데이터 이관 |
+
+
+
+## 심화·포트폴리오 보조 트랙
+
+- **성격 (2026-12-27)**: 정규 7트랙 밖 시각화·이벤트 배압·멀티클러스터 제어·DR·GPU 스케줄링을 심화 검증하는 보조 트랙이다.
+- **운영 원칙**: 정규 7트랙과 업무 주도 보조 트랙의 순서와 범위는 건드리지 않는다. 선행 기반이 갖춰진 시점에 트랙별로 독립 착수한다.
+
+| 트랙 | 예상 기간 | 핵심 범위 |
+|---|---|---|
+| [`cicd-event-backpressure`](tracks/cicd-event-backpressure/goal.md) | 3주 | Strimzi KRaft·Local PV I/O 격리 · 정원(`Quota`) `SKIP LOCKED` 큐·Consumer 배압 · Transactional Outbox·Avro·DLQ·타임아웃/커넥션 풀 복원력 |
+| [`k8s-multicluster-control`](tracks/k8s-multicluster-control/goal.md) | 3주 | `List-Watch`/Informer·Flux `HelmRelease` 카탈로그 제어 · CAPI·Velero CSI DR·호스트 HA Fencing · 이기종 K8s/OpenShift 차트·MIG/Time-Slicing·DCGM 관측 |
