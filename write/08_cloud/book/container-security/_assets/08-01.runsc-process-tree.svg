@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 596" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">호스트 ps 에는 runsc 트리만 보이고, sleep 300 은 샌드박스 안에서만 보입니다</title><desc id="dd">왼쪽 호스트 시야(ps fax, 2020 ptrace 기준·현행 기본 Systrap)는 runsc run my-box 부모 아래 runsc-gofer 와 runsc-sandbox(Sentry) 가 뜨고, sandbox 아래 자식 1개와 손자 3개까지 모두 runsc 실행 파일만 나타나며 ps -eaf | grep sleep 에 컨테이너 sleep 이 잡히지 않는다. 오른쪽 샌드박스 내부 시야(runsc ps my-box)에서는 PID 1: sh 아래 PID 2: sleep 300 이 보인다. 단 호스트 root 는 runsc exec my-box sh 로 진입할 수 있는 예외가 있다.</desc>
+<rect width="984" height="596" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">TREE · 08-01 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">호스트 ps 에는 runsc 트리만 보이고, sleep 300 은 샌드박스 안에서만 보입니다</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">호스트와 샌드박스 내부의 프로세스 시야가 분리되지만, 호스트 root 의 runsc exec 진입 예외는 남습니다.</text>
+<rect x="24" y="92" width="612" height="436" rx="8" fill="#161B2240" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="6 5"/>
+<rect x="656" y="92" width="304" height="436" rx="8" fill="#161B2240" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="6 5"/>
+<text x="40" y="116" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 시야 (ps fax)</text>
+<text x="620" y="116" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">2020 ptrace 기준 · 현행 Systrap</text>
+<text x="672" y="116" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">샌드박스 내부 시야</text>
+<text x="944" y="116" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">runsc ps my-box</text>
+<line x1="280" y1="196" x2="280" y2="212" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="132" y1="212" x2="428" y2="212" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="132" y1="212" x2="132" y2="228" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="428" y1="212" x2="428" y2="228" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="428" y1="276" x2="428" y2="308" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="428" y1="356" x2="428" y2="372" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="296" y1="372" x2="560" y2="372" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="296" y1="372" x2="296" y2="388" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="428" y1="372" x2="428" y2="388" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="560" y1="372" x2="560" y2="388" stroke="#5E6B7E" stroke-width="1.2"/>
+<line x1="808" y1="248" x2="808" y2="320" stroke="#5E6B7E" stroke-width="1.2"/>
+<rect x="188" y="148" width="184" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="280" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">runsc run my-box</text>
+<text x="280" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 부모 프로세스</text>
+<rect x="40" y="228" width="184" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="132" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">runsc-gofer</text>
+<text x="132" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">파일 경계 프로세스</text>
+<rect x="336" y="228" width="184" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="428" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">runsc-sandbox</text>
+<text x="428" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Sentry (앱 커널)</text>
+<rect x="336" y="308" width="184" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="428" y="328" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">runsc</text>
+<text x="428" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">sandbox 자식 1개</text>
+<rect x="236" y="388" width="120" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="296" y="408" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">runsc</text>
+<text x="296" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">손자 1</text>
+<rect x="368" y="388" width="120" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="428" y="408" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">runsc</text>
+<text x="428" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">손자 2</text>
+<rect x="500" y="388" width="120" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="560" y="408" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">runsc</text>
+<text x="560" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">손자 3</text>
+<rect x="40" y="460" width="580" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="330" y="482" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">ps -eaf | grep sleep  →  grep sleep</text>
+<text x="330" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 프로세스 트리에 컨테이너 sleep 미노출</text>
+<rect x="716" y="196" width="184" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="808" y="218" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">PID 1: sh</text>
+<text x="808" y="238" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PPID 0 · 컨테이너 셸</text>
+<rect x="716" y="320" width="184" height="52" rx="6" fill="#F08A591F" stroke="#F08A59" stroke-width="1.6"/>
+<text x="808" y="342" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">PID 2: sleep 300</text>
+<text x="808" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PPID 1 · 호스트 미노출</text>
+<rect x="672" y="460" width="272" height="52" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="808" y="482" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">호스트 root 진입 예외</text>
+<text x="808" y="502" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">runsc exec my-box sh</text>
+<line x1="12" y1="552" x2="936" y2="552" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="574" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="564" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">gVisor 런타임 프로세스</text>
+<rect x="339" y="564" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="361" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">내부 대상 (sleep 300)</text>
+<rect x="604" y="564" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="626" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">호스트 root 예외</text>
+</svg>
