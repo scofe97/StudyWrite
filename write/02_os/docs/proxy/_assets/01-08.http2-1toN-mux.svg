@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 1028" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">L4 연결 고착과 L7 프록시의 HTTP/2 1:N 스트림 분배</title><desc id="dd">클라이언트(10.0.1.10:52410)가 포트 443 으로 단일 TCP+TLS+HTTP/2 연결을 열고 Stream 1·3·5 를 보낼 때, 위 L4(kube-proxy) 패널은 첫 NEW(SYN) 패킷에서 nat 규칙이 정하고 conntrack 5-tuple 로 기록한 Pod A(10.244.1.11:443)에 핸드셰이크 뒤 ESTABLISHED 패킷인 Stream 1·3·5 가 모두 고착되고 Pod B·C 가 유휴로 남는 흐름을, 아래 EndpointSlice·뒷단 HTTP/2 설정 L7 프록시 패널은 앞단 연결을 종단·매핑해 ClusterIP 를 우회하고 실IP 3개 풀(uS1)로 분배한 뒤 각 백엔드의 200 응답이 도착하는 즉시 원래 Stream ID 로 복원해 개별 반환하는 흐름을 비교한다.</desc>
+<rect width="992" height="1028" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROXY · 01-08 · HTTP/2 1:N MUX</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">L4 연결 고착과 L7 프록시의 HTTP/2 1:N 스트림 분배</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">시작: 클라이언트가 포트 443 으로 TCP+H2 연결 1개를 열고 Stream 1·3·5 를 보낼 때 L4 와 L7 분배 경로 비교</text>
+<rect x="12" y="96" width="968" height="328" rx="8" fill="#F5F5F305" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<text x="24" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">A · L4 — 1 TCP → Pod A 고착</text>
+<rect x="24" y="132" width="144" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="96" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Client</text>
+<text x="96" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10.0.1.10</text>
+<rect x="224" y="132" width="216" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="332" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">L4 (kube-proxy)</text>
+<text x="332" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ClusterIP 10.96.0.10:443</text>
+<rect x="480" y="132" width="136" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="548" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod A</text>
+<text x="548" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10.244.1.11</text>
+<rect x="656" y="132" width="136" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="724" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod B</text>
+<text x="724" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10.244.2.12</text>
+<rect x="832" y="132" width="136" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="900" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod C</text>
+<text x="900" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10.244.3.13</text>
+<line x1="96" y1="184" x2="96" y2="408" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="332" y1="184" x2="332" y2="240" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="332" y1="268" x2="332" y2="408" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="548" y1="184" x2="548" y2="380" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="724" y1="184" x2="724" y2="380" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="900" y1="184" x2="900" y2="380" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="328" y="200" width="8" height="36" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="328" y="272" width="8" height="100" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="544" y="288" width="8" height="84" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 98 208 L 326 208" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="214" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">A1 NEW · SYN</text>
+<text x="214" y="224" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">:52410 → :443</text>
+<rect x="224" y="240" width="216" height="28" rx="6" fill="#F0616D16" stroke="#F0616D" stroke-width="1.2"/>
+<text x="332" y="258" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">nat DNAT · conntrack 5-tuple</text>
+<path d="M 338 296 L 542 296" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="440" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">A2 DNAT · SYN</text>
+<text x="440" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10.244.1.11:443</text>
+<path d="M 98 332 L 326 332" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="214" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">A3 ESTAB · S1·S3·S5</text>
+<text x="214" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">같은 TCP · 미해독</text>
+<path d="M 338 364 L 542 364" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="440" y="354" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">A4 nat 생략 · S1·S3·S5</text>
+<rect x="488" y="380" width="120" height="28" rx="6" fill="#F0616D16" stroke="#F0616D" stroke-width="1.2"/>
+<text x="548" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3/3 집중</text>
+<rect x="672" y="380" width="104" height="28" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="724" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">유휴 0</text>
+<rect x="848" y="380" width="104" height="28" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="900" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">유휴 0</text>
+<rect x="12" y="440" width="968" height="528" rx="8" fill="#F5F5F305" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<text x="24" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">B · L7 — 1 TCP → 3 Pod 분배</text>
+<rect x="24" y="476" width="144" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="96" y="496" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Client</text>
+<text x="96" y="515" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10.0.1.10</text>
+<rect x="224" y="476" width="216" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="332" y="496" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">L7 프록시</text>
+<text x="332" y="515" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">EndpointSlice · 뒷단 H2</text>
+<rect x="480" y="476" width="136" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="548" y="496" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod A</text>
+<text x="548" y="515" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">.11</text>
+<rect x="656" y="476" width="136" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="724" y="496" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod B</text>
+<text x="724" y="515" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">.12</text>
+<rect x="832" y="476" width="136" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="900" y="496" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod C</text>
+<text x="900" y="515" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">.13</text>
+<line x1="96" y1="528" x2="96" y2="952" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="332" y1="528" x2="332" y2="584" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="332" y1="636" x2="332" y2="748" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="332" y1="776" x2="332" y2="952" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="548" y1="528" x2="548" y2="924" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="724" y1="528" x2="724" y2="924" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="900" y1="528" x2="900" y2="924" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="328" y="544" width="8" height="32" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="328" y="644" width="8" height="96" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="328" y="784" width="8" height="140" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="544" y="656" width="8" height="252" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="720" y="688" width="8" height="124" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="896" y="720" width="8" height="140" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 98 552 L 326 552" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="214" y="542" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B1 1 TCP+H2 (S1·S3·S5)</text>
+<text x="214" y="568" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">:52410 → :443</text>
+<rect x="214" y="584" width="236" height="52" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.6"/>
+<text x="332" y="604" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">TLS·H2 종단 · Stream 매핑</text>
+<text x="332" y="624" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">ClusterIP 우회 · H2 풀 3개</text>
+<path d="M 338 664 L 542 664" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="440" y="654" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B2 S1 → uS1</text>
+<path d="M 338 696 L 718 696" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="636" y="686" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B3 S3 → uS1</text>
+<path d="M 338 728 L 894 728" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="812" y="718" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B4 S5 → uS1</text>
+<rect x="220" y="748" width="224" height="28" rx="6" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="332" y="766" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Stream ID 복원 · 즉시 전달</text>
+<path d="M 718 804 L 338 804" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="636" y="794" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B5 200 (uS1)</text>
+<path d="M 326 820 L 98 820" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="214" y="810" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B6 200 (S3)</text>
+<path d="M 894 852 L 338 852" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="812" y="842" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B7 200 (uS1)</text>
+<path d="M 326 868 L 98 868" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="214" y="858" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B8 200 (S5)</text>
+<path d="M 542 900 L 338 900" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="440" y="890" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B9 200 (uS1)</text>
+<path d="M 326 916 L 98 916" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="214" y="906" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B10 200 (S1)</text>
+<text x="214" y="934" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">같은 앞단 TCP</text>
+<rect x="500" y="924" width="96" height="28" rx="6" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="548" y="942" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">1/3</text>
+<rect x="676" y="924" width="96" height="28" rx="6" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="724" y="942" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">1/3</text>
+<rect x="852" y="924" width="96" height="28" rx="6" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="900" y="942" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">1/3</text>
+<line x1="12" y1="984" x2="944" y2="984" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="1006" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="996" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="1006" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">앞단 1 TCP+H2 요청</text>
+<rect x="326" y="996" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="348" y="1006" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">L4 연결 고착</text>
+<rect x="474" y="996" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="496" y="1006" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">H2 종단·매핑 (focal)</text>
+<rect x="726" y="996" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="748" y="1006" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">L7 3-Pod 분산·응답</text>
+</svg>
