@@ -29,6 +29,7 @@ review:
 - `05` L2 스위칭·루프: 이더넷 루프·브로드캐스트 스톰·FDB 오염과 STP(802.1D)/RSTP(802.1w)·LACP 비교를 다룹니다. Linux 브리지 STP·VLAN 필터링은 [05-01](./05-01.L2%20%EB%A3%A8%ED%94%84%C2%B7%EB%B8%8C%EB%A1%9C%EB%93%9C%EC%BA%90%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%86%B0%C2%B7STP.md) 에서 봅니다.
 - `06` 호스트 경로·라우팅: `blackhole`·비대칭·헤어핀([06-01](./06-01.%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7%EB%B9%84%EB%8C%80%EC%B9%AD%20%EA%B2%BD%EB%A1%9C%EC%99%80%20%EC%83%81%ED%83%9C%20%EC%9E%A5%EB%B9%84.md)), OSPF·BGP(RFC 8212)·FRR([06-02](./06-02.%EB%8F%99%EC%A0%81%20%EB%9D%BC%EC%9A%B0%ED%8C%85%20%EC%9A%B4%EC%98%81%C2%B7OSPF%20%EC%9D%B8%EC%A0%91%C2%B7BGP%20%EA%B4%91%EA%B3%A0%20%EC%82%AC%EB%8B%A4%EB%A6%AC.md)).
 - `07` 터널링·포트 포워딩: RFC 4254 채널 다중화, `-L`·`-R`·`-D`(SOCKS5)·`ProxyJump` 중첩 암호화, `sshd_config` 포워딩 통제와 WAN 전송 한계를 다룹니다. [07-01](./07-01.SSH%20%ED%84%B0%EB%84%90%EB%A7%81%C2%B7%ED%8F%AC%ED%8A%B8%20%ED%8F%AC%EC%9B%8C%EB%94%A9%C2%B7ProxyJump.md) 에서 봅니다.
+- `08` Netfilter 심화: Martian·`rp_filter` 역경로 검증, `iptables` 타깃과 커널 반환값, 훅 우선순위 숫자와 노드 `sysctl` 사전 점검을 다룹니다. [08-01](./08-01.Netfilter%20%EC%8B%AC%ED%99%94.md) 에서 봅니다.
 - 후보 — `06` 보강: ECMP, 라우트 소유자(`proto`), policy routing·VRF, NTP·`chrony`, QoS·`tc`
 - 후보 — 방화벽·경계 보안·DDoS: 방화벽 유형과 fail-open/fail-close, DDoS 공격·완화, 봇 관리·JA3/JA4, GRE·site-to-site 터널
 - 후보 — 오버레이·멀티홉 터널: 메타데이터·traffic correlation, 오버레이 토폴로지, 멀티홉 계층 암호화, 경로 선택과 장애 전환
@@ -57,6 +58,8 @@ review:
 - [FRRouting 공식 문서](https://docs.frrouting.org/en/latest/about.html)
 - [RFC 4254 — SSH Connection Protocol](https://www.rfc-editor.org/rfc/rfc4254)
 - [RFC 1928 — SOCKS Protocol Version 5](https://www.rfc-editor.org/rfc/rfc1928)
+- [Netfilter 공식 문서](https://www.netfilter.org/documentation/)
+- [Linux 커널 netfilter_ipv4.h (훅 우선순위)](https://raw.githubusercontent.com/torvalds/linux/master/include/uapi/linux/netfilter_ipv4.h)
 
 
 
