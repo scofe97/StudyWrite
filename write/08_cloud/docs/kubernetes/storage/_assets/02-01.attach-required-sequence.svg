@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 768" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">attachRequired true 대 false 볼륨 연결 시퀀스</title><desc id="dd">Pod 스케줄링 이후 CSIDriver.spec.attachRequired 가 true 인 블록 CSI 예시는 attachdetach-controller 가 VolumeAttachment 를 만들고 external-attacher 가 VA 를 감시한 뒤 CSI Controller 의 ControllerPublishVolume 을 실행해 attached=true 로 갱신해야 kubelet 이 이를 확인하고 NodeStageVolume·NodePublishVolume 을 수행하는 반면, false 인 csi-driver-nfs 예시는 attachdetach-controller 가 Attach 대상에서 제외해 VA 와 RWO 검사가 빠지고 kubelet 이 STAGE_UNSTAGE_VOLUME 미지원 시 Stage 도 생략해 NodePublishVolume 으로 직행하는 시퀀스 대비 도식.</desc>
+<rect width="1000" height="768" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · 02-01 §3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">attachRequired true 대 false 볼륨 연결 시퀀스</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: Pod 스케줄링 뒤 attachRequired 로 Attach 가, STAGE capability 로 Stage 가 갈립니다</text>
+<rect x="26" y="96" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="108" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">API · attachdetach</text>
+<text x="108" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Scheduler · KCM</text>
+<rect x="222" y="96" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="304" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">VolumeAttachment</text>
+<text x="304" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">storage.k8s.io/v1</text>
+<rect x="418" y="96" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="500" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">external-attacher</text>
+<text x="500" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">CSI Controller</text>
+<rect x="614" y="96" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="696" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kubelet</text>
+<text x="696" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Worker Node</text>
+<rect x="810" y="96" width="164" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="892" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">CSI Node</text>
+<text x="892" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">csi.sock · Mount</text>
+<line x1="108" y1="150" x2="108" y2="700" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="304" y1="150" x2="304" y2="700" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="500" y1="150" x2="500" y2="700" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="696" y1="150" x2="696" y2="700" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="892" y1="150" x2="892" y2="700" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="20" y="160" width="960" height="528" rx="4" fill="#F5F5F305" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="20" y="160" width="44" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="42" y="172" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="76" y="176" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">[attachRequired: true · 예: 블록 CSI]</text>
+<rect x="104" y="200" width="8" height="32" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="300" y="208" width="8" height="236" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="496" y="256" width="8" height="128" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="692" y="420" width="8" height="72" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="888" y="464" width="8" height="32" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 114 216 L 298 216" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="206" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">A1 VA 생성</text>
+<text x="206" y="232" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">attached: false</text>
+<path d="M 310 264 L 494 264" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="402" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">VA 감시 (Watch)</text>
+<path d="M 506 296 L 530 296 L 530 328 L 506 328" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="538" y="310" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">A2 ControllerPublish</text>
+<text x="538" y="328" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CSI Controller 호출</text>
+<path d="M 494 372 L 310 372" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="402" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">A3 attached: true</text>
+<text x="402" y="388" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VA status 갱신</text>
+<path d="M 690 432 L 310 432" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="600" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">A4 kubelet 이 확인</text>
+<text x="600" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">attached: true 대기</text>
+<path d="M 702 476 L 886 476" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="794" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">A5 Stage(지원 시)·Publish</text>
+<text x="794" y="492" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">NodeStage · NodePublish</text>
+<line x1="28" y1="516" x2="972" y2="516" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="36" y="536" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">[attachRequired: false · 예: csi-driver-nfs]</text>
+<rect x="104" y="560" width="8" height="48" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="692" y="624" width="8" height="44" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="888" y="636" width="8" height="36" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 114 568 L 138 568 L 138 596 L 114 596" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="146" y="580" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">B1 Attach 대상 제외</text>
+<text x="146" y="598" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">CanAttach=false</text>
+<rect x="638" y="572" width="116" height="24" rx="6" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="696" y="589" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">Pod 배치 감지</text>
+<rect x="212" y="632" width="184" height="24" rx="6" fill="#0D1117" stroke="#F0616D" stroke-width="1.2"/>
+<text x="304" y="649" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">VA 미생성 · RWO 미검사</text>
+<path d="M 702 648 L 886 648" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="794" y="638" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B2 NodePublishVolume</text>
+<text x="794" y="664" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Stage 생략(STAGE 미지원)</text>
+<line x1="12" y1="720" x2="980" y2="720" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="742" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="80" y="731" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="100" y="742" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">제어면 · VA 감시/제외</text>
+<rect x="254" y="731" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="274" y="742" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">백엔드 Attach 호출</text>
+<rect x="409" y="731" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="429" y="742" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">attached: true (강조)</text>
+<rect x="594" y="731" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="614" y="742" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">노드 확인 · 마운트</text>
+<rect x="745" y="731" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="765" y="742" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VA 미생성 · RWO 미검사</text>
+</svg>

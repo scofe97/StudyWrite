@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../cmd/README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -112,9 +112,7 @@ updated: 2026-12-25
 ### 스토리지 (`storage/`)
 
 - 01 — PVC 수명과 장애: [NFS CSI 와 PVC 수명](storage/01-01.NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md)(삭제 정책·PVC 불변성·NFS v3/v4 권한·Retain 정리·MinIO 아카이빙·복구), [PVC 장애 진단](storage/01-02.PVC%20%EC%9E%A5%EC%95%A0%20%EC%A7%84%EB%8B%A8.md), [CSI 드라이버 교체와 기존 PV 데이터 이전](storage/01-03.CSI%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B2%84%20%EA%B5%90%EC%B2%B4%EC%99%80%20%EA%B8%B0%EC%A1%B4%20PV%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%9D%B4%EC%A0%84.md), [VolumeSnapshot·스냅샷 복원·PVC 복제](storage/01-04.VolumeSnapshot%C2%B7%EC%8A%A4%EB%83%85%EC%83%B7%20%EB%B3%B5%EC%9B%90%C2%B7PVC%20%EB%B3%B5%EC%A0%9C.md)
-- 후보 — CSI
-  - 후보 · 우선순위 상 · [Volumes 의 csi 절](https://kubernetes.io/docs/concepts/storage/volumes/#csi) · [kubernetes-csi 문서](https://kubernetes-csi.github.io/docs/)
-    - 근거 [StorageClass와 CSI 드라이버](../../book/kubernetes-in-action/10-01.PV%C2%B7PVC%C2%B7StorageClass%EC%99%80%20%EB%8F%99%EC%A0%81%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%A0%80%EB%8B%9D.md#7-storageclass와-csi)
+- 02 — CSI 아키텍처: [CSI 아키텍처·CSIDriver·VolumeAttachment](storage/02-01.CSI%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7CSIDriver%C2%B7VolumeAttachment.md) — Out-of-tree CSI gRPC 3서비스·사이드카 5종, CSIDriver attachRequired·VolumeAttachment 체인, 블록·NFS CSI RWO 경계
   - 후보 · 우선순위 미정 · `csi-driver-nfs` (kubernetes-csi/csi-driver-nfs)
     - NFS 서버를 StorageClass 로 동적 프로비저닝하는 드라이버
 - 후보 — 분산 스토리지

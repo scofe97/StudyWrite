@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">CSI 아키텍처와 사이드카 5종 역할 분담</title><desc id="dd">워커 노드에서 node-driver-registrar 와 kubelet 이 사전 등록과 CSINode 갱신을 마친 상태에서, PVC·Pod 생성 시 Control Plane 은 API 서버만 갱신하고 Controller Pod 의 사이드카 4종이 csi.sock gRPC 로 CSI Controller 와 외부 Storage Backend 를 호출하며, kubelet 이 호스트 csi.sock 으로 CSI Node 를 직접 불러 노드 연결 블록 장치나 NFS 공유를 파드 경로에 마운트하는 아키텍처 도식.</desc>
+<rect width="960" height="640" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 02-01 §1</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">CSI 아키텍처와 사이드카 5종 역할 분담</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 노드 사전 등록 뒤, PVC·Pod 생성 시 API 경로(1~4)와 kubelet 직접 호출(5~6)로 나뉩니다</text>
+<rect x="16" y="96" width="200" height="480" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="118" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">CONTROL PLANE</text>
+<rect x="272" y="96" width="452" height="236" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="288" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">CONTROLLER POD (사이드카 4 + 드라이버)</text>
+<rect x="272" y="360" width="668" height="216" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="288" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">WORKER NODE (노드 사이드카 1 + CSI Node)</text>
+<rect x="532" y="396" width="192" height="164" rx="6" fill="#F5F5F304" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="3 3"/>
+<path d="M 116 200 L 116 262" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="124" y="236" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 API 갱신</text>
+<path d="M 116 452 L 116 370" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="124" y="416" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">Pod 배치</text>
+<path d="M 204 296 L 244 296 L 244 224 L 280 224" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="244" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 감시</text>
+<line x1="280" y1="158" x2="280" y2="290" stroke="#6A95D8" stroke-width="1.2"/>
+<line x1="280" y1="158" x2="292" y2="158" stroke="#6A95D8" stroke-width="1.2"/>
+<line x1="280" y1="202" x2="292" y2="202" stroke="#6A95D8" stroke-width="1.2"/>
+<line x1="280" y1="246" x2="292" y2="246" stroke="#6A95D8" stroke-width="1.2"/>
+<line x1="280" y1="290" x2="292" y2="290" stroke="#6A95D8" stroke-width="1.2"/>
+<line x1="448" y1="158" x2="460" y2="158" stroke="#F08A59" stroke-width="1.2"/>
+<line x1="448" y1="202" x2="460" y2="202" stroke="#F08A59" stroke-width="1.2"/>
+<line x1="448" y1="246" x2="460" y2="246" stroke="#F08A59" stroke-width="1.2"/>
+<line x1="448" y1="290" x2="460" y2="290" stroke="#F08A59" stroke-width="1.2"/>
+<line x1="460" y1="158" x2="460" y2="290" stroke="#F08A59" stroke-width="1.2"/>
+<path d="M 460 224 L 554 224" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="508" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">3 csi.sock</text>
+<text x="508" y="242" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">gRPC</text>
+<path d="M 708 224 L 786 224" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="756" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">4 API</text>
+<path d="M 864 332 L 864 486" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="852" y="428" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Attach · NFS 제공</text>
+<path d="M 544 436 L 406 436" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="468" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">사전 등록</text>
+<text x="468" y="454" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">-reg.sock</text>
+<path d="M 288 468 L 244 468 L 244 340 L 206 340" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="244" y="490" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">사전:</text>
+<text x="244" y="508" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">CSINode</text>
+<path d="M 404 520 L 542 520" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="468" y="508" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">5 csi.sock</text>
+<text x="468" y="538" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Stage · Publish</text>
+<path d="M 712 520 L 794 520" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="760" y="508" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">6 마운트</text>
+<rect x="28" y="136" width="176" height="64" rx="6" fill="#0D1117"/>
+<rect x="28" y="136" width="176" height="64" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="116" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">controller-manager</text>
+<text x="116" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">pv · attachdetach</text>
+<rect x="28" y="264" width="176" height="104" rx="6" fill="#0D1117"/>
+<rect x="28" y="264" width="176" height="104" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="116" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">API Server</text>
+<text x="116" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PVC · PV · CSIDriver</text>
+<text x="116" y="330" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VolumeAttachment</text>
+<text x="116" y="350" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">CSINode</text>
+<rect x="28" y="452" width="176" height="64" rx="6" fill="#0D1117"/>
+<rect x="28" y="452" width="176" height="64" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="116" y="480" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kube-scheduler</text>
+<text x="116" y="500" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">토폴로지 · RWOP</text>
+<rect x="292" y="140" width="156" height="36" rx="6" fill="#0D1117"/>
+<rect x="292" y="140" width="156" height="36" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="370" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">external-provisioner</text>
+<rect x="292" y="184" width="156" height="36" rx="6" fill="#0D1117"/>
+<rect x="292" y="184" width="156" height="36" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="370" y="206" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">external-attacher</text>
+<rect x="292" y="228" width="156" height="36" rx="6" fill="#0D1117"/>
+<rect x="292" y="228" width="156" height="36" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="370" y="250" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">external-resizer</text>
+<rect x="292" y="272" width="156" height="36" rx="6" fill="#0D1117"/>
+<rect x="292" y="272" width="156" height="36" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="370" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">external-snapshotter</text>
+<rect x="556" y="176" width="152" height="96" rx="6" fill="#0D1117"/>
+<rect x="556" y="176" width="152" height="96" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="632" y="206" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">CSI Controller</text>
+<text x="632" y="228" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Controller 플러그인</text>
+<text x="632" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Create · Publish</text>
+<rect x="788" y="96" width="152" height="236" rx="8" fill="#0D1117"/>
+<rect x="788" y="96" width="152" height="236" rx="8" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="864" y="122" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Storage Backend</text>
+<text x="864" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">클라우드 · SAN · NFS</text>
+<rect x="800" y="192" width="128" height="64" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="864" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">볼륨 · 스냅샷</text>
+<text x="864" y="238" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Attach · Expand</text>
+<rect x="288" y="408" width="116" height="144" rx="6" fill="#0D1117"/>
+<rect x="288" y="408" width="116" height="144" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="346" y="462" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kubelet</text>
+<text x="346" y="484" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">플러그인 감시</text>
+<text x="346" y="504" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Node RPC 호출</text>
+<rect x="544" y="404" width="168" height="64" rx="6" fill="#0D1117"/>
+<rect x="544" y="404" width="168" height="64" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="628" y="418" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">node-driver-registrar</text>
+<text x="628" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">노드 사이드카</text>
+<text x="628" y="460" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">plugins_registry</text>
+<rect x="544" y="488" width="168" height="64" rx="6" fill="#0D1117"/>
+<rect x="544" y="488" width="168" height="64" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="628" y="502" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">CSI Node</text>
+<text x="628" y="524" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Node 플러그인</text>
+<text x="628" y="544" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Identity · Node</text>
+<rect x="796" y="488" width="136" height="64" rx="6" fill="#0D1117"/>
+<rect x="796" y="488" width="136" height="64" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="864" y="514" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">노드 장치 · NFS</text>
+<text x="864" y="536" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">포맷 · 파드 마운트</text>
+<line x1="12" y1="596" x2="940" y2="596" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="618" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="607" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="618" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">K8s 제어면 · 사이드카 5종</text>
+<rect x="294" y="607" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="314" y="618" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CSI Controller · csi.sock (강조)</text>
+<rect x="579" y="607" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="599" y="618" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CSI Node · Node RPC</text>
+<rect x="766" y="607" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="786" y="618" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 백엔드 · 마운트</text>
+</svg>
