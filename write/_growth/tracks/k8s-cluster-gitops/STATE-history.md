@@ -217,3 +217,13 @@ GCP 3VM(`lab-bastion`·`lab-master`·`lab-worker-1`, Ubuntu 24.04.5 LTS, 커널 
   1. API 엔드포인트 이름 고정(`api.lab.internal:6443`) 및 HAProxy 중지 장애 시 로컬 컨트롤 플레인 생존 대 워커 `NotReady` 경계 실측.
   2. GCP `ens4` MTU `1460` 위 Calico VXLAN(`1410`·TCP MSS `1370`·RTT `0.852ms`) 검증 및 설치 직후 `mtu 1500` 초기 Pod 4개 적발·롤링 통일.
   3. 호스트 `systemd-resolved` `99-`<`gce-` 고착(`zz-` 빈 `DNS=` 해소)과 클러스터 CoreDNS 9/10 `NXDOMAIN`(스텁 도메인 분리 해소) 2중 Split DNS 함정 해결.
+
+
+
+## 12-28 G1 축 3 지연 검증
+
+- **평가**: 지연 검증 2문항 중 0막힘(고확신 오답 없음). ZPD `입문 → 기본`, `blocked_count: 0`.
+- **문항 1 (`networking/02-01` §4)**: 독립 통과. 서브넷·Pod CIDR 분리와 `vxlanMode: Always` 를 도출했다.
+- **문항 2 (`04-02` §3~§4)**: 독립 통과. HTTP/2 TCP 유지 쏠림, `nftables` 한계, L7 프록시 필요를 도출했다.
+- **확장·브리프**: `conntrack` 5-tuple·L7 1:N 도식 해소(`도움됨`). 정본 5편 점검 브리프를 메인에 전달했다.
+- **G2 이력 분리**: 산문 상한(15,000자) 유지를 위해 G2 기록은 [STATE-history-g2.md](STATE-history-g2.md) 로 나눴다.

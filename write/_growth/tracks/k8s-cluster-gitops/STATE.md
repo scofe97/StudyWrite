@@ -1,10 +1,10 @@
 ---
 topic: k8s-cluster-gitops
 scope: durable
-level: 입문
-last_verified: 2026-12-27
-blocked_count: 1
-next_lesson: "G2 진입 — 2-Repo 앱 이관·Secret 선주입·무중단 교체(롤링 502)·RWO Multi-Attach 이론·예측"
+level: 기본
+last_verified: 2026-12-28
+blocked_count: 0
+next_lesson: "G2 Phase 3 — 3VM 기동·worker-2 합류·앱 배포·롤링 502·RWO 교착·StatefulSet·RWX 실측"
 updated: 2026-12-28
 ---
 
@@ -40,14 +40,18 @@ updated: 2026-12-28
 
 
 ## 현재 난이도 레벨
-입문 — 2026-12-27 G1 축 3 지연 검증 2문항 중 1막힘으로 ZPD 를 유지한다. `networking/02-01` §5 MTU·기존 Pod 재시작은 독립 통과했다. §4 `vxlanMode: Always` 는 되묻기 1회 뒤 도달했다. 용어 선풀이·구체 수치·Spring 1축 대비를 유지한다.
+2026-12-28 G1 축 3 지연 검증 2문항 중 0막힘으로 ZPD 를 `입문 → 기본` 상향했다. 고확신 오답은 없다. G2 신규 개념은 다음 지연 검증과 Phase 3 실측으로 정착을 확인한다. 용어 선풀이·수치·Spring 대비는 유지한다.
 
 
 
 ## 막힌 지점
-- 오늘 막힌 축(2026-12-27): `networking/02-01` §4(`vxlanMode: Always` 대 `allowed-address-pairs`, 지연 검증 2문항 중 1막힘·되묻기 1회 도달·고확신 오답 아님)가 남았다. 미검증 약점 지정 `04-02` §3~§4(Calico L3·`kube-proxy` `DNAT`/`conntrack`·L7 분산)와 이월 `network/02-01` §4 스텁 도메인·`01-01` 2절 `/etc/sysctl.conf` 덮어쓰기도 추적한다.
-- 해소·상세 이력: `networking/02-01` §5(이중 VXLAN MTU `1460→1410`·기존 Pod 재시작)는 독립 통과해 [STATE-history.md](STATE-history.md) 로 넘겼다.
-- 이월 항목: `01-01` 9절 폐쇄망·사설 CA(`security-pki-mtls` 이월), Cilium 구축 실측(`k8s-ops-advanced` 이월), Istio·Gateway API 구축(G3 이월).
+- 오늘 막힌 축(2026-12-28): G2 축 1·2 출제 입력(고확신 오답 없음).
+  1. `03-03` §3~§4: `VolumeAttachment`·`rollout` 대조(`잘못 알던 인과`). `--force` 스플릿 브레인도 추적한다.
+  2. `01-02` §6 · `15-02` §4: RWO 구 RS 재생성(`잘못 알던 인과`). `scale rs 0` 복구를 점검한다.
+  3. `01-01` §1~§3: `Bound` PVC `accessModes` 불변 `SyncError` (`도움받음`). 공유 `RWX` 보호·권한도 검증한다.
+  4. `11-03`: 공유 외부 의존 `readinessProbe` 동시 탈락(`잘못 알던 인과`·교정).
+- 해소·상세 이력: G1 지연 검증 2/2 통과는 [STATE-history.md](STATE-history.md), G2 상세는 [STATE-history-g2.md](STATE-history-g2.md) 에 남겼다.
+- 이월 항목: `01-01` 9절(`security-pki-mtls`), Cilium(`k8s-ops-advanced`), Istio(G3).
 
 
 
@@ -58,6 +62,9 @@ updated: 2026-12-28
 - **같은 노드 Pod·VM SSH 는 되는데 타 노드 Pod 만 타임아웃** → `networking/02-01` 1~4절. 포트 보안(`CrossSubnet` 생략 포함), `vxlanMode: Always` 또는 `allowed-address-pairs`.
 - **작은 요청은 정상인데 큰 응답·TLS 만 멈춤, 또는 로그에 노드 IP 만 찍힘** → `networking/02-01` 5절·`11-02`. VXLAN 50B MTU 미조정(초기 Pod 롤링 재시작), `Cluster` SNAT 대 `Local`.
 - **사내 DNS 복구 뒤에도 `NXDOMAIN` 고착, 또는 Pod 에서만 사내 이름 간헐 실패** → `network/02-01` §3~§4. `zz-` 드롭인 빈 `DNS=` 초기화, CoreDNS 스텁 도메인 분리.
+- **배포 중 `502`·30초 뒤 `Exit 137`** → `06-03`·`02-02`. `preStop` 예산, PID 1 셸, `137` 3갈래.
+- **RWO `ContainerCreating`·`Events: <none>`** → `01-02`·`03-03`. `VolumeAttachment` 대조, `scale rs 0`.
+- **`StatefulSet` 부팅 고착·PVC `SyncError`** → `16-01`·`01-01`. `Parallel`·`publishNotReadyAddresses`, PVC 불변.
 
 
 
@@ -67,12 +74,11 @@ updated: 2026-12-28
 
 
 ## 다음 레슨 후보 + 고른 이유
-VM 고정비를 줄이려 이론·예측(필수 정본 8편)을 먼저 끝내고 GCP 3VM 구축·깨뜨리기로 넘어간다.
+VM 고정비를 줄이려 이론·예측을 먼저 끝내고 3VM 구축·깨뜨리기로 넘어간다.
 
-1. **축 1 · OS·CRI (완료)**: `kubernetes/operations/01-01` · `kubernetes/architecture/02-01` — 1회전·당일 Phase 4 완료, 막힌 축 지연 검증 2문항만 다음 세션 첫머리에 남겼다.
-2. **축 2 · API 이름 고정·HAProxy·Split DNS (완료)**: `01-05`·`02-01`·`network/02-01` Phase 1·2·4(세션 끝 1문항 통과)를 마쳤다. Phase 3 3VM 구축은 축 3 뒤 일괄 진행하고, 다음 세션 첫머리에 지연 검증 2문항을 본다.
-3. **축 3 · Calico VXLAN·`kube-proxy`·NodePort (완료)**: `networking/02-01` · `04-02` · `11-02` Phase 1·2·4 를 마쳤다. G1 필수 정본 8편 이론·예측이 모두 끝났다.
-4. **G1 완료 (2026-12-28) → 다음 G2 진입**: 3VM 구축·4건 깨뜨리기·베이스라인 실측·3분 구두 방어·검증 산출물 5건 교차 검증을 마쳤다. 다음 세션은 G2 이론·예측부터 시작한다.
+1. **G1 완료 (2026-12-28)**: 정본 8편 이론·지연 검증 2/2, 3VM 실측·3분 방어를 마쳤다([STATE-history.md](STATE-history.md)).
+2. **G2 이론·예측 완료 (2026-12-28)**: 정본 8편·보조 2편 Phase 1~2 를 마쳤다([STATE-history-g2.md](STATE-history-g2.md)). 정본 열람 뒤 Phase 3 으로 간다.
+3. **다음 · G2 Phase 3**: `worker-2` 합류 뒤 앱 배포·`502`·RWO 교착·`StatefulSet`·`RWX` 를 실측한다.
 
 
 
@@ -86,8 +92,8 @@ VM 고정비를 줄이려 이론·예측(필수 정본 8편)을 먼저 끝내고
 
 ## 볼 자료 (셋 이내)
 1. Kubernetes 공식 문서(`kubeadm`·`PodSecurity`·`StatefulSet`·Gateway API)·Calico·Istio·Argo CD 공식 문서 — 1차 · 지금: 원전 대조
-2. `write/08_cloud/docs/kubernetes/`·`write/02_os/docs/network/02-01`·`write/08_cloud/book/`(`kubernetes-in-action`·`networking-and-kubernetes`·`production-kubernetes`) — 2차 · 지금: G1 필수 정본 8편
-3. `k8s-practice-app` · `k8s-practice-manifest` (보조 `runners-lab/k8s/gcp-lab-infra/k8s-cluster`) — 1차 실습 코드 · G1 이론·예측 직후: 3VM 구축·검증
+2. G2 필수 정본 8편(`06-03`·`11-03`·`15-02`·`16-01`·`02-02`·`01-02`·`03-03`·`2026-09-12`) — 2차 · 지금 열람
+3. `k8s-practice-app` · `k8s-practice-manifest` (묶음 A/B 완료) — 1차 코드 · G2 Phase 3 실측
 
 
 
@@ -104,3 +110,4 @@ VM 고정비를 줄이려 이론·예측(필수 정본 8편)을 먼저 끝내고
 - 2026-12-24 · 조언 · unverified_states · 24개 · 학습자 답(답 없음)
 - 2026-12-27 · 조언 · gate_overdue · 22d(lml ch06) · 학습자 답(답 없음)
 - 2026-12-28 · 조언 · gate_overdue · 2건(lml ch06 25d·cks ch02 2d) · 학습자 답(답 없음)
+- 2026-12-28 · 조언 · unverified_states · 26개 · 학습자 답(답 없음)
