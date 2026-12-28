@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 616" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Docker GitLab 호스트 바인드 마운트와 백업 경로 매핑</title><desc id="dd">호스트 /srv/gitlab/{config,logs,data} 와 선택 백업 볼륨·--backup-path 보안 볼륨이 컨테이너 /etc/gitlab, /var/log/gitlab, /var/opt/gitlab, /var/opt/gitlab/backups, /secret/gitlab/backups 에 연결되는 구조와 미마운트 레이어 소실 경계</desc>
+<rect width="960" height="616" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">GITLAB · DOCKER VOLUME MOUNTS &amp; BACKUP PATHS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Docker GitLab 호스트 바인드 마운트와 백업 경로 매핑</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">--backup-path 출력 시 /secret/gitlab/backups 를 마운트해야 컨테이너 교체 뒤에도 키 백업이 남습니다</text>
+<rect x="20" y="104" width="396" height="440" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="95.0" width="268.96" height="18.0" fill="#0D1117"/>
+<text x="40" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">HOST OS · $GITLAB_HOME=/srv/gitlab</text>
+<rect x="544" y="104" width="396" height="440" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="556" y="95.0" width="283.84" height="18.0" fill="#0D1117"/>
+<text x="564" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">DOCKER CONTAINER · gitlab-ce/ee 19.7</text>
+<path d="M 400 160 L 560 160" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="480" y="150" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">bind 마운트</text>
+<path d="M 400 228 L 560 228" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="480" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">bind 마운트</text>
+<path d="M 400 296 L 560 296" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="480" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">bind 마운트</text>
+<path d="M 560 364 L 400 364" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="480" y="354" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">tar 출력</text>
+<path d="M 560 432 L 400 432" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="480" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">키 tar 출력</text>
+<rect x="36" y="132" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="132" width="364" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="218" y="155" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/srv/gitlab/config</text>
+<text x="218" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">gitlab.rb · gitlab-secrets.json · ssl/</text>
+<rect x="36" y="200" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="200" width="364" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="218" y="223" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/srv/gitlab/logs</text>
+<text x="218" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Puma · Gitaly · NGINX 로그</text>
+<rect x="36" y="268" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="268" width="364" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="218" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/srv/gitlab/data</text>
+<text x="218" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PostgreSQL · Gitaly · data/backups/</text>
+<rect x="36" y="336" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="336" width="364" height="56" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="218" y="359" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">네트워크 백업 볼륨 (선택)</text>
+<text x="218" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">아카이브 전용 외부 스토리지</text>
+<rect x="36" y="404" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="404" width="364" height="56" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.6"/>
+<text x="218" y="427" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">별도 보안 볼륨 (--backup-path 시 필수)</text>
+<text x="218" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">컨테이너 외부 키·설정 tar 영구 보관</text>
+<rect x="560" y="132" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="560" y="132" width="364" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="742" y="155" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/etc/gitlab</text>
+<text x="742" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">backup-etc 원본 · config_backup/</text>
+<rect x="560" y="200" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="560" y="200" width="364" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="742" y="223" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/var/log/gitlab</text>
+<text x="742" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서비스 런타임 로그 출력</text>
+<rect x="560" y="268" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="560" y="268" width="364" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="742" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/var/opt/gitlab</text>
+<text x="742" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 데이터 · backups/ 아카이브</text>
+<rect x="560" y="336" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="560" y="336" width="364" height="56" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="742" y="359" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/var/opt/gitlab/backups</text>
+<text x="742" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">gitlab-backup create 중첩 마운트</text>
+<rect x="560" y="404" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="560" y="404" width="364" height="56" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.1"/>
+<text x="742" y="427" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/secret/gitlab/backups</text>
+<text x="742" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">backup-etc --backup-path 출력</text>
+<rect x="560" y="472" width="364" height="56" rx="6" fill="#0D1117"/>
+<rect x="560" y="472" width="364" height="56" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="742" y="495" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">컨테이너 쓰기 레이어 (미마운트)</text>
+<text x="742" y="516" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">컨테이너 삭제·교체 시 내부 파일 소실</text>
+<line x1="12" y1="568" x2="944" y2="568" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="590" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="579" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="590" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 3경로 바인드</text>
+<rect x="235" y="579" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="255" y="590" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">백업 중첩 마운트</text>
+<rect x="378" y="579" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="398" y="590" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">별도 보안 볼륨 (핵심)</text>
+<rect x="558" y="579" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="578" y="590" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">미마운트 소실 위험</text>
+</svg>

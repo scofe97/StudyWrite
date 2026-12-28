@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 688" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">단일 노드에서 HA 분리·Helm 차트 토폴로지로의 구성 변화</title><desc id="dd">좌측 Before(1k 단일 Omnibus 노드: sshd·Shell(:22)가 권한 확인으로 NGINX·Workhorse(:443)로 가고, NGINX·WH 와 sshd·Shell 이 Git 데이터를 Gitaly 로 직접 보내며, NGINX·WH 는 웹·권한을 Puma(≥2)로 전달하고, Puma 는 Gitaly 와 PG·Redis 를 조회하며, Sidekiq(1)은 PG·Redis 에서 큐를 받아 Gitaly 를 갱신), 중앙 Changes(2k 분리부터 TCP 전환 8075·5432·6379, Web·Shell·Sidekiq 확장, 3k+ HA 의 LB·Consul·Praefect 2305·PgBouncer 6432·Patroni·Sentinel·객체 저장소 추가), 우측 After(3k+ HA 분리 및 Cloud Native Hybrid 에서 내부 TCP 포트 2305·3305·6432·6379 버스가 Gitaly·PostgreSQL·Redis 클러스터만 연결하고 S3 객체·Consul 은 선 밖 별도 카드로 배치) 3패널 비교도.</desc>
+<rect width="980" height="688" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE-DELTA · 01-01 §7 TOPOLOGY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">단일 노드에서 HA 분리·Helm 차트 토폴로지로의 구성 변화</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">2,000명 분리부터 Unix 소켓이 TCP 로 바뀌고, 3,000명+ HA 에서는 저장소 클러스터와 프록시가 붙습니다</text>
+<rect x="16" y="100" width="260" height="516" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="24" y="108" width="244" height="48" rx="6" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="146" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">BEFORE · 1k</text>
+<text x="146" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">8 vCPU · 16 GB</text>
+<rect x="292" y="100" width="324" height="516" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="300" y="108" width="308" height="48" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.1"/>
+<text x="454" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">CHANGES · 2k→3k+</text>
+<text x="454" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">2k TCP · 3k+ HA</text>
+<rect x="632" y="100" width="332" height="516" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="640" y="108" width="316" height="48" rx="6" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="798" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">AFTER · 3k+ HA</text>
+<text x="798" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">VM · Helm Hybrid</text>
+<rect x="24" y="168" width="244" height="436" rx="6" fill="#0D1117" stroke="#6A95D855" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M 168 216 L 126 216" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="146" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">권한</text>
+<path d="M 60 240 L 60 322" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="68" y="306" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">요청</text>
+<path d="M 108 240 L 108 280 L 184 280 L 184 322" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="146" y="270" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">Git HTTP</text>
+<path d="M 240 240 L 240 322" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="232" y="306" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">SSH</text>
+<path d="M 124 356 L 166 356" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="146" y="344" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">Git</text>
+<path d="M 78 380 L 78 462" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="86" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">SQL·큐</text>
+<path d="M 124 496 L 166 496" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="146" y="484" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">큐</text>
+<path d="M 214 464 L 214 382" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="206" y="426" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">갱신</text>
+<rect x="32" y="184" width="92" height="56" rx="6" fill="#0D1117"/>
+<rect x="32" y="184" width="92" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="78" y="207" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">NGINX·WH</text>
+<text x="78" y="228" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">:443 TLS</text>
+<rect x="168" y="184" width="92" height="56" rx="6" fill="#0D1117"/>
+<rect x="168" y="184" width="92" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="214" y="207" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">sshd·Shell</text>
+<text x="214" y="228" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">:22 SSH</text>
+<rect x="32" y="324" width="92" height="56" rx="6" fill="#0D1117"/>
+<rect x="32" y="324" width="92" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="78" y="347" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">Puma(≥2)</text>
+<text x="78" y="368" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">웹·권한</text>
+<rect x="168" y="324" width="92" height="56" rx="6" fill="#0D1117"/>
+<rect x="168" y="324" width="92" height="56" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="214" y="347" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">Gitaly</text>
+<text x="214" y="368" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로컬 SSD</text>
+<rect x="32" y="464" width="92" height="56" rx="6" fill="#0D1117"/>
+<rect x="32" y="464" width="92" height="56" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="78" y="487" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">PG·Redis</text>
+<text x="78" y="508" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">메타·세션·큐</text>
+<rect x="168" y="464" width="92" height="56" rx="6" fill="#0D1117"/>
+<rect x="168" y="464" width="92" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="214" y="487" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">Sidekiq(1)</text>
+<text x="214" y="508" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">비동기</text>
+<text x="146" y="558" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">내부: Unix 소켓</text>
+<text x="146" y="580" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">단일 서버 (비-HA)</text>
+<rect x="304" y="172" width="300" height="60" rx="6" fill="#0D1117"/>
+<rect x="304" y="172" width="300" height="60" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<rect x="312" y="180" width="68" height="20" rx="4" fill="#F08A5924" stroke="#F08A59" stroke-width="0.9"/>
+<text x="346" y="194" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">CHANGED</text>
+<text x="390" y="195" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">내부 통신 (2k~)</text>
+<text x="316" y="219" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">TCP 8075·5432·6379</text>
+<rect x="304" y="244" width="300" height="60" rx="6" fill="#0D1117"/>
+<rect x="304" y="244" width="300" height="60" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.0"/>
+<rect x="312" y="252" width="68" height="20" rx="4" fill="#6A95D824" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="346" y="266" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">MOVED</text>
+<text x="390" y="267" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F5F5F3">Web·Shell·Sidekiq</text>
+<text x="316" y="291" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VM · Helm 확장</text>
+<rect x="304" y="316" width="300" height="60" rx="6" fill="#0D1117"/>
+<rect x="304" y="316" width="300" height="60" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="312" y="324" width="68" height="20" rx="4" fill="#3FB98C24" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="346" y="338" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">ADDED</text>
+<text x="390" y="339" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F5F5F3">LB · Consul</text>
+<text x="316" y="363" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">분산 · 탐색</text>
+<rect x="304" y="388" width="300" height="60" rx="6" fill="#0D1117"/>
+<rect x="304" y="388" width="300" height="60" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="312" y="396" width="68" height="20" rx="4" fill="#3FB98C24" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="346" y="410" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">ADDED</text>
+<text x="390" y="411" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F5F5F3">Praefect·Gitaly ×3</text>
+<text x="316" y="435" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">Git HA :2305·3305</text>
+<rect x="304" y="460" width="300" height="60" rx="6" fill="#0D1117"/>
+<rect x="304" y="460" width="300" height="60" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="312" y="468" width="68" height="20" rx="4" fill="#3FB98C24" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="346" y="482" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">ADDED</text>
+<text x="390" y="483" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F5F5F3">Patroni·PgBouncer</text>
+<text x="316" y="507" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">PG HA · :6432</text>
+<rect x="304" y="532" width="300" height="60" rx="6" fill="#0D1117"/>
+<rect x="304" y="532" width="300" height="60" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.0"/>
+<rect x="312" y="540" width="68" height="20" rx="4" fill="#E3B34124" stroke="#E3B341" stroke-width="0.9"/>
+<text x="346" y="554" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">ADDED</text>
+<text x="390" y="555" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">Sentinel·객체</text>
+<text x="316" y="579" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">Redis HA · S3</text>
+<path d="M 724 216 L 724 238" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 724 296 L 724 310" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 884 296 L 884 310" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<line x1="652" y1="360" x2="652" y2="512" stroke="#F08A59" stroke-width="1.5"/>
+<path d="M 652 400 L 674 400" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 652 456 L 674 456" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 652 512 L 674 512" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="644" y="172" width="308" height="44" rx="6" fill="#0D1117"/>
+<rect x="644" y="172" width="308" height="44" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="798" y="191" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">+ 외부 LB</text>
+<text x="798" y="209" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">TCP 443 · 22</text>
+<rect x="644" y="240" width="160" height="56" rx="6" fill="#0D1117"/>
+<rect x="644" y="240" width="160" height="56" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="724" y="263" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="700" fill="#F5F5F3">Web·Shell ×3</text>
+<text x="724" y="283" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">VM / Helm</text>
+<rect x="816" y="240" width="136" height="56" rx="6" fill="#0D1117"/>
+<rect x="816" y="240" width="136" height="56" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="884" y="263" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F5F5F3">Sidekiq ×2</text>
+<text x="884" y="283" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">VM / Helm</text>
+<rect x="644" y="312" width="308" height="48" rx="6" fill="#0D1117"/>
+<rect x="644" y="312" width="308" height="48" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.6"/>
+<text x="798" y="331" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">내부 TCP 포트</text>
+<text x="798" y="351" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F08A59">2305·3305 · 6432 · 6379</text>
+<rect x="676" y="376" width="276" height="48" rx="6" fill="#0D1117"/>
+<rect x="676" y="376" width="276" height="48" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="814" y="395" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#3FB98C">+ Gitaly ×3·Praefect</text>
+<text x="814" y="415" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">:2305 / TLS :3305</text>
+<rect x="676" y="432" width="276" height="48" rx="6" fill="#0D1117"/>
+<rect x="676" y="432" width="276" height="48" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="814" y="451" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#3FB98C">+ PG ×3·Patroni·PgBouncer</text>
+<text x="814" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">HA · 풀링 :6432</text>
+<rect x="676" y="488" width="276" height="48" rx="6" fill="#0D1117"/>
+<rect x="676" y="488" width="276" height="48" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="814" y="507" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#3FB98C">+ Redis·Sentinel</text>
+<text x="814" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">세션·큐 :6379</text>
+<rect x="644" y="552" width="308" height="48" rx="6" fill="#0D1117"/>
+<rect x="644" y="552" width="308" height="48" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="798" y="571" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">+ S3 객체 · Consul</text>
+<text x="798" y="591" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">업로드 · 탐색</text>
+<line x1="12" y1="636" x2="964" y2="636" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="658" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="647" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="658" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기존 · 수평 이동 (MOVED)</text>
+<rect x="292" y="647" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="312" y="658" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TCP 전환 경계 (CHANGED)</text>
+<rect x="498" y="647" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="518" y="658" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">HA 클러스터 추가 (ADDED)</text>
+<rect x="706" y="647" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="726" y="658" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 객체 저장소 분리</text>
+</svg>

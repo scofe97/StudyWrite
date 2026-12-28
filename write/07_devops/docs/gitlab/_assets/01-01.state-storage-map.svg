@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 736" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">GitLab 상태 저장소 영속·휘발 경계와 백업 포함 구획</title><desc id="dd">좌측 핵심 프로세스(Puma·Workhorse·Shell·Registry·Sidekiq)가 Git 저장소 디스크 앞의 Gitaly(gRPC)와 우측 3개 구획(영속 기본 백업: Git 저장소 디스크·로컬 업로드·PostgreSQL / 영속 별도 백업: S3 객체 저장소·/etc/gitlab/ / 기본 백업 제외 · 정합 조건: Redis·정합 조건·기타 제외)에 연결되며, Puma·Workhorse 는 파일 경로로 로컬 업로드에, 별도 SQL 경로로 PostgreSQL 에 연결되고 /etc/gitlab/ 키가 PostgreSQL 복호화에 필수인 아키텍처.</desc>
+<rect width="960" height="736" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 01-01 §6 STATE &amp; BACKUP</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">GitLab 상태 저장소 영속·휘발 경계와 백업 포함 구획</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">Git 디스크는 Gitaly 만 접근하며, 영속 데이터는 기본·별도 백업으로 갈리고 /etc/gitlab/ 키가 DB 암호문을 풉니다</text>
+<rect x="384" y="104" width="560" height="248" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="396" y="94.25" width="354.0" height="19.5" fill="#0D1117"/>
+<text x="404" y="108.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">영속 · 기본 백업 (gitlab-backup)</text>
+<rect x="384" y="384" width="560" height="128" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="396" y="374.25" width="302.0" height="19.5" fill="#0D1117"/>
+<text x="404" y="388.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">영속 · 별도 백업 (객체 · 설정 키)</text>
+<rect x="384" y="540" width="560" height="120" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="396" y="530.25" width="224.0" height="19.5" fill="#0D1117"/>
+<text x="404" y="544.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">기본 백업 제외 · 정합 조건</text>
+<text x="104" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">PROCESSORS</text>
+<path d="M 192 172 L 238 172" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="216" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="600" fill="#3FB98C">gRPC</text>
+<path d="M 340 172 L 398 172" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="366" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="600" fill="#3FB98C">I/O</text>
+<path d="M 192 284 L 228 284 L 228 248 L 796 248 L 796 266" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="288" y="236" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="600" fill="#3FB98C">SQL</text>
+<path d="M 192 304 L 398 304" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="288" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">파일</text>
+<path d="M 192 458 L 382 458" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="288" y="446" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">객체 전송</text>
+<path d="M 192 610 L 382 610" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="288" y="598" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">세션 · 큐</text>
+<path d="M 796 416 L 796 342" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<text x="784" y="376" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">DB 복호화 키</text>
+<rect x="16" y="138" width="176" height="68" rx="6" fill="#0D1117"/>
+<rect x="16" y="138" width="176" height="68" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="104" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">Puma·WH·Shell</text>
+<text x="104" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#6A95D8">Git 저장소 요청</text>
+<rect x="16" y="270" width="176" height="68" rx="6" fill="#0D1117"/>
+<rect x="16" y="270" width="176" height="68" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="104" y="296" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">Puma · Workhorse</text>
+<text x="104" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#6A95D8">메타 · 로컬 업로드</text>
+<rect x="16" y="422" width="176" height="72" rx="6" fill="#0D1117"/>
+<rect x="16" y="422" width="176" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="104" y="448" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">Workhorse · Registry</text>
+<text x="104" y="470" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#6A95D8">객체 · 이미지</text>
+<rect x="16" y="574" width="176" height="72" rx="6" fill="#0D1117"/>
+<rect x="16" y="574" width="176" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="104" y="600" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="700" fill="#F5F5F3">Puma · Sidekiq</text>
+<text x="104" y="622" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#6A95D8">세션 · 작업 큐</text>
+<rect x="240" y="138" width="100" height="68" rx="6" fill="#0D1117"/>
+<rect x="240" y="138" width="100" height="68" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="290" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#3FB98C">Gitaly</text>
+<text x="290" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">Git 전담</text>
+<rect x="400" y="136" width="528" height="72" rx="6" fill="#0D1117"/>
+<rect x="400" y="136" width="528" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="664" y="158" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">Git 저장소 디스크</text>
+<text x="664" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">bare Git · 로컬 SSD · NFS 미지원</text>
+<text x="664" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">bundle · 400 GB↑ 별도 전략</text>
+<rect x="400" y="268" width="248" height="72" rx="6" fill="#0D1117"/>
+<rect x="400" y="268" width="248" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="524" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">로컬 업로드</text>
+<text x="524" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="500" fill="#F5F5F3">gitlab-rails/uploads</text>
+<text x="524" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로컬 저장 시 포함</text>
+<rect x="664" y="268" width="264" height="72" rx="6" fill="#0D1117"/>
+<rect x="664" y="268" width="264" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="796" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#3FB98C">PostgreSQL</text>
+<text x="796" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">메타 · 암호화 변수</text>
+<text x="796" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">pg_dump · 100 GB↑ 별도 전략</text>
+<rect x="400" y="416" width="248" height="84" rx="6" fill="#0D1117"/>
+<rect x="400" y="416" width="248" height="84" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="524" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">S3 객체 저장소</text>
+<text x="524" y="460" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">업로드 · 아티팩트 · LFS · Registry</text>
+<text x="524" y="484" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">버저닝 · 복제 필수</text>
+<rect x="664" y="416" width="264" height="84" rx="6" fill="#0D1117"/>
+<rect x="664" y="416" width="264" height="84" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="796" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">/etc/gitlab/</text>
+<text x="796" y="460" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="500" fill="#F5F5F3">gitlab-secrets.json · gitlab.rb</text>
+<text x="796" y="484" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">backup-etc 분리 보관</text>
+<rect x="400" y="572" width="256" height="76" rx="6" fill="#0D1117"/>
+<rect x="400" y="572" width="256" height="76" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="528" y="594" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">Redis (메모리·큐)</text>
+<text x="528" y="616" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">세션 TTL · 캐시 · Sidekiq 잡</text>
+<text x="528" y="636" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 백업 미포함</text>
+<rect x="672" y="572" width="256" height="76" rx="6" fill="#0D1117"/>
+<rect x="672" y="572" width="256" height="76" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="800" y="594" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">정합 조건 · 기타 제외</text>
+<text x="800" y="616" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">백업 시 대기·실행 잡 비움</text>
+<text x="800" y="636" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">/etc/ssh/ · 전역 훅도 미포함</text>
+<line x1="12" y1="684" x2="944" y2="684" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="706" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="695" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="706" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 프로세스</text>
+<rect x="204" y="695" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="224" y="706" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 백업 포함</text>
+<rect x="332" y="695" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="352" y="706" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 별도 백업</text>
+<rect x="460" y="695" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="480" y="706" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">암호화 키 분리 (핵심)</text>
+<rect x="638" y="695" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="658" y="706" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 백업 제외</text>
+</svg>
