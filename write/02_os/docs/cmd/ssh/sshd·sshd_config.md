@@ -11,6 +11,7 @@ related:
   - ./ssh.md
   - ./ssh-keygen·ssh-copy-id·ssh-agent.md
   - ./scp·sftp.md
+  - ../../network/07-01.SSH 터널링·포트 포워딩·ProxyJump.md
   - ../service/systemctl 함정·동작 원리.md
   - ../README.md
 updated: 2026-12-24

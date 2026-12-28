@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 668" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">ProxyJump(-J) 중첩 암호화와 ForwardAgent(-A) 탈취 대비</title><desc id="dd">상단 ProxyJump(-J, A1~A3)는 로컬 PC(198.51.100.10)가 Bastion(10.10.1.10:22)에 바깥 SSH(A1)를 열고 Bastion sshd direct-tcpip(-W %h:%p)로 내부 노드(10.10.2.20:22)까지 바이트만 중계(A2)한다. 그 위로 로컬과 내부 노드 사이에 안쪽 종단 암호화(E2EE, A3)가 중첩돼 호스트 키 검증 전제 아래 Bastion은 평문과 개인키를 볼 수 없다. 하단 ForwardAgent(-A, B1~B4)는 Bastion에 SSH_AUTH_SOCK 유닉스 소켓을 열어(B1), Bastion root 공격자가 소켓에 접근(B2)해 로컬 ssh-agent에 대리 서명을 요청(B3)하고 로드된 키를 수락하는 내부 노드에 무단 로그인(B4)할 수 있다. 주 방어는 로컬 클라이언트의 ForwardAgent no 유지와 ProxyJump 전환이다.</desc>
+<rect width="984" height="668" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROXYJUMP (-J) E2EE VS FORWARDAGENT (-A) SOCKET HIJACK</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">ProxyJump(-J) 중첩 암호화와 ForwardAgent(-A) 탈취 대비</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ProxyJump 는 Bastion 위로 안쪽 SSH 를 중첩 암호화해 개인키를 로컬에 가두지만, ForwardAgent 는 소켓 탈취로 대리 서명을 허용합니다</text>
+<text x="16" y="104" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">A. ProxyJump (-J) 중첩 암호화 (A1~A3)</text>
+<rect x="16" y="120" width="256" height="188" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="28" y="111" width="140" height="19" fill="#0D1117"/>
+<text x="34" y="124" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">로컬 PC · 198.51.100.10</text>
+<rect x="356" y="120" width="272" height="188" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="368" y="111" width="128" height="19" fill="#0D1117"/>
+<text x="374" y="124" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">Bastion · 10.10.1.10</text>
+<rect x="712" y="120" width="256" height="188" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="724" y="111" width="129" height="19" fill="#0D1117"/>
+<text x="730" y="124" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">내부 노드 · 10.10.2.20</text>
+<path d="M 256 176 L 372 176" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="314" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">A1 :22</text>
+<text x="314" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">바깥 SSH</text>
+<path d="M 612 176 L 728 176" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="670" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A2 -W %h:%p</text>
+<text x="670" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TCP 중계</text>
+<path d="M 256 262 L 372 262" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="314" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">A3 E2EE</text>
+<path d="M 612 262 L 728 262" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="670" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">A3 E2EE</text>
+<rect x="32" y="144" width="224" height="64" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="144" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: ssh -J bastion</text>
+<text x="144" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">개인키 로컬 전용</text>
+<rect x="372" y="144" width="240" height="64" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="492" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Bastion sshd (direct-tcpip)</text>
+<text x="492" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">셸 미실행 · 바이트 중계</text>
+<rect x="728" y="144" width="224" height="64" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="840" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">내부 노드 sshd (:22)</text>
+<text x="840" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">src=10.10.1.10 기록</text>
+<rect x="32" y="236" width="224" height="52" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.5"/>
+<text x="144" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">안쪽 SSH (E2EE)</text>
+<text x="144" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대상 노드 직접 인증</text>
+<rect x="372" y="236" width="240" height="52" rx="6" fill="#0D1117" stroke="#F08A59" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="492" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">암호문 통과 · 복호화 불가</text>
+<text x="492" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">평문 · 개인키 차단</text>
+<rect x="728" y="236" width="224" height="52" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.5"/>
+<text x="840" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">종단 복호화 · 인증</text>
+<text x="840" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로컬↔노드 직접 수립</text>
+<line x1="16" y1="332" x2="968" y2="332" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="16" y="360" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">B. ForwardAgent (-A) 소켓 탈취 (B1~B4)</text>
+<rect x="16" y="376" width="256" height="220" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="28" y="367" width="140" height="19" fill="#0D1117"/>
+<text x="34" y="380" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">로컬 PC · 198.51.100.10</text>
+<rect x="356" y="376" width="272" height="220" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="368" y="367" width="165" height="19" fill="#0D1117"/>
+<text x="374" y="380" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">침해된 Bastion · 10.10.1.10</text>
+<rect x="712" y="376" width="256" height="220" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="724" y="367" width="129" height="19" fill="#0D1117"/>
+<text x="730" y="380" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">내부 노드 · 10.10.2.20</text>
+<path d="M 256 424 L 372 424" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="314" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B1 ssh -A</text>
+<path d="M 372 456 L 256 456" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="314" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">B3 대리 서명</text>
+<path d="M 492 516 L 492 472" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<text x="504" y="498" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">B2 소켓 접근</text>
+<path d="M 612 548 L 840 548 L 840 472" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<text x="776" y="534" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">B4 무단 로그인</text>
+<rect x="32" y="404" width="224" height="68" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="144" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: ssh -A · ssh-agent</text>
+<text x="144" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">개인키 보관 · 서명 대행</text>
+<rect x="372" y="404" width="240" height="68" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<text x="492" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">SSH_AUTH_SOCK</text>
+<text x="492" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원격 유닉스 소켓 노출</text>
+<rect x="728" y="404" width="224" height="68" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="840" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">내부 노드 sshd (:22)</text>
+<text x="840" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">운영자 신원 로그인</text>
+<rect x="32" y="516" width="224" height="64" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="144" y="540" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">방어: ProxyJump 전환</text>
+<text x="144" y="564" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ForwardAgent no (로컬)</text>
+<rect x="372" y="516" width="240" height="64" rx="6" fill="#F0616D16" stroke="#F0616D" stroke-width="1.2"/>
+<text x="492" y="540" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">공격자 (Bastion root)</text>
+<text x="492" y="564" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">권한 우회 · 대리 인증</text>
+<line x1="12" y1="624" x2="936" y2="624" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="646" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="636" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">바깥 SSH</text>
+<rect x="190" y="636" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="212" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">중계 · 방어</text>
+<rect x="302" y="636" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="324" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">안쪽 E2EE (초점)</text>
+<rect x="454" y="636" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="476" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">에이전트 노출</text>
+<rect x="576" y="636" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="598" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">소켓 탈취 · 침해</text>
+</svg>
