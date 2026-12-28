@@ -25,7 +25,7 @@ updated: 2026-12-13
 
 이 명령 셋은 `iptables-nft-1.8.10-11.el9_5.x86_64` 패키지의 외부 바이너리입니다. `iptables`·`iptables-save`·`iptables-restore` 는 모두 `/etc/alternatives` 를 거치는 심볼릭 링크입니다. 끝까지 따라가면 `xtables-nft-multi` 에 닿습니다. 모든 출력은 Rocky Linux 9 `--privileged` 컨테이너에서 직접 돌려 확인했습니다.[^env]
 
-테이블 5종과 Netfilter 훅 대응, 타깃 종결 범위의 원리는 책 노트 [커널이 패킷을 판정하는 층](../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md#훅-다섯과-그것을-정하는-두-질문)과 [iptables·IPVS·eBPF](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md#구성--테이블체인규칙)가 정본입니다. 이 시트는 명령 꼴과 옵션 뜻, 실측 출력, 실수하기 쉬운 함정을 맡습니다.
+Netfilter 5개 훅 대응은 [커널이 패킷을 판정하는 층](../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md#훅-다섯과-그것을-정하는-두-질문), 테이블 5종은 [iptables·IPVS·eBPF](../../../../08_cloud/book/networking-and-kubernetes/02-03.iptables%C2%B7IPVS%C2%B7eBPF%20%E2%80%94%20kube-proxy%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20%EC%84%B8%20%EA%B8%B0%EC%88%A0.md#구성--테이블체인규칙), 타깃과 커널 반환값의 종결 범위는 [Netfilter 심화 §2](../../network/08-01.Netfilter%20%EC%8B%AC%ED%99%94.md#2-타깃과-반환값)가 정본입니다. 이 시트는 명령 꼴과 옵션 뜻, 실측 출력, 실수하기 쉬운 함정을 맡습니다.
 
 
 

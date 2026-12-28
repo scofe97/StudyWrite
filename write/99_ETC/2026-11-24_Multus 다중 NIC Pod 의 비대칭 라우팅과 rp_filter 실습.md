@@ -537,7 +537,7 @@ kubectl exec pbr-server -n pbr-lab -c debug -- \
 
 > 서버의 `net1` 에 엄격 모드(`rp_filter=1`)를 걸면 요청 SYN 이 `net1` 에 도착하더라도 역방향 경로(`eth0`)와 어긋나 커널이 패킷을 버립니다.
 
-요청이 `net1` 로 들어와도 역방향 응답 경로가 `eth0` 이면 커널의 역방향 경로 검증(`rp_filter`)이 패킷을 버립니다. `rp_filter` 의 세 모드와 `all`·인터페이스 중 큰 값을 쓰는 규칙은 [심화 1 · Martian 검사와 rp_filter](../08_cloud/book/networking-and-kubernetes/02-02.커널이%20패킷을%20판정하는%20층%20—%20Netfilter·Conntrack·라우팅.md#심화-1--martian-검사와-rp_filter)에 정리돼 있습니다.
+요청이 `net1` 로 들어와도 역방향 응답 경로가 `eth0` 이면 커널의 역방향 경로 검증(`rp_filter`)이 패킷을 버립니다. `rp_filter` 의 세 모드와 `all`·인터페이스 중 큰 값을 쓰는 규칙은 [Netfilter 심화 §1 · Martian과 rp_filter](../02_os/docs/network/08-01.Netfilter%20%EC%8B%AC%ED%99%94.md#1-martian과-rp_filter)에 정리돼 있습니다.
 
 | 값 | 모드 | 동작 |
 | ---: | --- | --- |
@@ -797,7 +797,7 @@ Multus 와 CNI 플러그인이 `ADD`·`DEL` 호출로 네임스페이스를 배�
 
 ## 참고 자료
 
-- [심화 1 · Martian 검사와 rp_filter](../08_cloud/book/networking-and-kubernetes/02-02.커널이%20패킷을%20판정하는%20층%20—%20Netfilter·Conntrack·라우팅.md#심화-1--martian-검사와-rp_filter) — `rp_filter` 값 0·1·2 와 `all`·인터페이스 최댓값 규칙
+- [Netfilter 심화 §1 · Martian과 rp_filter](../02_os/docs/network/08-01.Netfilter%20%EC%8B%AC%ED%99%94.md#1-martian과-rp_filter) — `rp_filter` 값 0·1·2 와 `all`·인터페이스 최댓값 규칙
 - [Calico 의 proxy_arp 와 rp_filter](../08_cloud/book/networking-and-kubernetes/04-02.CNI와%20kube-proxy.md#proxy_arp와-rp_filter) — `nstat -az TcpExtIPReversePathFilter` 드롭 카운터 진단
 - [복수 NIC 환경의 라우팅과 정책 라우팅](../02_os/book/learning-modern-linux/07-01.결국은%20선과%20공기를%20타고%20다니는%20비트다.md#복수-nic-환경의-라우팅과-정책-라우팅) — `ip rule` 과 `table 100` 기반 정책 라우팅 원리
 - [Dial·Dialer](../01_language/docs/go/net/02-01.Dial·Dialer.md#공식-계약-dialer-구조체-필드와-dialcontext) — `Dialer.LocalAddr` 소켓 로컬 송신 주소 바인딩 계약

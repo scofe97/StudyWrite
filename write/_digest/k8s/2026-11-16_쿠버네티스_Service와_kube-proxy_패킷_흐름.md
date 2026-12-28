@@ -41,7 +41,7 @@
 | KUBE-SERVICES·SVC·SEP 체인 | Service 매칭 → 백엔드 고르기 → DNAT 로 한 겹씩 점프하는 세 층 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |
 | statistic 확률 사다리 | i번째 규칙이 1/(N−i+1) 로 걸려 전체가 균등해지는 분배 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |
 | KUBE-MARK-MASQ·헤어핀 | 표시를 단 패킷만 POSTROUTING 에서 MASQUERADE 해 응답이 같은 길로 오게 하는 장치 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |
-| br_netfilter | 브리지를 지나는 L2 트래픽도 iptables 훅을 타게 하는 모듈과 sysctl | [커널이 패킷을 판정하는 층](../../08_cloud/book/networking-and-kubernetes/02-02.커널이 패킷을 판정하는 층 — Netfilter·Conntrack·라우팅.md) |
+| br_netfilter | 브리지를 지나는 L2 트래픽도 iptables 훅을 타게 하는 모듈과 sysctl | [Netfilter 심화 §5](../../02_os/docs/network/08-01.Netfilter%20%EC%8B%AC%ED%99%94.md#5-노드-사전-점검-설정) |
 | LOG 로 훅 통과 추적 | nat 은 첫 패킷만 보니 모든 패킷이 지나는 mangle 에 LOG 를 거는 방법 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) (일부: LOG 타깃과 nat PREROUTING 매칭 확인, mangle 다섯 체인으로 훅 순서를 찍는 실험 없음) |
 | iptables 조회·갱신 비용 | 규칙을 선형으로 대조하고 룰셋을 다시 써서 Service 수천 개에서 느려지는 문제 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |
 | IPVS 모드 | 해시로 백엔드를 찾고 스케줄러를 고를 수 있는 커널 L4 로드밸런서 | [iptables·IPVS·eBPF](../../08_cloud/book/networking-and-kubernetes/02-03.iptables·IPVS·eBPF — kube-proxy를 이해하는 세 기술.md) |

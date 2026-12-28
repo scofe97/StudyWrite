@@ -376,7 +376,7 @@ traceroute -n -m 15 -q 1 -w 1 192.0.2.10      # 목적지 서버에서 발신지
 route -n get 127.0.0.1                        # interface·destination·flags 확인
 ```
 
-Linux 의 `--back` 옵션은 응답 패킷의 TTL 이 초기값 `64`·`128`·`255` 중 하나라고 가정해 역방향 홉 수를 추정합니다.[^impl] 경로 루프의 TTL 원리는 [TCP·ICMP 차단 신호와 TTL](../../network/03-03.TCP%C2%B7ICMP%20%EC%B0%A8%EB%8B%A8%20%EC%8B%A0%ED%98%B8%EC%99%80%20TTL.md)에 정리되어 있습니다. 비대칭 경로는 [호스트 라우팅·비대칭 경로와 상태 장비](../../network/06-01.%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7%EB%B9%84%EB%8C%80%EC%B9%AD%20%EA%B2%BD%EB%A1%9C%EC%99%80%20%EC%83%81%ED%83%9C%20%EC%9E%A5%EB%B9%84.md)를, `rp_filter` 폐기는 [커널이 패킷을 판정하는 층](../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md)을 참고합니다.
+Linux 의 `--back` 옵션은 응답 패킷의 TTL 이 초기값 `64`·`128`·`255` 중 하나라고 가정해 역방향 홉 수를 추정합니다.[^impl] 경로 루프의 TTL 원리는 [TCP·ICMP 차단 신호와 TTL](../../network/03-03.TCP%C2%B7ICMP%20%EC%B0%A8%EB%8B%A8%20%EC%8B%A0%ED%98%B8%EC%99%80%20TTL.md)에 정리되어 있습니다. 비대칭 경로는 [호스트 라우팅·비대칭 경로와 상태 장비](../../network/06-01.%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7%EB%B9%84%EB%8C%80%EC%B9%AD%20%EA%B2%BD%EB%A1%9C%EC%99%80%20%EC%83%81%ED%83%9C%20%EC%9E%A5%EB%B9%84.md)를, `rp_filter` 폐기는 [Netfilter 심화 §1](../../network/08-01.Netfilter%20%EC%8B%AC%ED%99%94.md#1-martian과-rp_filter)을 참고합니다.
 
 연속 프로브로 손실률과 경로 변화를 볼 때는 [mtr 참조 시트](./mtr.md)를 참고합니다.
 
@@ -393,7 +393,7 @@ Linux 의 `--back` 옵션은 응답 패킷의 TTL 이 초기값 `64`·`128`·`25
 - [TCP·ICMP 차단 신호와 TTL](../../network/03-03.TCP%C2%B7ICMP%20%EC%B0%A8%EB%8B%A8%20%EC%8B%A0%ED%98%B8%EC%99%80%20TTL.md) — ICMP Type 3 세부 코드(`!F` 포함)와 TTL 루프 원리
 - [신규 서버 네트워크 ACL 진단](../../network/03-04.%EC%8B%A0%EA%B7%9C%20%EC%84%9C%EB%B2%84%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20ACL%20%EC%A7%84%EB%8B%A8.md) — `nc`·`traceroute`·`tcpdump` 를 묶은 ACL 진단 순서
 - [호스트 라우팅·비대칭 경로와 상태 장비](../../network/06-01.%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7%EB%B9%84%EB%8C%80%EC%B9%AD%20%EA%B2%BD%EB%A1%9C%EC%99%80%20%EC%83%81%ED%83%9C%20%EC%9E%A5%EB%B9%84.md) — 왕복 비대칭 경로와 리턴 누락으로 인한 `*` 출력
-- [커널이 패킷을 판정하는 층](../../../../08_cloud/book/networking-and-kubernetes/02-02.%EC%BB%A4%EB%84%90%EC%9D%B4%20%ED%8C%A8%ED%82%B7%EC%9D%84%20%ED%8C%90%EC%A0%95%ED%95%98%EB%8A%94%20%EC%B8%B5%20%E2%80%94%20Netfilter%C2%B7Conntrack%C2%B7%EB%9D%BC%EC%9A%B0%ED%8C%85.md) — 비대칭 경로의 `rp_filter` 폐기 판정
+- [Netfilter 심화 §1](../../network/08-01.Netfilter%20%EC%8B%AC%ED%99%94.md#1-martian과-rp_filter) — 비대칭 경로의 `rp_filter` 폐기 판정
 
 
 
