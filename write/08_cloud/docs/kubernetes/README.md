@@ -90,11 +90,9 @@ updated: 2026-12-28
 
 - 01 — 파드 수명과 갱신: [파드 템플릿 변경·재기동](workloads/01-01.%ED%8C%8C%EB%93%9C%20%ED%85%9C%ED%94%8C%EB%A6%BF%20%EB%B3%80%EA%B2%BD%C2%B7%EC%9E%AC%EA%B8%B0%EB%8F%99.md)
 - 02 — 자원 한도와 장애 사례: [OOMKilled 사례](workloads/02-01.OOMKilled%20%EC%82%AC%EB%A1%80%20%E2%80%94%20Endowus%20Rebalance%20%EC%84%9C%EB%B9%84%EC%8A%A4.md), [Pod 종료 코드·Graceful Shutdown·비정상 종료 진단](workloads/02-02.Pod%20%EC%A2%85%EB%A3%8C%20%EC%BD%94%EB%93%9C%C2%B7Graceful%20Shutdown%C2%B7%EB%B9%84%EC%A0%95%EC%83%81%20%EC%A2%85%EB%A3%8C%20%EC%A7%84%EB%8B%A8.md)
+- 03 — 수평 확장: [HorizontalPodAutoscaler·수평 확장과 VPA 경계](workloads/03-01.HorizontalPodAutoscaler%C2%B7%EC%88%98%ED%8F%89%20%ED%99%95%EC%9E%A5%EA%B3%BC%20VPA%20%EA%B2%BD%EA%B3%84.md) — 조정 루프·`behavior`·VPA·Argo CD 방어
 - 후보 — 파드 종료와 교체
   - 후보 · 우선순위 하 · Completed 상태 Pod 가 남아 보이는데도 서비스가 Running 인 이유 — restartPolicy 와 Deployment·ReplicaSet 의 Pod 교체. Running 과 Ready 의 차이는 [Pod STATUS 열 계산](api/02-03.Pod%20STATUS%20%EC%97%B4%20%EA%B3%84%EC%82%B0.md#4-status-%EB%A7%8C-%EB%B3%B4%EA%B3%A0-%ED%8C%90%EB%8B%A8%ED%95%A0-%EC%88%98-%EC%97%86%EB%8A%94-%EA%B2%83) 가 정본입니다
-- 후보 — 오토스케일
-  - 후보 · 우선순위 미정 · `Horizontal Pod Autoscaling`
-    - CPU·사용자 지정 지표로 파드 수를 늘리고 줄이는 규칙 (VPA 와의 충돌 포함)
 
 ### 네트워킹 (`networking/`)
 

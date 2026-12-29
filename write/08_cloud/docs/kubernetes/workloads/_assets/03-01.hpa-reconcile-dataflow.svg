@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 564" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">HPA 조정 루프 2-Pass 보정과 behavior 게이트</title><desc id="dd">15초 조정 루프에서 API 서버가 주는 입력(Ready Pod A 200m, B 225m, Unready 기동 20초 Pod C 450m, 요청량 250m, 목표 50%)이 groupPods 파드 분류, 2-Pass 0m 보정과 허용 오차 0.1 판정(ceil(3×1.12)=4), behavior 를 선언한 HPA 의 속도 상한(7)을 거쳐 Deployment/scale replicas를 3에서 4로 갱신하는 데이터 흐름.</desc>
+<rect width="960" height="564" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · 03-01 §1</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">HPA 조정 루프 2-Pass 보정과 behavior 게이트</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Unready 기동 20초 Pod C(450m)를 1차 제외·2차 0m 보정해 7개가 아닌 replicas=4 를 산출합니다</text>
+<rect x="194" y="98" width="44" height="18" rx="9" fill="#5E6B7E1E" stroke="#5E6B7E" stroke-width="1.0"/>
+<text x="216" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">01</text>
+<text x="216" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">SAMPLE</text>
+<rect x="402" y="98" width="44" height="18" rx="9" fill="#5E6B7E1E" stroke="#5E6B7E" stroke-width="1.0"/>
+<text x="424" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">02</text>
+<text x="424" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">FILTER</text>
+<rect x="610" y="98" width="44" height="18" rx="9" fill="#F08A5928" stroke="#F08A59" stroke-width="1.0"/>
+<text x="632" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">03</text>
+<text x="632" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">2-PASS</text>
+<rect x="818" y="98" width="44" height="18" rx="9" fill="#5E6B7E1E" stroke="#5E6B7E" stroke-width="1.0"/>
+<text x="840" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">04</text>
+<text x="840" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">POLICY</text>
+<rect x="112" y="144" width="832" height="120" fill="#F5F5F307"/>
+<line x1="16" y1="144" x2="944" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#6A95D8">API</text>
+<text x="56" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API 서버</text>
+<line x1="16" y1="264" x2="944" y2="264" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">HPA</text>
+<text x="56" y="330" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">HPA 컨트롤러</text>
+<rect x="112" y="384" width="832" height="120" fill="#F5F5F307"/>
+<line x1="16" y1="384" x2="944" y2="384" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#3FB98C">TGT</text>
+<text x="56" y="450" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Deployment</text>
+<line x1="16" y1="504" x2="944" y2="504" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="112" y1="96" x2="112" y2="504" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 300 204 L 324 204 L 324 324 L 338 324" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 508 324 L 546 324" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<path d="M 716 324 L 754 324" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 840 370 L 840 396" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="132" y="158" width="168" height="92" rx="6" fill="#0D1117"/>
+<rect x="132" y="158" width="168" height="92" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="138" y="164" width="26" height="14" rx="3" fill="#6A95D826" stroke="none"/>
+<text x="151" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#6A95D8">API</text>
+<text x="228" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">시작: 15s 주기</text>
+<text x="216" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">A 200m · B 225m · C 450m</text>
+<text x="216" y="218" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="400" fill="#8B98A9">C: Ready=False (20s)</text>
+<text x="216" y="238" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">req 250m · 목표 50%</text>
+<rect x="340" y="278" width="168" height="92" rx="6" fill="#0D1117"/>
+<rect x="340" y="278" width="168" height="92" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="346" y="284" width="26" height="14" rx="3" fill="#E3B34126" stroke="none"/>
+<text x="359" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#E3B341">HPA</text>
+<text x="436" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">1 파드 분류</text>
+<text x="424" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Ready A·B (평균 85%)</text>
+<text x="424" y="338" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">C: 1차 계산에서 제외</text>
+<text x="424" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기동 5m 이내 · 미준비</text>
+<rect x="548" y="278" width="168" height="92" rx="6" fill="#0D1117"/>
+<rect x="548" y="278" width="168" height="92" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<rect x="554" y="284" width="26" height="14" rx="3" fill="#F08A5926" stroke="none"/>
+<text x="567" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#F08A59">HPA</text>
+<text x="644" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">2 2-Pass 계산</text>
+<text x="632" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">1차 A·B: 85% → 1.70</text>
+<text x="632" y="338" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">2차 C=0m: 56% → 1.12</text>
+<text x="632" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">&gt;1.10 → ceil(3×1.12)=4</text>
+<rect x="756" y="278" width="168" height="92" rx="6" fill="#0D1117"/>
+<rect x="756" y="278" width="168" height="92" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="762" y="284" width="26" height="14" rx="3" fill="#3FB98C26" stroke="none"/>
+<text x="775" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#3FB98C">HPA</text>
+<text x="852" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">3 behavior 게이트</text>
+<text x="840" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">behavior 선언 HPA 기준</text>
+<text x="840" y="338" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">15s당 +4 또는 100%</text>
+<text x="840" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">상한 7 ≥ 4 → 4 통과</text>
+<rect x="756" y="398" width="168" height="92" rx="6" fill="#0D1117"/>
+<rect x="756" y="398" width="168" height="92" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="762" y="404" width="26" height="14" rx="3" fill="#3FB98C26" stroke="none"/>
+<text x="775" y="414" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#3FB98C">TGT</text>
+<text x="852" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">4 /scale 갱신</text>
+<text x="840" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">spec.replicas: 3 → 4</text>
+<text x="840" y="458" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ReplicaSet 확장</text>
+<text x="840" y="478" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Pod D 생성</text>
+<line x1="12" y1="516" x2="912" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="538" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="527" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="112" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">메트릭 수집</text>
+<rect x="201" y="527" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="221" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">초기화 필터</text>
+<rect x="310" y="527" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="330" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">2-Pass 보정</text>
+<rect x="428" y="527" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="448" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정책 통과 · 갱신</text>
+</svg>

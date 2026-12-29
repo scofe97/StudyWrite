@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 692" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">HPA × VPA 동일 CPU 지표 분모 간섭 진동 루프</title><desc id="dd">HPA(CPU Utilization 목표 80%)가 읽는 resources.requests.cpu 를 VPA 가 바꿀 때의 5단계 순환 예시. 부하 400m/250m(160%)에서 HPA가 2→4로 확장하고(80%), VPA가 requests.cpu를 250m→500m로 올리면 40%가 되어 HPA가 4→2로 축소한다(400m/500m=80%). VPA 권고가 500m→250m로 내려가면 다시 160%가 되어 처음으로 돌아간다.</desc>
+<rect width="920" height="692" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LOOP · 03-01 §3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">HPA × VPA 동일 CPU 지표 분모 간섭 진동 루프</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">InPlaceOrRecreate 여도 총부하 800m 그대로에서 replicas 가 4↔2 로 흔들립니다</text>
+<path d="M 532.000 150.671 A 236 236 0 0 1 649.286 258.934" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 672.585 328.000 A 236 236 0 0 1 617.878 523.098" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 514.297 592.000 A 236 236 0 0 1 366.843 592.375" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<path d="M 262.912 524.000 A 236 236 0 0 1 207.214 329.183" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 230.162 260.000 A 236 236 0 0 1 342.905 152.899" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 554.0148735888414 524.9280106724876 L 469.68224252194784 408.8541019662497" fill="none" stroke="#F08A59" stroke-width="1.3" marker-end="url(#acc)" stroke-dasharray="5 4"/>
+<path d="M 309.55066215434374 325.6144407734056 L 350.2936609022291 338.8526435501862" fill="none" stroke="#5E6B7E" stroke-width="1.1" marker-end="url(#soft)" stroke-dasharray="5 4"/>
+<rect x="507.35865977051185" y="448.4640053362438" width="56" height="16" rx="3" fill="#0D1117"/>
+<text x="535.3586597705118" y="460.4640053362438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">분모 쓰기</text>
+<rect x="344" y="96" width="188" height="68" rx="6" fill="#0D1117"/>
+<rect x="344" y="96" width="188" height="68" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<text x="438" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">1 부하 집중</text>
+<text x="438" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">2 Pod · 400m / 250m</text>
+<text x="438" y="155" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">사용률 160% (목표 80%)</text>
+<rect x="572" y="260" width="188" height="68" rx="6" fill="#0D1117"/>
+<rect x="572" y="260" width="188" height="68" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="666" y="281" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#6A95D8">2 HPA 수평 확장</text>
+<text x="666" y="301" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">replicas: 2 → 4</text>
+<text x="666" y="319" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="400" fill="#8B98A9">200m / 250m = 80%</text>
+<rect x="484" y="524" width="188" height="68" rx="6" fill="#0D1117"/>
+<rect x="484" y="524" width="188" height="68" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="578" y="545" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">3 VPA 분모 상향</text>
+<text x="578" y="565" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">requests.cpu 250m→500m</text>
+<text x="578" y="583" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">사용률 40%로 급락</text>
+<rect x="208" y="524" width="188" height="68" rx="6" fill="#0D1117"/>
+<rect x="208" y="524" width="188" height="68" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="302" y="545" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">4 HPA 축소</text>
+<text x="302" y="565" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">replicas: 4 → 2</text>
+<text x="302" y="583" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="400" fill="#8B98A9">400m / 500m = 80%</text>
+<rect x="120" y="260" width="188" height="68" rx="6" fill="#0D1117"/>
+<rect x="120" y="260" width="188" height="68" rx="6" fill="#8B98A910" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="214" y="281" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#8B98A9">5 VPA 분모 하향</text>
+<text x="214" y="301" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.0" font-weight="600" fill="#F5F5F3">requests.cpu 500m→250m</text>
+<text x="214" y="319" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">권고가 내려갈 때</text>
+<rect x="356" y="332" width="168" height="72" rx="8" fill="#F5F5F3" stroke="#F5F5F3" stroke-width="1.2"/>
+<text x="440" y="355" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#161B22">공유 분모 허브</text>
+<text x="440" y="374" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="700" fill="#0D1117">resources.requests.cpu</text>
+<text x="440" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#161B22">HPA 읽기 · VPA 쓰기</text>
+<rect x="696" y="100" width="208" height="68" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="800" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">탈출: 지표 축 분리</text>
+<text x="800" y="141" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="600" fill="#F5F5F3">CPU HPA + VPA memory·Off</text>
+<text x="800" y="159" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="500" fill="#8B98A9">RPS HPA + VPA cpu</text>
+<line x1="12" y1="640" x2="872" y2="640" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="662" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="651" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="112" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">부하 급등</text>
+<rect x="188" y="651" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="208" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">HPA 확장</text>
+<rect x="282" y="651" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="302" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VPA 분모 상향</text>
+<rect x="410" y="651" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="430" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">HPA 축소</text>
+<rect x="504" y="651" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="524" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">축 분리 탈출</text>
+</svg>
