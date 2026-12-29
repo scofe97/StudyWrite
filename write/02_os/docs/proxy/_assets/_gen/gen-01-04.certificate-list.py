@@ -53,21 +53,21 @@ def badge(x, y, w, txt, c):
     d.t(x + w / 2, y + 16, txt, 12, c, fam, "middle", 600)
 
 
-# 4. 레이어 [0] — focal (ACC): 서버(leaf) 인증서 MUST
+# 4. 레이어 [0] — focal (ACC): 서버 인증서 MUST
 d.tone(LX, Y0, LW, LH, ACC, r=6, op="14", sw=1.4)
 d.t(LX + 36, Y0 + 40, "[0]", 14, ACC, MONO, "middle", 600)
 d.line(LX + 72, Y0 + 12, LX + 72, Y0 + LH - 12, RULE, 0.9)
-d.t(LX + 92, Y0 + 30, "서버 인증서 (Leaf)", 15, INK, KR, "start", 600)
-d.t(LX + 92, Y0 + 52, "최종 엔티티 · 맨 앞 (TLS 버전 무관)", 12, MUTED, KR, "start")
-badge(LX + LW - 116, Y0 + 22, 100, "MUST", ACC)
+d.t(LX + 92, Y0 + 30, "서버 인증서", 15, INK, KR, "start", 600)
+d.t(LX + 92, Y0 + 52, "최종 엔티티·리프 · 맨 앞 (TLS 버전 무관)", 12, MUTED, KR, "start")
+badge(LX + LW - 124, Y0 + 22, 108, "MUST", ACC)
 
-# 5. 레이어 [1] — INFO: 중간 CA 인증서 SHOULD
+# 5. 레이어 [1] — INFO: 중간 CA 인증서 순서 SHOULD
 d.box(LX, Y1, LW, LH, PAPER2, INFO, 1.1, 6)
 d.t(LX + 36, Y1 + 40, "[1]", 14, INFO, MONO, "middle", 600)
 d.line(LX + 72, Y1 + 12, LX + 72, Y1 + LH - 12, RULE, 0.9)
 d.t(LX + 92, Y1 + 30, "중간 CA 인증서", 15, INK, KR, "start", 600)
 d.t(LX + 92, Y1 + 52, "바로 앞 인증서의 발급자 · TLS 1.3 에서 SHOULD 로 완화", 12, MUTED, KR, "start")
-badge(LX + LW - 116, Y1 + 22, 100, "SHOULD", INFO)
+badge(LX + LW - 124, Y1 + 22, 108, "순서 SHOULD", INFO)
 
 # 6. 레이어 (목록 밖) — WARN 점선: 루트 CA (신뢰 앵커) MAY 생략
 d.o.append(
@@ -78,7 +78,7 @@ d.t(LX + 36, Y2 + 40, "목록 밖", 12, WARN, KR, "middle", 600)
 d.line(LX + 72, Y2 + 12, LX + 72, Y2 + LH - 12, RULE, 0.9)
 d.t(LX + 92, Y2 + 30, "루트 CA 인증서 (신뢰 앵커)", 15, INK, KR, "start", 600)
 d.t(LX + 92, Y2 + 52, "TLS 와 별도 배포 · 상대 보유가 알려진 경우", 12, MUTED, KR, "start")
-badge(LX + LW - 116, Y2 + 22, 100, "MAY 생략", WARN)
+badge(LX + LW - 124, Y2 + 22, 108, "MAY 생략", WARN)
 
 # 7. 범례 (아래 여유 >= 16px 확보: y=460 -> y+24=484, 508-484=24px)
 d.legend(460, [

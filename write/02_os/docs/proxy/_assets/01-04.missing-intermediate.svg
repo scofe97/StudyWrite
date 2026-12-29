@@ -8,7 +8,7 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">중간 인증서 누락과 클라이언트 편차</title><desc id="dd">서버가 leaf 인증서만 보내면 클라이언트는 발급자인 중간 CA 를 찾는다. 예전에 받은 중간 인증서를 저장해 둔 브라우저는 통과할 수 있고, 저장소가 없는 OpenSSL 은 unable to get local issuer certificate 로 거부한다.</desc>
+<title id="dt">중간 인증서 누락과 클라이언트 편차</title><desc id="dd">서버가 서버 인증서만 보내면 클라이언트는 발급자인 중간 CA 를 찾는다. 캐시나 AIA·OS 검증기로 확보한 클라이언트는 통과할 수 있고, 조회하지 않는 OpenSSL·기본 Java·리눅스 curl 은 unable to get local issuer certificate 로 거부한다.</desc>
 <rect width="920" height="736" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">02_OS / REVERSE-PROXY · 01-04 · MISSING INTERMEDIATE</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">중간 인증서 누락과 클라이언트 편차</text>
@@ -25,21 +25,21 @@
 <rect x="140" y="92" width="320" height="80" rx="20" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="300" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">서버 전송</text>
 <rect x="164" y="128" width="128" height="32" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="228" y="149" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">[0] Leaf</text>
+<text x="228" y="149" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">[0] 서버 인증서</text>
 <rect x="308" y="128" width="128" height="32" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="1.1" stroke-dasharray="5 4"/>
 <text x="372" y="149" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">중간 CA 누락</text>
 <rect x="140" y="220" width="320" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="300" y="243" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">클라이언트</text>
 <text x="300" y="263" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">발급자(중간 CA) 인증서 찾기</text>
 <path d="M 300 308 L 432 356 L 300 404 L 168 356 Z" fill="#F08A5918" stroke="#F08A59" stroke-width="1.4"/>
-<text x="300" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">저장해 둔</text>
-<text x="300" y="372" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">중간 CA?</text>
+<text x="300" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">저장분 또는</text>
+<text x="300" y="372" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">AIA 조회?</text>
 <rect x="140" y="448" width="320" height="56" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.0"/>
-<text x="300" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">OpenSSL</text>
-<text x="300" y="491" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">중간 인증서 저장소 없음</text>
+<text x="300" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">OpenSSL · 기본 Java</text>
+<text x="300" y="491" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">리눅스 curl · AIA 미조회</text>
 <rect x="552" y="448" width="280" height="56" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
-<text x="692" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">자주 쓰는 브라우저</text>
-<text x="692" y="491" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">예전에 받은 중간 인증서</text>
+<text x="692" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">브라우저 · macOS curl</text>
+<text x="692" y="491" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">캐시·AIA·OS 검증기 통과</text>
 <rect x="140" y="540" width="320" height="56" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.0"/>
 <text x="300" y="573.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F0616D">unable to get local issuer certificate</text>
 <rect x="220" y="624" width="160" height="40" rx="20" fill="#F0616D18" stroke="#F0616D" stroke-width="1.2"/>

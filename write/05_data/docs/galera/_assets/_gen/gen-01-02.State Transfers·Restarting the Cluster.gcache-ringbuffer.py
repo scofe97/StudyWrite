@@ -83,7 +83,7 @@ CASE_A_W = 416
 CASE_A_X = X0 + 16
 d.tone(CASE_A_X, BOT_Y + 14, CASE_A_W, 108, OK, r=6, op="12", sw=1.2)
 d.t(CASE_A_X + 20, BOT_Y + 38, "케이스 A: 단기 이탈 노드 (Joiner A)", 13, OK, KR, "start", 600)
-d.t(CASE_A_X + 20, BOT_Y + 60, "마지막 seqno: 1200 (다음 1201 이 캐시에 있음)", 11, MONO, INK, "start")
+d.t(CASE_A_X + 20, BOT_Y + 60, "마지막 seqno: 1200 (다음 1201 이 캐시에 있음)", 11, INK, KR, "start")
 d.t(CASE_A_X + 20, BOT_Y + 80, "판정: GCache 범위 내 존재 → IST (증분 전송) 수행", 12, OK, KR, "start", 600)
 d.t(CASE_A_X + 20, BOT_Y + 98, "결과: Donor 잠금 없이 빠진 쓰기 집합만 받아 동기화", 11, MUTED, KR, "start")
 
@@ -92,7 +92,7 @@ CASE_B_W = 416
 CASE_B_X = CASE_A_X + CASE_A_W + 24
 d.tone(CASE_B_X, BOT_Y + 14, CASE_B_W, 108, BAD, r=6, op="12", sw=1.2)
 d.t(CASE_B_X + 20, BOT_Y + 38, "케이스 B: 장기 이탈 노드 (Joiner B)", 13, BAD, KR, "start", 600)
-d.t(CASE_B_X + 20, BOT_Y + 60, "마지막 seqno: 850 (다음 851 이 이미 밀려남)", 11, MONO, INK, "start")
+d.t(CASE_B_X + 20, BOT_Y + 60, "마지막 seqno: 850 (다음 851 이 이미 밀려남)", 11, INK, KR, "start")
 d.t(CASE_B_X + 20, BOT_Y + 80, "판정: 필요 write-set 유실 → SST (스냅샷 전송) 강제", 12, BAD, KR, "start", 600)
 d.t(CASE_B_X + 20, BOT_Y + 98, "결과: 전체 데이터 복사 발생 및 Donor 리소스 부하", 11, MUTED, KR, "start")
 

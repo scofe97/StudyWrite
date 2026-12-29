@@ -8,17 +8,17 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">ndots:5 와 A·AAAA 병렬 질의 증폭 분기 흐름</title><desc id="dd">Pod가 getaddrinfo(AF_UNSPEC)로 이름을 조회할 때 /etc/resolv.conf의 search와 ndots:5를 읽고(1), 끝 점(.)이 있으면 search 없이 즉시 절대 질의 2건으로 끝나며(2a), 끝 점이 없고 점 수가 ndots 이상이면 절대 질의를 먼저 시도하고 실패 시 glibc는 search로 폴백하고 musl은 search 없이 실패한다(3a). 점 수가 ndots 미만이면 클러스터 접미사 3단계를 A+AAAA 병렬 순회해 app-api.app.svc는 최대 6건(5a), 외부 api.example.com은 호스트 search까지 거쳐 10~12건(6a)으로 증폭되며 미등록 .svc는 절대 질의로 forward에 누수(6b)되는 흐름.</desc>
+<title id="dt">ndots:5 와 A·AAAA 병렬 질의 증폭 분기 흐름</title><desc id="dd">Pod가 getaddrinfo(AF_UNSPEC)로 이름을 조회할 때 /etc/resolv.conf의 search(클러스터 3개+노드 검색 도메인)와 ndots:5를 읽고(1), 끝 점(.)이 있으면 search 없이 즉시 절대 질의 2건으로 끝나며(2a), 끝 점이 없고 점 수가 ndots 이상이면 절대 질의를 먼저 시도하고 실패 시 musl은 즉시 종료하고 glibc는 3a 폴백 경로로 search 목록(클러스터 3+노드)만 순회하며 절대 질의는 반복하지 않는다(3a). 점 수가 ndots 미만이면(3b) 클러스터 접미사 3단계를 A+AAAA 병렬 순회해 app-api.app.svc는 최대 6건(5a), 외부 api.example.com은 노드 검색 도메인 소진 뒤 원 이름 절대 질의 1회를 거쳐 8~12건(6a)으로 증폭되며 미등록 .svc는 절대 질의로 forward에 누수(6b)되는 흐름.</desc>
 <rect width="960" height="900" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES DNS · NDOTS:5 &amp; AAAA AMPLIFICATION</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">ndots:5 와 A·AAAA 병렬 질의 증폭 분기 흐름</text>
-<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">끝 점(.)은 즉시 2건, 점 수&gt;=ndots는 절대 우선(실패 시 glibc search·musl 실패), 미만은 search 순회로 최대 12건입니다</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">끝 점(.)은 즉시 2건, 점 수&gt;=ndots는 절대 우선(실패 시 glibc는 search만 순회·musl 종료), 미만은 search 뒤 절대 질의입니다</text>
 <rect x="88" y="96" width="336" height="40" rx="20" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.2"/>
 <text x="256" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: Pod getaddrinfo (A + AAAA)</text>
 <rect x="48" y="172" width="416" height="56" rx="6" fill="#0D1117"/>
 <rect x="48" y="172" width="416" height="56" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
 <text x="256" y="194" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1. /etc/resolv.conf 읽기</text>
-<text x="256" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">search 4~5개 · options ndots:5</text>
+<text x="256" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">search(클러스터 3+노드) · ndots:5</text>
 <polygon points="256,264 456,300 256,336 56,300" fill="#161B22" stroke="#6A95D8" stroke-width="1.3"/>
 <text x="256" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2. 끝 점(.) 있음?</text>
 <rect x="576" y="272" width="344" height="56" rx="28" fill="#0D1117"/>
@@ -30,11 +30,15 @@
 <rect x="576" y="380" width="344" height="56" rx="6" fill="#0D1117"/>
 <rect x="576" y="380" width="344" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
 <text x="748" y="402" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3a. 절대 질의 우선 (2건)</text>
-<text x="748" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실패 시 glibc search · musl 실패</text>
+<text x="748" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">성공 시 종료 · musl 실패 종료</text>
 <rect x="48" y="480" width="416" height="56" rx="6" fill="#0D1117"/>
 <rect x="48" y="480" width="416" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
 <text x="256" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4. 클러스터 search 순회 (각 A+AAAA)</text>
 <text x="256" y="524" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">app.svc.cluster.local 등 3단계</text>
+<rect x="576" y="480" width="344" height="56" rx="28" fill="#0D1117"/>
+<rect x="576" y="480" width="344" height="56" rx="28" fill="#E3B34116" stroke="#E3B341" stroke-width="1.3"/>
+<text x="748" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">3a 폴백: search만 순회</text>
+<text x="748" y="522" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">클러스터 3+노드 · 절대 질의 미반복</text>
 <polygon points="256,572 456,608 256,644 56,608" fill="#161B22" stroke="#E3B341" stroke-width="1.3"/>
 <text x="256" y="613" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">5. 클러스터 접미사 일치?</text>
 <rect x="576" y="580" width="344" height="56" rx="28" fill="#0D1117"/>
@@ -43,11 +47,11 @@
 <text x="748" y="622" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">app-api.app.svc.cluster.local.</text>
 <rect x="48" y="680" width="416" height="56" rx="6" fill="#0D1117"/>
 <rect x="48" y="680" width="416" height="56" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
-<text x="256" y="702" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">6. 호스트 search 후 절대 질의</text>
-<text x="256" y="724" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">search 소진 뒤 원 이름 1회 추가</text>
+<text x="256" y="702" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">6. 노드 검색 도메인 후 절대 질의</text>
+<text x="256" y="724" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">3b 경로: search 소진 뒤 원 이름 1회</text>
 <rect x="48" y="772" width="416" height="56" rx="28" fill="#0D1117"/>
 <rect x="48" y="772" width="416" height="56" rx="28" fill="#F0616D16" stroke="#F0616D" stroke-width="1.3"/>
-<text x="256" y="794" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">6a. 외부 도메인 응답 (10~12건)</text>
+<text x="256" y="794" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">6a. 외부 도메인 응답 (8~12건)</text>
 <text x="256" y="814" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">api.example.com (A+AAAA 증폭)</text>
 <rect x="576" y="680" width="344" height="56" rx="28" fill="#0D1117"/>
 <rect x="576" y="680" width="344" height="56" rx="28" fill="#F0616D16" stroke="#F0616D" stroke-width="1.3"/>
@@ -68,6 +72,8 @@
 <text x="516" y="288" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2a 예</text>
 <path d="M 456 408 L 572 408" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
 <text x="516" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">3a 예</text>
+<path d="M 748 436 L 748 476" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="760" y="464" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">glibc 실패 시</text>
 <path d="M 456 608 L 572 608" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
 <text x="516" y="596" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5a 예</text>
 <path d="M 464 708 L 572 708" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>

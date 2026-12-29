@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../../book/learning-modern-linux/README.md
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # 리눅스 명령어 시트
@@ -255,7 +255,7 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 
 ## security — 접근 제어·감사
 
-> 접근 제어 정책과 감사 기록을 보고, 인증서와 체크섬을 확인하는 도구입니다. 후보는 `getenforce`·`setenforce`·`sestatus`·`semanage`·`restorecon`·`setsebool`·`ausearch`·`aureport`·`audit2allow`·`openssl`·`sha256sum`·`update-ca-trust` 입니다.
+> 접근 제어 정책과 감사 기록을 보고, 인증서와 체크섬을 확인하는 도구입니다. 후보는 `getenforce`·`setenforce`·`sestatus`·`semanage`·`restorecon`·`setsebool`·`ausearch`·`aureport`·`audit2allow`·`sha256sum`·`update-ca-trust` 입니다.
 
 SELinux 와 `update-ca-trust` 는 RHEL 계열 명령이라 이 분류의 출력은 Rocky Linux 9 에서 받습니다.
 
@@ -264,6 +264,7 @@ SELinux 와 `update-ca-trust` 는 RHEL 계열 명령이라 이 분류의 출력�
 | [getenforce·setenforce·sestatus](./security/getenforce%C2%B7setenforce%C2%B7sestatus.md) | `getenforce`·`setenforce`·`sestatus` | SELinux 모드를 읽고 enforcing·permissive 로 바꿀 때 |
 | [semanage·restorecon·setsebool](./security/semanage%C2%B7restorecon%C2%B7setsebool.md) | `semanage`·`restorecon`·`setsebool` | 경로·포트 규칙, boolean, permissive 도메인을 고치고 라벨을 되돌릴 때 |
 | [ausearch·audit2why·audit2allow](./security/ausearch%C2%B7audit2why%C2%B7audit2allow.md) | `ausearch`·`audit2why`·`audit2allow` | SELinux 거절(AVC)을 찾아 원인을 가르고 정책 모듈을 만들 때 |
+| [openssl](./security/openssl.md) | `openssl` | 사설 CA·SAN 인증서 발급, PKCS#12(`.pfx`) 분리·fullchain 조립, 만료일·SAN·개인키 대조, TLS 체인 검증을 할 때 |
 
 
 

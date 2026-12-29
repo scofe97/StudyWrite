@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 568" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">VM 전원 제어 3종의 상태 전이와 판정 함정</title><desc id="dd">running 상태에서 출발하는 세 전원 제어 경로를 비교한다. virsh shutdown은 에이전트(구성 시 우선) 또는 ACPI 신호를 보내 전원 이벤트 처리기·에이전트 응답 시 shut off(shutdown)로 끝나고 미응답 시 강제 종료 없이 running에 남는다. virsh reboot은 사전에 reboot 이벤트를 구독한 뒤 요청해야 하며, 기본 on_reboot=restart 설정에서 domstate가 running으로 유지되는 함정(초점)이 있어 수신 이벤트와 /proc/sys/kernel/random/boot_id 변경 대조가 필요하다. virsh destroy는 호스트 QEMU를 즉시 종료해 shut off(destroyed)로 내리며 영속 정의와 디스크는 유지되나 캐시·DB 무결성은 보장하지 않는다.</desc>
+<rect width="960" height="568" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">STATE MACHINE · 05-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">VM 전원 제어 3종의 상태 전이와 판정 함정</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">shutdown(협조)·reboot(사전 구독·running 유지 함정)·destroy(즉시 차단)의 상태 전이와 판정 기준입니다</text>
+<path d="M 28 292 L 72 292" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 120 248 L 120 140 L 268 140" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 472 140 L 632 140" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 864 140 L 908 140" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 370 172 L 370 208 L 176 208 L 176 248" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 208 292 L 356 292" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 548 292 L 632 292" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 452 328 L 452 364 L 176 364 L 176 336" fill="none" stroke="#F08A59" stroke-width="1.3" marker-end="url(#acc)" stroke-dasharray="4 3"/>
+<path d="M 120 336 L 120 444 L 268 444" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 472 444 L 632 444" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 864 444 L 908 444" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<text x="132" y="124" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">1 virsh shutdown</text>
+<text x="552" y="124" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">1a 처리기·에이전트 응답</text>
+<text x="280" y="228" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">1b 미응답 · 미강제종료</text>
+<text x="282" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">사전 event 구독 후</text>
+<text x="282" y="280" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">2 virsh reboot</text>
+<text x="590" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">수신·대조</text>
+<text x="314" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">running 유지 (함정)</text>
+<text x="132" y="428" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F0616D">3 virsh destroy</text>
+<text x="552" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">즉시 차단</text>
+<circle cx="22" cy="292" r="6" fill="#F5F5F3"/>
+<rect x="72" y="248" width="136" height="88" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
+<text x="140" y="278" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="700" fill="#6A95D8">running</text>
+<text x="140" y="302" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">QEMU 기동 중</text>
+<text x="140" y="324" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">시작 상태</text>
+<rect x="268" y="108" width="204" height="64" rx="8" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="370" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">에이전트 · ACPI 신호</text>
+<text x="370" y="158" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">전원 처리기·에이전트 의존</text>
+<rect x="632" y="108" width="232" height="64" rx="8" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="748" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">shut off (shutdown)</text>
+<text x="748" y="158" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">디스크 정리 · 정상 종료</text>
+<circle cx="920" cy="140" r="8" fill="#0D1117" stroke="#3FB98C" stroke-width="1.6"/>
+<circle cx="920" cy="140" r="4.5" fill="#3FB98C"/>
+<rect x="356" y="256" width="192" height="72" rx="8" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="452" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">재부팅 진행 (비동기)</text>
+<text x="452" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">domstate=running</text>
+<rect x="632" y="256" width="296" height="72" rx="8" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="780" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">사전 구독 이벤트 수신</text>
+<text x="780" y="310" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">boot_id 전후 변경 확인</text>
+<rect x="268" y="412" width="204" height="64" rx="8" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="370" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">호스트 QEMU 강제 종료</text>
+<text x="370" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">게스트 응답 대기 없음</text>
+<rect x="632" y="412" width="232" height="64" rx="8" fill="#F0616D14" stroke="#F0616D" stroke-width="1.3"/>
+<text x="748" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F0616D">shut off (destroyed)</text>
+<text x="748" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">정의·디스크 유지 · 캐시 미보장</text>
+<circle cx="920" cy="444" r="8" fill="#0D1117" stroke="#F0616D" stroke-width="1.6"/>
+<circle cx="920" cy="444" r="4.5" fill="#F0616D"/>
+<line x1="12" y1="516" x2="912" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="538" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="527" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시작·검증</text>
+<rect x="196" y="527" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="218" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 종료(협조)</text>
+<rect x="338" y="527" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="360" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">미응답 유지</text>
+<rect x="451" y="527" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="473" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">재부팅 함정(초점)</text>
+<rect x="606" y="527" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="628" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">강제 차단 위험</text>
+</svg>

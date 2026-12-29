@@ -5,6 +5,7 @@ status: draft
 source:
   - ./README.md
   - ./docs/tradeoff/README.md
+  - ./docs/resilience/README.md
   - ./docs/system-design-course/README.md
   - ./book/system-design/README.md
   - ./book/bytebytego-system-design/README.md
@@ -18,7 +19,7 @@ related:
   - ../07_devops/devops-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../09_spring/spring-keywords.md
-updated: 2026-12-19
+updated: 2026-12-29
 ---
 
 # 아키텍처 개발 키워드
@@ -90,6 +91,7 @@ updated: 2026-12-19
 | 분산 트랜잭션 경계와 결과적 일관성 — 로컬 트랜잭션 우선 · 멱등성 | 필수 | [트랜잭션 경계와 데이터 일관성](./03_distributed/01-04.트랜잭션%20경계와%20데이터%20일관성.md) | |
 | 프론트엔드와 백엔드의 책임 경계 — 단일 진실 공급원(SSOT) · 액션 기반 응답 | 추천 | [프론트엔드와 백엔드의 책임 경계](./03_distributed/01-05.프론트엔드와%20백엔드의%20책임%20경계.md) | |
 | API Gateway와 회복탄력성 경계 — 인증 위임 · Circuit Breaker · Bulkhead · Retry | 추천 | [인증 위임·OAuth2 Proxy·API Gateway](../02_os/docs/proxy/01-10.인증%20위임·OAuth2%20Proxy·API%20Gateway.md) · [Resilience4j 개요](../09_spring/03_network/resilience/01-01.Resilience4j%20개요%20—%205가지%20모듈과%20도입%20결정.md) · [Circuit Breaker](../09_spring/03_network/resilience/01-02.Circuit%20Breaker%20상세%20—%20상태%20전이와%20Sliding%20Window.md) · [Bulkhead](../09_spring/03_network/resilience/01-04.Bulkhead%20—%20Semaphore%20vs%20ThreadPool%20격리.md) | |
+| 조회 3상태와 도메인 Fail-Closed — Empty·Unknown 분리 · HTTP 200 스키마 검증 · 수집기 실패 전파 단절 | 추천 | [조회 3상태·실패 전파 단절과 도메인 Fail-Closed](./docs/resilience/01-01.조회%203상태·실패%20전파%20단절과%20도메인%20Fail-Closed.md) | [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) · [Avoiding Fallback in Distributed Systems](https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems) |
 | 이벤트 기반 아키텍처(EDA)와 단일 작성자 원칙 — 이벤트 스트림 · 토폴로지 | 필수 | [이벤트 기반 아키텍처](./05_edd/01-01.이벤트%20기반%20아키텍처.md) · [토폴로지와 단일 작성자 원칙](./05_edd/01-02.토폴로지와%20단일%20작성자%20원칙.md) · [EDA 기초](./05_edd/05-01.EDA%20기초.md) | Building Event-Driven Microservices 1·2장 |
 | 데이터 계약 · 스키마 설계 원칙 · 이벤트 진화 — Explicit Schema · Breaking Change | 필수 | [데이터 계약과 스키마 설계 원칙](./05_edd/01-03.데이터%20계약과%20스키마%20설계%20원칙.md) · [이벤트 진화 다루기](./05_edd/02-05.이벤트%20진화%20다루기.md) | Building Event-Driven Microservices 3장 |
 | 기존 시스템 통합 — Data Liberation · Outbox vs CDC vs Trigger 선택 | 필수 | [Data Liberation 과 CDC](./05_edd/01-04.기존%20시스템%20통합%20—%20Data%20Liberation%20과%20CDC.md) · [CDC 구현](../04_messaging/docs/consistency/04-01.CDC.md) | Building Event-Driven Microservices 4장 |

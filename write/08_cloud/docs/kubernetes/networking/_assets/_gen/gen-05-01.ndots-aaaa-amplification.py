@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 타입 스펙: type-flowchart — Pod의 getaddrinfo(AF_UNSPEC) 호출이 /etc/resolv.conf의 search 목록과 ndots:5를 읽고, 끝 점(.) 유무(2→2a 즉시 2건 종료 / 2b)와 점 수 >= ndots 판정(3, focal → 3a 절대 우선 후 실패 시 glibc search·musl 실패 / 3b search 순회)의 세 갈래로 나뉘며, 클러스터 접미사 일치 시 내부 축약 해석(5a 최대 6건), 미일치 시 호스트 search 후 외부 도메인 응답(6a 10~12건)과 미등록 .svc 상류 누수(6b)로 갈리는 의사결정 흐름을 보인다.
+# 타입 스펙: type-flowchart — Pod의 getaddrinfo(AF_UNSPEC) 호출이 /etc/resolv.conf의 search(클러스터 3개+노드 검색 도메인)와 ndots:5를 읽고, 끝 점(.) 유무(2→2a 즉시 2건 종료 / 2b)와 점 수 >= ndots 판정(3, focal → 3a 절대 우선 후 실패 시 musl은 종료·glibc는 search만 순회하고 절대 질의는 반복하지 않는 3a 폴백 / 3b search 순회)의 세 갈래로 나뉘며, 3b 경로가 클러스터 접미사 일치 시 내부 축약 해석(5a 최대 6건), 미일치 시 노드 검색 도메인 순회 후 원 이름 절대 질의를 1회 수행해 외부 도메인 응답(6a 8~12건)과 미등록 .svc 상류 누수(6b)로 갈리는 의사결정 흐름을 보인다.
 """ndots:5·AAAA 병렬 이중 질의 증폭과 3갈래(끝 점 / 점>=ndots / 점<ndots) 분기 흐름 도식.
 
 선언이 SSOT 다. 생성된 SVG 를 손으로 고치지 않는다.
@@ -20,13 +20,13 @@ d = D(
     H,
     "KUBERNETES DNS · NDOTS:5 & AAAA AMPLIFICATION",
     "ndots:5 와 A·AAAA 병렬 질의 증폭 분기 흐름",
-    "Pod가 getaddrinfo(AF_UNSPEC)로 이름을 조회할 때 /etc/resolv.conf의 search와 ndots:5를 읽고(1), 끝 점(.)이 있으면 search 없이 즉시 절대 질의 2건으로 끝나며(2a), 끝 점이 없고 점 수가 ndots 이상이면 절대 질의를 먼저 시도하고 실패 시 glibc는 search로 폴백하고 musl은 search 없이 실패한다(3a). 점 수가 ndots 미만이면 클러스터 접미사 3단계를 A+AAAA 병렬 순회해 app-api.app.svc는 최대 6건(5a), 외부 api.example.com은 호스트 search까지 거쳐 10~12건(6a)으로 증폭되며 미등록 .svc는 절대 질의로 forward에 누수(6b)되는 흐름.",
+    "Pod가 getaddrinfo(AF_UNSPEC)로 이름을 조회할 때 /etc/resolv.conf의 search(클러스터 3개+노드 검색 도메인)와 ndots:5를 읽고(1), 끝 점(.)이 있으면 search 없이 즉시 절대 질의 2건으로 끝나며(2a), 끝 점이 없고 점 수가 ndots 이상이면 절대 질의를 먼저 시도하고 실패 시 musl은 즉시 종료하고 glibc는 3a 폴백 경로로 search 목록(클러스터 3+노드)만 순회하며 절대 질의는 반복하지 않는다(3a). 점 수가 ndots 미만이면(3b) 클러스터 접미사 3단계를 A+AAAA 병렬 순회해 app-api.app.svc는 최대 6건(5a), 외부 api.example.com은 노드 검색 도메인 소진 뒤 원 이름 절대 질의 1회를 거쳐 8~12건(6a)으로 증폭되며 미등록 .svc는 절대 질의로 forward에 누수(6b)되는 흐름.",
     lead=None,
 )
 d.t(
     12,
     74,
-    "끝 점(.)은 즉시 2건, 점 수>=ndots는 절대 우선(실패 시 glibc search·musl 실패), 미만은 search 순회로 최대 12건입니다",
+    "끝 점(.)은 즉시 2건, 점 수>=ndots는 절대 우선(실패 시 glibc는 search만 순회·musl 종료), 미만은 search 뒤 절대 질의입니다",
     13,
     MUTED,
     KR,
@@ -100,7 +100,7 @@ d.t(LCX, SY + 25, "시작: Pod getaddrinfo (A + AAAA)", 13, INK, KR, weight=600)
 
 # Step 1: Read resolv.conf (y=172..228)
 S1Y = 172
-draw_step(LX, S1Y, LW, S_H, "1. /etc/resolv.conf 읽기", "search 4~5개 · options ndots:5", INFO)
+draw_step(LX, S1Y, LW, S_H, "1. /etc/resolv.conf 읽기", "search(클러스터 3+노드) · ndots:5", INFO)
 
 # Decision 2: Trailing dot check (cy=300, top=264, bot=336)
 D2_CY = 300
@@ -128,11 +128,11 @@ draw_step(
     RW,
     S_H,
     "3a. 절대 질의 우선 (2건)",
-    "실패 시 glibc search · musl 실패",
+    "성공 시 종료 · musl 실패 종료",
     WARN,
 )
 
-# Step 4: Cluster search loop (y=480..536)
+# Step 4: Cluster search loop (3b path only, y=480..536)
 S4Y = 480
 draw_step(
     LX,
@@ -141,6 +141,17 @@ draw_step(
     S_H,
     "4. 클러스터 search 순회 (각 A+AAAA)",
     "app.svc.cluster.local 등 3단계",
+    WARN,
+)
+
+# Exit 3a fallback (Right of Step 4, below 3a: y=480..536, separate from 4/6)
+draw_oval_end(
+    RX,
+    S4Y,
+    RW,
+    S_H,
+    "3a 폴백: search만 순회",
+    "클러스터 3+노드 · 절대 질의 미반복",
     WARN,
 )
 
@@ -159,15 +170,15 @@ draw_oval_end(
     OK,
 )
 
-# Step 6: Host search + absolute fallback (y=680..736)
+# Step 6: Host search + absolute fallback (3b path only, y=680..736)
 S6Y = 680
 draw_step(
     LX,
     S6Y,
     LW,
     S_H,
-    "6. 호스트 search 후 절대 질의",
-    "search 소진 뒤 원 이름 1회 추가",
+    "6. 노드 검색 도메인 후 절대 질의",
+    "3b 경로: search 소진 뒤 원 이름 1회",
     BAD,
 )
 
@@ -178,7 +189,7 @@ draw_oval_end(
     E6A_Y,
     LW,
     S_H,
-    "6a. 외부 도메인 응답 (10~12건)",
+    "6a. 외부 도메인 응답 (8~12건)",
     "api.example.com (A+AAAA 증폭)",
     BAD,
 )
@@ -219,6 +230,10 @@ d.t(mid_d, D2_CY - 12, "2a 예", 13, OK, KR, "middle", 600)
 
 d.arrow([(LCX + DHW, D3_CY), (RX - 4, D3_CY)], WARN, "warn", 1.4)
 d.t(mid_d, D3_CY - 12, "3a 예", 13, WARN, KR, "middle", 600)
+
+# 3a 실패 시 glibc 폴백 경로 (3a 하단 -> 3a 폴백 상단, 4·6 경로와 분리)
+d.arrow([(RCX, D3_CY + 28), (RCX, S4Y - 4)], WARN, "warn", 1.4)
+d.t(RCX + 12, D3_CY + 28 + 28, "glibc 실패 시", 13, WARN, KR, "start", 600)
 
 d.arrow([(LCX + DHW, D5_CY), (RX - 4, D5_CY)], OK, "ok", 1.4)
 d.t(mid_d, D5_CY - 12, "5a 예", 13, OK, KR, "middle", 600)

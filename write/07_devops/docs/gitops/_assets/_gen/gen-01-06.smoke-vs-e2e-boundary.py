@@ -20,7 +20,7 @@ COLS = [
 ]
 
 ROWS = [
-    ("Readiness Probe", "kubelet"),
+    ("Readiness Probe", "kubelet · 비교 기준"),
     ("Smoke Test", "배포 직후"),
     ("API·Contract", "스키마 계약"),
     ("Synthetic Probe", "Blackbox"),
@@ -39,8 +39,8 @@ CELLS = [
     [
         ("Preview·PostSync", None, "info"),
         ("30초 ~ 2분", None, "ok"),
-        ("핵심 API 생존", None, "ok"),
-        ("Abort·Sync 실패", "1차 배포 게이트", "focal"),
+        ("핵심 API 생존", None, "info"),
+        ("Abort · Sync 실패", "PostSync 적용 뒤", "focal"),
         ("낮음", None, "ok"),
     ],
     [
@@ -91,7 +91,7 @@ d = D(
     H,
     "GITOPS · 01-06 · MATRIX",
     "배포 후 검증 계층 비교 — Smoke · Contract · Synthetic · E2E",
-    "Readiness Probe, Smoke Test, API/Contract Test, Synthetic Probe, Core E2E 다섯 계층을 실행 시점, 소요 시간, 검증 범위, 실패 시 조치, Flaky 위험 다섯 축으로 비교한 행렬. Smoke Test 는 30초~2분과 낮은 Flaky 위험으로 1차 배포 게이트(Rollouts 자동 Abort·Argo CD Sync 실패)에 적합하고, Core E2E 는 높은 Flaky 위험 때문에 완충과 격리가 필요하다.",
+    "Readiness Probe(비교 기준), Smoke Test, API/Contract Test, Synthetic Probe, Core E2E 다섯 행을 실행 시점, 소요 시간, 검증 범위, 실패 시 조치, Flaky 위험 다섯 축으로 비교한 행렬. Smoke Test 는 30초~2분과 낮은 Flaky 위험으로 1차 배포 게이트(Rollouts 전환 전 자동 Abort, Argo CD PostSync 는 적용 뒤 확인)에 적합하고, Core E2E 는 높은 Flaky 위험 때문에 완충과 격리가 필요하다.",
     "빠르고 안정적인 Smoke Test 를 1차 배포 게이트에 두고, Flaky 위험이 높은 Core E2E 는 핵심 여정만 선별해 완충 장치를 붙입니다.",
 )
 

@@ -11,7 +11,7 @@ d = D(
     W, H,
     "02_OS / REVERSE-PROXY · 01-04 · MISSING INTERMEDIATE",
     "중간 인증서 누락과 클라이언트 편차",
-    "서버가 leaf 인증서만 보내면 클라이언트는 발급자인 중간 CA 를 찾는다. 예전에 받은 중간 인증서를 저장해 둔 브라우저는 통과할 수 있고, 저장소가 없는 OpenSSL 은 unable to get local issuer certificate 로 거부한다.",
+    "서버가 서버 인증서만 보내면 클라이언트는 발급자인 중간 CA 를 찾는다. 캐시나 AIA·OS 검증기로 확보한 클라이언트는 통과할 수 있고, 조회하지 않는 OpenSSL·기본 Java·리눅스 curl 은 unable to get local issuer certificate 로 거부한다.",
     lead="같은 서버 · 클라이언트마다 다른 결과",
 )
 
@@ -35,7 +35,7 @@ d.t(CX + 148, 344, "있음", 13, OK, KR, "start", 600)
 d.box(L, 92, NW, 80, PAPER2, RULE, 1.0, 20)
 d.t(CX, 116, "서버 전송", 13, INK, KR, "middle", 600)
 d.tone(L + 24, 128, 128, 32, INFO, r=4, op="18")
-d.t(L + 88, 149, "[0] Leaf", 13, INFO, MONO, "middle", 600)
+d.t(L + 88, 149, "[0] 서버 인증서", 12, INFO, KR, "middle", 600)
 d.o.append(f'<rect x="{L + 168}" y="128" width="128" height="32" rx="4" fill="{PAPER}" stroke="{BAD}" stroke-width="1.1" stroke-dasharray="5 4"/>')
 d.t(L + 232, 149, "중간 CA 누락", 12, BAD, KR, "middle", 600)
 
@@ -53,11 +53,11 @@ node(CX, 220, 52, "클라이언트", "발급자(중간 CA) 인증서 찾기")
 
 # 판단 마름모 (focal)
 d.o.append(f'<path d="M {CX} 308 L {CX + 132} 356 L {CX} 404 L {CX - 132} 356 Z" fill="{ACC}18" stroke="{ACC}" stroke-width="1.4"/>')
-d.t(CX, 352, "저장해 둔", 14, ACC, KR, "middle", 600)
-d.t(CX, 372, "중간 CA?", 14, ACC, KR, "middle", 600)
+d.t(CX, 352, "저장분 또는", 14, ACC, KR, "middle", 600)
+d.t(CX, 372, "AIA 조회?", 14, ACC, KR, "middle", 600)
 
-node(CX, 448, 56, "OpenSSL", "중간 인증서 저장소 없음", BAD)
-node(RX, 448, 56, "자주 쓰는 브라우저", "예전에 받은 중간 인증서", OK, w=280)
+node(CX, 448, 56, "OpenSSL · 기본 Java", "리눅스 curl · AIA 미조회", BAD)
+node(RX, 448, 56, "브라우저 · macOS curl", "캐시·AIA·OS 검증기 통과", OK, w=280)
 node(CX, 540, 56, "unable to get local issuer certificate", None, BAD, fam=MONO, mc=BAD)
 
 for cx, txt, c in ((CX, "거부", BAD), (RX, "통과 가능", OK)):

@@ -14,7 +14,7 @@ d = D(
     W, H,
     "02_OS / REVERSE-PROXY · 01-04 §3",
     "HAProxy 단일 PEM 파일 site.pem 의 블록 배치",
-    "bind 줄의 crt 가 읽는 site.pem 한 파일을 위에서부터 서버 인증서, 중간 CA 체인, 비밀키 세 블록으로 벌린 분해도. 블록마다 원본 파일과 HAProxy 가 읽는 방식을 적는다.",
+    "bind 줄의 crt 가 읽는 site.pem 한 파일을 위에서부터 서버 인증서, 중간 CA 체인, 개인키 세 블록으로 벌린 분해도. 블록마다 원본 파일과 HAProxy 가 읽는 방식을 적는다.",
     lead="블록 위치 = 파일 안 위아래 순서 · 읽는 방식은 HAProxy 2.8.0 소스 src/ssl_ckch.c 기준",
 )
 
@@ -43,7 +43,7 @@ def face(path, base, overlay=None, stroke="none", sw=0, role=None):
 
 # 아래 → 위 (level 0 = 파일 맨 아래 블록)
 PARTS = [
-    ("key", "3 · 비밀키", "site.key · BEGIN PRIVATE KEY", "처음에 먼저 찾아 읽음 · 위치 무관", False),
+    ("key", "3 · 개인키", "site.key · BEGIN PRIVATE KEY", "처음에 먼저 찾아 읽음 · 위치 무관", False),
     ("chain", "2 · 중간 CA 체인", "intermediate.crt · BEGIN CERTIFICATE", "뒤의 인증서 → 체인 목록", False),
     ("leaf", "1 · 서버 인증서", "site.crt · BEGIN CERTIFICATE", "파일의 첫 인증서 → 서버 인증서", True),
 ]

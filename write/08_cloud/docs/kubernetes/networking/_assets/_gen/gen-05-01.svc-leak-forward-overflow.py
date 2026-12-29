@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 타입 스펙: type-data-flow — Pod의 축약 질의(app-api.app.svc., A·AAAA)가 kubernetes cluster.local 미매칭으로 forward . /etc/resolv.conf로 누수되어 다중 상류 재시도 대기(상류 2대 기준 최대 ~6s)와 유입률×지연이 forward 동시 한도 1000을 넘을 때 REFUSED 연쇄를 일으키는 기존 경로(A1~A3)와, rewrite name suffix .svc .svc.cluster.local answer auto 적용(focal) 후 내부 kubernetes 플러그인 즉시 응답·answer auto 이름 복구로 단축되는 완화 경로(B1~B3)를 2레인 × 4단계로 대조한다.
+# 타입 스펙: type-data-flow — Pod의 축약 질의(app-api.app.svc., A·AAAA)가 kubernetes cluster.local 미매칭과 cache(SERVFAIL 5초 캐시) 미적중 조건에서 forward . /etc/resolv.conf로 누수되어 다중 상류 재시도 대기(5초 마감 안 3회, 최대 ~6s)와 Pod별 유입률×지연이 forward 동시 한도 1000을 넘을 때 REFUSED 연쇄를 일으키는 기존 경로(A1~A3)와, rewrite name suffix .svc .svc.cluster.local answer auto 적용(focal) 후 내부 kubernetes 플러그인 즉시 응답·answer auto 응답 이름 복구로 단축되는 완화 경로(B1~B3)를 2레인 × 4단계로 대조한다.
 """축약 질의 누수·forward 동시 한도 초과 연쇄 vs rewrite 완화 경로 도식.
 
 선언이 SSOT 다. 생성된 SVG 를 손으로 고치지 않는다.
@@ -39,20 +39,20 @@ STEPS = [
 ]
 
 LANES = [
-    ("누수 경로", "rewrite 없음"),
+    ("누수 경로", "cache 미적중 시"),
     ("완화 경로", "rewrite 적용"),
 ]
 
 # nodes: (lane, step, title, line1, line2, state)
 NODES = [
     (0, 0, "Pod (A+AAAA)", "app-api.app.svc.", "축약 이름 질의", "info"),
-    (0, 1, "kubernetes 미매칭", "cluster.local 불일치", "forward 로 통과", "warn"),
-    (0, 2, "forward 상류 지연", "재시도 대기 (상류 2대)", "최대 ~6s · 슬롯 점유", "bad"),
-    (0, 3, "한도 초과 REFUSED", "forward 한도 1000", "정상 외부 질의 차단", "bad"),
+    (0, 1, "cache·k8s 미매칭", "SERVFAIL 5초 캐시 외", "forward 로 통과", "warn"),
+    (0, 2, "forward 상류 지연", "5초 마감 안 3회 시도", "최대 ~6s · 슬롯 점유", "bad"),
+    (0, 3, "한도 초과 REFUSED", "Pod별 한도 1000 초과", "정상 외부 질의 차단", "bad"),
     (1, 0, "Pod (A+AAAA)", "app-api.app.svc.", "동일 축약 질의", "info"),
     (1, 1, "rewrite suffix", ".svc.cluster.local.", "내부 존으로 변환", "focal"),
     (1, 2, "kubernetes 일치", "인메모리 객체 조회", "forward 미경유", "ok"),
-    (1, 3, "즉시 응답 NOERROR", "answer auto 복구", "192.0.2.20 반환", "ok"),
+    (1, 3, "즉시 응답 NOERROR", "응답 이름 복원(auto)", "192.0.2.20 반환", "ok"),
 ]
 
 
@@ -84,13 +84,13 @@ d = D(
     H,
     "COREDNS · SVC LEAK VS REWRITE MITIGATION",
     ".svc. 축약 질의 누수와 rewrite 완화 경로 비교",
-    "Pod가 app-api.app.svc.(A·AAAA)를 질의할 때 rewrite가 없으면 kubernetes cluster.local에 걸리지 않고 forward로 넘어가 상류 2대 기준 재시도 대기(최대 약 6초)가 누적되며 유입률×지연이 forward 동시 한도 1000을 넘을 때 REFUSED가 연쇄 발생하는 기존 경로(A1~A3)와, rewrite name suffix .svc .svc.cluster.local answer auto 적용 시 내부 kubernetes 플러그인에서 즉시 응답하고 answer auto로 응답 이름을 복구하는 완화 경로(B1~B3)를 상하 2트랙으로 대조한다.",
+    "Pod가 app-api.app.svc.(A·AAAA)를 질의할 때 rewrite가 없으면 cache SERVFAIL 5초 캐시 미적중·만료 질의가 kubernetes cluster.local을 지나 forward로 넘어가 5초 마감 안 3회 재시도(최대 약 6초)가 누적되며 Pod별 유입률×지연이 forward 동시 한도 1000을 넘을 때 REFUSED가 연쇄 발생하는 기존 경로(A1~A3)와, rewrite name suffix .svc .svc.cluster.local answer auto 적용 시 내부 kubernetes 플러그인에서 즉시 응답하고 answer auto로 응답 이름을 복원하는 완화 경로(B1~B3)를 상하 2트랙으로 대조한다.",
     lead=None,
 )
 d.t(
     12,
     74,
-    ".svc. 누수로 유입률×지연이 forward 한도 1000을 넘으면 REFUSED가 번지며, rewrite suffix로 내부 응답합니다",
+    "cache 미적중 .svc. 누수가 Pod별 한도 1000을 넘으면 REFUSED가 번지며, rewrite suffix로 내부 응답합니다",
     13,
     MUTED,
     KR,

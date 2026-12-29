@@ -14,8 +14,8 @@ d = D(
     W,
     H,
     "GITOPS · 01-06 · FLOWCHART",
-    "배포 후 검증 게이트와 3갈래 판정 흐름",
-    "새 버전 Preview 또는 Canary 가 기동해 readinessProbe 를 통과하면 AnalysisRun Job 으로 smoke·E2E 테스트를 실행한다. 결과는 Successful(트래픽 승격 또는 다음 Stage 열림), Failed(자동 Abort·이전 버전 유지), Inconclusive(진행 일시 정지·수동 판단 대기) 세 갈래로 분기한다.",
+    "Rollouts · Kargo 검증 게이트 3갈래 판정 흐름",
+    "Argo Rollouts 새 버전 Preview·Canary 기동 또는 Kargo Stage 승격 후 readinessProbe 를 통과하면 AnalysisRun Job 으로 smoke·E2E 테스트를 실행한다. 결과는 Successful(Rollouts active 전환·Kargo verifiedIn), Failed(Rollouts 자동 Abort·Kargo 승격 차단), Inconclusive(진행 일시 정지·ImagePull 즉시 판정 후 수동 판단 대기) 세 갈래로 분기한다.",
     "AnalysisRun 은 성공과 실패뿐 아니라 이미지 풀 오류나 조건 미결을 Inconclusive 로 갈라 불필요한 자동 롤백을 보류합니다.",
 )
 
@@ -61,34 +61,36 @@ def diamond(cx, cy, hw, hh, line1, line2, c=INFO, focal=False):
 
 # 기준 좌표 (전부 4의 배수)
 LX, CX, RX = 160, 460, 760
-BW, BH = 240, 52
+BW, BH = 256, 52
 
 # ── 화살표 (노드보다 먼저 그려 z-order 확보, 전부 직각) ──────────────────
 # Start -> Readiness Diamond
 d.arrow([(CX, 152), (CX, 188)], MUTED, "ar", 1.3)
+d.t(CX + 16, 174, "1 기동 확인", 12, MUTED, KR, "start", 600)
 
 # Readiness Diamond -> Fail (Right)
 d.arrow([(CX + 116, 232), (684, 232)], BAD, "bad", 1.3)
-d.t(628, 220, "NotReady", 12, BAD, MONO, "middle", 600)
+d.t(628, 220, "1b NotReady", 12, BAD, MONO, "middle", 600)
 
 # Readiness Diamond -> AnalysisRun Step (Down)
 d.arrow([(CX, 276), (CX, 320)], INFO, "info", 1.3)
-d.t(CX + 16, 304, "Ready 통과", 12, INFO, KR, "start", 600)
+d.t(CX + 16, 304, "2 Ready 통과", 12, INFO, KR, "start", 600)
 
 # AnalysisRun Step -> Decision Diamond (Down)
 d.arrow([(CX, 372), (CX, 408)], MUTED, "ar", 1.3)
+d.t(CX + 16, 394, "3 결과 수집", 12, MUTED, KR, "start", 600)
 
 # Decision Diamond -> Failed (Left)
 d.arrow([(CX - 136, 460), (LX, 460), (LX, 560)], BAD, "bad", 1.4)
-d.t(240, 448, "Failed", 13, BAD, MONO, "middle", 600)
+d.t(240, 448, "4a Failed", 13, BAD, MONO, "middle", 600)
 
 # Decision Diamond -> Inconclusive (Down)
 d.arrow([(CX, 512), (CX, 560)], WARN, "warn", 1.4)
-d.t(CX + 16, 540, "Inconclusive", 12, WARN, MONO, "start", 600)
+d.t(CX + 16, 540, "4b Inconclusive", 12, WARN, MONO, "start", 600)
 
 # Decision Diamond -> Successful (Right)
 d.arrow([(CX + 136, 460), (RX, 460), (RX, 560)], OK, "ok", 1.4)
-d.t(680, 448, "Successful", 13, OK, MONO, "middle", 600)
+d.t(680, 448, "4c Successful", 13, OK, MONO, "middle", 600)
 
 # Branch Steps -> End Ovals
 d.arrow([(LX, 612), (LX, 652)], BAD, "bad", 1.4)
@@ -97,9 +99,9 @@ d.arrow([(RX, 612), (RX, 652)], OK, "ok", 1.4)
 
 # ── 노드 ─────────────────────────────────────────────────────────────────
 # Start
-d.box(CX - 128, 100, 256, BH, PAPER2, RULE, 1.2, 26)
-d.t(CX, 122, "Preview · Canary 기동", 14, INK, KR, "middle", 600)
-d.t(CX, 141, "새 ReplicaSet 생성", 12, MUTED, KR, "middle")
+d.box(CX - 140, 100, 280, BH, PAPER2, RULE, 1.2, 26)
+d.t(CX, 122, "시작: 새 버전 기동·승격", 14, INK, KR, "middle", 600)
+d.t(CX, 141, "Rollouts Preview·Canary · Kargo", 12, MUTED, KR, "middle")
 
 # Gate 1: Readiness
 diamond(CX, 232, 116, 44, "Readiness 통과", "readinessProbe", INFO)
@@ -112,14 +114,14 @@ step(CX - 128, 320, 256, BH, "AnalysisRun 실행", "Job: smoke · E2E", RULE)
 diamond(CX, 460, 136, 52, "AnalysisRun 판정", "exit · limit · Pod 상태", ACC, focal=True)
 
 # 3갈래 결과 단계
-step(LX - BW // 2, 560, BW, BH, "자동 Abort 실행", "exit != 0 · limit 초과", BAD)
-oval(LX - BW // 2, 652, BW, BH, "이전 버전 유지", "트래픽 원복 · 승격 차단", BAD)
+step(LX - BW // 2, 560, BW, BH, "Rollouts Abort · Kargo 차단", "exit != 0 · limit 초과", BAD)
+oval(LX - BW // 2, 652, BW, BH, "이전 버전 · 승격 차단", "Rollouts 원복 · Kargo 미검증", BAD)
 
-step(CX - BW // 2, 560, BW, BH, "진행 정지 · 미결", "Paused · ImagePull 단락", WARN)
-oval(CX - BW // 2, 652, BW, BH, "수동 판단 대기", "롤백 보류 · 재검증", WARN)
+step(CX - BW // 2, 560, BW, BH, "진행 정지 · 미결", "Paused · ImagePull 즉시 판정", WARN)
+oval(CX - BW // 2, 652, BW, BH, "수동 판단 대기", "롤백 보류 · Kargo 재검증", WARN)
 
-step(RX - BW // 2, 560, BW, BH, "승격 · 통과 확정", "exit 0 · 검증 통과", OK)
-oval(RX - BW // 2, 652, BW, BH, "트래픽 승격·Stage 열림", "active 전환 · verifiedIn", OK)
+step(RX - BW // 2, 560, BW, BH, "검증 통과 확정", "exit 0 · 성공 조건 충족", OK)
+oval(RX - BW // 2, 652, BW, BH, "트래픽 승격 · Stage 개방", "Rollouts 전환 · Kargo verifiedIn", OK)
 
 # ── 범례 ─────────────────────────────────────────────────────────────────
 LEG_Y = 736

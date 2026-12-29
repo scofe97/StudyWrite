@@ -32,7 +32,7 @@ b1y, b1h = 100, 108
 d.tone(296, b1y, 260, b1h, INFO, r=8, op="14", sw=1.2)
 d.t(426, b1y + 24, "경로 1 · API Watch (Informer)", 12, INFO, KR, weight=600)
 d.t(426, b1y + 46, "Ingress / Gateway 컨트롤러", 12, INK, KR, weight=500)
-d.t(426, b1y + 66, "spec.tls[].secretName 일치 확인", 11, MUTED, MONO)
+d.t(426, b1y + 66, "secretName · certificateRefs 참조 확인", 11, MUTED, KR)
 d.t(426, b1y + 86, "변경 이벤트 즉시 수신", 11, MUTED, KR)
 
 d.tone(616, b1y, 320, b1h, OK, r=8, op="14", sw=1.2)

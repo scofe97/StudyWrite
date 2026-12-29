@@ -1,61 +1,78 @@
-<svg viewBox="0 0 760 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"
-     font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>OpenFeign 실무 통합 — LoadBalancer · Circuit Breaker · fallback</title>
-  <desc>Feign 호출이 실무에서 거치는 세 장치. name 기반 LoadBalancer 가 인스턴스를 고르고, Circuit Breaker 가 연속 실패를 끊고, 실패 시 fallback 이 대체 응답을 낸다.</desc>
-
-  <rect x="0" y="0" width="760" height="420" fill="#0d0d0d"/>
-
-  <text x="32" y="44" fill="rgb(212,168,83)" font-size="19" font-weight="bold">Feign 실무 통합 — 호출이 거치는 세 장치</text>
-
-  <!-- 파이프라인 좌→우 -->
-  <!-- 1. 호출처 -->
-  <rect x="32" y="92" width="150" height="70" rx="6" fill="rgb(26,26,26)" stroke="rgb(42,37,32)"/>
-  <text x="107" y="122" fill="#e8e4df" font-size="13" text-anchor="middle">호출처</text>
-  <text x="107" y="142" fill="rgb(138,133,128)" font-family="'JetBrains Mono',monospace" font-size="11" text-anchor="middle">@FeignClient</text>
-
-  <!-- 2. LoadBalancer -->
-  <rect x="222" y="92" width="170" height="70" rx="6" fill="rgba(212,168,83,0.15)" stroke="rgb(212,168,83)"/>
-  <text x="307" y="118" fill="#e8e4df" font-size="13" text-anchor="middle" font-weight="bold">① LoadBalancer</text>
-  <text x="307" y="137" fill="rgb(138,133,128)" font-size="11" text-anchor="middle">name 을 인스턴스로 해석</text>
-  <text x="307" y="153" fill="rgb(138,133,128)" font-size="11" text-anchor="middle">discovery 라운드로빈</text>
-
-  <!-- 3. CircuitBreaker -->
-  <rect x="432" y="92" width="170" height="70" rx="6" fill="rgba(212,168,83,0.15)" stroke="rgb(212,168,83)"/>
-  <text x="517" y="118" fill="#e8e4df" font-size="13" text-anchor="middle" font-weight="bold">② Circuit Breaker</text>
-  <text x="517" y="137" fill="rgb(138,133,128)" font-size="11" text-anchor="middle">연속 실패 시 호출 차단</text>
-  <text x="517" y="153" fill="rgb(138,133,128)" font-family="'JetBrains Mono',monospace" font-size="10" text-anchor="middle">circuitbreaker.enabled</text>
-
-  <!-- 4. 다운스트림 -->
-  <rect x="642" y="92" width="86" height="70" rx="6" fill="rgb(26,26,26)" stroke="rgb(42,37,32)"/>
-  <text x="685" y="124" fill="#e8e4df" font-size="13" text-anchor="middle">대상</text>
-  <text x="685" y="142" fill="rgb(138,133,128)" font-size="11" text-anchor="middle">서비스</text>
-
-  <!-- 화살표 -->
-  <defs>
-    <marker id="a04" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-      <path d="M0,0 L7,3 L0,6 Z" fill="rgb(212,168,83)"/>
-    </marker>
-  </defs>
-  <line x1="182" y1="127" x2="220" y2="127" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#a04)"/>
-  <line x1="392" y1="127" x2="430" y2="127" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#a04)"/>
-  <line x1="602" y1="127" x2="640" y2="127" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#a04)"/>
-
-  <!-- 3. fallback 분기 -->
-  <rect x="432" y="220" width="296" height="74" rx="6" fill="rgba(244,67,54,0.12)" stroke="#f44336"/>
-  <text x="448" y="246" fill="#e8e4df" font-size="13" font-weight="bold">③ fallback / fallbackFactory</text>
-  <text x="448" y="266" fill="rgb(138,133,128)" font-size="12">서킷이 열렸거나 실패 시 대체 응답</text>
-  <text x="448" y="284" fill="rgb(138,133,128)" font-size="12">fallbackFactory 는 실패 원인까지 받는다</text>
-
-  <line x1="517" y1="162" x2="517" y2="218" stroke="#f44336" stroke-width="2" marker-end="url(#a04)"/>
-  <text x="540" y="196" fill="#f44336" font-size="11">실패 시</text>
-
-  <!-- 의존성 메모 박스 -->
-  <rect x="32" y="220" width="360" height="74" rx="6" fill="rgb(26,26,26)" stroke="rgb(42,37,32)"/>
-  <text x="48" y="246" fill="#e8e4df" font-size="13">필요한 starter</text>
-  <text x="48" y="266" fill="rgb(138,133,128)" font-family="'JetBrains Mono',monospace" font-size="11">spring-cloud-starter-openfeign</text>
-  <text x="48" y="284" fill="rgb(138,133,128)" font-family="'JetBrains Mono',monospace" font-size="11">...-circuitbreaker-resilience4j</text>
-
-  <!-- 하단 위임 메모 -->
-  <text x="32" y="346" fill="rgb(138,133,128)" font-size="12">서킷 상태 전이(CLOSED · OPEN · HALF_OPEN)·재시도 백오프 이론은 resilience/ 폴더가 SSOT.</text>
-  <text x="32" y="372" fill="rgb(138,133,128)" font-size="12">이 문서는 Feign 쪽 "배선" 만 다룬다 — 무엇을 켜고 무엇을 의존성에 넣는가.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 476" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">OpenFeign 실무 통합 호출 체인과 실패 분기</title><desc id="dd">호출처가 @FeignClient 메서드를 호출하면 바깥의 Circuit Breaker가 슬라이딩 윈도 실패율·느린 호출률 임계와 기본 1초 TimeLimiter를 감시하고, 내부 별도 스레드에서 RequestInterceptor가 논리 서비스명 요청을 가공한 뒤 LoadBalancer(FeignBlockingLoadBalancerClient)가 discovery로 인스턴스를 골라 LoadBalancerFeignRequestTransformer를 거쳐 대상 서비스로 보낸다. 실패·OPEN·1초 초과 시 저위험 읽기만 자리표시자나 오래됨 시각 캐시로 제한 대체하고, 운영·제어 경로는 fallbackFactory 예외 전파 또는 NoFallbackAvailableException으로 Fail-Closed 차단한다.</desc>
+<rect width="920" height="476" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SPRING CLOUD OPENFEIGN · INTEGRATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">OpenFeign 실무 통합 호출 체인과 실패 분기</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Circuit Breaker가 바깥을 감싸고, 내부 별도 스레드에서 RequestInterceptor 뒤 LoadBalancer가 인스턴스를 고릅니다</text>
+<rect x="388" y="112" width="388" height="144" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="400" y="103.0" width="220.0" height="18.0" fill="#0D1117"/>
+<text x="408" y="116.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">서킷 내부 실행 · 별도 스레드</text>
+<path d="M 308 148 L 308 120 L 224 120 L 224 146" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="266" y="108" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">OPEN → HALF_OPEN 시험 복귀</text>
+<path d="M 144 194 L 174 194" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="160" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">1</text>
+<path d="M 356 194 L 398 194" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="370" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">2</text>
+<path d="M 560 194 L 586 194" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="574" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">3</text>
+<path d="M 764 194 L 798 194" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="786" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">4</text>
+<text x="232" y="268" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">실패 · OPEN · 1초 초과</text>
+<path d="M 244 240 L 244 288 L 468 288 L 468 314" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="480" y="306" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">5a</text>
+<path d="M 296 240 L 296 272 L 764 272 L 764 314" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="776" y="298" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">5b</text>
+<rect x="20" y="148" width="124" height="92" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="82" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: 호출처</text>
+<text x="82" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">@FeignClient</text>
+<rect x="176" y="148" width="180" height="92" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="266" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">Circuit Breaker</text>
+<text x="266" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">실패율·느린 호출 임계</text>
+<text x="266" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">TimeLimiter 기본 1초</text>
+<rect x="400" y="148" width="160" height="92" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="480" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">RequestInterceptor</text>
+<text x="480" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">논리 서비스명 URL</text>
+<text x="480" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">선택 호스트 미확정</text>
+<rect x="588" y="148" width="176" height="92" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="676" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">LoadBalancer</text>
+<text x="676" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">discovery 인스턴스 선택</text>
+<text x="676" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">RequestTransformer</text>
+<rect x="800" y="148" width="100" height="92" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="850" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">대상 서비스</text>
+<text x="850" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">실제 IP·포트</text>
+<text x="850" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">HTTP 응답</text>
+<rect x="20" y="316" width="288" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="32" y="338" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">spring-cloud-starter-*</text>
+<text x="32" y="360" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">openfeign · circuitbreaker-resilience4j</text>
+<text x="32" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">loadbalancer (optional · 직접 추가)</text>
+<text x="32" y="402" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">discovery 클라이언트 함께 필요</text>
+<rect x="332" y="316" width="272" height="96" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="468" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">저위험 읽기 · 제한적 대체</text>
+<text x="468" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">자리표시자 · 오래됨 시각 캐시</text>
+<text x="468" y="394" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">빈 목록(0건) 대체 금지</text>
+<rect x="628" y="316" width="272" height="96" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="764" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">운영·제어 · Fail-Closed</text>
+<text x="764" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">fallbackFactory 예외 전파·차단</text>
+<text x="764" y="394" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">미지정 시 NoFallbackAvailable</text>
+<line x1="12" y1="432" x2="872" y2="432" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="454" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="444" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">서킷 관문</text>
+<rect x="209" y="444" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="231" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">내부 체인</text>
+<rect x="318" y="444" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="340" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">대상 응답</text>
+<rect x="427" y="444" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="449" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">저위험 대체</text>
+<rect x="549" y="444" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="571" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Fail-Closed 차단</text>
 </svg>

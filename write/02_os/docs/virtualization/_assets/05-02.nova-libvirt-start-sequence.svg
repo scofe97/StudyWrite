@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="info-open" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#6A95D8" stroke-width="1.3"/></marker>
+</defs>
+<title id="dt">Nova API·libvirt 비동기 VM 시작과 폴링 분기</title><desc id="dd">제어 클라이언트가 POST /servers/{id}/action os-start를 보내면 ALT 분기에서 충돌 시 409 Conflict로 종료하고, 정상 SHUTOFF이면 DB에 task_state=powering-on을 기록한 뒤 nova-compute로 비동기 RPC cast를 발행하고 202 Accepted를 반환한다. nova-compute는 기존 도메인을 정리하고 XML을 재정의(defineXML)한 뒤 createWithFlags로 기동하고 virDomainGetState 확인 후 DB 상태를 갱신한다. 클라이언트는 LOOP에서 1~2초 간격 최대 60초 폴링해 성공(ACTIVE·task_state=null·power_state=1), 실패(ERROR 또는 SHUTOFF·null 롤백), 60초 초과 확인 불가(자동 재전송 금지)로 종료한다.</desc>
+<rect width="960" height="960" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 05-02 · SEQUENCE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Nova API·libvirt 비동기 VM 시작과 폴링 분기</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">DB 기록과 비동기 RPC cast 뒤 202를 반환하며, 폴링 루프로 성공·실패·확인 불가(60초 초과)를 분기합니다</text>
+<rect x="44" y="96" width="176" height="24" rx="12" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="132" y="113" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: os-start 요청</text>
+<rect x="46.0" y="132" width="172" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="132" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">제어 클라이언트</text>
+<text x="132" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CLI · 콘솔</text>
+<rect x="286.0" y="132" width="172" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="372" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">nova-api</text>
+<text x="372" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Compute REST</text>
+<rect x="526.0" y="132" width="172" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="612" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">nova-compute</text>
+<text x="612" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">libvirt driver</text>
+<rect x="766.0" y="132" width="172" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="852" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">libvirtd · QEMU</text>
+<text x="852" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">하이퍼바이저</text>
+<line x1="132" y1="186" x2="132" y2="888" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="372" y1="186" x2="372" y2="888" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="612" y1="186" x2="612" y2="888" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="852" y1="186" x2="852" y2="888" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="128" y="196" width="8" height="672" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="368" y="200" width="8" height="244" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="368" y="668" width="8" height="128" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="608" y="364" width="8" height="260" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="848" y="472" width="8" height="76" fill="#F5F5F310" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 140 208 L 362 208" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="252" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1 POST /servers/{id}/action</text>
+<text x="252" y="226" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">{"os-start": null}</text>
+<path d="M 44 244 L 656 244 L 656 452 L 44 452 L 44 244" fill="none" stroke="#F5F5F344" stroke-width="1.0"/>
+<rect x="44" y="244" width="44" height="18" rx="2" fill="#0D1117" stroke="#F5F5F344" stroke-width="1"/>
+<text x="66" y="257" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="148" y="262" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">[충돌: ACTIVE·작업·잠김]</text>
+<path d="M 364 292 L 142 292" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="5 3"/>
+<text x="252" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">2a 409 Conflict</text>
+<text x="252" y="310" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">상태 불일치·잠김 종료</text>
+<line x1="52" y1="324" x2="648" y2="324" stroke="#F5F5F344" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="148" y="344" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[정상: SHUTOFF·task 없음]</text>
+<path d="M 380 376 L 602 376" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info-open)" stroke-dasharray="5 3"/>
+<text x="492" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2b RPC cast start_instance</text>
+<text x="492" y="394" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">DB powering-on 후 발행</text>
+<path d="M 364 424 L 142 424" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<text x="252" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">3 202 Accepted</text>
+<text x="252" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">본문 없음 · 접수 완료</text>
+<path d="M 620 484 L 842 484" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="732" y="476" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">4 defineXML · createWithFlags</text>
+<text x="732" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">도메인 정리·XML 재정의</text>
+<path d="M 844 536 L 622 536" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<text x="732" y="528" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">5 virDomainGetState</text>
+<text x="732" y="554" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">shut off → running</text>
+<path d="M 620 582 L 652 582 L 652 602 L 622 602" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="660" y="590" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">6 DB 상태 갱신</text>
+<text x="660" y="608" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ACTIVE·1 / 실패 복귀</text>
+<path d="M 44 636 L 420 636 L 420 812 L 44 812 L 44 636" fill="none" stroke="#F5F5F344" stroke-width="1.0"/>
+<rect x="44" y="636" width="48" height="18" rx="2" fill="#0D1117" stroke="#F5F5F344" stroke-width="1"/>
+<text x="68" y="649" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">LOOP</text>
+<text x="148" y="654" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">[1~2초 폴링 · 최대 60초]</text>
+<path d="M 140 684 L 362 684" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="252" y="676" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">7 GET /servers/{id}</text>
+<text x="252" y="702" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">상태 3축 재조회</text>
+<path d="M 364 736 L 142 736" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="252" y="728" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">8a ACTIVE · power_state=1</text>
+<text x="252" y="754" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">task=null · 성공 확정</text>
+<path d="M 364 788 L 142 788" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="5 3"/>
+<text x="252" y="780" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">8b ERROR 또는 SHUTOFF</text>
+<text x="252" y="806" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">task=null · actions 확인</text>
+<path d="M 140 838 L 172 838 L 172 858 L 142 858" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="180" y="846" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">8c 확인 불가 (60초 초과)</text>
+<text x="180" y="864" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">미수렴 · 자동 재전송 금지</text>
+<line x1="12" y1="904" x2="912" y2="904" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="926" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="915" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="108" y="926" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">제어·조회 요청</text>
+<rect x="216" y="915" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="236" y="926" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">접수·실행·DB</text>
+<rect x="334" y="915" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="354" y="926" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">성공 수렴(초점)</text>
+<rect x="470" y="915" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="490" y="926" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">확인 불가·금지</text>
+<rect x="598" y="915" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="618" y="926" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">409·실패 종료</text>
+</svg>

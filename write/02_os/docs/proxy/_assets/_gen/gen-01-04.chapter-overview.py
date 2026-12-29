@@ -25,9 +25,9 @@ d = D(
     W, H,
     "02_OS / REVERSE-PROXY · 01-04 · DATA-FLOW",
     "TLS 인증서 체인 결합·전송·검증 흐름",
-    "leaf 와 중간 CA 블록이 결합, 프록시 로드, Certificate 메시지, 클라이언트 검증을 건너간다. "
-    "역순 결합은 프록시 로드에서, 중간 CA 누락은 클라이언트 검증에서 실패한다",
-    lead="초록 블록 = leaf · 파랑 블록 = 중간 CA",
+    "서버 인증서와 중간 CA 블록이 결합, 프록시 로드, Certificate 메시지, 클라이언트 검증을 건너간다. "
+    "역순 결합은 1단계에서 갈라져 프록시 로드에서, 중간 CA 누락은 클라이언트 검증에서 실패한다",
+    lead="초록 블록 = 서버 인증서 · 파랑 블록 = 중간 CA",
 )
 
 
@@ -70,10 +70,9 @@ Y_FLOW = Y_LEAF + BAR_H + (STRIDE - BAR_H) // 2  # 두 블록 사이
 for j in range(3):
     d.arrow([(left(j) + BAR_W, Y_FLOW), (left(j + 1), Y_FLOW)], OK, "ok", 1.6)
 
-# 역순: 02 에서 아래로 이탈해 끝난다
-X_REV = CX[1] - 32
-d.arrow([(X_REV, Y_INT + BAR_H), (X_REV, Y_F0)], BAD, "bad", 1.4)
-d.t(X_REV - 12, 316, "역순 결합", 13, BAD, KR, "end", 600)
+# 역순: 01(cat 결합)에서 아래로 갈라져 02(프록시 로드) 실패 블록으로 들어간다
+d.arrow([(CX[0], Y_INT + BAR_H), (CX[0], Y_F0 + BAR_H // 2), (left(1), Y_F0 + BAR_H // 2)], BAD, "bad", 1.4)
+d.t(CX[0] + 16, 316, "역순 결합", 13, BAD, KR, "start", 600)
 
 # 누락: 02 의 서버 인증서에서 갈라져 03 -> 04 로 간다 (개인키는 전송되지 않는다)
 X_MISS = left(1) + (INT_W + PAIR_W) // 2
@@ -85,16 +84,16 @@ d.arrow([(left(2) + BAR_W, Y_F0 + BAR_H // 2), (left(3), Y_F0 + BAR_H // 2)], WA
 bar(left(0), Y_LEAF, OK, "www.example.com.crt")
 bar(left(0), Y_INT, INFO, "bundle.crt")
 
-bar(left(1), Y_LEAF, OK, w=PAIR_W)
+bar(left(1), Y_LEAF, OK, "서버", w=PAIR_W)
 key_pair(Y_LEAF, True)
-bar(left(1), Y_INT, INFO, w=INT_W)
+bar(left(1), Y_INT, INFO, "중간 CA", w=INT_W)
 
-bar(left(2), Y_LEAF, OK)
-bar(left(2), Y_INT, INFO)
+bar(left(2), Y_LEAF, OK, "서버 인증서")
+bar(left(2), Y_INT, INFO, "중간 CA")
 bar(left(2), Y_ROOT, MUTED, "루트 CA 생략 가능", dashed=True)
 
-bar(left(3), Y_LEAF, OK)
-bar(left(3), Y_INT, INFO)
+bar(left(3), Y_LEAF, OK, "서버 인증서")
+bar(left(3), Y_INT, INFO, "중간 CA")
 bar(left(3), Y_ROOT, INFO, "루트 CA · 신뢰 저장소", dashed=True)
 # 서명 확인: 위쪽 인증서의 공개키로 아래(문서상 하위) 인증서를 확인 (§1 도식 방향)
 for y in (Y_INT, Y_ROOT):
@@ -103,19 +102,19 @@ d.t(CX[3] + 12, Y_INT + BAR_H + 14, "서명 확인", 12, INFO, KR, "start")
 d.t(CX[3], 316, "Verify return code: 0", 12, OK, MONO, "middle", 600)
 
 # ── 실패: 역순 (02) ─────────────────────────────────────────────────────────
-bar(left(1), Y_F0, INFO, w=PAIR_W)
+bar(left(1), Y_F0, INFO, "중간 CA", w=PAIR_W)
 key_pair(Y_F0, False)
-bar(left(1), Y_F1, OK, w=PAIR_W)
+bar(left(1), Y_F1, OK, "서버", w=PAIR_W)
 d.t(CX[1], 488, "key values mismatch", 12, BAD, MONO, "middle", 600)
 d.t(CX[1], 506, "Nginx 기동 실패", 13, BAD, KR, "middle", 600)
 
 # ── 실패: 누락 (03 -> 04) ───────────────────────────────────────────────────
 for j in (2, 3):
-    bar(left(j), Y_F0, OK)
-    bar(left(j), Y_F1, MUTED, dashed=True)
+    bar(left(j), Y_F0, OK, "서버 인증서")
+    bar(left(j), Y_F1, MUTED, "중간 CA 누락", dashed=True)
 d.t(CX[3], 484, "unable to get local", 12, BAD, MONO, "middle", 600)
 d.t(CX[3], 500, "issuer certificate", 12, BAD, MONO, "middle", 600)
-d.t(CX[3], 516, "캐시 있는 브라우저는 통과 가능", 12, MUTED, KR, "middle")
+d.t(CX[3], 516, "캐시·AIA 클라이언트는 통과 가능", 12, MUTED, KR, "middle")
 
 out_path = os.path.join(os.path.dirname(__file__), "..", "01-04.chapter-overview.svg")
 d.save(out_path)

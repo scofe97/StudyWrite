@@ -5,10 +5,11 @@ status: final
 related:
   - ./architecture-keywords.md
   - ./docs/tradeoff/README.md
+  - ./docs/resilience/README.md
   - ./docs/system-design/README.md
   - ./docs/system-design-course/README.md
   - ../09_spring/README.md
-updated: 2026-12-25
+updated: 2026-12-29
 ---
 
 # 아키텍처 시리즈
@@ -40,12 +41,12 @@ updated: 2026-12-25
 | 1단계 · 설계 원칙과 트레이드오프 | 13편 | — |
 | 2단계 · 애플리케이션 내부 구조 | 11편 | — |
 | 3단계 · 도메인 주도 설계(DDD) | 18편 | — |
-| 4단계 · 서비스 경계와 EDA | 33편 | — |
+| 4단계 · 서비스 경계와 EDA | 34편 | — |
 | 5단계 · 시스템 설계 핵심 부품 | 25편 | — |
 | 6단계 · 대규모 시스템 설계 사례 | 19편 | — |
 | 7단계 · 마이크로 프론트엔드 | 30편 | — |
 
-총 78개 키워드 행(필수 43 · 추천 29 · 선택 6)과 고유 연결 노트 148편을 관리합니다. `roadmap-coverage.mjs` 가 이 파일을 자동 집계합니다.
+총 79개 키워드 행(필수 43 · 추천 30 · 선택 6)과 고유 연결 노트 149편을 관리합니다. `roadmap-coverage.mjs` 가 이 파일을 자동 집계합니다.
 
 
 
@@ -53,9 +54,10 @@ updated: 2026-12-25
 
 ### 주제·강의 정본
 
-`docs/` 아래 3개 폴더에 본문 4편을 둡니다.
+`docs/` 아래 4개 폴더에 본문 5편을 둡니다.
 
 - [`docs/tradeoff/`](docs/tradeoff/README.md) — 가용성·확장성·성능·비용 4축 트레이드오프 정본 1편입니다.
+- [`docs/resilience/`](docs/resilience/README.md) — 조회 3상태 계약·수집기 실패 전파 단절·도메인 Fail-Closed 정본 1편입니다.
 - [`docs/system-design/`](docs/system-design/README.md) — 대규모 백엔드 핵심 파이프라인 정본 1편입니다. 이미지 업로드·변환·격리·서빙 파이프라인 설계를 다룹니다.
 - [`docs/system-design-course/`](docs/system-design-course/README.md) — 시니어 시스템 설계 강의 지도와 빈 주제 보강 2편입니다. 호텔 예약 이중 예약 방지와 메시징 서버 장애 복원을 다룹니다.
 

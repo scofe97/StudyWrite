@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 타입 스펙: type-steps — CoreDNS 장애를 Pod /etc/resolv.conf 확인(01), dig·nslookup 분리 질의(02), CoreDNS 로그 오류 분류(03, focal), :9153/metrics 확인(04), 노드 상류 DNS 점검(05)의 5단계 순차 진단 레일로 보인다.
+# 타입 스펙: type-steps — CoreDNS 장애를 Pod /etc/resolv.conf 확인(01), dig 분리 질의(02), CoreDNS 로그 오류 분류(03, focal), :9153/metrics 확인(04), 노드 상류 DNS 점검(05)의 5단계 순차 진단 레일로 보인다.
 """CoreDNS 장애 5단계 진단 체크리스트 순서 도식.
 
 선언이 SSOT 다. 생성된 SVG 를 손으로 고치지 않는다.
@@ -33,9 +33,9 @@ LEGEND_Y = 360  # bottom margin: 408 - (360 + 22) = 26 >= 16
 
 STAGES = [
     ("01", "Pod 설정 확인", "/etc/resolv.conf", "nameserver, ndots", "search 목록 점검", False),
-    ("02", "분리 질의", "dig, nslookup", "내부 · 외부 · .svc.", "RCODE 위치 분리", False),
+    ("02", "분리 질의", "dig @kube-dns", "내부 · 외부 · .svc.", "RCODE 위치 분리", False),
     ("03", "CoreDNS 로그", "kubectl logs", "max_concurrent 초과", "Loop · SERVFAIL 분류", True),
-    ("04", "메트릭 확인", ":9153/metrics", "rejects_total 증가", "rcode · 지연 확인", False),
+    ("04", "메트릭 확인", ":9153/metrics", "rejects · AAAA 비중", "rcode · 지연 확인", False),
     ("05", "노드 상류 점검", "resolvectl status", "127.0.0.53 스텁 확인", "상류 방화벽 점검", False),
 ]
 
@@ -58,7 +58,7 @@ d = D(
     H,
     "COREDNS · 5-STEP DIAGNOSTIC PLAYBOOK",
     "CoreDNS 장애 단계별 진단 순서",
-    "Pod 내부 /etc/resolv.conf 확인(01), dig와 nslookup으로 내부·외부·.svc. 분리 질의(02), CoreDNS 로그의 max_concurrent 초과와 Loop 오류 분류(03, 핵심 분기), Prometheus :9153/metrics 지표 확인(04), 노드 상류 DNS와 systemd-resolved 스텁 점검(05)까지 5단계 순차 진단 경로.",
+    "Pod 내부 /etc/resolv.conf 확인(01), dig로 내부·외부·.svc. 분리 질의(02), CoreDNS 로그의 max_concurrent 초과와 Loop 오류 분류(03, 핵심 분기), Prometheus :9153/metrics의 rejects와 AAAA 비중 확인(04), 노드 상류 DNS와 systemd-resolved 스텁 점검(05)까지 5단계 순차 진단 경로.",
     lead=None,
 )
 d.t(
