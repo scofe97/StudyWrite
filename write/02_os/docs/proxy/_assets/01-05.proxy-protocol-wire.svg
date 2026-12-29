@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">PROXY protocol v1·v2 헤더와 TLS ClientHello 와이어 배치</title><desc id="dd">TCP 스트림 앞단에 붙는 PROXY protocol v1(ASCII 48B)과 v2(64비트/8바이트 고정 폭 기준 28B: 12B 시그니처, ver_cmd 0x21, fam 0x11, len 0x000C, IPv4 주소와 포트) 직후에 원본 TLS ClientHello(0x16 0x03 0x01)가 이어지는 배치입니다.</desc>
+<rect width="960" height="680" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROXY · 01-05 · PACKET-STRUCTURE · V1 &amp; V2</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">PROXY protocol v1·v2 헤더와 TLS ClientHello 와이어 배치</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">프록시가 TCP 스트림 첫머리에 주입한 v1(텍스트) 또는 v2(바이너리 28B) 뒤에 원본 TLS ClientHello(0x16)가 바로 이어집니다.</text>
+<text x="128" y="128" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">v1 (48B)</text>
+<text x="128" y="150" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ASCII 줄</text>
+<rect x="144" y="104" width="528" height="56" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="408" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">PROXY TCP4 198.51.100.10 203.0.113.5 54321 443\r\n</text>
+<text x="408" y="148" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">v1 텍스트 48B · 최대 107B</text>
+<rect x="672" y="104" width="240" height="56" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="792" y="128" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">0x16 03 01 …</text>
+<text x="792" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">TLS ClientHello</text>
+<line x1="12" y1="180" x2="948" y2="180" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="144" y="204" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">V2 BIT BOUNDARY · 64b (8B) / ROW</text>
+<g data-packet-axis="64" data-packet-source="HAProxy PROXY protocol v2 + RFC 8446">
+<line data-packet-baseline="true" x1="144" y1="232" x2="912" y2="232" stroke="#8B98A9" stroke-width="1.4"/>
+<g data-bit-boundary="0">
+<line x1="144" y1="226" x2="144" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="144" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0</text>
+</g>
+<g data-bit-boundary="8">
+<line x1="240" y1="226" x2="240" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="240" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">8</text>
+</g>
+<g data-bit-boundary="16">
+<line x1="336" y1="226" x2="336" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="336" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">16</text>
+</g>
+<g data-bit-boundary="24">
+<line x1="432" y1="226" x2="432" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="432" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">24</text>
+</g>
+<g data-bit-boundary="32">
+<line x1="528" y1="226" x2="528" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="528" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">32</text>
+</g>
+<g data-bit-boundary="40">
+<line x1="624" y1="226" x2="624" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="624" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">40</text>
+</g>
+<g data-bit-boundary="48">
+<line x1="720" y1="226" x2="720" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="720" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">48</text>
+</g>
+<g data-bit-boundary="56">
+<line x1="816" y1="226" x2="816" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="816" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">56</text>
+</g>
+<g data-bit-boundary="64">
+<line x1="912" y1="226" x2="912" y2="238" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="912" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">64</text>
+</g>
+</g>
+<g data-packet-row="0">
+<text data-packet-row-label="true" x="128" y="278" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">0b</text>
+<text x="128" y="300" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">v2 서명 앞</text>
+<g data-packet-field="sig_hi" data-field-name="sig[0..7] (8B)" data-bit-offset="0" data-bit-width="64">
+<rect x="144" y="252" width="768" height="68" fill="#F08A5914" stroke="#F08A59" stroke-width="1.6"/>
+<text data-packet-label="name" x="528.0" y="274" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">sig[0..7] (8B)</text>
+<text x="528.0" y="293" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">0D 0A 0D 0A 00 0D 0A 51</text>
+<text data-packet-label="range" x="528.0" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">0–63</text>
+</g>
+</g>
+<g data-packet-row="64">
+<text data-packet-row-label="true" x="128" y="362" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">64b</text>
+<text x="128" y="384" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서명·메타</text>
+<g data-packet-field="sig_lo" data-field-name="sig[8..11] (4B)" data-bit-offset="64" data-bit-width="32">
+<rect x="144" y="336" width="384" height="68" fill="#F08A5914" stroke="#F08A59" stroke-width="1.6"/>
+<text data-packet-label="name" x="336.0" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">sig[8..11] (4B)</text>
+<text x="336.0" y="377" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">55 49 54 0A (UIT\n)</text>
+<text data-packet-label="range" x="336.0" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">64–95</text>
+</g>
+<g data-packet-field="ver_cmd" data-field-name="ver|cmd" data-bit-offset="96" data-bit-width="8">
+<rect x="528" y="336" width="96" height="68" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text data-packet-label="name" x="576.0" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">ver|cmd</text>
+<text x="576.0" y="377" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">0x21</text>
+<text data-packet-label="range" x="576.0" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">96–103</text>
+</g>
+<g data-packet-field="fam" data-field-name="fam" data-bit-offset="104" data-bit-width="8">
+<rect x="624" y="336" width="96" height="68" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text data-packet-label="name" x="672.0" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">fam</text>
+<text x="672.0" y="377" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">0x11</text>
+<text data-packet-label="range" x="672.0" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">104–111</text>
+</g>
+<g data-packet-field="len" data-field-name="len (16b)" data-bit-offset="112" data-bit-width="16">
+<rect x="720" y="336" width="192" height="68" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text data-packet-label="name" x="816.0" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">len (16b)</text>
+<text x="816.0" y="377" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">0x000C (12B)</text>
+<text data-packet-label="range" x="816.0" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">112–127</text>
+</g>
+</g>
+<g data-packet-row="128">
+<text data-packet-row-label="true" x="128" y="446" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">128b</text>
+<text x="128" y="468" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">IPv4 주소</text>
+<g data-packet-field="src_addr" data-field-name="src_addr" data-bit-offset="128" data-bit-width="32">
+<rect x="144" y="420" width="384" height="68" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text data-packet-label="name" x="336.0" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">src_addr</text>
+<text x="336.0" y="461" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">198.51.100.10</text>
+<text data-packet-label="range" x="336.0" y="478" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">128–159</text>
+</g>
+<g data-packet-field="dst_addr" data-field-name="dst_addr" data-bit-offset="160" data-bit-width="32">
+<rect x="528" y="420" width="384" height="68" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text data-packet-label="name" x="720.0" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">dst_addr</text>
+<text x="720.0" y="461" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">203.0.113.5</text>
+<text data-packet-label="range" x="720.0" y="478" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">160–191</text>
+</g>
+</g>
+<g data-packet-row="192">
+<text data-packet-row-label="true" x="128" y="530" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">192b</text>
+<text x="128" y="552" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">포트·TLS</text>
+<g data-packet-field="src_port" data-field-name="src_port" data-bit-offset="192" data-bit-width="16">
+<rect x="144" y="504" width="192" height="68" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text data-packet-label="name" x="240.0" y="526" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">src_port</text>
+<text x="240.0" y="545" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">54321</text>
+<text data-packet-label="range" x="240.0" y="562" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">192–207</text>
+</g>
+<g data-packet-field="dst_port" data-field-name="dst_port" data-bit-offset="208" data-bit-width="16">
+<rect x="336" y="504" width="192" height="68" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text data-packet-label="name" x="432.0" y="526" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">dst_port</text>
+<text x="432.0" y="545" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">443</text>
+<text data-packet-label="range" x="432.0" y="562" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">208–223</text>
+</g>
+<g data-packet-field="tls_type" data-field-name="TLS" data-bit-offset="224" data-bit-width="8">
+<rect x="528" y="504" width="96" height="68" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text data-packet-label="name" x="576.0" y="526" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">TLS</text>
+<text x="576.0" y="545" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">0x16</text>
+<text data-packet-label="range" x="576.0" y="562" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">224–231</text>
+</g>
+<g data-packet-field="tls_ver" data-field-name="legacy_ver" data-bit-offset="232" data-bit-width="16">
+<rect x="624" y="504" width="192" height="68" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text data-packet-label="name" x="720.0" y="526" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">legacy_ver</text>
+<text x="720.0" y="545" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">0x0301</text>
+<text data-packet-label="range" x="720.0" y="562" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">232–247</text>
+</g>
+<g data-packet-field="tls_len" data-field-name="len[hi]" data-bit-offset="248" data-bit-width="8">
+<rect x="816" y="504" width="96" height="68" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text data-packet-label="name" x="864.0" y="526" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">len[hi]</text>
+<text x="864.0" y="545" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">uint16 hi</text>
+<text data-packet-label="range" x="864.0" y="562" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">248–255</text>
+</g>
+</g>
+<text data-packet-source-label="true" x="144" y="600" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" fill="#8B98A9">HAProxy PROXY protocol §2.1·§2.2 · v2 IPv4 28B (224b) + TLS 0x16</text>
+<line x1="12" y1="628" x2="912" y2="628" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="650" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="640" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">v2 12B 고정 서명 (focal)</text>
+<rect x="404" y="640" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="426" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">ver/cmd · fam</text>
+<rect x="617" y="640" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="639" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">길이 · 주소 · 포트</text>
+<rect x="817" y="640" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="839" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">TLS ClientHello</text>
+</svg>

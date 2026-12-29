@@ -7,6 +7,7 @@ related:
   - ../../network-keywords.md
   - ../../README.md
   - ./01-01.OpenLDAP%C2%B7base%20DN%20%EC%84%A4%EA%B3%84.md
+  - ./02-01.JWT%C2%B7JWS%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EC%84%9C%EB%AA%85%20%EA%B2%80%EC%A6%9D%C2%B7Replay%20%EB%B0%A9%EC%96%B4.md
   - ./04-01.VPN%C2%B7%EC%A0%84%EC%9A%A9%EB%A7%9D%C2%B7ZTNA%20%EC%9B%90%EA%B2%A9%20%EC%A0%91%EA%B7%BC%20%ED%86%B5%EC%A0%9C.md
   - ./05-01.Bastion%C2%B7PAM%C2%B7JIT%20%EC%99%80%20VPC%20%EB%A7%9D%20%EB%B6%84%EB%A6%AC%20%ED%9A%A1%EC%A0%81%20%EC%9D%B4%EB%8F%99%20%EB%B0%A9%EC%96%B4.md
   - ../cmd/README.md
@@ -20,7 +21,7 @@ related:
   - ../../../08_cloud/book/kubernetes-up-and-running/14-01.RBAC%20%E2%80%94%20%EC%9D%B8%EA%B0%80%EB%A5%BC%20%EC%84%A4%EA%B3%84%ED%95%98%EA%B3%A0%20%EC%9A%B4%EC%98%81%ED%95%98%EB%8A%94%20%EB%B2%95.md
   - ../../../08_cloud/book/kubernetes-patterns/26-01.Access%20Control%20%E2%80%94%20RBAC%EC%9C%BC%EB%A1%9C%20%EB%88%84%EA%B0%80%20%EB%AC%B4%EC%97%87%EC%9D%84%20%ED%95%A0%20%EC%88%98%20%EC%9E%88%EB%8A%94%EC%A7%80.md
   - ../../../09_spring/docs/spring-security/README.md
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # docs/identity-access
@@ -42,12 +43,12 @@ updated: 2026-12-21
   - 리눅스 중앙 인증 — Kerberos 티켓(KDC·TGT·TGS)과 SSSD(`sssd`)·NSS/PAM 을 통한 원격 디렉터리 계정 연동
   - 중앙 디렉터리와 상위 SSO/IdP 브리지(Dex·Keycloak 등) 연동 경계
   - 1차 축: RFC 4512·4514(LDAP), OpenLDAP 2.6 Administrator's Guide, RFC 4120(Kerberos V5), SSSD Docs
-- `02` OAuth 2.0·OIDC·JWT 와 인증 서버
+- `02` OAuth 2.0·OIDC·JWT 와 인증 서버 — 1편 작성 완료
   - OAuth 2.0 권한 위임(Authorization Code + PKCE·`state`·`nonce`·Client Credentials·Device Code·Token Introspection)과 OIDC 로그인(IdP·Relying Party·Discovery)
   - ID Token·Access Token·Refresh Token 의 역할 분리, 액세스 토큰을 로그인에 쓰는 의사 인증 안티패턴, Bearer 토큰 교체·폐기
-  - JWT·JWS·JWKS 서명 검증(`iss`·`aud`·`exp`, ID Token 은 `nonce` 포함), 자체 호스팅 인증 서버(Ory Hydra·Ory Kratos·Keycloak·Dex)와 앞단 인증 대행(OAuth2 Proxy·API Gateway)
+  - JWT·JWS·JWKS 서명 검증(`iss`·`aud`·`exp`, ID Token 은 `nonce` 포함), 챌린지·Nonce/`jti` Replay 방어([JWT·JWS 구조와 서명 검증·Replay 방어](./02-01.JWT%C2%B7JWS%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EC%84%9C%EB%AA%85%20%EA%B2%80%EC%A6%9D%C2%B7Replay%20%EB%B0%A9%EC%96%B4.md)), 자체 호스팅 인증 서버(Ory Hydra·Ory Kratos·Keycloak·Dex)와 앞단 인증 대행(OAuth2 Proxy·API Gateway)
   - 로그인 공격 방어(credential stuffing·계정 잠금 DoS·IP+계정 복합 키·더미 해시)
-  - 1차 축: RFC 6749·7636·7519·7662·9700, OpenID Connect Core 1.0, OWASP Authentication / Credential Stuffing Prevention Cheat Sheet, Ory·OAuth2 Proxy Docs
+  - 1차 축: RFC 6749·7515·7516·7517·7518·7519·7636·7662·8032·8037·8705·8725·8812·9068·9449·9700·9864, OpenID Connect Core 1.0, OWASP Authentication / Credential Stuffing Prevention Cheat Sheet, Ory·OAuth2 Proxy Docs
 - `03` 기업 SSO·SAML 과 SCIM 계정 수명주기
   - OIDC(JSON·JWT)와 SAML 2.0(XML assertion) 비교 — 기업 SSO 에 SAML 이 남는 이유와 모바일·네이티브 앱 제약
   - SCIM 기반 계정 수명주기 — 입사·이동·퇴사에 맞춘 IdP→앱 계정 생성·변경·비활성화, SSO 로그인과 프로비저닝의 갈림
@@ -76,7 +77,7 @@ updated: 2026-12-21
 - 이웃(TLS·PKI·신뢰 저장소): [02_os/docs/network/](../network/README.md) — TLS 1.2·1.3 과 사설 Root CA·신뢰 저장소 배포 정본
 - 이웃(단명 SSH 인증서 참조 구현): [02_os/project/lampson-lab/](../../project/lampson-lab/README.md) — SPIRE 워크로드 신원·step-ca 단명 SSH 인증서·sshd 호스트 매핑 실습 정독
 - 이웃(OS 접근 통제 이론): [OSTEP 정독본](../../book/ostep_operating-systems-three-easy-pieces/README.md) — 주체·객체·ACL·Capability·DAC/MAC/RBAC 기초 이론(43장)
-- 이웃(정기 검토·감사 증적): [07_devops/docs/governance/](../../../07_devops/docs/governance/README.md) — 접근 권한 정기 검토 절차, ISMS·ISO 27001 통제와 감사 증적을 맡는 자리(해당 편 미작성)
+- 이웃(정기 검토·감사 증적): [07_devops/docs/governance/](../../../07_devops/docs/governance/README.md) — [접근 권한 정기 검토](../../../07_devops/docs/governance/%EC%A0%91%EA%B7%BC%20%EA%B6%8C%ED%95%9C%20%EC%A0%95%EA%B8%B0%20%EA%B2%80%ED%86%A0.md), [감사 증적](../../../07_devops/docs/governance/%EA%B0%90%EC%82%AC%20%EC%A6%9D%EC%A0%81.md)(ISMS·ISO 27001 통제 편은 미작성)
 - 이웃(클라우드 IAM 설정): [08_cloud/docs/public-cloud/](../../../08_cloud/docs/public-cloud/README.md) — [AWS IAM 정책·역할·STS](../../../08_cloud/docs/public-cloud/01-01.AWS%20IAM%20%EC%A0%95%EC%B1%85%C2%B7%EC%97%AD%ED%95%A0%C2%B7STS.md) 등 공급자별 IAM 설정을 맡는 자리
 - 활용처(클러스터 인증·RBAC): [08_cloud/docs/kubernetes/](../../../08_cloud/docs/kubernetes/README.md) — kubeconfig·TLS 와 API 접근 보안(RBAC 정본은 [Kubernetes Up and Running 14-01](../../../08_cloud/book/kubernetes-up-and-running/14-01.RBAC%20%E2%80%94%20%EC%9D%B8%EA%B0%80%EB%A5%BC%20%EC%84%A4%EA%B3%84%ED%95%98%EA%B3%A0%20%EC%9A%B4%EC%98%81%ED%95%98%EB%8A%94%20%EB%B2%95.md)·[Kubernetes Patterns 26-01](../../../08_cloud/book/kubernetes-patterns/26-01.Access%20Control%20%E2%80%94%20RBAC%EC%9C%BC%EB%A1%9C%20%EB%88%84%EA%B0%80%20%EB%AC%B4%EC%97%87%EC%9D%84%20%ED%95%A0%20%EC%88%98%20%EC%9E%88%EB%8A%94%EC%A7%80.md))
 - 활용처(앱 인증·인가 구현): [09_spring/docs/spring-security/](../../../09_spring/docs/spring-security/README.md) — Spring Security 필터 체인·세션·CSRF·로그인 실패 응답과 프록시 신뢰 경계

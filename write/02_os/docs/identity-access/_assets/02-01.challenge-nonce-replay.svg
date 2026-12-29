@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 688" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">2단계 챌린지·Nonce 1회 소비와 Replay 차단</title><desc id="dd">위 구간은 클라이언트가 챌린지를 요청해 서버로부터 일회용 nonce=7f3a(TTL 60s)를 받고, 개인키로 도메인·목적·nonce에 서명해 제출하면 서버가 서명 검증 직후 nonce를 1회 소비(삭제)하고 단명 Capability 토큰(aud·jti·TTL 5m)을 발급하는 정상 흐름이다. 아래 구간은 공격자가 가로챈 동일 서명을 재전송했을 때 이미 소비된 nonce로 판정해 401 Replay 거부를 반환하는 흐름이다.</desc>
+<rect width="960" height="688" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · CHALLENGE NONCE &amp; REPLAY DEFENSE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">2단계 챌린지·Nonce 1회 소비와 Replay 차단</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">서버가 발급한 일회용 nonce 를 검증 직후 즉시 소비하므로, 가로챈 서명을 재전송해도 401 로 차단됩니다</text>
+<rect x="44" y="160" width="872" height="452" rx="4" fill="#F5F5F308" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<rect x="44" y="160" width="44" height="18" rx="2" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<text x="66" y="172" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
+<line x1="52" y1="456" x2="908" y2="456" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="168" y1="148" x2="168" y2="624" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="480" y1="148" x2="480" y2="624" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="792" y1="148" x2="792" y2="624" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="96" y="163" width="101" height="18" rx="2" fill="#0D1117"/>
+<text x="100" y="176" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[정상 챌린지]</text>
+<rect x="52" y="463" width="101" height="18" rx="2" fill="#0D1117"/>
+<text x="56" y="476" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">[서명 재전송]</text>
+<rect x="68" y="96" width="200" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="168" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">클라이언트</text>
+<text x="168" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">개인키 보유</text>
+<rect x="380" y="96" width="200" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="480" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">인증 서버</text>
+<text x="480" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Nonce · 토큰 발급</text>
+<rect x="692" y="96" width="200" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="792" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">공격자</text>
+<text x="792" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서명 가로채기</text>
+<rect x="476" y="204" width="8" height="56" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="164" y="252" width="8" height="24" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="164" y="324" width="8" height="24" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="476" y="332" width="8" height="24" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="476" y="404" width="8" height="28" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="476" y="496" width="8" height="28" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="476" y="572" width="8" height="28" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 176 212 L 470 212" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="252.5" y="189" width="143" height="18" rx="2" fill="#0D1117"/>
+<text x="324.0" y="203" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 시작: 챌린지 요청</text>
+<path d="M 472 256 L 178 256" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<rect x="277.0" y="233" width="94" height="18" rx="2" fill="#0D1117"/>
+<text x="324.0" y="247" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2 nonce=7f3a</text>
+<rect x="294.0" y="261" width="60" height="18" rx="2" fill="#0D1117"/>
+<text x="324.0" y="274" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">TTL 60s</text>
+<rect x="106" y="287" width="124" height="26" rx="4" fill="#0D1117"/>
+<rect x="106" y="287" width="124" height="26" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="168" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">개인키 서명</text>
+<path d="M 176 340 L 470 340" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="280.0" y="317" width="88" height="18" rx="2" fill="#0D1117"/>
+<text x="324.0" y="331" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3 서명 제출</text>
+<rect x="284.0" y="345" width="80" height="18" rx="2" fill="#0D1117"/>
+<text x="324.0" y="358" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">nonce=7f3a</text>
+<rect x="402" y="367" width="156" height="26" rx="4" fill="#0D1117"/>
+<rect x="402" y="367" width="156" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="480" y="385" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">검증 · nonce 소비</text>
+<path d="M 472 424 L 178 424" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="263.0" y="401" width="122" height="18" rx="2" fill="#0D1117"/>
+<text x="324.0" y="415" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4 단명 토큰 발급</text>
+<rect x="270.5" y="429" width="107" height="18" rx="2" fill="#0D1117"/>
+<text x="324.0" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">aud · jti · 5m</text>
+<path d="M 784 504 L 490 504" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<rect x="585.5" y="481" width="101" height="18" rx="2" fill="#0D1117"/>
+<text x="636.0" y="495" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5 서명 재전송</text>
+<rect x="596.0" y="509" width="80" height="18" rx="2" fill="#0D1117"/>
+<text x="636.0" y="522" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">nonce=7f3a</text>
+<rect x="414" y="535" width="132" height="26" rx="4" fill="#0D1117"/>
+<rect x="414" y="535" width="132" height="26" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.1"/>
+<text x="480" y="553" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">nonce 미존재</text>
+<path d="M 488 592 L 782 592" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<rect x="564.5" y="569" width="143" height="18" rx="2" fill="#0D1117"/>
+<text x="636.0" y="583" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">6 401 Replay 거부</text>
+<line x1="12" y1="640" x2="912" y2="640" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="662" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="652" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">챌린지·서명</text>
+<rect x="222" y="652" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="244" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">1회 소비 통과</text>
+<rect x="370" y="652" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="392" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">토큰 발급 (Focal)</text>
+<rect x="583" y="652" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="605" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">재전송 시도</text>
+<rect x="705" y="652" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="727" y="662" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">401 Replay 차단</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 596" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">다중 릴레이 검증·MOLS 선출·장애 분기</title><desc id="dd">후보 릴레이 디스크립터를 검증하고 MOLS 격자와 P2C 압력으로 최대 3개를 선출한 뒤 장애 유형별로 차단 또는 재선출한다</desc>
+<rect width="920" height="596" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · MOLS RELAY SELECTION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">다중 릴레이 검증·MOLS 선출·장애 분기</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">시작: registry·bootstrap·announce 후보 수집 · MOLS 격자 순위화로 쏠림을 분산하고 장애 유형별로 차등 대응합니다</text>
+<path d="M 200 136 L 200 172" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<path d="M 296 208 L 432 208" fill="none" stroke="#F0616D" stroke-width="1.3" marker-end="url(#bad)"/>
+<path d="M 200 244 L 200 284" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 200 344 L 200 384" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 300 414 L 436 414" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 520 450 L 520 490" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 604 414 L 704 414" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 520 378 L 520 344" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 432 314 L 300 314" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="100" y="96" width="200" height="40" rx="20" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="200" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 후보 수집</text>
+<polygon points="200,172 296,208 200,244 104,208" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="200" y="213" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">서명·충돌 통과?</text>
+<rect x="432" y="180" width="176" height="56" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.2"/>
+<text x="520" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">후보 거부</text>
+<text x="520" y="224" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">롤백 · 탈취 · 충돌</text>
+<rect x="100" y="284" width="200" height="60" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.6"/>
+<text x="200" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">MOLS N×N 순위</text>
+<text x="200" y="330" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">HMAC 키 · P2C Δ0.3</text>
+<rect x="100" y="384" width="200" height="60" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="200" y="408" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">활성 풀 선출</text>
+<text x="200" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">명시 우선 · max 3</text>
+<rect x="432" y="284" width="176" height="60" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.2"/>
+<text x="520" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">백오프 억제</text>
+<text x="520" y="330" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Runtime · Terminal</text>
+<polygon points="520,378 604,414 520,450 436,414" fill="#161B22" stroke="#E3B341" stroke-width="1.2"/>
+<text x="520" y="419" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">장애 유형?</text>
+<rect x="704" y="384" width="168" height="60" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.2"/>
+<text x="788" y="408" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">영구 차단</text>
+<text x="788" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">BanRelayURL</text>
+<rect x="432" y="490" width="176" height="36" rx="18" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="520" y="513" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">리버스 풀 유지</text>
+<rect x="164" y="145" width="24" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="176" y="158" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1</text>
+<text x="364" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">아니오</text>
+<rect x="164" y="255" width="24" height="18" rx="9" fill="#0D1117" stroke="#F08A59" stroke-width="1.0"/>
+<text x="176" y="268" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">2</text>
+<text x="216" y="268" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">예</text>
+<rect x="164" y="355" width="24" height="18" rx="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="176" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">3</text>
+<rect x="356" y="387" width="24" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.0"/>
+<text x="368" y="400" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">4</text>
+<text x="536" y="366" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Runtime</text>
+<rect x="354" y="287" width="24" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.0"/>
+<text x="366" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">5</text>
+<text x="654" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">MITM</text>
+<text x="504" y="474" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">정상</text>
+<line x1="12" y1="550" x2="872" y2="550" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="572" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="562" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="572" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">수집·검증</text>
+<rect x="209" y="562" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="231" y="572" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">MOLS 순위 (Focal)</text>
+<rect x="448" y="562" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="470" y="572" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">활성 유지</text>
+<rect x="557" y="562" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="579" y="572" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">억제·재선출</text>
+<rect x="679" y="562" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="701" y="572" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">거부·영구 차단</text>
+</svg>

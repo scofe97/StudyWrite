@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 508" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">다중 릴레이 통합과 net.Listener 로컬 전달</title><desc id="dd">세 릴레이의 리버스 세션을 개별 listener가 받아 Exposure의 단일 accepted 채널과 Accept로 합친 뒤 RunHTTP 또는 Proxy로 전달한다</desc>
+<rect width="920" height="508" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · PORTAL SDK MULTI-RELAY EXPOSURE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">다중 릴레이 통합과 net.Listener 로컬 전달</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">시작: sdk.Expose 다중 릴레이 등록 · 개별 listener(슬롯 2·키리스 종단)가 accepted 큐로 수렴해 net.Listener로 노출됩니다</text>
+<rect x="16" y="96" width="176" height="344" rx="8" fill="rgba(245,245,245,0.02)" stroke="#6A95D8" stroke-width="1.0" stroke-dasharray="4 4"/>
+<text x="30" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">외부 릴레이</text>
+<rect x="236" y="96" width="388" height="344" rx="8" fill="rgba(245,245,245,0.02)" stroke="#F08A59" stroke-width="1.0" stroke-dasharray="4 4"/>
+<text x="250" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">SDK Exposure</text>
+<rect x="672" y="96" width="232" height="344" rx="8" fill="rgba(245,245,245,0.02)" stroke="#3FB98C" stroke-width="1.0" stroke-dasharray="4 4"/>
+<text x="686" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">로컬 소비</text>
+<path d="M 180 174 L 252 174" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 180 274 L 252 274" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 180 374 L 252 374" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 396 174 L 456 174" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 396 274 L 428 274 L 428 208 L 456 208" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 396 374 L 428 374 L 428 232 L 456 232" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 532 252 L 532 312" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 608 344 L 648 344 L 648 194 L 688 194" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 608 380 L 688 380" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<rect x="28" y="136" width="152" height="76" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">Relay A</text>
+<text x="104" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">0x02 TLS</text>
+<rect x="28" y="236" width="152" height="76" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="268" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">Relay B</text>
+<text x="104" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">0x02 TLS</text>
+<rect x="28" y="336" width="152" height="76" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">Relay C</text>
+<text x="104" y="390" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">0x02 TLS</text>
+<rect x="252" y="136" width="144" height="76" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="324" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">listener A</text>
+<text x="324" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">슬롯 2</text>
+<rect x="252" y="236" width="144" height="76" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="324" y="268" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">listener B</text>
+<text x="324" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">슬롯 2</text>
+<rect x="252" y="336" width="144" height="76" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="324" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">listener C</text>
+<text x="324" y="390" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">슬롯 2</text>
+<rect x="456" y="136" width="152" height="116" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.6"/>
+<text x="532" y="166" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">accepted 큐</text>
+<text x="532" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">버퍼 12 (명시 3)</text>
+<text x="532" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">chan net.Conn</text>
+<text x="532" y="238" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">stateChanged</text>
+<rect x="456" y="312" width="152" height="100" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="532" y="344" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">Accept()</text>
+<text x="532" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">net.Listener</text>
+<text x="532" y="392" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">wrapAccepted</text>
+<rect x="688" y="136" width="200" height="116" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="788" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">sdk.RunHTTP</text>
+<text x="788" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">인프로세스 HTTP</text>
+<text x="788" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">https 보정</text>
+<text x="788" y="238" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">신원 헤더 제거</text>
+<rect x="688" y="296" width="200" height="116" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.2"/>
+<text x="788" y="326" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">sdk.Proxy</text>
+<text x="788" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">L4 TCP·UDP 전달</text>
+<text x="788" y="376" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#E3B341">TCP 상한 128</text>
+<text x="788" y="398" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">127.0.0.1</text>
+<rect x="202" y="165" width="24" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="214" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1</text>
+<rect x="416" y="165" width="24" height="18" rx="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="428" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">2</text>
+<rect x="520" y="273" width="24" height="18" rx="9" fill="#0D1117" stroke="#F08A59" stroke-width="1.0"/>
+<text x="532" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">3</text>
+<rect x="634" y="259" width="28" height="18" rx="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="648" y="272" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">4a</text>
+<rect x="634" y="371" width="28" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.0"/>
+<text x="648" y="384" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">4b</text>
+<line x1="12" y1="460" x2="872" y2="460" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="482" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="472" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">외부 릴레이</text>
+<rect x="222" y="472" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="244" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">리스너·HTTP</text>
+<rect x="370" y="472" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="392" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">통합 큐 (Focal)</text>
+<rect x="570" y="472" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="592" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">로컬 L4 프록시</text>
+</svg>

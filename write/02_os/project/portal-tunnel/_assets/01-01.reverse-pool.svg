@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 528" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">역방향 연결 풀 보충과 첫 바이트 마커 흐름</title><desc id="dd">터널 슬롯 2개가 ReversePool(한도 8)에 연결을 채우고 15초마다 0x00 하트비트로 유지하며, 외부 요청 시 Acquire 후 0x01 또는 0x02+16B 마커로 활성화하고 핸드셰이크 뒤 보충합니다.</desc>
+<rect width="920" height="528" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PORTAL-TUNNEL · REVERSE POOL &amp; FRAMING FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">역방향 연결 풀 보충과 첫 바이트 마커 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">시작: 슬롯 1·2 개설 · 번호(1~6)는 공급→유지→인출→마커→보충 흐름</text>
+<rect x="16" y="136" width="888" height="112" fill="rgba(245,245,245,0.018)"/>
+<line x1="16" y1="136" x2="904" y2="136" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="16" y1="248" x2="904" y2="248" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<rect x="16" y="360" width="888" height="112" fill="rgba(245,245,245,0.018)"/>
+<line x1="16" y1="360" x2="904" y2="360" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="16" y1="472" x2="904" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="128" y1="92" x2="128" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<rect x="186" y="94" width="36" height="18" rx="9" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="204" y="107" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">01</text>
+<text x="204" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">개설</text>
+<rect x="338" y="94" width="36" height="18" rx="9" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="356" y="107" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">02</text>
+<text x="356" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">대기열</text>
+<rect x="490" y="94" width="36" height="18" rx="9" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="508" y="107" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">03</text>
+<text x="508" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">유휴</text>
+<rect x="642" y="94" width="36" height="18" rx="9" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="660" y="107" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">04</text>
+<text x="660" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">인출</text>
+<rect x="794" y="94" width="36" height="18" rx="9" fill="#161B22" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="812" y="107" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">05</text>
+<text x="812" y="128" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">브리지</text>
+<text x="64" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">SDK</text>
+<text x="64" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">터널 슬롯</text>
+<text x="64" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">POOL</text>
+<text x="64" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">릴레이 풀</text>
+<text x="64" y="410" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">BRG</text>
+<text x="64" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">인그레스</text>
+<path d="M 268 192 L 356 192 L 356 270" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="338" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1 Offer</text>
+<path d="M 420 304 L 444 304" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="432" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">2</text>
+<path d="M 508 270 L 508 226" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="518" y="264" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">3 0x00</text>
+<path d="M 572 304 L 596 304" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 660 382 L 660 338" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="670" y="378" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">4 요청</text>
+<path d="M 724 304 L 812 304 L 812 382" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="804" y="294" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">5 마커</text>
+<path d="M 876 416 L 904 416 L 904 192 L 876 192" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="894" y="274" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">6 보충</text>
+<rect x="140" y="158" width="128" height="68" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="204" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">슬롯 1·2</text>
+<text x="204" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">readyTarget=2</text>
+<rect x="444" y="158" width="128" height="68" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="508" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">ReadStart</text>
+<text x="508" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">60s deadline</text>
+<rect x="748" y="158" width="128" height="68" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="812" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">종단 후 보충</text>
+<text x="812" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ready=1→2</text>
+<rect x="292" y="270" width="128" height="68" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="356" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">Offer 큐</text>
+<text x="356" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">readyLimit=8</text>
+<rect x="444" y="270" width="128" height="68" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="508" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">keepIdle</text>
+<text x="508" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">15s · 0x00</text>
+<rect x="596" y="270" width="128" height="68" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="660" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Acquire</text>
+<text x="660" y="320" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">stop · 폐기</text>
+<rect x="596" y="382" width="128" height="68" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="660" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">외부 요청</text>
+<text x="660" y="432" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">claim 10s</text>
+<rect x="748" y="382" width="128" height="68" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="812" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">마커·브리지</text>
+<text x="812" y="432" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0x01 / 0x02+16B</text>
+<line x1="12" y1="484" x2="872" y2="484" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="506" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="496" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">연결 개설·요청</text>
+<rect x="248" y="496" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="270" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">대기 풀·0x00·보충</text>
+<rect x="448" y="496" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="470" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Acquire·마커 활성화</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">portal-tunnel 6속성 품질 평가</title><desc id="dd">가용성·성능·확장성·변경용이성·유지보수성·테스트용이성 6대 아키텍처 품질 속성의 0~5 실측 평가 레이더</desc>
+<rect width="920" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PORTAL-TUNNEL · 129B6DE5 QUALITY RADAR</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">portal-tunnel 6속성 품질 평가</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">전송·신원 불변식은 4점으로 견고하나 선형 Lookup(PF-1)과 단일 메모리(PF-2)가 3점에 머뭅니다</text>
+<polygon points="252,253 276,266 276,294 252,307 228,294 228,266" fill="none" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<polygon points="252,226 299,253 299,307 252,334 205,307 205,253" fill="none" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<polygon points="252,198 323,239 323,321 252,362 181,321 181,239" fill="none" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<polygon points="252,171 346,226 346,334 252,389 158,334 158,226" fill="none" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<polygon points="252,144 370,212 370,348 252,416 134,348 134,212" fill="none" stroke="rgba(191,192,192,0.34)" stroke-width="1.0"/>
+<line x1="252" y1="280" x2="252" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="252" y1="280" x2="370" y2="212" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="252" y1="280" x2="370" y2="348" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="252" y1="280" x2="252" y2="416" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="252" y1="280" x2="134" y2="348" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="252" y1="280" x2="134" y2="212" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="252" y="124" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">가용성</text>
+<text x="386" y="216" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">성능</text>
+<text x="386" y="352" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">확장성</text>
+<text x="252" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">변경용이성</text>
+<text x="118" y="352" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">유지보수성</text>
+<text x="118" y="216" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">테스트용이성</text>
+<text x="242" y="256" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">1</text>
+<text x="242" y="229" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">2</text>
+<text x="242" y="201" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">3</text>
+<text x="242" y="174" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">4</text>
+<text x="242" y="147" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">5</text>
+<polygon points="252,171 323,239 323,321 252,389 158,334 158,226" fill="#6A95D828" stroke="#6A95D8" stroke-width="1.8"/>
+<circle cx="252" cy="171" r="4" fill="#6A95D8"/>
+<circle cx="323" cy="239" r="9" fill="none" stroke="#F08A59" stroke-width="1.2" opacity="0.75"/>
+<circle cx="323" cy="239" r="4.5" fill="#F08A59"/>
+<circle cx="323" cy="321" r="4" fill="#E3B341"/>
+<circle cx="252" cy="389" r="4" fill="#6A95D8"/>
+<circle cx="158" cy="334" r="4" fill="#6A95D8"/>
+<circle cx="158" cy="226" r="4" fill="#6A95D8"/>
+<text x="468" y="104" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">129b6de5 6속성 실측 근거</text>
+<rect x="468" y="116" width="428" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="484" y="145" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">가용성</text>
+<text x="584" y="145" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">4/5</text>
+<text x="628" y="145" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">다중 릴레이 · MITM 프로브</text>
+<rect x="468" y="172" width="428" height="48" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.4"/>
+<text x="484" y="201" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">성능</text>
+<text x="584" y="201" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">3/5</text>
+<text x="628" y="201" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">Lookup 2회 선형 탐색 (PF-1)</text>
+<rect x="468" y="228" width="428" height="48" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.0"/>
+<text x="484" y="257" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">확장성</text>
+<text x="584" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">3/5</text>
+<text x="628" y="257" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">단일 메모리 · 상수 예산 (PF-2)</text>
+<rect x="468" y="284" width="428" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="484" y="313" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">변경용이성</text>
+<text x="584" y="313" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">4/5</text>
+<text x="628" y="313" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">단일 소유권 · 대형 파일 (ST-1)</text>
+<rect x="468" y="340" width="428" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="484" y="369" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">유지보수성</text>
+<text x="584" y="369" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">4/5</text>
+<text x="628" y="369" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">불변식 주석 · SNI 경고 (TR-5)</text>
+<rect x="468" y="396" width="428" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="484" y="425" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">테스트용이성</text>
+<text x="584" y="425" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">4/5</text>
+<text x="628" y="425" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">23/24 통과 · 127.0.0.2 (E2E-1)</text>
+<line x1="12" y1="484" x2="872" y2="484" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="506" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="496" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">우수 영역 (4/5)</text>
+<rect x="287" y="496" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="309" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">개선 검토 (3/5)</text>
+<rect x="474" y="496" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="496" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 병목 · Focal (PF-1)</text>
+</svg>

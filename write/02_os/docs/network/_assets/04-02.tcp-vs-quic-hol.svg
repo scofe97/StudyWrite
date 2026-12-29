@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">패킷 #2 손실 시 TCP+HTTP/2와 QUIC 비교</title><desc id="dd">상단 TCP+HTTP/2 트랙에서는 패킷 #2(Stream 1)가 손실되면 뒤따른 #3(Stream 3)과 #4(Stream 5)까지 커널 수신 버퍼에 억류되어 세 스트림이 모두 멈춘다. 하단 QUIC 트랙에서는 스트림별 오프셋으로 재조립해 Stream 4와 Stream 8을 즉시 앱에 전달하고 Stream 0만 유실 데이터의 재전송을 기다린다.</desc>
+<rect width="960" height="580" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">TRANSPORT HOL · TCP+HTTP/2 VS QUIC</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">패킷 #2 손실 시 TCP+HTTP/2와 QUIC 비교</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TCP는 단일 바이트 스트림 순서를 지켜 모든 스트림을 세우지만 QUIC은 손실 스트림만 격리합니다</text>
+<text x="16" y="100" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">시작: 첫 스트림의 #2 손실</text>
+<rect x="16" y="120" width="928" height="176" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="144" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">A · TCP + HTTP/2 (단일 스트림)</text>
+<rect x="16" y="324" width="928" height="176" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="348" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">B · QUIC / HTTP/3 (독립 스트림)</text>
+<path d="M 220 220 L 272 220" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="246.0" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">A1</text>
+<path d="M 460 220 L 512 220" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="486.0" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">A2</text>
+<path d="M 700 220 L 752 220" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="726.0" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">A3</text>
+<path d="M 220 424 L 272 424" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="246.0" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">B1</text>
+<path d="M 460 424 L 512 424" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="486.0" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">B2</text>
+<path d="M 700 424 L 752 424" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="726.0" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">B3</text>
+<rect x="32" y="164" width="188" height="112" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="126.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">송신 세그먼트</text>
+<rect x="43" y="204" width="78" height="26" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="82.0" y="221" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">#1 S1</text>
+<rect x="131" y="204" width="78" height="26" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="170.0" y="221" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">#2 S1</text>
+<rect x="43" y="238" width="78" height="26" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="82.0" y="255" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">#3 S3</text>
+<rect x="131" y="238" width="78" height="26" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="170.0" y="255" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">#4 S5</text>
+<rect x="272" y="164" width="188" height="112" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="366.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">네트워크 경로</text>
+<rect x="283" y="204" width="78" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="322.0" y="221" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">#1 OK</text>
+<rect x="371" y="204" width="78" height="26" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="410.0" y="221" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">#2 LOST</text>
+<rect x="283" y="238" width="78" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="322.0" y="255" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">#3 OK</text>
+<rect x="371" y="238" width="78" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="410.0" y="255" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">#4 OK</text>
+<rect x="512" y="164" width="188" height="112" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="606.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">TCP 커널 버퍼</text>
+<text x="606.0" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">#2 빈틈 대기</text>
+<text x="606.0" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">#3·#4 억류</text>
+<rect x="752" y="164" width="188" height="112" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="846.0" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">HTTP/2 앱</text>
+<text x="846.0" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">S1 · S3 · S5</text>
+<text x="846.0" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">전부 정지</text>
+<rect x="32" y="368" width="188" height="112" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="126.0" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">송신 QUIC 패킷</text>
+<rect x="43" y="408" width="78" height="26" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="82.0" y="425" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">#1 S0</text>
+<rect x="131" y="408" width="78" height="26" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="170.0" y="425" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">#2 S0</text>
+<rect x="43" y="442" width="78" height="26" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="82.0" y="459" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">#3 S4</text>
+<rect x="131" y="442" width="78" height="26" rx="4" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="170.0" y="459" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">#4 S8</text>
+<rect x="272" y="368" width="188" height="112" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="366.0" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">네트워크 경로</text>
+<rect x="283" y="408" width="78" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="322.0" y="425" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">#1 OK</text>
+<rect x="371" y="408" width="78" height="26" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.0"/>
+<text x="410.0" y="425" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">#2 LOST</text>
+<rect x="283" y="442" width="78" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="322.0" y="459" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">#3 OK</text>
+<rect x="371" y="442" width="78" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="410.0" y="459" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">#4 OK</text>
+<rect x="512" y="368" width="188" height="112" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="606.0" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">QUIC 재조립</text>
+<text x="606.0" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">S0: 데이터 재전송 대기</text>
+<text x="606.0" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">S4·S8 오프셋 연속</text>
+<rect x="752" y="368" width="188" height="112" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="846.0" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">HTTP/3 앱</text>
+<text x="846.0" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">S4·S8 즉시 전달</text>
+<text x="846.0" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">S0만 격리</text>
+<line x1="12" y1="536" x2="912" y2="536" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="558" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="548" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 패킷</text>
+<rect x="192" y="548" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="214" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">유실 · HOL 정지</text>
+<rect x="336" y="548" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="358" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">독립 재조립 (초점)</text>
+<rect x="495" y="548" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="517" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">즉시 전달</text>
+<rect x="591" y="548" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="613" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">S0 격리 대기</text>
+</svg>

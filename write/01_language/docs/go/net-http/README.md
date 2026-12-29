@@ -6,7 +6,7 @@ related:
   - ../../README.md
   - ../net/README.md
   - ../../../book/lgo_learning-go/README.md
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 # 01_language/docs/go/net-http — Go net/http 패키지 공식문서 정독
@@ -29,6 +29,7 @@ updated: 2026-11-25
 | 03 서버 | 03-03 | [MaxBytesReader·MaxBytesHandler](03-03.MaxBytesReader%C2%B7MaxBytesHandler.md) | MaxBytesReader 의 한도 초과 오류·연결 닫힘, LimitReader 와의 차이, MaxBytesHandler 와 겹쳐 쓰기 |
 | 03 서버 | 03-04 | [SSE·Flusher·ResponseController](03-04.SSE%C2%B7Flusher%C2%B7ResponseController.md) | SSE 응답의 Flush, SetWriteDeadline 로 쓰기 기한 풀기, 프록시 버퍼링과 ping |
 | 03 서버 | 03-05 | [Cookie·SameSite·HMAC 서명](03-05.Cookie%C2%B7SameSite%C2%B7HMAC%20%EC%84%9C%EB%AA%85.md) | Go 구현: hmac.New·Equal, http.Cookie 속성, 서명 쿠키 세션의 한계 |
+| 03 서버 | 03-06 | [HTTP Hijacker와 프로토콜 업그레이드](03-06.HTTP%20Hijacker%EC%99%80%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C.md) | http.Hijacker·ResponseController 소켓 소유권 이관, bufio.ReadWriter 잔여 버퍼·데드라인·Shutdown 경계와 HTTP/2 제약 |
 
 
 

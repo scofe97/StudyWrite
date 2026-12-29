@@ -34,7 +34,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-12-25
+updated: 2026-12-29
 ---
 
 # 02_os
@@ -132,7 +132,7 @@ updated: 2026-12-25
 | 경로 | 범위 |
 |------|------|
 | [네트워크 로드맵](./network-keywords.md) | 연결·리눅스 경로·관측·프록시·오버레이까지 네트워크 문제를 해석하는 학습 순서 |
-| [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(5편), `02` DNS(1편), `03` 진단·관측(4편), `04` HTTP 파싱 경계(1편), `05` L2 스위칭·루프(1편), `06` 호스트 경로·라우팅(2편) 총 14편. TLS·프로토콜·운영 진단 이론은 이 폴더가 정본 (RFC·공식 문서 기반) |
+| [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(8편), `02` DNS(1편), `03` 진단·관측(4편), `04` HTTP 파싱 경계·전송(2편), `05` L2 스위칭·루프(1편), `06` 호스트 경로·라우팅(2편), `07` 터널링·오버레이(3편), `08` Netfilter 심화(1편) 총 22편. TLS·프로토콜·운영 진단 이론은 이 폴더가 정본 (RFC·공식 문서 기반) |
 | [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·L4/L7·TLS·Envoy 12편 — `01` Nginx·HAProxy·Envoy 공통 메커니즘(헤더 전달·타임아웃·헬스체크·드레인·TLS 체인·Server-First 교착·업스트림 keepalive·인증 위임), `02` 쿠버네티스 프록시 계층·Envoy 426 설계, `03` WebSocket 프로토콜 전환·스트리밍 (공식 문서·RFC 기반) |
 | [docs/mail/](./docs/mail/README.md) | 인터넷 메일이 지금 모양이 된 이유를 RFC 로 따라가는 9편(역사·역할·배달·메일함·전송 보안·발신자 인증·대형 서비스·MTA·앱 발송) |
 | [networking-and-kubernetes/](../08_cloud/book/networking-and-kubernetes/README.md) | 커널 네트워크 메커니즘의 정본 — netns·veth·bridge·netfilter·conntrack·TC·eBPF·kube-proxy·CNI (책 기반, `08_cloud` 소재) |
@@ -144,14 +144,14 @@ updated: 2026-12-25
 | [sshm_ssh-mastery/](./book/sshm_ssh-mastery/README.md) | OpenSSH 운영·설정·포트 포워딩(local·remote·dynamic)과 리버스 터널 최소 모형 정독본 1편 (『SSH Mastery』 기반) |
 | [network-fundamentals-lab/](./project/network-fundamentals-lab/README.md) | 고장이 장전된 채로 뜨는 containerlab 토폴로지 18편 — 고장 재현·증상 진단·실측 훈련. 이론 정본은 `book/`·`docs/network/` 에 두고 여기서는 깨뜨려 확인한다 (랩 저장소 기반) |
 | [npg-lab/](./project/npg-lab/README.md) | 『Network Programming with Go』 8~10장 바탕 리버스 프록시(`npgproxy`) 구현·장애 리허설(업스트림·다운스트림·앞단·운영)과 ADR 기록 (runners-lab `net/npg`) |
-| [portal-tunnel/](./project/portal-tunnel/README.md) | 오픈소스 Go reverse tunnel 을 빌드해 띄우고 코드를 읽으며 기여까지 가는 시리즈 — 기초 개념·transport·TLS 신뢰 경계·identity 정책·SDK·코드 리뷰 (외부 저장소 기반) |
+| [portal-tunnel/](./project/portal-tunnel/README.md) | 오픈소스 Go reverse tunnel(`129b6de5`)을 로컬 빌드·실측하고 macOS 트러블슈팅·코드 리뷰·기여까지 정리한 실습 7편 (일반 이론은 `docs/` 정본으로 위임) |
 
 ### 인프라 서비스 (HA·계정)
 
 | 경로 | 범위 |
 |------|------|
 | [docs/pacemaker/](./docs/pacemaker/README.md) | 클러스터 HA·Pacemaker·Corosync 2편 — 멤버십·2노드 쿼럼·STONITH 펜싱·VIP 이동과 CIB 리소스 제약·장애 복구 (Pacemaker 2.1 공식 문서 기반) |
-| [docs/identity-access/](./docs/identity-access/README.md) | 계정·신원과 접근 제어 1편(`00~05` 구성) — `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(1편), `02` OAuth 2.0·OIDC·JWT·인증 서버, `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA, `05` PAM·JIT·DB 접근 제어 |
+| [docs/identity-access/](./docs/identity-access/README.md) | 계정·신원과 접근 제어 4편(`00~05` 구성) — `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(1편), `02` OAuth 2.0·OIDC·JWT·인증 서버(1편), `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA(1편), `05` PAM·JIT·DB 접근 제어(1편) |
 | [lampson-lab/](./project/lampson-lab/README.md) | SSH 고정 키 없이 워크로드 신원(SPIRE)으로 5분짜리 SSH 인증서를 받아 호스트의 역할 계정에 들어가는 참조 구현 정독 6편 — 신원 발급·step-ca 매핑·sshd 호스트·거부 테스트·만료와 열린 연결 (외부 저장소 기반) |
 
 
@@ -164,7 +164,7 @@ updated: 2026-12-25
 
 | 자리 | 범위 | 작성·후보 편 |
 |---|---|---|
-| [docs/identity-access/](./docs/identity-access/README.md) | `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(OpenLDAP·Kerberos·SSSD), `02` OAuth 2.0·OIDC·JWT·인증 서버, `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA, `05` PAM·JIT·DB 접근 제어 | `01-01.OpenLDAP·base DN 설계.md`(작성 완료), 나머지 `00`·`01`·`02`·`03`·`04`·`05` 장 번호 묶음 순차 확장 |
+| [docs/identity-access/](./docs/identity-access/README.md) | `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(OpenLDAP·Kerberos·SSSD), `02` OAuth 2.0·OIDC·JWT·인증 서버, `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA, `05` PAM·JIT·DB 접근 제어 | `01-01`·`02-01`·`04-01`·`05-01` 작성 완료(4편), 나머지 `00`·`01`·`02`·`03`·`04`·`05` 장 번호 묶음 순차 확장 |
 
 경계는 이렇습니다.
 
