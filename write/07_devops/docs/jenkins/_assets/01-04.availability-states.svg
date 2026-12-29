@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 656" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Availability 세 정책의 상태 전이와 isLaunchSupported 가드</title><desc id="dd">ComputerRetentionWork 의 60초 주기 check() 루프에서 Always, Schedule, Demand 세 정책이 isLaunchSupported() 가드와 keepUpWhenActive, inDemandDelay, idleDelay 조건에 따라 노드를 온라인과 오프라인으로 전환하는 상태 전이도입니다.</desc>
+<rect width="960" height="656" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · RETENTION STRATEGY STATES</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Availability 세 정책의 상태 전이와 isLaunchSupported 가드</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">60초 주기 check() 가 각 정책의 가드를 평가하며, Demand 의 유휴 단절은 isLaunchSupported() 를 보지 않습니다</text>
+<rect x="16" y="96" width="928" height="124" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="30" y="118" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">Always</text>
+<text x="114" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">상시 온라인 유지 · 자동 재연결</text>
+<path d="M 224 164 L 734 164" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="480" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">isLaunchSupported()=true · tryReconnect() (1~5회 → 12배수)</text>
+<rect x="304" y="178" width="352" height="28" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.0"/>
+<text x="480" y="197" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">inbound (false): Controller 재연결 없음</text>
+<rect x="40" y="144" width="184" height="56" rx="8" fill="#0D1117"/>
+<rect x="40" y="144" width="184" height="56" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="132" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">오프라인</text>
+<text x="132" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">isOffline &amp;&amp; !connecting</text>
+<rect x="736" y="144" width="188" height="56" rx="8" fill="#0D1117"/>
+<rect x="736" y="144" width="188" height="56" rx="8" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="830" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">온라인</text>
+<text x="830" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">빌드 수락 중</text>
+<rect x="16" y="232" width="928" height="196" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="30" y="254" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">Schedule</text>
+<text x="114" y="254" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">startTimeSpec + upTimeMins · 기동·단절에 isLaunchSupported() 가드</text>
+<path d="M 184 290 L 414 290" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="300" y="280" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예약 진입 · connect() [true]</text>
+<path d="M 416 314 L 186 314" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="300" y="331" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">keepUp=false · 단절 [true]</text>
+<path d="M 552 300 L 734 300" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="644" y="288" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">종료 · keepUp=true</text>
+<rect x="200" y="346" width="560" height="28" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.0"/>
+<text x="480" y="365" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">isLaunchSupported()=false (inbound): 연결 유지 · 배정만 차단</text>
+<path d="M 830 328 L 830 404 L 112 404 L 112 330" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="480" y="396" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">isIdle() → disconnect() [isLaunchSupported()=true]</text>
+<rect x="40" y="272" width="144" height="56" rx="8" fill="#0D1117"/>
+<rect x="40" y="272" width="144" height="56" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="112" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">오프라인</text>
+<text x="112" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예약 구간 외</text>
+<rect x="416" y="272" width="136" height="56" rx="8" fill="#0D1117"/>
+<rect x="416" y="272" width="136" height="56" rx="8" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="484" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">온라인</text>
+<text x="484" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예약 구간 내</text>
+<rect x="736" y="272" width="188" height="56" rx="8" fill="#0D1117"/>
+<rect x="736" y="272" width="188" height="56" rx="8" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="830" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#E3B341">드레인 유예</text>
+<text x="830" y="316" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">isAcceptingTasks()=false</text>
+<rect x="16" y="440" width="928" height="160" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="30" y="462" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">Demand</text>
+<text x="114" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">inDemandDelay 기동 · idleDelay 단절</text>
+<path d="M 288 496 L 734 496" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="512" y="486" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">isLaunchSupported()=true · 큐 대기 &gt; inDemandDelay</text>
+<path d="M 736 526 L 290 526" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<text x="512" y="546" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">유휴 &gt; idleDelay 단절 · isLaunchSupported() 미검사</text>
+<rect x="140" y="562" width="680" height="28" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.0"/>
+<text x="480" y="581" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">inbound: Controller 재기동 불가 · 재접속 반복, -noReconnect 면 오프라인</text>
+<rect x="40" y="480" width="248" height="60" rx="8" fill="#0D1117"/>
+<rect x="40" y="480" width="248" height="60" rx="8" fill="#F08A5920" stroke="#F08A59" stroke-width="1.6"/>
+<text x="164" y="504" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">오프라인</text>
+<text x="164" y="524" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">inbound 는 재기동 불가</text>
+<rect x="736" y="480" width="188" height="60" rx="8" fill="#0D1117"/>
+<rect x="736" y="480" width="188" height="60" rx="8" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="830" y="504" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">온라인</text>
+<text x="830" y="524" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">작업 실행 · 유휴 감시</text>
+<line x1="12" y1="612" x2="936" y2="612" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="634" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="623" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="118" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">온라인 · 기동</text>
+<rect x="221" y="623" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="243" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">오프라인 대기</text>
+<rect x="343" y="623" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="365" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">드레인 유예</text>
+<rect x="452" y="623" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="474" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">즉시 단절 · 미지원</text>
+<rect x="611" y="623" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="633" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">inbound 단절·재접속 주의</text>
+</svg>

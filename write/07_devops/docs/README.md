@@ -24,10 +24,10 @@ updated: 2026-12-22
 
 > 폴더 이름이 곧 주제 묶음이고, 번호는 폴더 안의 읽기 순서입니다. 편 수는 디스크에서 센 값입니다.
 
-- [jenkins/](jenkins/README.md) 26편. Jenkins 를 원리 중심으로 다룹니다.
+- [jenkins/](jenkins/README.md) 25편. Jenkins 를 원리 중심으로 다룹니다.
   - 01 구조: Controller·Agent·Executor 와 `JENKINS_HOME`, Agent 연결·기동과 JVM 두 겹, Executor·Agent JVM 의 일 나누기, 정적·동적 Agent 와 Label
   - 02 요청이 실행되기까지: Stapler 라우팅, Queue 상태 전이, Executor 배정과 동적 Pod, `podRetention`·GC
-  - 03 Pipeline: Pipeline as Code 와 Declarative 평가 규칙, 병렬·승인·재시도, `sh` step 이 실패를 삼키는 이유, GitLab 연동·이미지 등록 파이프라인 설계
+  - 03 Pipeline: Pipeline as Code 와 Declarative 평가 규칙, 병렬·승인·재시도, GitLab 연동·이미지 등록 파이프라인 설계
   - 04 내구성: 재기동을 견디는 Pipeline
   - 05 Groovy 확장: Groovy 가 도는 위치, Shared Library, 전역 Hook·Listener·Extension Point
   - 06 보안: 인증·인가와 시크릿, 빌드 격리와 공격 표면

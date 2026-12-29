@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">멀티 노드 동시 빌드와 캐시 PVC 접근 모드</title><desc id="dd">Node A 와 Node B 에 흩어진 동시 빌드 Pod 가 RWO 단일 PVC, RWX 공유 쓰기, 공유 읽기 전용 PVC 와 Pod 로컬 emptyDir 분리 구조에서 각각 어떻게 동작하는지 비교하는 배치 도식</desc>
+<rect width="960" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · 07-01 §4 · CACHE ACCESS MODES</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">멀티 노드 동시 빌드와 캐시 PVC 접근 모드</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">RWO 는 타 노드 마운트가 막히고 RWX 는 동시 쓰기가 충돌하므로, 공유 읽기 전용(RO)과 Pod 로컬 쓰기 분리가 안전합니다</text>
+<rect x="24" y="112" width="296" height="320" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="36" y="102" width="131" height="20" fill="#0D1117"/>
+<text x="44" y="116" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">1. RWO 단일 PVC</text>
+<rect x="332" y="112" width="296" height="320" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="344" y="102" width="132" height="20" fill="#0D1117"/>
+<text x="352" y="116" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">2. RWX 공유 쓰기</text>
+<rect x="640" y="112" width="296" height="320" rx="8" fill="#F5F5F305" stroke="#F08A59" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="652" y="102" width="175" height="20" fill="#0D1117"/>
+<text x="660" y="116" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3. 공유 RO + 로컬 분리</text>
+<path d="M 102 232 L 102 326" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="114" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">RW 마운트</text>
+<path d="M 242 232 L 242 288" fill="none" stroke="#F0616D" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="232" y1="294" x2="252" y2="294" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="236" y1="288" x2="248" y2="300" stroke="#F0616D" stroke-width="1.8"/>
+<line x1="248" y1="288" x2="236" y2="300" stroke="#F0616D" stroke-width="1.8"/>
+<text x="258" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">차단</text>
+<rect x="38" y="144" width="128" height="88" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="48" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#3FB98C">NODE A</text>
+<text x="102" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod #1</text>
+<text x="102" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">빌드 실행</text>
+<rect x="178" y="144" width="128" height="88" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.0"/>
+<text x="188" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#F0616D">NODE B</text>
+<text x="242" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod #2</text>
+<text x="242" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">Pending 대기</text>
+<rect x="38" y="328" width="268" height="88" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="48" y="346" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#F0616D">PVC · RWO</text>
+<text x="172" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">ReadWriteOnce</text>
+<text x="172" y="388" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 노드만 RW 허용</text>
+<text x="172" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">타 노드 Pod 기동 불가</text>
+<path d="M 410 232 L 410 326" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<text x="422" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">RW 쓰기</text>
+<path d="M 550 232 L 550 326" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<text x="562" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">RW 쓰기</text>
+<rect x="346" y="144" width="128" height="88" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="356" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#E3B341">NODE A</text>
+<text x="410" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod #1</text>
+<text x="410" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">동시 기록</text>
+<rect x="486" y="144" width="128" height="88" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="496" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#E3B341">NODE B</text>
+<text x="550" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod #2</text>
+<text x="550" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">동시 기록</text>
+<rect x="346" y="328" width="268" height="88" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="356" y="346" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#E3B341">PVC · RWX</text>
+<text x="480" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">ReadWriteMany</text>
+<text x="480" y="388" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">다중 노드 동시 RW 마운트</text>
+<text x="480" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">락 경합 · 캐시 손상 위험</text>
+<path d="M 718 232 L 718 326" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="730" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">RO 읽기</text>
+<path d="M 858 232 L 858 326" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="870" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">RO 읽기</text>
+<rect x="654" y="144" width="128" height="88" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="664" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#3FB98C">NODE A</text>
+<text x="718" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod #1</text>
+<rect x="664" y="196" width="108" height="26" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="718" y="213" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#3FB98C">emptyDir (RW)</text>
+<rect x="794" y="144" width="128" height="88" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="804" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#3FB98C">NODE B</text>
+<text x="858" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Pod #2</text>
+<rect x="804" y="196" width="108" height="26" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="858" y="213" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#3FB98C">emptyDir (RW)</text>
+<rect x="654" y="328" width="268" height="88" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="664" y="346" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#F08A59">PVC · ROX / RWX</text>
+<text x="788" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">ROX/RWX · readOnly: true</text>
+<text x="788" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">GRADLE_RO_DEP_CACHE</text>
+<text x="788" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">신규 캐시 → Pod 로컬 분리</text>
+<text x="24" y="460" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">참고: ReadWriteOncePod(RWOP) · 클러스터 전체 단일 Pod 배타 RW</text>
+<line x1="12" y1="488" x2="912" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="510" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="500" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="122" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">안전 마운트 (RW/RO)</text>
+<rect x="326" y="500" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="348" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">동시 쓰기 충돌 위험</text>
+<rect x="513" y="500" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="535" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">타 노드 마운트 차단</text>
+<rect x="700" y="500" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="722" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">권장 분리 패턴</text>
+</svg>

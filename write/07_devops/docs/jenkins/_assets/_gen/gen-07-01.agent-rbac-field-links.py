@@ -4,10 +4,8 @@
 # 렌더에 쓴 값: `helm template jenkins jenkins/jenkins --version 5.14.10 -n jenkins -f values-07-01.yaml -f values-rbac.yaml`
 #   values-rbac.yaml 은 `serviceAccountAgent.create: true` 한 줄이다. 이 값을 켜야 Agent 용 ServiceAccount(jenkins-agent)가 렌더된다.
 # 상자 안 YAML 은 렌더 파일에서 글자 그대로 옮겼다. 줄인 곳은 `...` 한 줄이다.
-#   줄인 것: 오브젝트 맨 앞의 `# Source:`·설명 주석, JCasC 의 연결과 무관한 키.
-#   오브젝트의 라벨 다섯 줄은 그대로 두었다. 같은 렌더에 있는 Role jenkins-casc-reload 와 RoleBinding jenkins-watch-configmaps 는
-#   ConfigMap 읽기용이라 뺐다. 줄 순서는 렌더 파일 순서 그대로다.
-#   렌더 결과 파일이 있으면(JK0701_RENDER_RBAC 또는 /private/tmp/cc-jk0701helmfl/rendered-rbac.yaml) 실행 때 줄마다 대조한다.
+#   줄인 것: 오브젝트 맨 앞의 `# Source:`·설명 주석, 4개 리소스에 반복되는 공통 Helm labels 5줄, JCasC 의 연결과 무관한 키.
+#   같은 렌더에 있는 Role jenkins-casc-reload 와 RoleBinding jenkins-watch-configmaps 는 ConfigMap 읽기용이라 뺐다.
 # 화살표: 찾는 쪽 -> 찾아지는 쪽 (모두 이름·네임스페이스 참조).
 """07-01 §4 Controller RBAC 와 Agent ServiceAccount 의 필드 연결 — 도식 생성기.
 
@@ -19,21 +17,17 @@ import sys
 import unicodedata
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from dd import D, ACC, OK, WARN, INFO, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO  # noqa: E402
+from dd import D, ACC, OK, WARN, BAD, INFO, MUTED, SOFT, INK, PAPER2, RULE, KR, MONO  # noqa: E402
 
-LABELS = """  labels:
-    "app.kubernetes.io/name": 'jenkins'
-    "app.kubernetes.io/managed-by": "Helm"
-    "app.kubernetes.io/instance": "jenkins"
-    "app.kubernetes.io/component": "jenkins-controller"
-    "helm.sh/chart": "jenkins-5.14.10\""""
+LABELS_SHORT = """  labels:
+    ..."""
 
 RB = """apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: jenkins-schedule-agents
   namespace: jenkins
-""" + LABELS + """
+""" + LABELS_SHORT + """
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -47,7 +41,7 @@ kind: Role
 metadata:
   name: jenkins-schedule-agents
   namespace: jenkins
-""" + LABELS + """
+""" + LABELS_SHORT + """
 rules:
 - apiGroups: [""]
   resources: ["pods", "pods/exec", "pods/log", "persistentvolumeclaims", "events"]
@@ -61,14 +55,14 @@ automountServiceAccountToken: true
 metadata:
   name: jenkins
   namespace: jenkins
-""" + LABELS
+""" + LABELS_SHORT
 SA_A = """apiVersion: v1
 kind: ServiceAccount
 automountServiceAccountToken: true
 metadata:
   name: jenkins-agent
   namespace: jenkins
-""" + LABELS
+""" + LABELS_SHORT
 CASC = """apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -149,29 +143,31 @@ def row_eq(yaml, text, nth=1):
 
 
 C_REF, C_NAME, C_NS, C_SA = (mix(c, PAPER2, HL_STROKE_MIX) for c in (INFO, OK, WARN, ACC))
+C_TOK = BAD
 
 PX, TOP = 28, 108
-# 폭이 넓은 Role 은 한 줄을 혼자 쓴다. 1행 RoleBinding | SA jenkins, 2행 Role, 3행 SA jenkins-agent | 기본 JCasC
 RBW = width(RB, "RoleBinding · jenkins-schedule-agents")
 ROLEW = width(ROLE, "Role · jenkins-schedule-agents")
-GAP = 90
+GAP = 88
 RX = PX + RBW + GAP
-SCW = width(SA_C, "ServiceAccount · jenkins")
+SCW = width(SA_C, "ServiceAccount · jenkins (Controller 용)")
 SAW = width(SA_A, "ServiceAccount · jenkins-agent")
 CAW = width(CASC, "ConfigMap (기본 JCasC)")
 CAX = PX + SAW + GAP
 W = max(RX + SCW, PX + ROLEW, CAX + CAW) + 28
 assert W <= 1000, W
+
 RBY = SCY = TOP
-ROLEY = TOP + max(height(RB), height(SA_C)) + 48
-SAY = CAY = ROLEY + height(ROLE) + 48
-H = SAY + max(height(SA_A), height(CASC)) + 100
+ROLEY = TOP + max(height(RB), height(SA_C)) + 44
+SAY = CAY = ROLEY + height(ROLE) + 44
+H = SAY + max(height(SA_A) + 84, height(CASC)) + 100
 H = (H + 3) // 4 * 4
 
 d = D(W, H, "JENKINS · 07-01 §4 · AGENT RBAC",
       "RoleBinding 은 Controller ServiceAccount 에만 닿는다",
       "렌더된 RoleBinding 의 roleRef 가 Role 의 이름을, subjects 가 Controller ServiceAccount jenkins 의 이름과 네임스페이스를 찾는 "
-      "필드 연결도. Agent 용 ServiceAccount jenkins-agent 는 기본 JCasC 의 serviceAccount 만 찾고 RoleBinding 의 subjects 에는 없다.",
+      "필드 연결도. Agent 용 ServiceAccount jenkins-agent 는 기본 JCasC 의 serviceAccount 만 찾고 RoleBinding 의 subjects 에는 없다. "
+      "단 기본 렌더의 automountServiceAccountToken: true 는 미사용 시 false 로 바꿔야 한다.",
       lead="화살표는 찾는 쪽에서 찾아지는 쪽으로 향합니다. jenkins-agent 로 향하는 RoleBinding 선은 없습니다")
 
 MK = {}
@@ -207,40 +203,44 @@ rb_ref, rb_nm, rb_ns = row_eq(RB, "name: jenkins-schedule-agents", 2), row_eq(RB
 ro_nm = row_eq(ROLE, "name: jenkins-schedule-agents")
 sc_nm, sc_ns = row_eq(SA_C, "name: jenkins"), row_eq(SA_C, "namespace: jenkins")
 sa_nm = row_eq(SA_A, "name: jenkins-agent")
+sa_tok = row_eq(SA_A, "automountServiceAccountToken: true")
 ca_sa = row_eq(CASC, 'serviceAccount: "jenkins-agent"')
 
 res(PX, RBY, RBW, "RoleBinding · jenkins-schedule-agents", RB, {rb_ref: C_REF, rb_nm: C_NAME, rb_ns: C_NS})
 res(PX, ROLEY, ROLEW, "Role · jenkins-schedule-agents", ROLE, {ro_nm: C_REF})
-res(RX, SCY, SCW, "ServiceAccount · jenkins", SA_C, {sc_nm: C_NAME, sc_ns: C_NS})
-res(PX, SAY, SAW, "ServiceAccount · jenkins-agent", SA_A, {sa_nm: C_SA})
+res(RX, SCY, SCW, "ServiceAccount · jenkins (Controller 용)", SA_C, {sc_nm: C_NAME, sc_ns: C_NS})
+res(PX, SAY, SAW, "ServiceAccount · jenkins-agent", SA_A, {sa_tok: C_TOK, sa_nm: C_SA})
 res(CAX, CAY, CAW, "ConfigMap (기본 JCasC)", CASC, {ca_sa: C_SA})
 
 PR = PX + RBW
-# RoleBinding.roleRef.name -> Role.metadata.name : 같은 열이라 왼쪽 여백으로 돌아 내려간다
 XL = PX - 14
 link([(PX + HL_INSET, rc(RBY, rb_ref)), (XL, rc(RBY, rb_ref)), (XL, rc(ROLEY, ro_nm)), (PX + HL_INSET - 2, rc(ROLEY, ro_nm))], C_REF)
-# subjects[].name / namespace -> ServiceAccount jenkins
 X1, X2 = PR + 30, PR + 56
 link([(PR - HL_INSET, rc(RBY, rb_nm)), (X1, rc(RBY, rb_nm)), (X1, rc(SCY, sc_nm)), (RX + HL_INSET - 2, rc(SCY, sc_nm))], C_NAME)
 link([(PR - HL_INSET, rc(RBY, rb_ns)), (X2, rc(RBY, rb_ns)), (X2, rc(SCY, sc_ns)), (RX + HL_INSET - 2, rc(SCY, sc_ns))], C_NS)
-# JCasC 의 serviceAccount -> Agent ServiceAccount : 왼쪽으로 가서 ServiceAccount 상자 오른쪽 가장자리에 닿는다
 XC = CAX - 20
 link([(CAX + HL_INSET, rc(CAY, ca_sa)), (XC, rc(CAY, ca_sa)), (XC, rc(SAY, sa_nm)), (PX + SAW - HL_INSET + 2, rc(SAY, sa_nm))], C_SA)
 
-NX = PX + ROLEW + 30
-d.t(NX, ROLEY + 40, "렌더에 쓴 값:", 11, SOFT, KR, "start")
-d.t(NX, ROLEY + 62, "serviceAccountAgent.create: true", 11, SOFT, MONO, "start")
-d.t(NX, ROLEY + 84, "차트 5.14.10", 11, SOFT, KR, "start")
-d.t(NX, ROLEY + 112, "... 은 렌더 결과에서 줄인 줄", 11, SOFT, KR, "start")
+# SA_A 아래 주의 메모 (XC 왼쪽 여백 안에 여유 있게 수납)
+NY = SAY + height(SA_A) + 22
+d.t(PX, NY, "주의: 기본값 true — 미사용 시 false", 12, C_TOK, KR, "start", 600)
+d.t(PX, NY + 22, "serviceAccountAgent.create: true", 11, SOFT, MONO, "start")
+d.t(PX, NY + 42, "... 은 공통 labels 생략 (차트 5.14.10)", 12, SOFT, KR, "start")
 
-LY = H - 50
+LY = H - 52
 d.line(12, LY, W - 12, LY, RULE, 0.8)
 d.t(12, LY + 22, "LEGEND", 8, SOFT, MONO, "start")
 lx = 72
-for lab, c in (("roleRef → Role 이름", C_REF), ("subjects 이름", C_NAME), ("subjects 네임스페이스", C_NS), ("Agent serviceAccount", C_SA)):
+for lab, c in (
+    ("roleRef → Role", C_REF),
+    ("subjects 이름", C_NAME),
+    ("subjects NS", C_NS),
+    ("Agent SA", C_SA),
+    ("기본 토큰 true 주의", C_TOK),
+):
     d.o.append(f'<rect x="{lx}" y="{LY + 12}" width="14" height="12" rx="2" fill="{c}{HL_FILL_ALPHA}" stroke="{c}" stroke-width="1.1"/>')
     d.t(lx + 20, LY + 22, lab, 11, MUTED, KR, "start")
-    lx += int(32 + tw(lab) * 0.95)
+    lx += int(30 + tw(lab) * 0.96)
 assert lx < W, lx
 d.save("07-01.agent-rbac-field-links.svg")
 print("ok", W, H, RBW, ROLEW)

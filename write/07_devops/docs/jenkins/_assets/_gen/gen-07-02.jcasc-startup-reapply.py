@@ -1,6 +1,6 @@
 # 타입 스펙: type-architecture
-# 07-02 §2 공식 Jenkins Helm 차트에서 파드 재기동 시 JCasC 재적용과 덮어쓰기 경계
-"""07-02 파드 재기동 시 JCasC 재적용 구조 — 도식 생성기.
+# 07-02 §2 공식 Jenkins Helm 차트에서 Pod 재기동 시 JCasC 재적용과 덮어쓰기 경계
+"""07-02 Pod 재기동 시 JCasC 재적용 구조 — 도식 생성기.
 
 실행: cd ~/runners-high/write/07_devops/docs/jenkins/_assets && python3 -B _gen/gen-07-02.jcasc-startup-reapply.py
 """
@@ -8,108 +8,124 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from dd import D, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, INFO, KR, MONO
+from dd import D, PAPER2, INK, MUTED, ACC, OK, WARN, INFO, KR, MONO
 
-W, H = 960, 528
+W, H = 960, 560
 d = D(
     W,
     H,
     "JENKINS · JCASC STARTUP REAPPLY",
-    "파드 재기동 시 JCasC 참조와 덮어쓰기 구조",
-    "Kubernetes Secret 과 ConfigMap 이 Pod 안 경로로 마운트되고, 기동 때 JCasC 가 치환해 선언 항목만 PVC 에 다시 쓰는 구조",
-    lead="Secret 과 ConfigMap 두 갈래가 기동 시 합쳐지며, YAML 에 선언된 항목만 덮이고 미선언 항목은 PVC 에 남습니다",
+    "Pod 재기동 시 JCasC 참조와 덮어쓰기 구조",
+    "StatefulSet 교체로 Pod 가 다시 뜰 때 Secret 과 ConfigMap 두 갈래가 JCasC 치환을 거쳐 PVC 의 선언 항목만 덮어쓰고 미선언 항목은 보존하는 구조",
+    lead="Secret 과 ConfigMap 이 기동 시 합쳐져 선언 항목만 덮어쓰며, UI 변경은 선언·미선언 여부에 따라 갈립니다",
 )
 
+
+def zone(x, y, w, h, label, size=12, c=MUTED):
+    """점선 영역 경계와 상단 내부 12px 라벨 (테두리 겹침 회피)."""
+    stroke = c if c != MUTED else f"{INK}33"
+    d.o.append(
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" '
+        f'fill="{INK}05" stroke="{stroke}" stroke-width="1" stroke-dasharray="4 4"/>'
+    )
+    kr = any("가" <= ch <= "힣" for ch in str(label))
+    d.t(x + 14, y + 20, label, size, c, KR if kr else MONO, "start", 600)
+
+
 # ── Zones (z-order: zones → arrows → boxes) ──────────────────────────────────
-d.box(16, 96, 240, 244, "rgba(245,245,243,0.02)", RULE, 0.9, 8)
-d.t(28, 114, "K8S RESOURCES", 8, SOFT, MONO, "start", 600)
-
-d.box(288, 96, 392, 244, "rgba(245,245,243,0.02)", RULE, 0.9, 8)
-d.t(300, 114, "CONTROLLER POD", 8, SOFT, MONO, "start", 600)
-
-d.box(736, 96, 208, 360, "rgba(63,185,140,0.03)", OK, 0.9, 8)
-d.t(748, 114, "PVC · /var/jenkins_home", 8, OK, MONO, "start", 600)
+zone(16, 100, 228, 244, "K8S RESOURCES", 12, MUTED)
+zone(296, 100, 364, 244, "CONTROLLER POD", 12, MUTED)
+zone(752, 100, 192, 384, "PVC · /var/jenkins_home", 12, OK)
 
 # ── Arrows (orthogonal only, drawn before boxes) ─────────────────────────────
-d.arrow([(244, 176), (296, 176)], INFO, "info", 1.4)
-d.t(270, 166, "items", 11, INFO, MONO)
+# 1: Secret -> Projected Secret
+d.arrow([(232, 176), (308, 176)], INFO, "info", 1.4)
+d.t(270, 164, "1 items", 11, INFO, MONO, weight=600)
 
-d.arrow([(244, 280), (296, 280)], INFO, "info", 1.4)
-d.t(270, 270, "sync", 11, INFO, MONO)
+# 2: ConfigMap -> config-reload-init (y=292 avoids text baseline y=282)
+d.arrow([(232, 292), (308, 292)], INFO, "info", 1.4)
+d.t(270, 280, "2 sync", 11, INFO, MONO, weight=600)
 
-d.arrow([(480, 176), (498, 176), (498, 188), (512, 188)], INFO, "info", 1.4)
-d.arrow([(480, 280), (498, 280), (498, 232), (512, 232)], INFO, "info", 1.4)
+# 3: Projected Secret & init -> jenkins 기동
+d.arrow([(484, 176), (496, 176), (496, 196), (508, 196)], INFO, "info", 1.4)
+d.arrow([(484, 292), (496, 292), (496, 252), (508, 252)], INFO, "info", 1.4)
 
-# Focal: 기동 적용 → PVC 선언 항목
-d.arrow([(668, 184), (744, 184)], ACC, "acc", 1.8)
-d.t(706, 172, "덮어쓰기", 13, ACC, KR, weight=600)
+# 4a (Focal): jenkins 기동 -> PVC 선언 항목 (덮어씀)
+d.arrow([(648, 192), (764, 192)], ACC, "acc", 1.8)
+d.t(706, 180, "4a 덮어씀", 13, ACC, KR, weight=600)
 
-# UI 변경 → PVC (dashed WARN)
-d.arrow([(668, 404), (708, 404), (708, 224), (744, 224)], WARN, "warn", 1.4, dash="4 3")
+# UI 변경 -> 두 갈래 (선언 항목 덮임 WARN vs 미선언 항목 유지 OK)
+d.arrow([(648, 404), (692, 404), (692, 244), (764, 244)], WARN, "warn", 1.4, dash="4 3")
+d.t(684, 368, "선언(덮임)", 13, WARN, KR, "end", 600)
 
-# StatefulSet 재기동 → Controller Pod (dashed MUTED)
-d.arrow([(244, 404), (368, 404), (368, 344)], MUTED, "ar", 1.3, dash="4 3")
-d.t(306, 392, "재기동", 13, MUTED, KR)
+d.arrow([(648, 444), (764, 444)], OK, "ok", 1.4, dash="4 3")
+d.t(706, 432, "4b 유지", 13, OK, KR, weight=600)
+
+# 시작 트리거: StatefulSet 교체 -> CONTROLLER POD 외곽 하단 연결
+d.arrow([(232, 424), (356, 424), (356, 344)], MUTED, "ar", 1.4, dash="4 3")
+d.t(294, 412, "Pod 재기동", 13, MUTED, KR, weight=600)
 
 # ── Boxes: Zone 1 (K8S Resources) ────────────────────────────────────────────
-d.box(28, 132, 216, 88, PAPER2, INFO, 1.2)
-d.t(136, 156, "Kubernetes Secret", 13, INK, MONO, weight=600)
-d.t(136, 178, "jenkins-admin-user", 11, MUTED, MONO)
-d.t(136, 198, "jenkins-admin-password", 11, INFO, MONO)
+d.box(28, 136, 204, 88, PAPER2, INFO, 1.2)
+d.t(130, 160, "Secret (<fullname>)", 11.5, INK, MONO, weight=600)
+d.t(130, 182, "key: jenkins-admin-user", 10.5, MUTED, MONO)
+d.t(130, 202, "key: jenkins-admin-password", 10.5, INFO, MONO)
 
-d.box(28, 236, 216, 88, PAPER2, INFO, 1.2)
-d.t(136, 260, "ConfigMap (JCasC)", 13, INK, MONO, weight=600)
-d.t(136, 282, "jcasc-default-config.yaml", 11, MUTED, MONO)
-d.t(136, 302, "${chart-admin-password}", 11, INFO, MONO)
+d.box(28, 240, 204, 88, PAPER2, INFO, 1.2)
+d.t(130, 264, "ConfigMap (JCasC)", 12, INK, MONO, weight=600)
+d.t(130, 286, "jcasc-default-config.yaml", 10.5, MUTED, MONO)
+d.t(130, 306, "${chart-admin-password}", 10.5, INFO, MONO)
 
-d.box(28, 364, 216, 80, PAPER2, RULE, 1.1)
-d.t(136, 388, "StatefulSet 파드 교체", 13, INK, KR, weight=600)
-d.t(136, 410, "set env · rollout restart", 11, MUTED, MONO)
-d.t(136, 430, "spec.template 변경", 13, MUTED, KR)
+# Trigger box (outside Zone 1)
+d.box(28, 384, 204, 84, PAPER2, MUTED, 1.1)
+d.t(130, 408, "시작: StatefulSet 교체", 13, INK, KR, weight=600)
+d.t(130, 430, "set env · rollout restart", 10.5, MUTED, MONO)
+d.t(130, 452, "spec.template 변경", 13, MUTED, KR)
 
 # ── Boxes: Zone 2 (Controller Pod) ───────────────────────────────────────────
-d.box(300, 132, 180, 88, PAPER2, INFO, 1.2)
-d.t(390, 156, "Projected Secret (ro)", 12, INK, MONO, weight=600)
-d.t(390, 178, "/run/secrets/additional", 11, MUTED, MONO)
-d.t(390, 198, "chart-admin-password", 11, INFO, MONO)
+d.box(308, 136, 176, 88, PAPER2, INFO, 1.2)
+d.t(396, 160, "Projected Secret", 11.5, INK, MONO, weight=600)
+d.t(396, 182, "/run/secrets/additional", 10.5, MUTED, MONO)
+d.t(396, 202, "chart-admin-password", 10.5, INFO, MONO)
 
-d.box(300, 236, 180, 88, PAPER2, INFO, 1.2)
-d.t(390, 260, "config-reload-init", 12, INK, MONO, weight=600)
-d.t(390, 282, "casc_configs/ 복사", 13, MUTED, KR)
-d.t(390, 302, "*.yaml 동기화", 13, INFO, KR)
+d.box(308, 240, 176, 88, PAPER2, INFO, 1.2)
+d.t(396, 262, "config-reload-init (1회)", 11, INK, MONO, weight=600)
+d.t(396, 282, "initContainer", 11, MUTED, MONO)
+d.t(396, 306, "casc_configs/*.yaml", 10.5, INFO, MONO)
 
-# Focal: jenkins 기동 · JCasC 적용
-d.tone(516, 152, 152, 116, ACC, r=6, op="14", sw=1.4)
-d.t(592, 180, "jenkins 기동", 14, INK, KR, weight=600)
-d.t(592, 204, "JCasC 치환", 13, ACC, KR, weight=600)
-d.t(592, 228, "SECRETS", 11, MUTED, MONO)
-d.t(592, 248, "CASC_JENKINS_CONFIG", 10.5, MUTED, MONO)
+# Focal: 3 jenkins 기동 · JCasC 치환
+d.tone(508, 160, 140, 128, ACC, r=6, op="14", sw=1.4)
+d.t(578, 188, "3 jenkins 기동", 13, INK, KR, weight=600)
+d.t(578, 212, "JCasC 치환", 13, ACC, KR, weight=600)
+d.t(578, 240, "SECRETS", 11, MUTED, MONO)
+d.t(578, 260, "CASC_JENKINS_CONFIG", 10, MUTED, MONO)
 
-d.box(460, 364, 208, 80, PAPER2, WARN, 1.2)
-d.t(564, 388, "Jenkins UI 변경", 13, INK, KR, weight=600)
-d.t(564, 410, "PVC 파일만 갱신", 13, WARN, KR)
-d.t(564, 430, "Secret · YAML 미변경", 13, MUTED, KR)
+# UI 변경 box (outside Zone 2)
+d.box(456, 384, 192, 84, PAPER2, WARN, 1.2)
+d.t(552, 408, "Jenkins UI 변경", 13, INK, KR, weight=600)
+d.t(552, 430, "PVC 파일만 갱신", 13, WARN, KR)
+d.t(552, 452, "YAML·Secret 미변경", 13, MUTED, KR)
 
 # ── Boxes: Zone 3 (PVC /var/jenkins_home) ────────────────────────────────────
-d.box(748, 136, 184, 116, PAPER2, WARN, 1.2)
-d.t(840, 162, "선언 항목 (덮임)", 13, INK, KR, weight=600)
-d.t(840, 186, "admin_*/config.xml", 11, MUTED, MONO)
-d.t(840, 210, "선언 PodTemplate", 13, ACC, KR, weight=600)
-d.t(840, 234, "YAML · Secret 값 복귀", 13, WARN, KR)
+d.box(764, 136, 168, 128, PAPER2, WARN, 1.2)
+d.t(848, 160, "선언 항목 (덮어씀)", 13, INK, KR, weight=600)
+d.t(848, 184, "users/admin_*/config.xml", 10, MUTED, MONO)
+d.t(848, 206, "config.xml · PodTemplate", 10, ACC, MONO, weight=600)
+d.t(848, 236, "YAML·Secret 복귀", 13, WARN, KR)
 
-d.box(748, 344, 184, 96, PAPER2, OK, 1.2)
-d.t(840, 370, "미선언 항목 (보존)", 13, INK, KR, weight=600)
-d.t(840, 396, "기타 users/*/config.xml", 13, MUTED, KR)
-d.t(840, 420, "PVC 값 그대로 유지", 13, OK, KR, weight=600)
+d.box(764, 368, 168, 100, PAPER2, OK, 1.2)
+d.t(848, 394, "미선언 항목 (유지)", 13, INK, KR, weight=600)
+d.t(848, 418, "users/*/config.xml", 10.5, MUTED, MONO)
+d.t(848, 444, "PVC 값 유지", 13, OK, KR, weight=600)
 
 # ── Legend ───────────────────────────────────────────────────────────────────
 d.legend(
-    480,
+    512,
     [
-        ("선언 · 마운트 경로", INFO),
-        ("기동 시 JCasC 재적용", ACC),
-        ("UI 변경 · 덮어쓰기 대상", WARN),
-        ("PVC 영속 보존", OK),
+        ("선언 · 마운트", INFO),
+        ("기동 시 덮어쓰기", ACC),
+        ("UI 변경 (덮임)", WARN),
+        ("PVC 미선언 유지", OK),
     ],
 )
 

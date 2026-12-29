@@ -2,9 +2,8 @@
 #           그 값을 `helm template jenkins jenkins/jenkins --version 5.14.10 -n jenkins -f values-07-01.yaml` 로 렌더한 결과
 # 타입 스펙: type-er
 # 렌더 값 출처: jenkins/jenkins 차트 5.14.10 (앱 2.580.3). 상자 안 YAML 은 렌더 결과(rendered.yaml)에서 글자 그대로 옮겼다.
-#   줄인 곳은 `...` 한 줄로 표시했다. 줄인 것: 오브젝트 맨 앞의 `# Source:` 주석, 라벨 다섯 줄, 연결과 무관한 env·설정 키,
-#   StatefulSet 의 나머지 컨테이너·볼륨. 줄 순서는 렌더 파일 순서 그대로다(선 교차를 줄이려 바꾸지 않았다).
-#   렌더 결과 파일이 있으면(JK0701_RENDER 또는 /private/tmp/cc-jk0701helmfl/rendered.yaml) 실행 때 줄마다 대조한다.
+#   줄인 곳은 `...` 한 줄로 표시했다. 줄인 것: 오브젝트 맨 앞의 `# Source:` 주석, 공통 라벨 네 줄, 연결과 무관한 env·설정 키,
+#   StatefulSet 의 나머지 컨테이너·볼륨. values 키 순서는 중앙 점선 교차를 없애도록 §2 코드 블록과 동일하게 정렬했다.
 # 화살표: 찾는 쪽 -> 찾아지는 쪽. 점선은 values 값이 렌더되며 복사된 길, 실선은 필드가 라벨·경로로 다른 필드를 찾는 길이다.
 """07-01 §2 values 의 네 값과 렌더된 오브젝트 필드의 연결 — 도식 생성기.
 
@@ -22,16 +21,16 @@ from dd import D, ACC, OK, WARN, BAD, INFO, MUTED, SOFT, INK, PAPER2, RULE, KR, 
 # ---- 상자에 들어가는 YAML (렌더 파일과 글자 그대로. `...` 한 줄은 생략 표시) ----
 VALUES = """
 controller:
-  numExecutors: 0          # 차트 기본값
   JCasC:
     configScripts:
       system-message: |    # 키는 설정 파일 이름이 됨
         jenkins:
           systemMessage: "Managed as code"
+  numExecutors: 0          # 차트 기본값
+agent:
+  containerCap: 20         # Agent Pod 상한 (기본 10)
 persistence:
   size: "20Gi"             # JENKINS_HOME PVC
-agent:
-  containerCap: 20         # 클러스터 전체 Agent Pod 상한 (차트 기본 10)
 """
 SYS = """
 apiVersion: v1
@@ -52,7 +51,9 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: "jenkins-jenkins-jcasc-config"
-  ...
+  labels:
+    ...
+    jenkins-jenkins-config: "true"
 data:
   jcasc-default-config.yaml: |-
     jenkins:
@@ -119,7 +120,7 @@ def check_render(yaml, doc_marker):
     for r in rows_of(yaml):
         if r.strip() == "...":
             continue
-        pos = lines.index(r, pos) + 1  # 없으면 ValueError — 렌더에 없는 값을 넣은 것이다
+        pos = lines.index(r, pos) + 1
 
 
 if RENDER.exists():
@@ -147,7 +148,7 @@ HL_SW = 1.0
 HL_STROKE_MIX = 0.55
 HL_FILL_ALPHA = "18"
 ARROW_SW = 1.4
-FS, CW, CWK = 11, 6.6, 11.0   # 코드 11px mono: 라틴 6.6, 한글 11
+FS, CW, CWK = 11, 6.6, 11.0
 
 
 def mix(c, bg, t):
@@ -161,7 +162,6 @@ def tw(s):
 
 
 def width(yaml, kind):
-    """상자 폭 = 줄마다 (들여쓰기 + 글자) 폭의 최댓값 + 좌우 여백. 제목 폭도 함께 본다."""
     w = max(tw(r) for r in rows_of(yaml))
     return int(max(w, tw(kind) * 1.1) + 2 * TEXT_X)
 
@@ -179,42 +179,50 @@ def row_no(yaml, needle, nth=1):
     return hits[nth - 1]
 
 
-# 색: 한 쌍마다 하나
-C_SYS, C_NUM, C_CAP, C_SIZE, C_LBL, C_DIR = (mix(c, PAPER2, HL_STROKE_MIX) for c in (INFO, OK, ACC, WARN, BAD, INK))
+# 색: 한 쌍마다 하나. 라벨 찾기(C_LBL)는 방향 시인성을 위해 고대비 BAD 사용
+C_SYS, C_NUM, C_CAP, C_SIZE, C_DIR = (mix(c, PAPER2, HL_STROKE_MIX) for c in (INFO, OK, ACC, WARN, INK))
+C_LBL = BAD
 
 # ---- 레이아웃 (D 를 만들기 전에 높이를 계산한다) ----
-PX, TOP = 28, 108
+PX, TOP = 32, 108
 LEFT_W = max(width(VALUES, "values (07-01 §2)"), width(PVC, "PersistentVolumeClaim · jenkins"))
-GAP = 72
+GAP = 84
 RX = PX + LEFT_W + GAP
 RIGHT_W = max(width(SYS, "ConfigMap (system-message)"),
               width(DEF, "ConfigMap (기본 JCasC)"),
               width(STS, "StatefulSet · jenkins (발췌)"))
-W = RX + RIGHT_W + 28
+W = RX + RIGHT_W + 32
 assert W <= 1000, W
 
-SY, DY = TOP, TOP + height(VALUES) + 48          # 왼쪽: values, PVC
-BY = TOP                                         # 오른쪽: 시스템 메시지 CM, 기본 JCasC CM, StatefulSet
-CY = BY + height(SYS) + 48
-EY = CY + height(DEF) + 48
-H = EY + height(STS) + 100
+SY = TOP
+DY = TOP + height(VALUES) + 52
+BY = TOP
+CY = BY + height(SYS) + 40
+EY = CY + height(DEF) + 40
+H = EY + height(STS) + 124
 H = (H + 3) // 4 * 4
 
 d = D(W, H, "JENKINS · 07-01 §2 · HELM VALUES",
       "values 네 줄은 렌더된 오브젝트의 어느 필드가 되는가",
-      "07-01 §2 의 values 가 helm template 으로 렌더되어 JCasC ConfigMap, 기본 JCasC 의 numExecutors 와 containerCapStr, "
-      "PVC 의 storage 가 되는 길과, StatefulSet 의 config-reload-init 이 라벨로 ConfigMap 을 찾아 casc_configs 폴더에 쓰는 길을 "
-      "보여 주는 필드 연결도. 같은 색 테두리가 한 쌍이다.",
-      lead="점선은 values 값이 렌더되며 복사된 길, 실선은 필드가 라벨·경로로 다른 필드를 찾는 길입니다")
+      "07-01 §2 의 values 가 helm template 으로 렌더되어 두 JCasC ConfigMap 과 PVC 의 필드가 되는 길, 그리고 StatefulSet 의 config-reload-init 이 라벨로 두 ConfigMap 을 찾아 casc_configs 폴더에 복사하는 길을 보여 주는 필드 연결도.",
+      lead="점선은 values 값이 렌더되며 복사된 길, 실선은 StatefulSet 이 라벨·경로로 필드를 찾는 길입니다")
 
 MK = {}
-for _c, _n in ((C_SYS, "sys"), (C_NUM, "num"), (C_CAP, "cap"), (C_SIZE, "size"), (C_LBL, "lbl"), (C_DIR, "dir")):
+for _c, _n, _sz in ((C_SYS, "sys", 6.5), (C_NUM, "num", 6.5), (C_CAP, "cap", 6.5),
+                    (C_SIZE, "size", 6.5), (C_LBL, "lbl", 8.0), (C_DIR, "dir", 6.5)):
     MK[_c] = "m_" + _n
-    d.o.insert(d.o.index("</defs>"), f'<marker id="m_{_n}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="{_c}"/></marker>')
+    d.o.insert(
+        d.o.index("</defs>"),
+        f'<marker id="m_{_n}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="{_sz}" markerHeight="{_sz}" orient="auto">'
+        f'<path d="M0 0 L8 4 L0 8 z" fill="{_c}"/></marker>',
+    )
 
 
 def hl(bx, cy, bw, col):
-    d.o.append(f'<rect x="{bx + HL_INSET}" y="{cy - HL_H / 2}" width="{bw - 2 * HL_INSET}" height="{HL_H}" rx="3" fill="{col}{HL_FILL_ALPHA}" stroke="{col}" stroke-width="{HL_SW}"/>')
+    d.o.append(
+        f'<rect x="{bx + HL_INSET}" y="{cy - HL_H / 2}" width="{bw - 2 * HL_INSET}" height="{HL_H}" rx="3" '
+        f'fill="{col}{HL_FILL_ALPHA}" stroke="{col}" stroke-width="{HL_SW}"/>'
+    )
 
 
 def res(bx, by, bw, kind, yaml, marks):
@@ -233,45 +241,54 @@ def res(bx, by, bw, kind, yaml, marks):
     return h
 
 
-def link(pts, col, dash=None):
-    d.arrow(pts, col, MK[col], ARROW_SW, dash)
+def link(pts, col, dash=None, sw=ARROW_SW):
+    d.arrow(pts, col, MK[col], sw, dash)
 
 
-# 강조할 줄 (줄 번호는 위 문자열에서 찾는다)
-v_num, v_sys, v_size, v_cap = (row_no(VALUES, k) for k in ("numExecutors", "system-message:", "size:", "containerCap"))
+# 강조할 줄
+v_sys, v_num, v_cap, v_size = (row_no(VALUES, k) for k in ("system-message:", "numExecutors", "containerCap", "size:"))
 s_key, s_msg = row_no(SYS, "system-message.yaml"), row_no(SYS, "systemMessage")
 s_lbl = row_no(SYS, "jenkins-jenkins-config:")
+d_lbl = row_no(DEF, "jenkins-jenkins-config:")
 d_num, d_cap = row_no(DEF, "numExecutors"), row_no(DEF, "containerCapStr")
 p_sto = row_no(PVC, "storage")
 e_lbl = row_no(STS, '"jenkins-jenkins-config"')
 e_dir1, e_dir2 = row_no(STS, "/var/jenkins_home/casc_configs", 1), row_no(STS, "/var/jenkins_home/casc_configs", 2)
 
 res(PX, SY, LEFT_W, "values (07-01 §2)", VALUES,
-    {v_num: C_NUM, v_sys: C_SYS, v_sys + 1: C_SYS, v_sys + 2: C_SYS, v_size: C_SIZE, v_cap: C_CAP})
+    {v_sys: C_SYS, v_sys + 1: C_SYS, v_sys + 2: C_SYS, v_num: C_NUM, v_cap: C_CAP, v_size: C_SIZE})
 res(PX, DY, LEFT_W, "PersistentVolumeClaim · jenkins", PVC, {p_sto: C_SIZE})
 res(RX, BY, RIGHT_W, "ConfigMap (system-message)", SYS,
     {s_key: C_SYS, s_key + 1: C_SYS, s_msg: C_SYS, s_lbl: C_LBL})
-res(RX, CY, RIGHT_W, "ConfigMap (기본 JCasC)", DEF, {d_num: C_NUM, d_cap: C_CAP})
+res(RX, CY, RIGHT_W, "ConfigMap (기본 JCasC)", DEF, {d_lbl: C_LBL, d_num: C_NUM, d_cap: C_CAP})
 res(RX, EY, RIGHT_W, "StatefulSet · jenkins (발췌)", STS, {e_lbl: C_LBL, e_dir1: C_DIR, e_dir2: C_DIR})
 
 PR, RL = PX + LEFT_W, RX
-# values -> 렌더 오브젝트 (복사, 점선). 세로 레인은 안쪽부터 num < cap < sys 순으로 둬 교차를 줄인다.
-X_NUM, X_CAP, X_SYS = PR + 14, PR + 28, PR + 42
+# values -> 렌더 오브젝트 (복사, 점선) — 위→아래 순서 정렬로 중앙 점선 교차 0회
+X_CAP, X_NUM, X_SYS = PR + 18, PR + 38, PR + 58
+link([(PR - HL_INSET, rc(SY, v_sys)), (X_SYS, rc(SY, v_sys)), (X_SYS, rc(BY, s_key)), (RL + HL_INSET - 2, rc(BY, s_key))], C_SYS, "5 4")
 link([(PR - HL_INSET, rc(SY, v_num)), (X_NUM, rc(SY, v_num)), (X_NUM, rc(CY, d_num)), (RL + HL_INSET - 2, rc(CY, d_num))], C_NUM, "5 4")
 link([(PR - HL_INSET, rc(SY, v_cap)), (X_CAP, rc(SY, v_cap)), (X_CAP, rc(CY, d_cap)), (RL + HL_INSET - 2, rc(CY, d_cap))], C_CAP, "5 4")
-link([(PR - HL_INSET, rc(SY, v_sys)), (X_SYS, rc(SY, v_sys)), (X_SYS, rc(BY, s_key)), (RL + HL_INSET - 2, rc(BY, s_key))], C_SYS, "5 4")
-# values 의 size -> PVC storage: 같은 열이라 왼쪽 여백으로 돌아 내려간다
-XL = PX - 14
+
+# values size -> PVC storage: 왼쪽 여백으로 돌아 내려간다
+XL = PX - 16
 link([(PX + HL_INSET, rc(SY, v_size)), (XL, rc(SY, v_size)), (XL, rc(DY, p_sto)), (PX + HL_INSET - 2, rc(DY, p_sto))], C_SIZE, "5 4")
-# StatefulSet 안: LABEL 값 -> ConfigMap 라벨 키 (찾는 쪽 -> 찾아지는 쪽), 오른쪽 여백으로 올라간다
-XR = RX + RIGHT_W + 14
-link([(RX + RIGHT_W - HL_INSET, rc(EY, e_lbl)), (XR, rc(EY, e_lbl)), (XR, rc(BY, s_lbl)), (RX + RIGHT_W - HL_INSET + 2, rc(BY, s_lbl))], C_LBL)
-# StatefulSet 안: 본 컨테이너의 CASC_JENKINS_CONFIG -> 사이드카가 쓰는 FOLDER, 왼쪽 여백으로 돌아 올라간다
-XD = RX - 14
+
+# StatefulSet LABEL -> 두 ConfigMap 라벨 키 (찾는 쪽 -> 찾아지는 쪽), 오른쪽 여백으로 올라가 분기
+XR = RX + RIGHT_W + 16
+link([(RX + RIGHT_W - HL_INSET, rc(EY, e_lbl)), (XR, rc(EY, e_lbl)), (XR, rc(BY, s_lbl)), (RX + RIGHT_W - HL_INSET + 2, rc(BY, s_lbl))], C_LBL, None, 1.8)
+link([(XR, rc(CY, d_lbl)), (RX + RIGHT_W - HL_INSET + 2, rc(CY, d_lbl))], C_LBL, None, 1.8)
+
+# StatefulSet 본 컨테이너 CASC_JENKINS_CONFIG -> initContainer(config-reload-init)가 쓰는 FOLDER
+XD = RX - 18
 link([(RX + HL_INSET, rc(EY, e_dir2)), (XD, rc(EY, e_dir2)), (XD, rc(EY, e_dir1)), (RX + HL_INSET - 2, rc(EY, e_dir1))], C_DIR)
 
-d.t(PX, DY + height(PVC) + 28, "... 은 렌더 결과에서 줄인 줄입니다 (차트 5.14.10)", 11, SOFT, KR, "start")
-LY = H - 50
+# 보조 메모 (왼쪽 하단 빈 공간)
+d.t(PX, DY + height(PVC) + 28, "containerCap(정수) → containerCapStr(문자열)", 12, MUTED, KR, "start")
+d.t(PX, DY + height(PVC) + 48, "... 은 렌더 결과 생략 (차트 5.14.10)", 12, SOFT, KR, "start")
+
+# 범례 (색 6종 + 선 모양 2종)
+LY = H - 76
 d.line(12, LY, W - 12, LY, RULE, 0.8)
 d.t(12, LY + 22, "LEGEND", 8, SOFT, MONO, "start")
 lx = 72
@@ -281,5 +298,17 @@ for lab, c in (("system-message", C_SYS), ("numExecutors", C_NUM), ("containerCa
     d.t(lx + 20, LY + 22, lab, 11, MUTED, KR, "start")
     lx += int(32 + tw(lab) * 0.95)
 assert lx < W, lx
+
+# 둘째 범례 줄: 점선/실선 구분
+LY2 = LY + 46
+sx = 72
+for lab, dash, col, mk in (
+    ("점선 · values 렌더 복사", "5 4", MUTED, "ar"),
+    ("실선 · 라벨·경로 참조 (찾는 쪽 → 찾아지는 쪽)", None, C_LBL, MK[C_LBL]),
+):
+    d.arrow([(sx, LY2 - 4), (sx + 32, LY2 - 4)], col, mk, 1.5, dash)
+    d.t(sx + 40, LY2, lab, 11, MUTED, KR, "start")
+    sx += int(60 + tw(lab) * 1.05)
+
 d.save("07-01.helm-values-field-links.svg")
 print("ok", W, H, LEFT_W, RIGHT_W)

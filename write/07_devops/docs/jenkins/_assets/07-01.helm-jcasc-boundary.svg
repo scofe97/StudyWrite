@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 536" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,69 +8,80 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">Helm 차트와 JCasC 의 역할 경계</title><desc id="dd">Helm 차트가 배포하는 Kubernetes 오브젝트와 JCasC YAML 설정의 경계, 그리고 agent.* 값이 기본 JCasC 로 번역되는 중첩 지점</desc>
-<rect width="960" height="508" fill="#0D1117"/>
+<title id="dt">Helm 차트와 JCasC 의 역할 경계</title><desc id="dd">Helm 차트가 배포하는 Kubernetes 오브젝트(StatefulSet·PVC·Service·RBAC)와 라벨로 수집되는 두 JCasC ConfigMap, 그리고 Controller 기동 적용 순서</desc>
+<rect width="960" height="536" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">JENKINS · HELM &amp; JCASC BOUNDARY</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Helm 차트와 JCasC 의 역할 경계</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Helm 은 Kubernetes 오브젝트를 배포하고, agent.* 값은 기본 JCasC YAML 로 번역되어 configScripts 와 합쳐집니다</text>
-<rect x="24" y="100" width="252" height="336" rx="8" fill="#F5F5F305" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="4 4"/>
-<text x="38" y="118" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#5E6B7E">HELM VALUES · INPUT</text>
-<rect x="332" y="100" width="604" height="336" rx="8" fill="#F5F5F305" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="4 4"/>
-<text x="346" y="118" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#5E6B7E">KUBERNETES CLUSTER · JENKINS NAMESPACE</text>
-<path d="M 264 176 L 348 176" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
-<text x="306" y="166" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">배포</text>
-<path d="M 264 276 L 348 276" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
-<text x="306" y="266" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">번역</text>
-<path d="M 264 376 L 348 376" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
-<text x="306" y="366" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">추가</text>
-<path d="M 612 328 L 664 328" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
-<rect x="36" y="136" width="228" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="150" y="164" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">오브젝트 설정 값</text>
-<text x="150" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">persistence · rbac · service</text>
-<rect x="36" y="232" width="228" height="88" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
-<text x="150" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">defaultConfig · agent.*</text>
-<text x="150" y="282" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">containerCap · jenkinsTunnel</text>
-<text x="150" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">차트와 JCasC 중첩 지점</text>
-<rect x="36" y="336" width="228" height="80" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="150" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">JCasC.configScripts</text>
-<text x="150" y="390" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">차트 밖 전역 YAML 선언</text>
-<rect x="348" y="136" width="180" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="360" y="154" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">STS</text>
-<text x="516" y="154" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">x1</text>
-<text x="438" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">Controller Pod</text>
-<text x="438" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">numExecutors: 0</text>
-<rect x="544" y="136" width="180" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="556" y="154" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">PVC</text>
-<text x="634" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">JENKINS_HOME</text>
-<text x="634" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">빌드 이력 · 영속 파일</text>
-<rect x="740" y="136" width="180" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="752" y="154" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">SVC · RBAC</text>
-<text x="830" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Agent 접속 · 권한</text>
-<text x="830" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">TCP 50000 · pods Role</text>
-<rect x="348" y="240" width="264" height="176" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.1"/>
-<text x="360" y="260" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#F08A59">CONFIGMAP</text>
-<text x="480" y="280" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">JCasC YAML 묶음</text>
-<rect x="364" y="296" width="232" height="48" rx="4" fill="#0D1117" stroke="#F08A59" stroke-width="0.9"/>
-<text x="480" y="316" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">jcasc-default-config.yaml</text>
-<text x="480" y="335" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">agent.* 자동 렌더링</text>
-<rect x="364" y="356" width="232" height="48" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.9"/>
-<text x="480" y="376" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">configScripts/*.yaml</text>
-<text x="480" y="395" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">사용자 추가 선언</text>
-<rect x="664" y="240" width="256" height="176" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="676" y="260" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#3FB98C">POD STARTUP</text>
-<text x="792" y="280" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">Controller 기동 적용</text>
-<rect x="680" y="296" width="224" height="48" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="792" y="316" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">config-reload-init</text>
-<text x="792" y="335" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">casc_configs/ 복사</text>
-<rect x="680" y="356" width="224" height="48" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="792" y="376" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">JCasC 플러그인</text>
-<text x="792" y="395" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Descriptor 주입 · 재적용</text>
-<line x1="12" y1="460" x2="912" y2="460" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="482" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="472" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="122" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Helm 오브젝트 계층</text>
-<rect x="300" y="472" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="322" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Helm → JCasC 중첩 지점</text>
-<rect x="578" y="472" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="600" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">사용자 JCasC 선언 · 적용</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Helm 은 K8s 오브젝트를 배포하고, agent.* 값은 기본 JCasC ConfigMap 으로 번역되어 configScripts ConfigMap 과 함께 수집됩니다</text>
+<rect x="24" y="108" width="248" height="352" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="36" y="99.0" width="161.9" height="18.0" fill="#0D1117"/>
+<text x="44" y="112.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">HELM VALUES · INPUT</text>
+<rect x="332" y="108" width="604" height="352" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="344" y="99.0" width="254.1" height="18.0" fill="#0D1117"/>
+<text x="352" y="112.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">KUBERNETES CLUSTER · JENKINS NS</text>
+<rect x="348" y="132" width="572" height="96" rx="6" fill="#6A95D808" stroke="#6A95D8" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="360" y="148" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">HELM OBJECTS</text>
+<rect x="348" y="248" width="284" height="200" rx="6" fill="#F5F5F305" stroke="#8B98A9" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="360" y="266" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">label: *-jenkins-config: "true"</text>
+<path d="M 260 180 L 346 180" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="303" y="170" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">배포</text>
+<path d="M 260 316 L 358 316" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="303" y="306" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">번역</text>
+<path d="M 260 404 L 358 404" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="303" y="394" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">추가</text>
+<path d="M 632 348 L 682 348" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="657" y="338" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">수집</text>
+<rect x="36" y="140" width="224" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="148" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">오브젝트 설정 값</text>
+<text x="148" y="194" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">persistence · rbac · service</text>
+<rect x="36" y="272" width="224" height="88" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="148" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">defaultConfig · agent.*</text>
+<text x="148" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">containerCap · jenkinsTunnel</text>
+<text x="148" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">차트와 JCasC 중첩 지점</text>
+<rect x="36" y="372" width="224" height="76" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="148" y="400" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">JCasC.configScripts</text>
+<text x="148" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">차트 밖 전역 YAML 선언</text>
+<rect x="360" y="156" width="128" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="368" y="170" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">STS</text>
+<text x="480" y="170" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">x1</text>
+<text x="424" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">Controller Pod</text>
+<text x="424" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">numExecutors: 0</text>
+<rect x="500" y="156" width="128" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="508" y="170" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">PVC</text>
+<text x="564" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">JENKINS_HOME</text>
+<text x="564" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">이력 · 영속 파일</text>
+<rect x="640" y="156" width="128" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="648" y="170" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">SVC</text>
+<text x="704" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Agent 리스너</text>
+<text x="704" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">TCP 50000</text>
+<rect x="780" y="156" width="128" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="788" y="170" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#6A95D8">RBAC</text>
+<text x="844" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">schedule-agents</text>
+<text x="844" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">pods · exec Role</text>
+<rect x="360" y="280" width="260" height="72" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.1"/>
+<text x="372" y="296" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#F08A59">CONFIGMAP · DEFAULT</text>
+<text x="490" y="318" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">*-jcasc-config</text>
+<text x="490" y="338" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">jcasc-default-config.yaml</text>
+<rect x="360" y="364" width="260" height="72" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="372" y="380" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#3FB98C">CONFIGMAP · SCRIPTS</text>
+<text x="490" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">*-config-&lt;key&gt;</text>
+<text x="490" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">&lt;key&gt;.yaml</text>
+<rect x="684" y="248" width="236" height="200" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
+<text x="696" y="266" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">POD STARTUP</text>
+<text x="802" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">Controller 기동 적용</text>
+<rect x="700" y="298" width="204" height="52" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="802" y="318" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">config-reload-init</text>
+<text x="802" y="338" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">initContainer · YAML 복사</text>
+<path d="M 802 350 L 802 378" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="700" y="380" width="204" height="52" rx="4" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="802" y="400" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">JCasC 플러그인</text>
+<text x="802" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">설정 객체 주입 · 재적용</text>
+<line x1="12" y1="484" x2="912" y2="484" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="506" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="496" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Helm 오브젝트 계층</text>
+<rect x="300" y="496" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="322" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Helm → 기본 JCasC 중첩</text>
+<rect x="578" y="496" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="600" y="506" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">사용자 configScripts 선언</text>
 </svg>
