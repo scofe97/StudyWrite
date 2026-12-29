@@ -1,28 +1,33 @@
 # 03-01 §2 요청이 Envoy를 지나는 길 — downstream → Listener → Route → Cluster → upstream.
 # 값 근거: 03-01 본문 §2 불릿의 예(포트 80 리스너, /catalog 라우트, catalog-v1 클러스터). 책 3.1.1 의 Listener·Routes·Clusters 정의 예와 같은 값이다.
 # 타입 스펙: type-data-flow — §1 lanes 3 · steps 5 · nodes 5 · arrows 4, §2 공식으로 좌표 산출.
-#           폭을 880(본문 삽입 하한)으로 맞추어 `httpbin_service`가 Cluster 상자 테두리에 닿지 않게 했다.
+#           폭을 900(본문 삽입 범위 880~1000)으로 맞추어 한글 서브라벨 12px(1.33%)과 주황 화살표 인접 라벨 여유를 확보했다.
 import sys; sys.path.insert(0, ".")
 from dd import D, ACC, MUTED, SOFT, INK, PAPER, PAPER2, RULE, KR, MONO
 
 # §2 공식
-label_col_w, step_slot_w, right_pad = 140, 140, 40
+label_col_w, step_slot_w, right_pad = 120, 148, 40
 lanes = [("DOWNSTREAM", "DWN"), ("ENVOY", "ENV"), ("UPSTREAM", "UPS")]
 steps = [("01", "REQUEST"), ("02", "LISTENER"), ("03", "ROUTE"), ("04", "CLUSTER"), ("05", "UPSTREAM")]
 FOCAL_STEP = 4
 n_steps, n_lanes = len(steps), len(lanes)
-vb_w = label_col_w + n_steps * step_slot_w + right_pad        # 880
-header_h, lane_h, legend_h = 36, 84, 44
-grid_h = header_h + n_lanes * lane_h + legend_h                # 332
+vb_w = label_col_w + n_steps * step_slot_w + right_pad        # 900
+header_h, lane_h, legend_h = 36, 104, 48
+grid_h = header_h + n_lanes * lane_h + legend_h                # 396
 Y0 = 88
-W, H = vb_w, Y0 + grid_h                                       # 880 x 420
+W, H = vb_w, Y0 + grid_h                                       # 900 x 484
+
+
+def kr(t):
+    return KR if any("가" <= c <= "힣" for c in t) else MONO
+
 
 def lane_top(k): return Y0 + header_h + k * lane_h
 def lane_mid(k): return lane_top(k) + lane_h / 2
 def step_cx(j): return label_col_w + j * step_slot_w + step_slot_w / 2
-node_w, node_h = 128, 68
+node_w, node_h = 132, 72
 def node_x(j): return step_cx(j) - node_w / 2
-def node_y(k): return lane_top(k) + 8
+def node_y(k): return lane_mid(k) - node_h / 2
 legend_top = Y0 + header_h + n_lanes * lane_h
 
 d = D(W, H, "ISTIO IN ACTION · 03-01 §2",
@@ -49,7 +54,7 @@ for j, (num, lab) in enumerate(steps):
 
 # 2.3 레인 라벨
 for k, (name, key) in enumerate(lanes):
-    d.t(label_col_w / 2, lane_mid(k) + 4, name, 10, MUTED, MONO, "middle", 600)
+    d.t(label_col_w / 2, lane_mid(k) + 4, name, 11, MUTED, MONO, "middle", 600)
 
 nodes = [
     (0, 0, "downstream", "curl · 앱", False),
@@ -59,47 +64,50 @@ nodes = [
     (2, 4, "upstream", "catalog-v1 서비스", True),
 ]
 
+
 def right(k, j): return node_x(j) + node_w, lane_mid(k)
+
+
 def hand(k1, j1, k2, j2, c, mk):
     x1, y1 = right(k1, j1)
     if k1 == k2:
-        d.path(f"M {x1} {y1} H {node_x(j2) - 2}", c, 1.2 if mk == "acc" else 1.0, m=mk)
+        d.path(f"M {x1} {y1} H {node_x(j2) - 2}", c, 1.4 if mk == "acc" else 1.1, m=mk)
         return
     cx = step_cx(j2); down = k2 > k1
     y2 = node_y(k2) - 2 if down else node_y(k2) + node_h + 2
     q = f"Q {cx} {y1} {cx} {y1 + (8 if down else -8)}"
-    d.path(f"M {x1} {y1} H {cx - 8} {q} V {y2}", c, 1.2 if mk == "acc" else 1.0, m=mk)
+    d.path(f"M {x1} {y1} H {cx - 8} {q} V {y2}", c, 1.4 if mk == "acc" else 1.1, m=mk)
+
 
 hand(0, 0, 1, 1, MUTED, "ar")
 hand(1, 1, 1, 2, MUTED, "ar")
 hand(1, 2, 1, 3, MUTED, "ar")
 hand(1, 3, 2, 4, ACC, "acc")
 
-lx, ly = node_x(4) - 10, lane_mid(2) + 4
-lab = "선택된 인스턴스로"
-lw = len(lab) * 12 + 12
-d.o.append(f'<rect x="{lx - lw + 4}" y="{ly - 13}" width="{lw}" height="20" rx="3" fill="{PAPER}"/>')
-d.t(lx, ly + 2, lab, 12, ACC, KR, "end")
+# 주황 화살표(Cluster → upstream, y=280, x=704..786 → y=346) 바로 위 인접 배치
+lx = step_cx(4)
+d.t(lx, lane_top(1) + 20, "선택된 인스턴스로", 12, ACC, KR, "middle", 600)
+d.t(lx, lane_top(1) + 38, "디스커버리·LB·건강 검사", 12, MUTED, KR, "middle")
 
 for k, j, title, sub, focal in nodes:
     x, y = node_x(j), node_y(k)
     if focal:
         d.o.append(f'<rect x="{x}" y="{y}" width="{node_w}" height="{node_h}" rx="6" fill="{ACC}1F" stroke="{ACC}" stroke-width="1.4"/>')
-        d.o.append(f'<rect x="{x + 4}" y="{y + 4}" width="20" height="11" rx="3" fill="{ACC}38"/>')
-        d.t(x + 14, y + 12, lanes[k][1], 7, ACC, MONO, "middle", 600)
+        d.o.append(f'<rect x="{x + 4}" y="{y + 4}" width="24" height="12" rx="3" fill="{ACC}38"/>')
+        d.t(x + 16, y + 13, lanes[k][1], 8, ACC, MONO, "middle", 600)
     else:
         d.o.append(f'<rect x="{x}" y="{y}" width="{node_w}" height="{node_h}" rx="6" fill="rgba(245,245,245,0.04)" stroke="rgba(245,245,245,0.20)" stroke-width="1"/>')
-        d.o.append(f'<rect x="{x + 4}" y="{y + 4}" width="20" height="11" rx="3" fill="rgba(245,245,245,0.12)"/>')
-        d.t(x + 14, y + 12, lanes[k][1], 7, INK, MONO, "middle", 600)
-    d.t(step_cx(j), y + 36, title, 13, INK, KR, "middle", 600)
-    d.t(step_cx(j), y + 54, sub, 11, MUTED, MONO, "middle")
+        d.o.append(f'<rect x="{x + 4}" y="{y + 4}" width="24" height="12" rx="3" fill="rgba(245,245,245,0.12)"/>')
+        d.t(x + 16, y + 13, lanes[k][1], 8, INK, MONO, "middle", 600)
+    d.t(step_cx(j), y + 38, title, 13, INK, kr(title), "middle", 600)
+    d.t(step_cx(j), y + 58, sub, 12, MUTED, kr(sub), "middle")
 
-ly2 = legend_top + 26
-d.t(label_col_w + 4, ly2, "FLOW", 8, SOFT, MONO, "start", 600)
-d.path(f"M {label_col_w + 60} {ly2 - 4} H {label_col_w + 92}", MUTED, 1.0, m="ar")
-d.t(label_col_w + 100, ly2, "요청 전달", 12, MUTED, KR, "start")
-d.path(f"M {label_col_w + 220} {ly2 - 4} H {label_col_w + 252}", ACC, 1.2, m="acc")
-d.t(label_col_w + 260, ly2, "Cluster → upstream 전달", 12, ACC, KR, "start")
+ly2 = legend_top + 28
+d.t(12, ly2, "LEGEND", 8, SOFT, MONO, "start", 600)
+d.path(f"M {label_col_w + 12} {ly2 - 4} H {label_col_w + 48}", MUTED, 1.1, m="ar")
+d.t(label_col_w + 58, ly2, "요청 전달", 12, MUTED, KR, "start")
+d.path(f"M {label_col_w + 180} {ly2 - 4} H {label_col_w + 216}", ACC, 1.4, m="acc")
+d.t(label_col_w + 226, ly2, "Cluster → upstream 전달", 12, ACC, KR, "start")
 
 d.save("03-01.request-path.svg")
 print("ok 03-01 request-path")

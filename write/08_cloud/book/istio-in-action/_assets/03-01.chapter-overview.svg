@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 688" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 700" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -8,108 +8,109 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">Envoy가 요청을 넘기고 Istio가 그 Envoy에 설정을 댄다</title><desc id="dd">3장의 줄기 그림. 가운데 데이터 플레인의 Envoy 코어에서 요청이 downstream → Listener → Route → Cluster → upstream 으로 흐른다. 위쪽에서는 정적 설정 파일과 동적 xDS(ADS) 두 길이 설정을 댄다. Istio의 istiod는 Kubernetes API를 읽어 xDS로 설정·디스커버리·인증서를 대 주고, 텔레메트리 연동 설정으로 Envoy 메트릭과 스팬이 Prometheus·Jaeger로 흐르게 한다. 아래쪽에는 앱 잔여 책임(§3), Admin API(:15000, §6), 관측 백엔드(§7)가 이어진다.</desc>
-<rect width="984" height="688" fill="#0D1117"/>
+<title id="dt">Envoy가 요청을 넘기고 Istio가 그 Envoy에 설정을 댄다</title><desc id="dd">3장의 줄기 그림. 가운데 데이터 플레인의 앱 프로세스 밖 L7 프록시(Envoy)에서 요청이 downstream → Listener → Route → Cluster → upstream 으로 흐른다. 위쪽에서는 Istio의 istiod가 Kubernetes API를 읽어 단일 xDS·ADS 스트림(LDS·RDS·CDS·EDS)으로 설정·디스커버리를 내려보내고, CA 서명 워크로드 인증서는 파드 내 istio-agent가 로컬 SDS로 넘긴다. 소규모 환경은 정적 설정 파일을 쓴다. 아래쪽에는 앱 잔여 책임(§3), Admin API(:15000, §6), 관측 백엔드(Prometheus 스크랩 pull · Jaeger 스팬 push, §7)가 이어진다.</desc>
+<rect width="984" height="700" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 03-01 OVERVIEW</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Envoy가 요청을 넘기고 Istio가 그 Envoy에 설정을 댄다</text>
-<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">화살표는 관계, 칩은 해당 절입니다. 가운데가 요청의 길, 위쪽이 설정과 부양의 길입니다.</text>
-<rect x="24" y="100" width="936" height="176" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.12)" stroke-width="0.9"/>
-<rect x="36" y="104" width="344" height="20" rx="2" fill="#0D1117"/>
-<text x="208.0" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#5E6B7E">설정 공급과 부양 (컨트롤 플레인 · 정적 파일)</text>
-<rect x="204" y="316" width="540" height="176" rx="8" fill="rgba(245,245,245,0.02)" stroke="rgba(245,245,245,0.12)" stroke-width="0.9"/>
-<rect x="216" y="320" width="416" height="20" rx="2" fill="#0D1117"/>
-<text x="424.0" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#5E6B7E">요청의 길 (데이터 플레인 · Envoy 프로세스 밖 L7)</text>
-<path d="M 232 190.0 L 282 190.0" fill="none" stroke="#F08A59" stroke-width="1.3" marker-end="url(#acc)"/>
-<text x="258.0" y="180.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">의도</text>
-<path d="M 496 190.0 L 546 190.0" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
-<text x="522.0" y="180.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">직렬화</text>
-<path d="M 640.0 236 L 640.0 314" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
-<text x="628.0" y="290" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">xDS·ADS 동적 설정</text>
-<path d="M 860.0 236 L 860.0 300 L 700 300 L 700 314" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)"/>
-<text x="848.0" y="290" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">몇 대뿐이면 정적 파일</text>
-<path d="M 156 422.0 L 222 422.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
-<path d="M 364 422.0 L 398 422.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
-<path d="M 552 422.0 L 582 422.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
-<path d="M 728 422.0 L 810 422.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
-<text x="190.0" y="412.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">호출</text>
-<text x="770.0" y="412.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">전달</text>
-<path d="M 90.0 460 L 90.0 534" fill="none" stroke="#6A95D8" stroke-width="1.2" marker-end="url(#info)"/>
-<text x="102.0" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">직접 처리</text>
-<path d="M 404.0 492 L 404.0 534" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)"/>
-<text x="416.0" y="516" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">카운터 노출</text>
-<path d="M 678.0 492 L 678.0 534" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)"/>
-<text x="690.0" y="516" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">메트릭·스팬</text>
-<rect x="40" y="144" width="192" height="92" rx="6" fill="#8B98A914" stroke="#8B98A9" stroke-width="1.1"/>
-<rect x="50.18" y="148" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
-<text x="64" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§7</text>
-<text x="136.0" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#8B98A9">Kubernetes API</text>
-<text x="136.0" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VirtualService · 레지스트리</text>
-<rect x="284" y="136" width="212" height="108" rx="6" fill="#F08A591e" stroke="#F08A59" stroke-width="1.4"/>
-<rect x="294.18" y="140" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#F08A59" stroke-width="0.8"/>
-<text x="308" y="154" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F08A59">§7</text>
-<text x="390.0" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F08A59">istiod</text>
-<text x="390.0" y="194" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">설정 · 디스커버리 · 인증서</text>
-<text x="390.0" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">텔레메트리 연동 설정</text>
-<rect x="548" y="144" width="184" height="92" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
-<rect x="558.18" y="148" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.8"/>
-<text x="572" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#3FB98C">§5</text>
-<text x="640.0" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#3FB98C">xDS · ADS</text>
-<text x="640.0" y="202" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">LDS·RDS·CDS·EDS·SDS</text>
-<rect x="776" y="144" width="168" height="92" rx="6" fill="#8B98A914" stroke="#8B98A9" stroke-width="1.1"/>
-<rect x="779.36" y="148" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
-<text x="800" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§5·6</text>
-<text x="860.0" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#8B98A9">정적 설정 파일</text>
-<text x="860.0" y="202" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">JSON · YAML</text>
-<rect x="24" y="384" width="132" height="76" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
-<rect x="27.36" y="388" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
-<text x="48" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§1·2</text>
-<text x="90.0" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">downstream</text>
-<text x="90.0" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호출 앱 · curl</text>
-<rect x="224" y="384" width="140" height="76" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
-<rect x="234.18" y="388" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
-<text x="248" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2</text>
-<text x="294.0" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">Listener</text>
-<text x="294.0" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">입구 · 포트</text>
-<rect x="400" y="384" width="152" height="76" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
-<rect x="403.36" y="388" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
-<text x="424" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2·3</text>
-<text x="476.0" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">Route</text>
-<text x="476.0" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">규칙 · 타임아웃 · 재시도</text>
-<rect x="584" y="384" width="144" height="76" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
-<rect x="587.36" y="388" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
-<text x="608" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2·3</text>
-<text x="656.0" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">Cluster</text>
-<text x="656.0" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">디스커버리 · LB · 이상치</text>
-<rect x="812" y="384" width="148" height="76" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
-<rect x="822.18" y="388" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
-<text x="836" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2</text>
-<text x="886.0" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">upstream</text>
-<text x="886.0" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대상 서비스</text>
-<rect x="24" y="536" width="224" height="68" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
-<rect x="34.18" y="540" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
-<text x="48" y="554" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§3</text>
-<text x="136.0" y="574" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">앱 잔여 책임</text>
-<text x="136.0" y="594" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">재시도 정책 · B3 전파</text>
-<rect x="292" y="536" width="224" height="68" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
-<rect x="302.18" y="540" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.8"/>
-<text x="316" y="554" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#3FB98C">§6</text>
-<text x="404.0" y="574" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#3FB98C">Admin API (:15000)</text>
-<text x="404.0" y="594" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">/stats · /config_dump</text>
-<rect x="568" y="536" width="220" height="68" rx="6" fill="#8B98A914" stroke="#8B98A9" stroke-width="1.1"/>
-<rect x="578.18" y="540" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
-<text x="592" y="554" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§7</text>
-<text x="678.0" y="574" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#8B98A9">관측 백엔드</text>
-<text x="678.0" y="594" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">Prometheus · Jaeger</text>
-<rect x="708.18" y="322" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
-<text x="722" y="336" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§4</text>
-<line x1="12" y1="648" x2="936" y2="648" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<text x="12" y="670" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="660" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="122" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청 경로 · 프록시</text>
-<rect x="287" y="660" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="309" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">설정·관측 대응</text>
-<rect x="435" y="660" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="457" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Istio 부양 중심</text>
-<rect x="622" y="660" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
-<text x="644" y="670" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">대안 · 외부 백엔드</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">화살표는 흐름 방향, 칩은 해당 절입니다. 가운데가 요청 경로, 위쪽이 설정 공급, 아래쪽이 앱 책임과 관측입니다.</text>
+<rect x="24" y="100" width="936" height="168" rx="8" fill="rgba(245,245,245,0.025)" stroke="rgba(245,245,245,0.22)" stroke-width="1.0"/>
+<rect x="36" y="104" width="353" height="22" rx="3" fill="#0D1117"/>
+<text x="212.5" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">설정 공급과 운영 지원 (컨트롤 플레인 · 정적 파일)</text>
+<rect x="192" y="328" width="596" height="172" rx="8" fill="rgba(245,245,245,0.025)" stroke="rgba(245,245,245,0.22)" stroke-width="1.0"/>
+<rect x="204" y="332" width="320" height="22" rx="3" fill="#0D1117"/>
+<text x="364.0" y="347" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">앱 프로세스 밖 L7 프록시(Envoy) · 요청의 길</text>
+<path d="M 268 188.0 L 334 188.0" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<text x="302.0" y="178.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">의도</text>
+<path d="M 440 244 L 440 326" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="428" y="288" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">xDS·ADS (§5)</text>
+<text x="428" y="308" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">LDS·RDS·CDS·EDS</text>
+<path d="M 532 244 L 532 326" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="544" y="288" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">CA 서명 → istio-agent</text>
+<text x="544" y="308" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">로컬 SDS(인증서)</text>
+<path d="M 838.0 236 L 838.0 296 L 724 296 L 724 326" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="782" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">소규모 정적 파일</text>
+<path d="M 152 424.0 L 206 424.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 348 424.0 L 378 424.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 560 424.0 L 590 424.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 772 424.0 L 830 424.0" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="180.0" y="414.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">호출</text>
+<text x="802.0" y="414.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">전달</text>
+<path d="M 88.0 464 L 88.0 558" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<text x="100.0" y="532" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">앱 직접 처리</text>
+<path d="M 396.0 500 L 396.0 558" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)"/>
+<text x="408.0" y="532" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">카운터 노출</text>
+<path d="M 604 560 L 604 502" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)"/>
+<text x="594" y="532" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">스크랩(pull)</text>
+<path d="M 716 500 L 716 558" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<text x="726" y="532" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">스팬(push)</text>
+<rect x="44" y="140" width="224" height="96" rx="6" fill="#8B98A914" stroke="#8B98A9" stroke-width="1.1"/>
+<rect x="56.18" y="146" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
+<text x="70" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§7</text>
+<text x="156.0" y="180" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#8B98A9">Kubernetes API</text>
+<text x="156.0" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VirtualService · 레지스트리</text>
+<rect x="336" y="136" width="320" height="108" rx="6" fill="#F08A591e" stroke="#F08A59" stroke-width="1.4"/>
+<rect x="348.18" y="142" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#F08A59" stroke-width="0.8"/>
+<text x="362" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F08A59">§7</text>
+<text x="496.0" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F08A59">istiod</text>
+<text x="496.0" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">설정(ADS) · 디스커버리 · CA 서명</text>
+<text x="496.0" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">텔레메트리 연동 설정</text>
+<rect x="736" y="140" width="204" height="96" rx="6" fill="#8B98A914" stroke="#8B98A9" stroke-width="1.1"/>
+<rect x="741.36" y="146" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
+<text x="762" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§5·6</text>
+<text x="838.0" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#8B98A9">정적 설정 파일</text>
+<text x="838.0" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">JSON / YAML</text>
+<rect x="24" y="384" width="128" height="80" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="29.36" y="390" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
+<text x="50" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§1·2</text>
+<text x="88.0" y="424" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">downstream</text>
+<text x="88.0" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호출 앱 · curl</text>
+<rect x="208" y="384" width="140" height="80" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="220.18" y="390" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
+<text x="234" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2</text>
+<text x="278.0" y="424" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">Listener</text>
+<text x="278.0" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">입구 · 포트</text>
+<rect x="380" y="384" width="180" height="80" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="385.36" y="390" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
+<text x="406" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2·3</text>
+<text x="470.0" y="424" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">Route</text>
+<text x="470.0" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">규칙 · 타임아웃 · 재시도</text>
+<rect x="592" y="384" width="180" height="80" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="597.36" y="390" width="41.28" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
+<text x="618" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2·3</text>
+<text x="682.0" y="424" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">Cluster</text>
+<text x="682.0" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">디스커버리·LB·이상치</text>
+<rect x="832" y="384" width="128" height="80" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="844.18" y="390" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="0.8"/>
+<text x="858" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">§2</text>
+<text x="896.0" y="424" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">upstream</text>
+<text x="896.0" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대상 서비스</text>
+<rect x="24" y="560" width="236" height="72" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="36.18" y="566" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="0.8"/>
+<text x="50" y="580" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#E3B341">§3</text>
+<text x="142.0" y="600" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#E3B341">앱 잔여 책임</text>
+<text x="142.0" y="620" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">재시도 정책 · 추적 헤더 전파</text>
+<rect x="284" y="560" width="224" height="72" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="296.18" y="566" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#3FB98C" stroke-width="0.8"/>
+<text x="310" y="580" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#3FB98C">§6</text>
+<text x="396.0" y="600" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#3FB98C">Admin API (:15000)</text>
+<text x="396.0" y="620" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">/stats, /config_dump</text>
+<rect x="536" y="560" width="304" height="72" rx="6" fill="#8B98A914" stroke="#8B98A9" stroke-width="1.1"/>
+<rect x="548.18" y="566" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
+<text x="562" y="580" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§7</text>
+<text x="688.0" y="600" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#8B98A9">관측 백엔드</text>
+<text x="688.0" y="620" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">Prometheus(pull) / Jaeger(push)</text>
+<rect x="742.18" y="334" width="27.64" height="20" rx="4" fill="#0D1117" stroke="#8B98A9" stroke-width="0.8"/>
+<text x="756" y="348" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">§4</text>
+<line x1="12" y1="656" x2="936" y2="656" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="678" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="668" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="678" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청 경로</text>
+<rect x="209" y="668" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="231" y="678" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">설정·관측</text>
+<rect x="318" y="668" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="340" y="678" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">앱 잔여 책임</text>
+<rect x="453" y="668" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="475" y="678" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Istio 중심</text>
+<rect x="601" y="668" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="623" y="678" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">외부·정적</text>
 </svg>
