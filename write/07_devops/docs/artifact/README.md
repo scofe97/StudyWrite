@@ -23,7 +23,7 @@ updated: 2026-12-29
 
 | 폴더 | 산출물 | 지금 상태 |
 |------|--------|-----------|
-| `container/` | 컨테이너 이미지 | 개념 편 14편 |
+| `container/` | 컨테이너 이미지 | 개념 편 15편 |
 | `package/` | JAR·바이너리 같은 실행 패키지 | 아직 없음. 정본은 아래 「다른 폴더가 맡는 것」 |
 | `vm/` | VM 이미지 | 폴더를 만들지 않았습니다. 아래 「다른 폴더가 맡는 것」 의 fdsd 두 절이 지금의 자리입니다 |
 | `registry/` | 아티팩트·이미지 레지스트리 운영 | 개념 편 4편(01-01 복제·프록시 캐시, 01-02 같은 digest 로 환경 승격, 01-03 Harbor 프로젝트 격리와 접근 제어, 01-04 레지스트리 보관 정책·가비지 컬렉션). 뒤이을 두 편은 「레지스트리 운영」 의 계획 표 |
@@ -59,6 +59,7 @@ JDK 를 담은 이미지가 왜 제각각인지 다룹니다. JDK 배포판 비�
 | 문서 | 산출물 | 언제 |
 |------|--------|------|
 | [02-01 JDK 이미지가 서로 다른 이유](container/02-01.JDK%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EA%B0%80%20%EC%84%9C%EB%A1%9C%20%EB%8B%A4%EB%A5%B8%20%EC%9D%B4%EC%9C%A0.md) | 컨테이너 이미지 | 보안 패치로 이미지의 JDK 만 바꾸려는데, 이미지마다 JDK 가 들어 있는 모양이 달라 어디를 봐야 할지 모를 때 |
+| [02-02 Cloud Native Buildpacks·Jib·Golden Dockerfile](container/02-02.Cloud%20Native%20Buildpacks%C2%B7Jib%C2%B7Golden%20Dockerfile.md) | 컨테이너 이미지 | CNB Builder·Run Image 리베이스 경계와 Jib·Golden Dockerfile 중 JVM 이미지 패키징 방식을 고를 때 |
 
 ### 3장 OCI 이미지
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">CNB 최종 이미지 4층 스택과 pack rebase 패치 경계</title><desc id="dd">CNB 앱 이미지의 앱 코드, 앱 의존성 JAR, 빌드팩 JRE 계층, 바닥 Run Image 4층 구조와 취약점 유형별 교체 수단 경계</desc>
+<rect width="960" height="548" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CONTAINER · 02-02 LAYER STACK</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">CNB 최종 이미지 4층 스택과 pack rebase 패치 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">pack rebase --publish 는 바닥 OS Run Image(L1)만 교체하며 JRE(L2)와 앱 라이브러리(L3)는 재빌드 대상</text>
+<text x="56" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">변경 빈도 ↑</text>
+<path d="M 56 424 L 56 136" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="56" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">OS 기반 ↓</text>
+<rect x="112" y="104" width="548" height="76" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="124" y="124" width="44" height="36" rx="4" fill="#0D1117" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="146" y="147" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">L4</text>
+<text x="184" y="136" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F5F5F3">앱 클래스 · 리소스</text>
+<text x="184" y="160" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">BOOT-INF/classes · application.yml</text>
+<rect x="112" y="188" width="548" height="76" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<rect x="124" y="208" width="44" height="36" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="1.0"/>
+<text x="146" y="231" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">L3</text>
+<text x="184" y="220" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F5F5F3">앱 의존성 JAR</text>
+<text x="184" y="244" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">BOOT-INF/lib (log4j-core · Tomcat)</text>
+<rect x="112" y="272" width="548" height="76" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="124" y="292" width="44" height="36" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="1.0"/>
+<text x="146" y="315" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">L2</text>
+<text x="184" y="304" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F5F5F3">Paketo 빌드팩 계층</text>
+<text x="184" y="328" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Liberica JRE · MemCalc · SBOM</text>
+<rect x="112" y="388" width="548" height="76" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<rect x="124" y="408" width="44" height="36" rx="4" fill="#0D1117" stroke="#F08A59" stroke-width="1.0"/>
+<text x="146" y="431" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">L1</text>
+<text x="184" y="420" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="15" font-weight="600" fill="#F5F5F3">바닥 OS Run Image</text>
+<text x="184" y="444" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">Ubuntu · glibc · openssl</text>
+<line x1="112" y1="368" x2="260" y2="368" stroke="#F08A59" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="386" y="373" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">ABI 경계 · pack rebase 교체선</text>
+<line x1="512" y1="368" x2="660" y2="368" stroke="#F08A59" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 668 124 L 680 124 L 680 244 L 668 244" fill="none" stroke="#F0616D" stroke-width="1.3"/>
+<path d="M 680 184 L 698 184" fill="none" stroke="#F0616D" stroke-width="1.3" marker-end="url(#bad)"/>
+<rect x="700" y="136" width="244" height="96" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="716" y="164" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">앱 코드 · 라이브러리 CVE</text>
+<text x="716" y="190" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">rebase 불가 (앱 계층 고정)</text>
+<text x="716" y="214" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">의존성 갱신 후 전체 재빌드</text>
+<path d="M 668 310 L 698 310" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<rect x="700" y="272" width="244" height="76" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="716" y="300" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">JRE · 빌드팩 CVE</text>
+<text x="716" y="326" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">빌더 갱신 후 재빌드</text>
+<path d="M 668 426 L 698 426" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="700" y="388" width="244" height="76" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="716" y="416" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">OS · glibc · openssl CVE</text>
+<text x="716" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">pack rebase (재빌드 없음)</text>
+<line x1="12" y1="496" x2="912" y2="496" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="518" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="508" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">앱 코드 (L4)</text>
+<rect x="227" y="508" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="249" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">rebase 불가 · 앱 재빌드 (L3)</text>
+<rect x="474" y="508" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="496" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">빌더 재실행 (L2)</text>
+<rect x="627" y="508" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="649" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">rebase 교체 대상 (L1)</text>
+</svg>
