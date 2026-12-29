@@ -8,7 +8,7 @@ related:
   - ../../README.md
   - ../../network-keywords.md
   - ../proxy/README.md
-updated: 2026-12-29
+updated: 2026-12-30
 review:
   status: pending
 ---
@@ -27,10 +27,10 @@ review:
 - `03` 진단·관측: PMTUD([03-01](./03-01.%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%B3%B4%EB%A0%A4%EB%A9%B4%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%B9%98%EB%8A%94%EA%B0%80.md)), conntrack/SNAT([03-02](./03-02.%ED%8C%A8%ED%82%B7%EC%9D%B4%20%EC%82%AC%EB%9D%BC%EC%A7%80%EB%8A%94%20%EB%84%A4%20%EC%9E%90%EB%A6%AC.md)), ICMP([03-03](./03-03.TCP%C2%B7ICMP%20%EC%B0%A8%EB%8B%A8%20%EC%8B%A0%ED%98%B8%EC%99%80%20TTL.md)), ACL([03-04](./03-04.%EC%8B%A0%EA%B7%9C%20%EC%84%9C%EB%B2%84%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%20ACL%20%EC%A7%84%EB%8B%A8.md)). [03-01 부터 읽습니다](./03-01.%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%B3%B4%EB%A0%A4%EB%A9%B4%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EC%B9%98%EB%8A%94%EA%B0%80.md).
 - `04` HTTP 파싱 경계·전송: HTTP/1.1 메시지 경계(CL·TE)·Request Smuggling·경로 정규화·Nginx `location ^~` 우회 방어와 HTTP/2(`h2c`) Upgrade DoS 조건은 [04-01](./04-01.HTTP%20%ED%8C%8C%EC%8B%B1%20%EA%B2%BD%EA%B3%84%C2%B7Request%20Smuggling%C2%B7h2c%20DoS.md), 단일 연결 다중화·half-close·`yamux`·QUIC 독립 스트림·연결 마이그레이션·RFC 9221 DATAGRAM 은 [04-02](./04-02.QUIC%C2%B7HTTP3%EC%99%80%20%EC%8A%A4%ED%8A%B8%EB%A6%BC%20%EB%8B%A4%EC%A4%91%ED%99%94.md) 에서 봅니다.
 - `05` L2 스위칭·루프: 이더넷 루프·브로드캐스트 스톰·FDB 오염과 STP(802.1D)/RSTP(802.1w)·LACP 비교를 다룹니다. Linux 브리지 STP·VLAN 필터링은 [05-01](./05-01.L2%20%EB%A3%A8%ED%94%84%C2%B7%EB%B8%8C%EB%A1%9C%EB%93%9C%EC%BA%90%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%86%B0%C2%B7STP.md) 에서 봅니다.
-- `06` 호스트 경로·라우팅: `blackhole`·비대칭·헤어핀([06-01](./06-01.%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7%EB%B9%84%EB%8C%80%EC%B9%AD%20%EA%B2%BD%EB%A1%9C%EC%99%80%20%EC%83%81%ED%83%9C%20%EC%9E%A5%EB%B9%84.md)), OSPF·BGP(RFC 8212)·FRR([06-02](./06-02.%EB%8F%99%EC%A0%81%20%EB%9D%BC%EC%9A%B0%ED%8C%85%20%EC%9A%B4%EC%98%81%C2%B7OSPF%20%EC%9D%B8%EC%A0%91%C2%B7BGP%20%EA%B4%91%EA%B3%A0%20%EC%82%AC%EB%8B%A4%EB%A6%AC.md)).
+- `06` 호스트 경로·라우팅·시계 동기화: `blackhole`·비대칭·헤어핀([06-01](./06-01.%ED%98%B8%EC%8A%A4%ED%8A%B8%20%EB%9D%BC%EC%9A%B0%ED%8C%85%C2%B7%EB%B9%84%EB%8C%80%EC%B9%AD%20%EA%B2%BD%EB%A1%9C%EC%99%80%20%EC%83%81%ED%83%9C%20%EC%9E%A5%EB%B9%84.md)), OSPF·BGP(RFC 8212)·FRR([06-02](./06-02.%EB%8F%99%EC%A0%81%20%EB%9D%BC%EC%9A%B0%ED%8C%85%20%EC%9A%B4%EC%98%81%C2%B7OSPF%20%EC%9D%B8%EC%A0%91%C2%B7BGP%20%EA%B4%91%EA%B3%A0%20%EC%82%AC%EB%8B%A4%EB%A6%AC.md)), NTP·chrony·시계 동기화([06-03](./06-03.NTP%C2%B7chrony%C2%B7%EC%8B%9C%EA%B3%84%20%EB%8F%99%EA%B8%B0%ED%99%94.md)).
 - `07` 터널링·포트 포워딩·오버레이: RFC 4254 채널 다중화, `-L`·`-R`·`-D`(SOCKS5)·`ProxyJump` 중첩 암호화, `sshd_config` 포워딩 통제와 WAN 전송 한계는 [07-01](./07-01.SSH%20%ED%84%B0%EB%84%90%EB%A7%81%C2%B7%ED%8F%AC%ED%8A%B8%20%ED%8F%AC%EC%9B%8C%EB%94%A9%C2%B7ProxyJump.md), NAT 매핑·STUN/TURN/ICE·역방향 터널 풀·하트비트·임대 Lease·도구 비교는 [07-02](./07-02.NAT%20Traversal%EA%B3%BC%20%EC%97%AD%EB%B0%A9%ED%96%A5%20%ED%84%B0%EB%84%90%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md), 오버레이·부트스트랩·가십·Kademlia DHT·서명 디스크립터·P2C·Sybil/Eclipse 신뢰 정책은 [07-03](./07-03.%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%C2%B7%ED%94%BC%EC%96%B4%20%ED%83%90%EC%83%89%EA%B3%BC%20%EC%8B%A0%EB%A2%B0%20%EC%A0%95%EC%B1%85.md) 에서 봅니다.
 - `08` Netfilter 심화: Martian·`rp_filter` 역경로 검증, `iptables` 타깃과 커널 반환값, 훅 우선순위 숫자와 노드 `sysctl` 사전 점검을 다룹니다. [08-01](./08-01.Netfilter%20%EC%8B%AC%ED%99%94.md) 에서 봅니다.
-- 후보 — `06` 보강: ECMP, 라우트 소유자(`proto`), policy routing·VRF, NTP·`chrony`, QoS·`tc`
+- 후보 — `06` 보강: ECMP, 라우트 소유자(`proto`), policy routing·VRF, QoS·`tc`
 - 후보 — 방화벽·경계 보안·DDoS: 방화벽 유형과 fail-open/fail-close, DDoS 공격·완화, 봇 관리·JA3/JA4, GRE·site-to-site 터널
 - 후보 — HTTP·전송 보강: HTTP 캐시(`Cache-Control`·`ETag`·`Vary`), HTTP 성능 축, 닫힌 소켓 쓰기(`EPIPE`·`SIGPIPE`·`RST`)
 - 후보 — 데이터센터·광역 경로: spine-leaf(Clos), anycast, MPLS·SD-WAN, 네트워크 설정 자동화(NETCONF·gNMI·YANG)
@@ -82,6 +82,11 @@ review:
 - [Linux 커널 Bridge 문서](https://docs.kernel.org/networking/bridge.html)
 - [Linux 커널 ip-sysctl 문서](https://docs.kernel.org/networking/ip-sysctl.html)
 - [FRRouting 공식 문서](https://docs.frrouting.org/en/latest/about.html)
+- [RFC 5905 — Network Time Protocol Version 4](https://www.rfc-editor.org/rfc/rfc5905)
+- [chrony 4.9 `chrony.conf(5)`](https://chrony-project.org/doc/4.9/chrony.conf.html)
+- [chrony 4.9 `chronyc(1)`](https://chrony-project.org/doc/4.9/chronyc.html)
+- [systemd `timedatectl(1)`](https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html)
+- [Linux man-pages `hwclock(8)`](https://man7.org/linux/man-pages/man8/hwclock.8.html)
 - [RFC 4254 — SSH Connection Protocol](https://www.rfc-editor.org/rfc/rfc4254)
 - [RFC 1928 — SOCKS Protocol Version 5](https://www.rfc-editor.org/rfc/rfc1928)
 - [Netfilter 공식 문서](https://www.netfilter.org/documentation/)

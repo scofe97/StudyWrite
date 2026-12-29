@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">LUKS2 다중 키 슬롯과 단일 볼륨 키 흐름</title><desc id="dd">사용자 패스프레이즈(Slot 0, Slot 1)가 Argon2id KDF로 LUKS2 헤더 키 슬롯을 복호화해 단일 512비트 볼륨 키를 커널 키링에 적재하고, dm-crypt(aes-xts-plain64)가 데이터 영역을 암·복호화하는 흐름과 luksChangeKey가 빈 슬롯에 먼저 기록한 뒤 옛 슬롯을 지우는(볼륨 키 불변) 지점을 보이는 데이터 흐름도.</desc>
+<rect width="960" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · 04-01 §1</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">LUKS2 다중 키 슬롯과 단일 볼륨 키 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 암호 변경은 빈 슬롯에 새로 감싼 뒤 옛 슬롯을 지우며, 볼륨 키는 유지됩니다</text>
+<rect x="216" y="96" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="234" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">01</text>
+<text x="234" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">INPUT</text>
+<rect x="412" y="96" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="430" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">02</text>
+<text x="430" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">KDF · SLOT</text>
+<rect x="608" y="96" width="36" height="16" rx="8" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="626" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">03</text>
+<text x="626" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">KEYRING</text>
+<rect x="804" y="96" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="822" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">04</text>
+<text x="822" y="130" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">DM-CRYPT</text>
+<line x1="16" y1="144" x2="920" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="72" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">SLOT 0</text>
+<text x="72" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">운영자 A</text>
+<rect x="136" y="256" width="784" height="112" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="256" x2="920" y2="256" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="72" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">SLOT 1</text>
+<text x="72" y="324" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">교체 · 복구</text>
+<line x1="16" y1="368" x2="920" y2="368" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="72" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">KERNEL</text>
+<text x="72" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">커널 변환</text>
+<line x1="16" y1="480" x2="920" y2="480" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="136" y1="96" x2="136" y2="480" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<path d="M 312 200 L 350 200" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="332" y="188" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">1</text>
+<path d="M 312 312 L 350 312" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="332" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">2</text>
+<path d="M 508 200 L 626 200 L 626 390" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<rect x="511" y="166" width="112" height="22" rx="4" fill="#0D1117"/>
+<text x="567" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3 볼륨 키 복원</text>
+<path d="M 508 312 L 528 312 L 528 424 L 546 424" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 704 424 L 742 424" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="724" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">4</text>
+<rect x="156" y="168" width="156" height="64" rx="6" fill="#0D1117"/>
+<rect x="156" y="168" width="156" height="64" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="234" y="194" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: 암호 A</text>
+<text x="234" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Slot 0 입력</text>
+<rect x="352" y="168" width="156" height="64" rx="6" fill="#0D1117"/>
+<rect x="352" y="168" width="156" height="64" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="430" y="194" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Argon2id · S0</text>
+<text x="430" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">키 슬롯 0 복호</text>
+<rect x="156" y="280" width="156" height="64" rx="6" fill="#0D1117"/>
+<rect x="156" y="280" width="156" height="64" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="234" y="306" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">암호 B 변경</text>
+<text x="234" y="328" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">luksChangeKey</text>
+<rect x="352" y="280" width="156" height="64" rx="6" fill="#0D1117"/>
+<rect x="352" y="280" width="156" height="64" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="430" y="306" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Argon2id · S1</text>
+<text x="430" y="328" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">빈 슬롯 기록 후 교체</text>
+<rect x="548" y="392" width="156" height="64" rx="6" fill="#0D1117"/>
+<rect x="548" y="392" width="156" height="64" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="626" y="418" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">단일 볼륨 키</text>
+<text x="626" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">512b · 커널 키링</text>
+<rect x="744" y="392" width="156" height="64" rx="6" fill="#0D1117"/>
+<rect x="744" y="392" width="156" height="64" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="822" y="418" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">aes-xts-plain64</text>
+<text x="822" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데이터 암·복호화</text>
+<line x1="12" y1="500" x2="940" y2="500" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="522" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="511" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Slot 0 기본 복호</text>
+<rect x="234" y="511" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="254" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Slot 1 교체 · 복구</text>
+<rect x="400" y="511" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="420" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 볼륨 키 (강조)</text>
+<rect x="565" y="511" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="585" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데이터 영역 암·복호</text>
+</svg>

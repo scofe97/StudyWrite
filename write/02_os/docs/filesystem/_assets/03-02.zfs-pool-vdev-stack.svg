@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 616" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">ZFS 통합 스택과 체크섬 자가 복구 경로</title><desc id="dd">물리 디스크(/dev/sdb~sdd, 예비 /dev/sde)에서 raidz1-0과 spare vdev, zpool backup(강조), 상위 dataset(backup/ww1 quota 2G, backup/secure aes-256-gcm)과 zvol로 이어지는 3개 계층 구획과 우측 체크섬 자가 복구(1~4) 경로를 그린 아키텍처 도식.</desc>
+<rect width="920" height="616" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 03-02 §1</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">ZFS 통합 스택과 체크섬 자가 복구 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 읽기·zpool scrub 요청이 체크섬 불일치를 감지하면 패리티로 즉시 복구합니다</text>
+<rect x="16" y="104" width="672" height="112" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="126" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">논리 계층</text>
+<rect x="16" y="232" width="672" height="172" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="254" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">풀·vdev 계층</text>
+<rect x="16" y="420" width="672" height="104" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">물리 디스크</text>
+<text x="806" y="124" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">자가 복구 경로</text>
+<path d="M 100 460 L 100 390" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 252 460 L 252 390" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 404 460 L 404 390" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 580 460 L 580 390" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 252 344 L 252 314" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 580 344 L 580 314" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 140 264 L 140 202" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 364 264 L 364 202" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 580 264 L 580 202" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 806 196 L 806 230" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 806 280 L 806 314" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 806 364 L 806 398" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="36" y="144" width="208" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="144" width="208" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="140" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">backup/ww1</text>
+<text x="140" y="187" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">quota 2G</text>
+<rect x="260" y="144" width="208" height="56" rx="6" fill="#0D1117"/>
+<rect x="260" y="144" width="208" height="56" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="364" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">backup/secure</text>
+<text x="364" y="187" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">aes-256-gcm</text>
+<rect x="484" y="144" width="188" height="56" rx="6" fill="#0D1117"/>
+<rect x="484" y="144" width="188" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="578" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">zvol</text>
+<text x="578" y="187" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">블록 장치</text>
+<rect x="36" y="264" width="636" height="48" rx="6" fill="#0D1117"/>
+<rect x="36" y="264" width="636" height="48" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="354" y="284" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">zpool · backup</text>
+<text x="354" y="303" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CoW · 블록 체크섬</text>
+<rect x="36" y="344" width="432" height="44" rx="6" fill="#0D1117"/>
+<rect x="36" y="344" width="432" height="44" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="252" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">raidz1-0</text>
+<text x="252" y="381" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">장애 1개 허용</text>
+<rect x="484" y="344" width="188" height="44" rx="6" fill="#0D1117"/>
+<rect x="484" y="344" width="188" height="44" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="578" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">spare</text>
+<text x="578" y="381" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예비 교체 대기</text>
+<rect x="36" y="460" width="128" height="48" rx="6" fill="#0D1117"/>
+<rect x="36" y="460" width="128" height="48" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="100" y="480" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/dev/sdb</text>
+<text x="100" y="499" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데이터·패리티</text>
+<rect x="188" y="460" width="128" height="48" rx="6" fill="#0D1117"/>
+<rect x="188" y="460" width="128" height="48" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="252" y="480" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">/dev/sdc</text>
+<text x="252" y="499" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">손상 블록</text>
+<rect x="340" y="460" width="128" height="48" rx="6" fill="#0D1117"/>
+<rect x="340" y="460" width="128" height="48" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="404" y="480" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/dev/sdd</text>
+<text x="404" y="499" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데이터·패리티</text>
+<rect x="484" y="460" width="188" height="48" rx="6" fill="#0D1117"/>
+<rect x="484" y="460" width="188" height="48" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="578" y="480" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">/dev/sde</text>
+<text x="578" y="499" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">hot spare</text>
+<rect x="708" y="148" width="196" height="48" rx="6" fill="#0D1117"/>
+<rect x="708" y="148" width="196" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<rect x="716" y="161" width="24" height="22" rx="9" fill="#6A95D828" stroke="#6A95D8" stroke-width="1"/>
+<text x="728" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">1</text>
+<text x="750" y="177" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">읽기·scrub</text>
+<rect x="708" y="232" width="196" height="48" rx="6" fill="#0D1117"/>
+<rect x="708" y="232" width="196" height="48" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<rect x="716" y="245" width="24" height="22" rx="9" fill="#F0616D28" stroke="#F0616D" stroke-width="1"/>
+<text x="728" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">2</text>
+<text x="750" y="261" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">체크섬 불일치</text>
+<rect x="708" y="316" width="196" height="48" rx="6" fill="#0D1117"/>
+<rect x="708" y="316" width="196" height="48" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="716" y="329" width="24" height="22" rx="9" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1"/>
+<text x="728" y="344" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">3</text>
+<text x="750" y="345" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">패리티 재계산</text>
+<rect x="708" y="400" width="196" height="48" rx="6" fill="#0D1117"/>
+<rect x="708" y="400" width="196" height="48" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="716" y="413" width="24" height="22" rx="9" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1"/>
+<text x="728" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">4</text>
+<text x="750" y="429" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">손상 블록 복구</text>
+<line x1="12" y1="564" x2="900" y2="564" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="586" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="575" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 구성</text>
+<rect x="178" y="575" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="198" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">이중화·복구</text>
+<rect x="285" y="575" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="305" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">암호화·예비</text>
+<rect x="392" y="575" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="412" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">체크섬 오류</text>
+<rect x="499" y="575" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="519" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">통합 풀 (강조)</text>
+</svg>

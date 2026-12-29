@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">CoW 스냅샷 블록 공유·분기·롤백 흐름</title><desc id="dd">원본 데이터셋(backup/ww1), 스냅샷(@251028-11), 물리 블록 세 레인에서 t1 스냅샷 생성(B1·B2 공유, USED=0), t2 원본 변경(B1 삭제·CoW 새 블록 B2' 기록과 USED 증가, 강조), t3 zfs rollback(B1·B2 복귀 및 B2' 해제) 흐름을 보이는 데이터 흐름 도식.</desc>
+<rect width="920" height="560" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · 03-02 §2</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">CoW 스냅샷 블록 공유·분기·롤백 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 스냅샷 생성(1) 뒤 원본 수정 시 CoW 새 블록이 갈라지고(2), 롤백(3)으로 포인터를 되돌립니다</text>
+<rect x="16" y="148" width="888" height="112" fill="#F5F5F305"/>
+<line x1="16" y1="148" x2="904" y2="148" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="260" x2="904" y2="260" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="16" y="372" width="888" height="112" fill="#F5F5F305"/>
+<line x1="16" y1="372" x2="904" y2="372" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="484" x2="904" y2="484" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="152" y1="148" x2="152" y2="484" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="256" y="96" width="40" height="20" rx="10" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="276" y="110" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">01</text>
+<text x="276" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">t1 스냅샷 생성</text>
+<rect x="504" y="96" width="40" height="20" rx="10" fill="#F08A5924" stroke="#F08A59" stroke-width="1.1"/>
+<text x="524" y="110" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">02</text>
+<text x="524" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">t2 원본 변경</text>
+<rect x="752" y="96" width="40" height="20" rx="10" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="772" y="110" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">03</text>
+<text x="772" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">t3 롤백 복원</text>
+<text x="84" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">원본 데이터셋</text>
+<text x="84" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">backup/ww1</text>
+<text x="84" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">스냅샷 (RO)</text>
+<text x="84" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">@251028-11</text>
+<text x="84" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">물리 블록</text>
+<text x="84" y="444" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">zpool CoW</text>
+<path d="M 368 204 L 430 204" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 616 204 L 678 204" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 368 316 L 430 316" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 616 316 L 678 316" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 368 428 L 430 428" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 616 428 L 678 428" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 276 238 L 276 280" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 276 350 L 276 392" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<path d="M 524 350 L 524 392" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<path d="M 772 282 L 772 240" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<path d="M 772 350 L 772 392" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)"/>
+<text x="400" y="410" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">2 CoW</text>
+<rect x="184" y="170" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="184" y="170" width="184" height="68" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="276" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">B1 · B2 참조</text>
+<text x="276" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">before · hosts</text>
+<rect x="432" y="170" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="432" y="170" width="184" height="68" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="524" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">B2' 참조</text>
+<text x="524" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">B1 삭제</text>
+<rect x="680" y="170" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="680" y="170" width="184" height="68" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="772" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">B1 · B2 복귀</text>
+<text x="772" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">before · hosts</text>
+<rect x="184" y="282" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="184" y="282" width="184" height="68" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="276" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">B1 · B2 공유</text>
+<text x="276" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">USED=0 · REFER</text>
+<rect x="432" y="282" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="432" y="282" width="184" height="68" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="524" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">B1 · 옛 B2 고정</text>
+<text x="524" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">USED 증가</text>
+<rect x="680" y="282" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="680" y="282" width="184" height="68" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="772" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">B1 · B2 유지</text>
+<text x="772" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">USED=0 복원</text>
+<rect x="184" y="394" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="184" y="394" width="184" height="68" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="224" y="406" width="48" height="24" rx="5" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="248" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">B1</text>
+<rect x="280" y="406" width="48" height="24" rx="5" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="304" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">B2</text>
+<text x="276" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">공유 블록</text>
+<rect x="432" y="394" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="432" y="394" width="184" height="68" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<rect x="444" y="406" width="48" height="24" rx="5" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="468" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#E3B341">B1</text>
+<rect x="500" y="406" width="48" height="24" rx="5" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="524" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#E3B341">B2</text>
+<rect x="556" y="406" width="48" height="24" rx="5" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="580" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">B2'</text>
+<text x="524" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">CoW B2' 추가</text>
+<rect x="680" y="394" width="184" height="68" rx="6" fill="#0D1117"/>
+<rect x="680" y="394" width="184" height="68" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="692" y="406" width="48" height="24" rx="5" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="716" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">B1</text>
+<rect x="748" y="406" width="48" height="24" rx="5" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="772" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">B2</text>
+<rect x="804" y="406" width="48" height="24" rx="5" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="828" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">B2'</text>
+<text x="772" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">B2' 공간 해제</text>
+<line x1="12" y1="508" x2="900" y2="508" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="530" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="519" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">공유 상태 (t1)</text>
+<rect x="218" y="519" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="238" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원본 분기·점유 (t2)</text>
+<rect x="386" y="519" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="406" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CoW 신규 블록 (강조)</text>
+<rect x="562" y="519" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="582" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">롤백 복원 (t3)</text>
+<rect x="696" y="519" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="716" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">해제 블록</text>
+</svg>

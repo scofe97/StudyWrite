@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 632" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">LVM 계층과 확장·축소 방향 대조</title><desc id="dd">물리 디스크(/dev/sdb~sde), PV, VG(vg1, PE 4MiB), LV(lv1 XFS, lv2 ext4), 마운트(/data1, /data2) 계층과 좌측 온라인 확장(아래→위 A1~A4), 우측 ext4 오프라인 축소(위→아래 B1~B4) 및 XFS 축소 금지를 대조하는 아키텍처 도식.</desc>
+<rect width="960" height="632" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 03-01 §3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">LVM 계층과 확장·축소 방향 대조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 디스크 증설 확장(A1~A4)은 아래층부터 올리고, ext4 축소(B1~B4)는 위층부터 내립니다</text>
+<rect x="228" y="104" width="504" height="100" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="244" y="126" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">마운트·FS</text>
+<rect x="228" y="220" width="504" height="244" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="244" y="242" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">LVM 계층</text>
+<rect x="228" y="480" width="504" height="84" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="244" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">물리 디스크</text>
+<text x="110" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">A 확장 (아래→위)</text>
+<text x="850" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">B 축소 (위→아래)</text>
+<path d="M 408 512 L 408 450" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 652 512 L 652 450" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 408 404 L 408 378" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 652 404 L 652 378" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 358 328 L 358 302" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 602 328 L 602 302" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 358 252 L 358 194" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 602 252 L 602 194" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 110 404 L 110 378" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<path d="M 110 328 L 110 302" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<path d="M 110 252 L 110 190" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<path d="M 850 184 L 850 210" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<path d="M 850 256 L 850 282" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<path d="M 850 328 L 850 354" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<rect x="248" y="136" width="220" height="56" rx="6" fill="#0D1117"/>
+<rect x="248" y="136" width="220" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="358" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/data1 · XFS</text>
+<text x="358" y="179" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">xfs_growfs</text>
+<rect x="492" y="136" width="220" height="56" rx="6" fill="#0D1117"/>
+<rect x="492" y="136" width="220" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="602" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/data2 · ext4</text>
+<text x="602" y="179" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">resize2fs</text>
+<rect x="248" y="252" width="220" height="48" rx="6" fill="#0D1117"/>
+<rect x="248" y="252" width="220" height="48" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="358" y="272" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/dev/vg1/lv1</text>
+<text x="358" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">50%VG</text>
+<rect x="492" y="252" width="220" height="48" rx="6" fill="#0D1117"/>
+<rect x="492" y="252" width="220" height="48" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="602" y="272" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/dev/vg1/lv2</text>
+<text x="602" y="291" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">100%FREE</text>
+<rect x="248" y="328" width="464" height="48" rx="6" fill="#0D1117"/>
+<rect x="248" y="328" width="464" height="48" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="480" y="348" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">VG · vg1</text>
+<text x="480" y="367" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PE 4MiB</text>
+<rect x="248" y="404" width="320" height="44" rx="6" fill="#0D1117"/>
+<rect x="248" y="404" width="320" height="44" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="408" y="431" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">PV · sdb~sdd</text>
+<rect x="592" y="404" width="120" height="44" rx="6" fill="#0D1117"/>
+<rect x="592" y="404" width="120" height="44" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="652" y="431" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">PV · +sde</text>
+<rect x="248" y="512" width="320" height="40" rx="6" fill="#0D1117"/>
+<rect x="248" y="512" width="320" height="40" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="408" y="537" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">/dev/sdb~sdd</text>
+<rect x="592" y="512" width="120" height="40" rx="6" fill="#0D1117"/>
+<rect x="592" y="512" width="120" height="40" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="652" y="537" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">/dev/sde</text>
+<rect x="16" y="404" width="188" height="44" rx="6" fill="#0D1117"/>
+<rect x="16" y="404" width="188" height="44" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="24" y="415" width="28" height="22" rx="9" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1"/>
+<text x="38" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A1</text>
+<text x="62" y="431" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">pvcreate</text>
+<rect x="16" y="328" width="188" height="48" rx="6" fill="#0D1117"/>
+<rect x="16" y="328" width="188" height="48" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="24" y="341" width="28" height="22" rx="9" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1"/>
+<text x="38" y="356" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A2</text>
+<text x="62" y="357" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">vgextend</text>
+<rect x="16" y="252" width="188" height="48" rx="6" fill="#0D1117"/>
+<rect x="16" y="252" width="188" height="48" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="24" y="265" width="28" height="22" rx="9" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1"/>
+<text x="38" y="280" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A3</text>
+<text x="62" y="281" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">lvextend</text>
+<rect x="16" y="140" width="188" height="48" rx="6" fill="#0D1117"/>
+<rect x="16" y="140" width="188" height="48" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<rect x="24" y="153" width="28" height="22" rx="9" fill="#3FB98C28" stroke="#3FB98C" stroke-width="1"/>
+<text x="38" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A4</text>
+<text x="62" y="169" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">FS 확장 (-r)</text>
+<rect x="756" y="140" width="188" height="44" rx="6" fill="#0D1117"/>
+<rect x="756" y="140" width="188" height="44" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<rect x="764" y="151" width="28" height="22" rx="9" fill="#E3B34128" stroke="#E3B341" stroke-width="1"/>
+<text x="778" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B1</text>
+<text x="802" y="167" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">umount</text>
+<rect x="756" y="212" width="188" height="44" rx="6" fill="#0D1117"/>
+<rect x="756" y="212" width="188" height="44" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<rect x="764" y="223" width="28" height="22" rx="9" fill="#E3B34128" stroke="#E3B341" stroke-width="1"/>
+<text x="778" y="238" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B2</text>
+<text x="802" y="239" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">e2fsck -f</text>
+<rect x="756" y="284" width="188" height="44" rx="6" fill="#0D1117"/>
+<rect x="756" y="284" width="188" height="44" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<rect x="764" y="295" width="28" height="22" rx="9" fill="#E3B34128" stroke="#E3B341" stroke-width="1"/>
+<text x="778" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B3</text>
+<text x="802" y="311" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">FS 축소</text>
+<rect x="756" y="356" width="188" height="44" rx="6" fill="#0D1117"/>
+<rect x="756" y="356" width="188" height="44" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<rect x="764" y="367" width="28" height="22" rx="9" fill="#E3B34128" stroke="#E3B341" stroke-width="1"/>
+<text x="778" y="382" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B4</text>
+<text x="802" y="383" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">lvreduce</text>
+<rect x="756" y="428" width="188" height="56" rx="6" fill="#0D1117"/>
+<rect x="756" y="428" width="188" height="56" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="850" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">XFS 축소 불가</text>
+<text x="850" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">백업 후 재생성</text>
+<line x1="12" y1="584" x2="940" y2="584" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="606" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="595" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="104" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">온라인 확장 (A1~A4)</text>
+<rect x="255" y="595" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="275" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ext4 축소 (B1~B4)</text>
+<rect x="419" y="595" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="439" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">XFS 축소 금지</text>
+<rect x="545" y="595" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="565" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VG 풀 허브 (강조)</text>
+<rect x="700" y="595" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="720" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 계층</text>
+</svg>

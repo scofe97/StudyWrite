@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 656" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">makestep 1.0 3 기준 slew와 step 보정 갈림길</title><desc id="dd">chronyd가 NTP 서버와 오프셋을 측정한 뒤 makestep 1.0 3 규칙으로 보정 방식을 고르는 순서도. 오차가 1.0초 이하(예: 0.12s)이면 주파수를 미세 증감하는 slew(기본 maxslewrate 83333.333 ppm)로 단조성을 지키며 수렴한다. 오차가 1.0초를 넘고(예: 45.0s) 기동 후 초기 3회 갱신 이내이면 step으로 시계를 즉시 도약시키며 로그·인증서·분산 락 영향에 주의해야 한다. 4회차 이후에는 step이 차단되어 slew로 완만 보정되며 즉시 맞추려면 chronyc makestep 수동 실행이 필요하다.</desc>
+<rect width="960" height="656" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CHRONY MAKESTEP · SLEW VS STEP FLOWCHART</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">makestep 1.0 3 기준 slew와 step 보정 갈림길</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">오차 0.12s 는 slew 로 단조성을 지키고, 초기 3회 이내 45.0s 오차만 step 으로 즉시 도약합니다</text>
+<path d="M 384 148 L 384 186" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="396" y="174" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 오차 비교</text>
+<path d="M 280 224 L 168 224 L 168 418" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="180" y="316" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2a 아니오 · 0.12s</text>
+<text x="180" y="336" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">임계 이하</text>
+<path d="M 488 224 L 636 224 L 636 290" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="562" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2b 예 · 45.0s</text>
+<path d="M 532 328 L 480 328 L 480 418" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<text x="468" y="376" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">3a 예 · chronyd 시작 직후</text>
+<text x="468" y="396" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">1~3회 갱신</text>
+<path d="M 740 328 L 792 328 L 792 418" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="804" y="376" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3b 아니오 · 4회+</text>
+<text x="804" y="396" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">운영 중 변동</text>
+<path d="M 168 488 L 168 522" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 480 488 L 480 522" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 792 488 L 792 522" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<rect x="204" y="96" width="360" height="52" rx="24" fill="#0D1117"/>
+<rect x="204" y="96" width="360" height="52" rx="24" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="384" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#F5F5F3">시작: chronyd 오프셋 측정</text>
+<text x="384" y="138" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">makestep 1.0 3</text>
+<polygon points="384,188 488,224 384,260 280,224" fill="#0D1117"/>
+<polygon points="384,188 488,224 384,260 280,224" fill="#F08A591C" stroke="#F08A59" stroke-width="1.6"/>
+<text x="384" y="229" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">|오프셋| &gt; 1.0s?</text>
+<polygon points="636,292 740,328 636,364 532,328" fill="#0D1117"/>
+<polygon points="636,292 740,328 636,364 532,328" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="636" y="333" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">초기 3회 이내?</text>
+<rect x="40" y="420" width="256" height="68" rx="6" fill="#0D1117"/>
+<rect x="40" y="420" width="256" height="68" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="168" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#F5F5F3">slew 주파수 보정</text>
+<text x="168" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">최대 83,333 ppm</text>
+<rect x="352" y="420" width="256" height="68" rx="6" fill="#0D1117"/>
+<rect x="352" y="420" width="256" height="68" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="480" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#F5F5F3">step 즉시 도약</text>
+<text x="480" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시계 +45.0s 점프</text>
+<rect x="664" y="420" width="256" height="68" rx="6" fill="#0D1117"/>
+<rect x="664" y="420" width="256" height="68" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="792" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13.5" font-weight="600" fill="#F5F5F3">slew 강제 전환</text>
+<text x="792" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">step 차단 · 완만</text>
+<rect x="40" y="524" width="256" height="56" rx="22" fill="#0D1117"/>
+<rect x="40" y="524" width="256" height="56" rx="22" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="168" y="548" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">단조성 유지 · 안전</text>
+<text x="168" y="568" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시간 역행 없음</text>
+<rect x="352" y="524" width="256" height="56" rx="22" fill="#0D1117"/>
+<rect x="352" y="524" width="256" height="56" rx="22" fill="#F0616D16" stroke="#F0616D" stroke-width="1.3"/>
+<text x="480" y="548" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">즉시 수렴 · 점프 주의</text>
+<text x="480" y="568" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로그 · TLS · 락 영향</text>
+<rect x="664" y="524" width="256" height="56" rx="22" fill="#0D1117"/>
+<rect x="664" y="524" width="256" height="56" rx="22" fill="#E3B34116" stroke="#E3B341" stroke-width="1.3"/>
+<text x="792" y="548" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">장시간 수렴 (수동 step)</text>
+<text x="792" y="568" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">chronyc makestep</text>
+<line x1="12" y1="604" x2="912" y2="604" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="626" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="616" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="114" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">임계 분기 (초점)</text>
+<rect x="230" y="616" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="252" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">조건 · 강제 slew</text>
+<rect x="374" y="616" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="396" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">slew 안전 수렴</text>
+<rect x="502" y="616" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="524" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">step · 지연 주의</text>
+<rect x="646" y="616" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="668" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단조성 깨짐 위험</text>
+</svg>
