@@ -1,70 +1,79 @@
-<svg viewBox="0 0 880 424" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>내부 디스커버리 네 방식이 트래픽을 보내는 곳</title>
-  <desc>Kubernetes Patterns 그림 13-3과 13-4를 확장해 내부 디스커버리 네 방식을 비교한 것입니다. ClusterIP는 selector에 맞는 클러스터 안 Pod로 보냅니다. Manual IP는 selector를 생략하고 Endpoints 리소스를 직접 만들어 클러스터 밖 외부 시스템의 IP로 보냅니다. Manual FQDN은 ExternalName 타입으로 프록시도 가상 IP도 없이 DNS CNAME 별칭만 만들어 외부 도메인을 가리킵니다. Headless Service는 clusterIP를 None으로 두어 가상 IP를 받지 않고 백킹 Pod를 DNS에 직접 등록하므로 개별 Pod에 접근할 수 있으며 StatefulSet에 유용합니다. 네 방식 모두 소비자에게는 같은 Service 이름으로 보이므로, 제공자 구현을 외부에서 클러스터 안으로 옮겨도 클라이언트는 바뀌지 않습니다.</desc>
-
-  <defs>
-    <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="rgb(212,168,83)"/>
-    </marker>
-  </defs>
-
-  <rect width="880" height="424" fill="#0d0d0d"/>
-  <text x="24" y="30" fill="#e8e4df" font-size="15">내부 디스커버리 네 방식</text>
-
-  <!-- consumer -->
-  <rect x="60" y="76" width="160" height="50" fill="#cdeccf"/>
-  <text x="140" y="98" text-anchor="middle" fill="#14521d" font-size="11" font-weight="700">소비자 Pod</text>
-  <text x="140" y="116" text-anchor="middle" fill="#14521d" font-size="9">DNS 이름으로 호출</text>
-
-  <!-- 1. ClusterIP -->
-  <rect x="300" y="76" width="200" height="50" fill="#f5edda"/>
-  <text x="400" y="98" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">ClusterIP</text>
-  <text x="400" y="116" text-anchor="middle" fill="#0d0d0d" font-size="9">selector 있음</text>
-
-  <rect x="620" y="76" width="200" height="50" fill="#dceaf7"/>
-  <text x="720" y="98" text-anchor="middle" fill="#10243a" font-size="10" font-weight="700">클러스터 안 Pod</text>
-  <text x="720" y="116" text-anchor="middle" fill="#10243a" font-size="9">가장 흔한 방식</text>
-
-  <path d="M226 101 L294 101" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ia)"/>
-  <path d="M506 101 L614 101" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ia)"/>
-
-  <!-- 2. Manual IP -->
-  <rect x="300" y="166" width="200" height="50" fill="#f5edda"/>
-  <text x="400" y="188" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">Manual IP</text>
-  <text x="400" y="206" text-anchor="middle" fill="#0d0d0d" font-size="9">Endpoints 직접 작성</text>
-
-  <rect x="620" y="166" width="200" height="50" fill="#f2d4d4"/>
-  <text x="720" y="188" text-anchor="middle" fill="#7a1f1f" font-size="10" font-weight="700">외부 시스템 IP</text>
-  <text x="720" y="206" text-anchor="middle" fill="#7a1f1f" font-size="9">클러스터 밖</text>
-
-  <path d="M226 110 L260 110 L260 191 L294 191" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ia)"/>
-  <path d="M506 191 L614 191" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ia)"/>
-
-  <!-- 3. Manual FQDN -->
-  <rect x="300" y="256" width="200" height="50" fill="#f5edda"/>
-  <text x="400" y="278" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">Manual FQDN</text>
-  <text x="400" y="296" text-anchor="middle" fill="#0d0d0d" font-size="9">ExternalName</text>
-
-  <rect x="620" y="256" width="200" height="50" fill="#f2d4d4"/>
-  <text x="720" y="278" text-anchor="middle" fill="#7a1f1f" font-size="10" font-weight="700">외부 도메인</text>
-  <text x="720" y="296" text-anchor="middle" fill="#7a1f1f" font-size="9">DNS CNAME만</text>
-
-  <path d="M226 110 L260 110 L260 281 L294 281" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ia)"/>
-  <path d="M506 281 L614 281" fill="none" stroke="rgb(212,168,83)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#ia)"/>
-  <text x="560" y="273" text-anchor="middle" fill="rgb(212,168,83)" font-size="9">프록시 없음</text>
-
-  <!-- 4. Headless -->
-  <rect x="300" y="346" width="200" height="50" fill="#f5edda"/>
-  <text x="400" y="368" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">Headless</text>
-  <text x="400" y="386" text-anchor="middle" fill="#0d0d0d" font-size="9">clusterIP None</text>
-
-  <rect x="620" y="346" width="200" height="50" fill="#dceaf7"/>
-  <text x="720" y="368" text-anchor="middle" fill="#10243a" font-size="10" font-weight="700">개별 Pod DNS</text>
-  <text x="720" y="386" text-anchor="middle" fill="#10243a" font-size="9">StatefulSet · 12장</text>
-
-  <path d="M226 110 L260 110 L260 371 L294 371" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ia)"/>
-  <path d="M506 371 L614 371" fill="none" stroke="rgb(212,168,83)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#ia)"/>
-  <text x="560" y="363" text-anchor="middle" fill="rgb(212,168,83)" font-size="9">가상 IP 없음</text>
-
-  <!-- migration note -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">서버 측 디스커버리와 내부 ClusterIP 패킷 전달</title><desc id="dd">API Server의 Service·EndpointSlice 변경을 CoreDNS(kube-system 애드온)와 kube-proxy(또는 eBPF)가 상시 watch로 동기화하고, 클라이언트 Pod가 CoreDNS에서 고정 ClusterIP(10.109.72.32)를 조회해 정상 Pod A·B(:8080)로만 각각 3a·3b DNAT 전달되며 NotReady Pod C는 EndpointSlice에서 제외되는 아키텍처</desc>
+<rect width="960" height="592" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 13-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">서버 측 디스커버리와 내부 ClusterIP 패킷 전달</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">소비자 Pod는 고정 DNS 이름만 부르고, watch 동기화·선별·DNAT 전달은 플랫폼이 맡습니다</text>
+<rect x="380" y="96" width="556" height="116" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="#6A95D8" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="396" y="120" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">컨트롤 플레인 (API · 컨트롤러)</text>
+<rect x="24" y="268" width="488" height="244" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="#F08A59" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="196" y="292" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">송신 노드 (디스커버리 에이전트 없음)</text>
+<rect x="596" y="268" width="340" height="244" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="#3FB98C" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="612" y="292" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">백엔드 Pod (app: random-generator)</text>
+<path d="M 672 164 L 620 164" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="646" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">기록</text>
+<path d="M 392 164 L 288 164" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="332" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">0a watch</text>
+<path d="M 460 200 L 460 304" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="472" y="244" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">0b watch</text>
+<path d="M 108 304 L 108 200" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="100" y="244" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1a 조회</text>
+<path d="M 168 200 L 168 304" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="176" y="244" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1b VIP 반환</text>
+<path d="M 244 348 L 308 348" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="276" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 VIP</text>
+<line x1="408" y1="388" x2="408" y2="424" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 4"/>
+<path d="M 500 334 H 608" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="562" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">3a DNAT</text>
+<path d="M 500 364 H 520 Q 528 364 528 372 V 394 Q 528 402 536 402 H 608" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="562" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">3b DNAT</text>
+<rect x="24" y="120" width="260" height="76" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="154" y="144" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">CoreDNS</text>
+<text x="154" y="166" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">kube-system 애드온 · DNS</text>
+<text x="154" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">random-generator → 10.109.72.32</text>
+<rect x="396" y="132" width="220" height="64" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="506" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">API Server</text>
+<text x="506" y="179" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Service · EndpointSlice 정본</text>
+<rect x="676" y="132" width="244" height="64" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="798" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">EndpointSlice 컨트롤러</text>
+<text x="798" y="179" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Ready Pod만 명단 기록</text>
+<rect x="44" y="308" width="196" height="80" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="142" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">클라이언트 Pod</text>
+<text x="142" y="354" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시작: random-generator</text>
+<text x="142" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">디스커버리 에이전트 없음</text>
+<rect x="312" y="308" width="184" height="80" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="404" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">kube-proxy (또는 eBPF)</text>
+<text x="404" y="354" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">VIP 10.109.72.32:80</text>
+<text x="404" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">DNAT · 출발지 IP 보존</text>
+<rect x="44" y="424" width="452" height="64" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="270" y="448" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">가상 IP 규칙 (TCP :80 → :8080)</text>
+<text x="270" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">노드 커널 규칙 · iptables·nftables: ICMP 미등록</text>
+<rect x="612" y="308" width="308" height="52" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="766" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#3FB98C">Pod A (Ready)</text>
+<text x="766" y="355" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">10.244.1.12:8080 · 트래픽 수신</text>
+<rect x="612" y="376" width="308" height="52" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="766" y="400" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#3FB98C">Pod B (Ready)</text>
+<text x="766" y="423" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">10.244.2.15:8080 · 트래픽 수신</text>
+<rect x="612" y="444" width="308" height="52" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="766" y="468" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F0616D">Pod C (NotReady)</text>
+<text x="766" y="491" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">미포함 · EndpointSlice 제외</text>
+<line x1="12" y1="536" x2="912" y2="536" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="558" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="548" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">제어 · DNS watch</text>
+<rect x="326" y="548" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="348" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">송신 DNAT</text>
+<rect x="461" y="548" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="483" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Ready 전달</text>
+<rect x="609" y="548" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="631" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">NotReady 제외</text>
 </svg>

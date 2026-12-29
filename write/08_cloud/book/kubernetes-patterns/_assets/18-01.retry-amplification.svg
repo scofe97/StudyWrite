@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">이중 재시도 증폭과 단일 계층 위임 흐름</title><desc id="dd">Spring(Resilience4j maxAttempts=3)과 Envoy(num_retries=3) 재시도를 겹치면 외부 장애 시 요청이 3×(1+3)=12배(양층 동일 기준 시 9배 또는 16배)로 증폭되는 경로와, Envoy 한 층에만 num_retries=2(총 3회)를 두고 전체 예산을 앱 타임아웃보다 짧게 잡는 정상 경로를 ALT 프레임으로 비교하는 시퀀스 도식</desc>
+<rect width="960" height="680" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 18-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">이중 재시도 증폭과 단일 계층 위임 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">재시도는 한 층에만 두고, 프록시 재시도 합산 시간이 앱 타임아웃보다 짧아야 합니다</text>
+<rect x="24.0" y="96" width="220" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="134.0" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">Spring App</text>
+<text x="134.0" y="133" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">WebClient · Resilience4j</text>
+<rect x="358.0" y="96" width="220" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="468.0" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">Ambassador Proxy</text>
+<text x="468.0" y="133" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Envoy 등 · localhost</text>
+<rect x="692.0" y="96" width="220" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="802.0" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">External API</text>
+<text x="802.0" y="133" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">원격 의존 서비스</text>
+<rect x="88" y="168" width="760" height="436" rx="4" fill="#F5F5F3" fill-opacity="0.03" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="88" y="168" width="44" height="18" rx="2" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="110" y="181" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
+<line x1="134.0" y1="144" x2="134.0" y2="612" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="468.0" y1="144" x2="468.0" y2="612" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="802.0" y1="144" x2="802.0" y2="612" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="130.0" y="224" width="8" height="148" fill="#F5F5F3" fill-opacity="0.06" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="464.0" y="232" width="8" height="132" fill="#F5F5F3" fill-opacity="0.06" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="798.0" y="268" width="8" height="64" fill="#F5F5F3" fill-opacity="0.06" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="130.0" y="440" width="8" height="152" fill="#F5F5F3" fill-opacity="0.06" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="464.0" y="448" width="8" height="136" fill="#F5F5F3" fill-opacity="0.06" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="798.0" y="484" width="8" height="60" fill="#F5F5F3" fill-opacity="0.06" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="144" y="192" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">[중첩: maxAttempts=3 × num_retries=3]</text>
+<path d="M 142.0 236 L 458.0 236" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="301.0" y="226" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">1 · 요청·재시도 (maxAttempts=3)</text>
+<path d="M 476.0 272 L 792.0 272" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="635.0" y="262" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">2 · 시도당 4회 → 최대 12배 (3×4)</text>
+<text x="635.0" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">동종 기준: 양층 총 3회=9배 · 추가 3회=16배</text>
+<path d="M 794.0 328 L 478.0 328" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="5 4"/>
+<text x="635.0" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3 · HTTP 503 오류 · 지연</text>
+<path d="M 460.0 364 L 144.0 364" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="5 4"/>
+<text x="301.0" y="354" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">4 · 타임아웃 · 부하 증폭</text>
+<line x1="96" y1="392" x2="840" y2="392" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="100" y="416" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[단일 계층 위임: Envoy만 재시도 · 앱 재시도 끔]</text>
+<path d="M 142.0 448 L 458.0 448" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="301.0" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 · 단일 요청 (앱 재시도 off)</text>
+<path d="M 476.0 484 L 792.0 484" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="635.0" y="474" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2 · Envoy num_retries=2 (총 3회)</text>
+<text x="635.0" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">재시도 합산 시간 &lt; 앱 타임아웃</text>
+<path d="M 794.0 544 L 478.0 544" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="635.0" y="534" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3 · HTTP 200 OK (복구 응답)</text>
+<path d="M 460.0 580 L 144.0 580" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<text x="301.0" y="570" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4 · 성공 반환 (최대 3배 제한)</text>
+<line x1="12" y1="628" x2="912" y2="628" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="650" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="640" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="122" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">중첩 재시도 증폭</text>
+<rect x="261" y="640" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="283" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">단일 요청 전달</text>
+<rect x="409" y="640" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="431" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">프록시 재시도 복구</text>
+<rect x="583" y="640" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="605" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">성공 반환 (핵심)</text>
+</svg>

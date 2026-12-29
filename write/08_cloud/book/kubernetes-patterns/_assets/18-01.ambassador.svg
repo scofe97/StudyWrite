@@ -1,83 +1,64 @@
-<svg viewBox="0 0 900 380" width="100%"
-     xmlns="http://www.w3.org/2000/svg"
-     role="img"
-     font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>앱은 그대로 두고 앰배서더만 갈아 끼웁니다</title>
-  <desc>책의 Figure 18-1과 18-2를 나란히 놓고 비교합니다. 위쪽은 운영 환경입니다. 메인 앱이 localhost의 고정 포트로 요청을 보내면 앰배서더가 그것을 받아 etcd 같은 완전 분산 원격 저장소로 중계합니다. 여러 샤드에 연결하는 복잡한 클라이언트 설정은 전부 앰배서더 안에 들어 있습니다. 아래쪽은 개발 환경입니다. 메인 앱은 위와 완전히 똑같은 컨테이너이고 보내는 주소도 똑같은 localhost 고정 포트입니다. 그런데 앰배서더만 memcached 같은 로컬 인메모리 저장소로 바뀌어 있습니다. 가운데 강조된 부분이 이 그림의 핵심으로 메인 앱 컨테이너와 그것이 부르는 주소는 두 환경에서 한 글자도 다르지 않습니다. 달라지는 것은 앰배서더 컨테이너 하나뿐이며 Pod 정의에서 그것만 교체하면 됩니다. 그래서 환경별 차이가 앱 코드나 앱 이미지에 전혀 스며들지 않습니다.</desc>
-
-  <rect width="900" height="380" fill="#0d0d0d"/>
-
-  <text x="24" y="30" fill="#e8e4df" font-size="15" font-weight="700">앱은 같고 뒤만 바뀝니다</text>
-
-  <!-- ===== production ===== -->
-  <text x="24" y="66" fill="rgb(212,168,83)" font-size="11" font-weight="700">운영</text>
-
-  <rect x="96" y="76" width="490" height="66" fill="#0d0d0d" stroke="rgb(212,168,83)" stroke-dasharray="5 4"/>
-  <text x="110" y="94" fill="rgb(212,168,83)" font-size="9" font-weight="700">Pod</text>
-
-  <rect x="118" y="94" width="176" height="40" fill="#cdeccf"/>
-  <text x="206" y="119" text-anchor="middle" fill="#14521d" font-size="10" font-weight="700">main · 그대로</text>
-
-  <path d="M 298 114 L 332 114" stroke="#66bb6a" stroke-width="2" marker-end="url(#gm)"/>
-  <text x="315" y="106" text-anchor="middle" fill="#66bb6a" font-size="8" font-weight="700">localhost</text>
-
-  <rect x="336" y="94" width="230" height="40" fill="#dceaf7"/>
-  <text x="451" y="119" text-anchor="middle" fill="#10243a" font-size="10" font-weight="700">ambassador · 샤드 연결</text>
-
-  <path d="M 590 114 L 624 114" stroke="#5b9bd5" stroke-width="2" marker-end="url(#bm)"/>
-
-  <rect x="628" y="94" width="248" height="40" fill="#0d0d0d" stroke="#dceaf7"/>
-  <text x="752" y="112" text-anchor="middle" fill="#dceaf7" font-size="10" font-weight="700">etcd</text>
-  <text x="752" y="127" text-anchor="middle" fill="#dceaf7" font-size="9">분산 원격 저장소</text>
-
-  <!-- ===== development ===== -->
-  <text x="24" y="196" fill="rgb(212,168,83)" font-size="11" font-weight="700">개발</text>
-
-  <rect x="96" y="206" width="490" height="66" fill="#0d0d0d" stroke="rgb(212,168,83)" stroke-dasharray="5 4"/>
-  <text x="110" y="224" fill="rgb(212,168,83)" font-size="9" font-weight="700">Pod</text>
-
-  <rect x="118" y="224" width="176" height="40" fill="#cdeccf"/>
-  <text x="206" y="249" text-anchor="middle" fill="#14521d" font-size="10" font-weight="700">main · 그대로</text>
-
-  <path d="M 298 244 L 332 244" stroke="#66bb6a" stroke-width="2" marker-end="url(#gm)"/>
-  <text x="315" y="236" text-anchor="middle" fill="#66bb6a" font-size="8" font-weight="700">localhost</text>
-
-  <rect x="336" y="224" width="230" height="40" fill="#f5edda"/>
-  <text x="451" y="249" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">ambassador · 인메모리</text>
-
-  <path d="M 590 244 L 624 244" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#am)"/>
-
-  <rect x="628" y="224" width="248" height="40" fill="#0d0d0d" stroke="#f5edda"/>
-  <text x="752" y="242" text-anchor="middle" fill="#f5edda" font-size="10" font-weight="700">memcached</text>
-  <text x="752" y="257" text-anchor="middle" fill="#f5edda" font-size="9">로컬 캐시</text>
-
-  <!-- what changes -->
-  <line x1="206" y1="142" x2="206" y2="218" stroke="#66bb6a" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="118" y="186" fill="#66bb6a" font-size="9" font-weight="700">같습니다</text>
-
-  <line x1="451" y1="142" x2="451" y2="218" stroke="#f44336" stroke-width="2" stroke-dasharray="4 3"/>
-  <text x="466" y="186" fill="#f44336" font-size="9" font-weight="700">여기만 바뀝니다</text>
-
-  <line x1="24" y1="292" x2="876" y2="292" stroke="#4a4640"/>
-
-  <rect x="24" y="304" width="418" height="30" fill="#cdeccf"/>
-  <text x="44" y="324" fill="#14521d" font-size="10" font-weight="700">앱 이미지도 주소도 그대로</text>
-
-  <rect x="458" y="304" width="418" height="30" fill="#f2d4d4"/>
-  <text x="478" y="324" fill="#7a1f1f" font-size="10" font-weight="700">Pod 정의에서 한 줄만 교체</text>
-
-  <rect x="24" y="342" width="852" height="26" fill="rgb(212,168,83)"/>
-  <text x="450" y="360" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">환경 차이가 앱에 안 스밉니다</text>
-
-  <defs>
-    <marker id="am" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 z" fill="rgb(212,168,83)"/>
-    </marker>
-    <marker id="bm" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 z" fill="#5b9bd5"/>
-    </marker>
-    <marker id="gm" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 z" fill="#66bb6a"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Ambassador 패턴의 Pod 경계와 외부 호출 경로</title><desc id="dd">Pod 내부 main 컨테이너가 localhost:9009로 평문 요청을 보내면 ambassador 컨테이너가 용례에 따라 외부 로그·API 서버(2a) 또는 원격 분산 저장소(2b)와 통신하고 응답(3a/3b, 4)을 돌려주는 개념 합성 아키텍처 도식</desc>
+<rect width="960" height="456" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 18-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Ambassador 패턴의 Pod 경계와 외부 호출 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">개념 합성도: 2a(로그·API 중계)와 2b(분산 저장소)는 용례별 택1이며, 기본 예제는 stdout 출력입니다</text>
+<rect x="24" y="96" width="540" height="284" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="#6A95D8" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="40" y="120" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">Pod 경계 · 공유 네트워크 네임스페이스 (localhost)</text>
+<rect x="704" y="96" width="232" height="284" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="#E3B341" stroke-width="1.0" stroke-dasharray="6 4"/>
+<text x="720" y="120" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">Pod 바깥 외부 서비스</text>
+<path d="M 232 196 L 352 196" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="292" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 평문 :9009</text>
+<path d="M 352 300 L 232 300" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="292" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">4 응답 반환</text>
+<path d="M 552 176 L 716 176" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="634" y="164" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">2a mTLS · 재시도</text>
+<path d="M 716 216 L 552 216" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="634" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">3a 응답 수신</text>
+<path d="M 552 292 L 716 292" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="634" y="280" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">2b 분산 요청 (택1)</text>
+<path d="M 716 332 L 552 332" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="5 4"/>
+<text x="634" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">3b 응답 수신</text>
+<rect x="40" y="148" width="188" height="212" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="134" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">main 컨테이너</text>
+<text x="134" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">random-generator:1.0</text>
+<text x="134" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">포트 8080 · 앱 로직</text>
+<text x="134" y="266" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">LOG_URL 대상</text>
+<text x="134" y="292" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">http://localhost:9009</text>
+<text x="134" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 외부 호출 요청</text>
+<rect x="356" y="148" width="192" height="212" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<text x="452" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">ambassador 컨테이너</text>
+<text x="452" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">127.0.0.1:9009 바인드</text>
+<text x="452" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">mTLS · 인증 위임</text>
+<text x="452" y="270" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">타임아웃 · 재시도</text>
+<text x="452" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서킷 브레이커 · 보호</text>
+<text x="452" y="330" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">샤딩 · 디스커버리</text>
+<rect x="720" y="148" width="200" height="96" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="820" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">외부 로그 · API (택1)</text>
+<text x="820" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">HTTPS · mTLS 연결</text>
+<text x="820" y="226" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">동적 주소 · 로드밸런싱</text>
+<rect x="720" y="264" width="200" height="96" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<text x="820" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#E3B341">원격 분산 저장소 (택1)</text>
+<text x="820" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">etcd(Raft) · 캐시(샤딩)</text>
+<text x="820" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">합의 복제 · 키 해시 분산</text>
+<line x1="12" y1="404" x2="912" y2="404" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="426" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="416" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Pod 평문 호출</text>
+<rect x="261" y="416" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="283" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Ambassador (핵심)</text>
+<rect x="500" y="416" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="522" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">로그·API (택1)</text>
+<rect x="687" y="416" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="709" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">분산 저장소 (택1)</text>
 </svg>

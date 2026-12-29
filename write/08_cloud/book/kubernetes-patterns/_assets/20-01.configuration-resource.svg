@@ -1,59 +1,75 @@
-<svg viewBox="0 0 900 540" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>Configuration Resource — ConfigMap과 Secret으로 설정을 분리</title>
-  <desc>Kubernetes Patterns 20장. Configuration Resource는 ConfigMap(일반 데이터)과 Secret(민감 데이터) 네이티브 리소스로 설정 생애주기를 앱 생애주기에서 분리합니다. 둘은 key-value 저장이라 사용법이 같고, 유일한 기술적 차이는 Secret이 Base64 인코딩이라는 점입니다. 소비 방법은 두 가지 — 환경변수 참조(configMapKeyRef/secretKeyRef, envFrom으로 일괄, prefix 지정 가능)와 볼륨 마운트(키가 파일명, 값이 내용). 볼륨은 ConfigMap 갱신 시 파일이 자동 업데이트되어 hot reload가 가능하지만(앱이 감시해야 함), 환경변수는 프로세스 시작 후 못 바꿉니다. Secret 보안 — Base64는 암호화가 아니라 평문과 같으나, Secret은 접근 노드에만 배포되고 tmpfs 메모리에 저장되며 etcd에서 암호화 저장될 수 있습니다. 다만 Pod 생성 권한이 있으면 서비스 계정을 사칭해 읽을 수 있어 앱 레벨 추가 암호화가 흔합니다. 1.21+는 immutable 필드를 지원해 갱신 방지와 API 서버 성능 향상을 줍니다. 한계 — Secret 1MB 제한, namespace당 ConfigMap 쿼터.</desc>
-
-  <rect x="0" y="0" width="900" height="540" fill="#0d0d0d"/>
-  <text x="24" y="34" fill="#e8e4df" font-size="16">Configuration Resource — ConfigMap · Secret</text>
-  <text x="24" y="57" fill="rgb(138,133,128)" font-size="11">설정 생애주기를 앱 생애주기에서 <tspan fill="#e8e4df">분리(decouple)</tspan>. 플랫폼 내장 기능이라 커스텀 구조 불필요.</text>
-
-  <!-- configmap vs secret -->
-  <rect x="24" y="76" width="418" height="52" fill="rgb(26,26,26)" stroke="rgb(42,37,32)"/>
-  <text x="36" y="97" fill="rgb(212,168,83)" font-size="11" font-weight="700">ConfigMap — 일반 데이터</text>
-  <text x="36" y="114" fill="#e8e4df" font-size="8.5">data: key-value. 전체 설정 파일(application.properties)도 담음.</text>
-  <text x="36" y="126" fill="rgb(138,133,128)" font-size="8">권장: EnvVar용 키는 대문자, 파일용은 적절한 파일명.</text>
-
-  <rect x="458" y="76" width="418" height="52" fill="#f2d4d4"/>
-  <text x="470" y="97" fill="#7a1f1f" font-size="11" font-weight="700">Secret — 민감 데이터</text>
-  <text x="470" y="114" fill="#7a1f1f" font-size="8.5">사용법 동일. 유일한 차이: 값이 Base64 인코딩.</text>
-  <text x="470" y="126" fill="#7a1f1f" font-size="8">configMapKeyRef → secretKeyRef 로 바꾸면 됨.</text>
-
-  <!-- two consumption ways -->
-  <text x="24" y="154" fill="#e8e4df" font-size="12">소비 방법 두 가지</text>
-  <rect x="24" y="164" width="418" height="98" fill="#dceaf7"/>
-  <text x="36" y="184" fill="#10243a" font-size="10" font-weight="700">① 환경변수 참조</text>
-  <text x="36" y="202" fill="#10243a" font-size="8.5">valueFrom.configMapKeyRef.{name, key}</text>
-  <text x="36" y="217" fill="#10243a" font-size="8.5">envFrom: 전체 키 일괄 노출(prefix 지정 가능).</text>
-  <text x="36" y="231" fill="#10243a" font-size="8.5">중복 키는 뒤 항목·직접 env가 우선.</text>
-  <text x="36" y="248" fill="#7a1f1f" font-size="8.5">⚠ 프로세스 시작 후 못 바꿈(env는 불변).</text>
-
-  <rect x="458" y="164" width="418" height="98" fill="#cdeccf"/>
-  <text x="470" y="184" fill="#14521d" font-size="10" font-weight="700">② 볼륨 마운트</text>
-  <text x="470" y="202" fill="#14521d" font-size="8.5">키=파일명, 값=파일 내용. 전체 투영.</text>
-  <text x="470" y="217" fill="#14521d" font-size="8.5">items로 선택·경로·mode(0400) 세밀 지정.</text>
-  <text x="470" y="234" fill="#14521d" font-size="8.5">✓ ConfigMap 갱신 시 파일 자동 업데이트 → hot reload.</text>
-  <text x="470" y="251" fill="#7a1f1f" font-size="8.5">⚠ 라이브 변경은 추적 안 됨 → 설정 드리프트 위험.</text>
-
-  <!-- secret security -->
-  <text x="24" y="286" fill="#e8e4df" font-size="12">Secret은 얼마나 안전한가</text>
-  <rect x="24" y="296" width="852" height="90" fill="rgb(26,26,26)" stroke="rgb(42,37,32)"/>
-  <text x="36" y="316" fill="#e57373" font-size="9.5" font-weight="700">Base64는 암호화가 아님 — 보안상 평문과 같음(바이너리 저장용일 뿐).</text>
-  <text x="36" y="335" fill="#e8e4df" font-size="8.5">그런데도 Secret이 더 안전한 구현 세부 — ① Secret이 필요한 Pod가 도는 노드에만 배포됨.</text>
-  <text x="36" y="349" fill="#e8e4df" font-size="8.5">② 노드에서 tmpfs 메모리에만 저장(물리 스토리지에 안 씀), Pod 삭제 시 제거. ③ etcd에서 암호화 저장 가능.</text>
-  <text x="36" y="368" fill="#7a1f1f" font-size="8.5">⚠ 그래도 Pod 생성 권한자는 서비스 계정을 사칭해 namespace의 모든 Secret을 읽을 수 있음(RBAC 26장).</text>
-  <text x="36" y="381" fill="#7a1f1f" font-size="8.5">→ 앱 레벨 추가 암호화가 흔함(GitOps 맥락은 25장 Secure Configuration).</text>
-
-  <!-- immutable + limits -->
-  <rect x="24" y="398" width="418" height="62" fill="#f5edda"/>
-  <text x="36" y="418" fill="#0d0d0d" font-size="10" font-weight="700">immutable 필드 (1.21+)</text>
-  <text x="36" y="436" fill="#0d0d0d" font-size="8.5">immutable: true → 생성 후 갱신 방지.</text>
-  <text x="36" y="450" fill="#0d0d0d" font-size="8.5">API 서버가 변경 감시 불필요 → 클러스터 성능 향상. 바꾸려면 삭제·재생성+Pod 재시작.</text>
-
-  <rect x="458" y="398" width="418" height="62" fill="#f2d4d4"/>
-  <text x="470" y="418" fill="#7a1f1f" font-size="10" font-weight="700">한계</text>
-  <text x="470" y="436" fill="#7a1f1f" font-size="8.5">Secret 1MB 크기 제한(Base64라 실효 ~700KB).</text>
-  <text x="470" y="450" fill="#7a1f1f" font-size="8.5">namespace당 ConfigMap 개수 쿼터. golden hammer 아님.</text>
-
-  <!-- bottom -->
-  <rect x="24" y="472" width="852" height="30" fill="rgb(26,26,26)" stroke="rgb(42,37,32)"/>
-  <text x="36" y="491" fill="#e8e4df" font-size="9.5">가장 큰 이점: <tspan fill="rgb(212,168,83)" font-weight="700">설정 정의와 사용을 분리.</tspan> 큰 설정·불변 요구는 Immutable Configuration(21장)·Configuration Template(22장)으로.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">ConfigMap·Secret 설정이 Pod에 닿는 두 경로</title><desc id="dd">ConfigMap(random-generator-config)과 Secret(random-config)이 환경변수 기동 고정 경로와 볼륨 마운트 주기 동기화 경로로 Pod에 전달되는 데이터 흐름도. subPath는 inode 고정으로 자동 갱신에서 제외된다.</desc>
+<rect width="960" height="488" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 20-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">ConfigMap·Secret 설정이 Pod에 닿는 두 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">환경변수는 프로세스 기동 시 고정되고, 볼륨 마운트는 kubelet이 심볼릭 링크를 교체해 주기 동기화합니다</text>
+<text x="24" y="100" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: ConfigMap · Secret 등록</text>
+<rect x="24" y="112" width="220" height="304" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="36" y="134" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">API Server · etcd</text>
+<rect x="320" y="112" width="616" height="304" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="332" y="134" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">Pod · random-generator (노드 kubelet 주입)</text>
+<path d="M 232 192 L 256 192" fill="none" stroke="#6A95D8" stroke-width="1.4"/>
+<path d="M 232 316 L 256 316" fill="none" stroke="#E3B341" stroke-width="1.4"/>
+<line x1="256" y1="192" x2="256" y2="316" stroke="#8B98A9" stroke-width="1.4"/>
+<path d="M 256 192 L 328 192" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="292" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">1 env</text>
+<path d="M 572 192 L 680 192" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="628" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">2 기동 고정</text>
+<path d="M 256 316 L 328 316" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="288" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3 볼륨</text>
+<path d="M 572 294 L 680 294" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="628" y="282" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4a 주기 동기화</text>
+<path d="M 572 344 L 600 344 L 600 374 L 680 374" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="628" y="392" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">4b subPath</text>
+<rect x="36" y="148" width="196" height="96" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="134" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#6A95D8">ConfigMap</text>
+<text x="134" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">random-generator-config</text>
+<text x="134" y="224" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PATTERN · SEED · properties</text>
+<rect x="36" y="280" width="196" height="96" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="134" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#E3B341">Secret</text>
+<text x="134" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">random-config</text>
+<text x="134" y="356" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Base64 평문 인코딩</text>
+<rect x="332" y="148" width="240" height="88" rx="6" fill="#8B98A910" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="452" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">env · envFrom 주입</text>
+<text x="452" y="196" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">configMapKeyRef · secretKeyRef</text>
+<text x="452" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">envFrom: prefix: CONFIG_</text>
+<rect x="684" y="148" width="240" height="88" rx="6" fill="#8B98A910" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="804" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">프로세스 환경 블록</text>
+<text x="804" y="196" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">CONFIG_PATTERN · CONFIG_SEED</text>
+<text x="804" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">ConfigMap 예시 · 재기동 필요</text>
+<rect x="332" y="268" width="240" height="96" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="452" y="294" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">volumes · volumeMounts</text>
+<text x="452" y="318" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">items · mode: 0400</text>
+<text x="452" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">/config · Secret은 tmpfs</text>
+<rect x="684" y="256" width="240" height="76" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="804" y="280" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">..data 심볼릭 링크 교체</text>
+<text x="804" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">spring/myapp.properties</text>
+<text x="804" y="320" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">가변 리소스 전제 · 원자적 갱신</text>
+<rect x="684" y="348" width="240" height="52" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="804" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">subPath 단일 파일 마운트</text>
+<text x="804" y="390" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">inode 고정 · 재기동 필요</text>
+<line x1="12" y1="440" x2="912" y2="440" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="462" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="452" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">ConfigMap</text>
+<rect x="261" y="452" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="283" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Secret</text>
+<rect x="383" y="452" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="405" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">env 고정</text>
+<rect x="505" y="452" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="527" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">볼륨 마운트</text>
+<rect x="627" y="452" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="649" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">자동 갱신</text>
+<rect x="736" y="452" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="758" y="462" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">subPath 고정</text>
 </svg>

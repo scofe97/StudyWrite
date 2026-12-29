@@ -1,70 +1,119 @@
-<svg viewBox="0 0 880 460" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>client-side 디스커버리와 server-side 디스커버리의 차이</title>
-  <desc>Kubernetes Patterns 그림 13-1과 13-2를 나란히 놓은 것입니다. 위쪽 client-side 방식에서는 서비스 제공자가 스스로 서비스 레지스트리에 자기를 등록하고, 소비자 안에 내장된 discovery agent가 레지스트리를 조회해 인스턴스 하나를 고른 뒤 직접 호출합니다. ZooKeeper 클라이언트나 Consul 클라이언트, Ribbon이 그런 agent였습니다. 아래쪽 Kubernetes의 server-side 방식에서는 Pod가 레지스트리에 등록되고 프록시가 레지스트리에서 Pod를 선택합니다. 소비자는 고정된 가상 Service 엔드포인트인 프록시만 부르면 되고, 등록과 조회와 로드밸런싱은 모두 플랫폼이 뒤에서 처리합니다. 소비자 쪽에 discovery agent가 사라진 것이 핵심 차이입니다.</desc>
-
-  <defs>
-    <marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="rgb(212,168,83)"/>
-    </marker>
-    <marker id="sg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#66bb6a"/>
-    </marker>
-  </defs>
-
-  <rect width="880" height="460" fill="#0d0d0d"/>
-
-  <!-- upper: client-side -->
-  <text x="24" y="30" fill="#e8e4df" font-size="13">client-side 방식</text>
-
-  <rect x="340" y="48" width="200" height="48" fill="#dceaf7"/>
-  <text x="440" y="78" text-anchor="middle" fill="#10243a" font-size="11" font-weight="700">서비스 레지스트리</text>
-
-  <rect x="40" y="140" width="220" height="60" fill="#dceaf7"/>
-  <text x="150" y="164" text-anchor="middle" fill="#10243a" font-size="11" font-weight="700">서비스 제공자</text>
-  <text x="150" y="184" text-anchor="middle" fill="#10243a" font-size="9">agent 내장</text>
-
-  <rect x="620" y="140" width="220" height="60" fill="#f2d4d4"/>
-  <text x="730" y="164" text-anchor="middle" fill="#7a1f1f" font-size="11" font-weight="700">서비스 소비자</text>
-  <text x="730" y="184" text-anchor="middle" fill="#7a1f1f" font-size="9">agent 내장</text>
-
-  <path d="M180 140 L370 96" fill="none" stroke="rgb(212,168,83)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#sa)"/>
-  <text x="254" y="104" text-anchor="middle" fill="rgb(212,168,83)" font-size="9">1. 인스턴스 등록</text>
-
-  <path d="M700 140 L510 96" fill="none" stroke="rgb(212,168,83)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#sa)"/>
-  <text x="626" y="104" text-anchor="middle" fill="rgb(212,168,83)" font-size="9">2. 서비스 조회</text>
-
-  <path d="M614 176 L266 176" fill="none" stroke="#66bb6a" stroke-width="2" marker-end="url(#sg)"/>
-  <text x="440" y="168" text-anchor="middle" fill="#66bb6a" font-size="9">3. 직접 호출</text>
-
-  <line x1="24" y1="226" x2="856" y2="226" stroke="#b8b3ad" stroke-width="1" stroke-dasharray="4,4"/>
-
-  <!-- lower: server-side -->
-  <text x="24" y="254" fill="#e8e4df" font-size="13">server-side 방식</text>
-
-  <rect x="340" y="272" width="200" height="48" fill="#dceaf7"/>
-  <text x="440" y="302" text-anchor="middle" fill="#10243a" font-size="11" font-weight="700">서비스 레지스트리</text>
-
-  <rect x="40" y="364" width="200" height="66" fill="#dceaf7"/>
-  <text x="140" y="388" text-anchor="middle" fill="#10243a" font-size="11" font-weight="700">제공자 Pod</text>
-  <text x="140" y="408" text-anchor="middle" fill="#10243a" font-size="9">agent 없음</text>
-
-  <rect x="330" y="364" width="180" height="66" fill="#f5edda"/>
-  <text x="420" y="388" text-anchor="middle" fill="#0d0d0d" font-size="11" font-weight="700">프록시</text>
-  <text x="420" y="408" text-anchor="middle" fill="#0d0d0d" font-size="9">고정 가상 엔드포인트</text>
-
-  <rect x="620" y="364" width="220" height="66" fill="#cdeccf"/>
-  <text x="730" y="388" text-anchor="middle" fill="#14521d" font-size="11" font-weight="700">소비자</text>
-  <text x="730" y="408" text-anchor="middle" fill="#14521d" font-size="9">agent 없음</text>
-
-  <path d="M170 364 L370 320" fill="none" stroke="rgb(212,168,83)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#sa)"/>
-  <text x="186" y="344" fill="rgb(212,168,83)" font-size="9">1. Pod 등록</text>
-
-  <path d="M470 320 L470 358" fill="none" stroke="rgb(212,168,83)" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#sa)"/>
-  <text x="480" y="344" fill="rgb(212,168,83)" font-size="9">2. Pod 선택</text>
-
-  <path d="M614 397 L516 397" fill="none" stroke="#66bb6a" stroke-width="2" marker-end="url(#sg)"/>
-  <text x="565" y="389" text-anchor="middle" fill="#66bb6a" font-size="9">3. 프록시 호출</text>
-
-  <path d="M324 397 L246 397" fill="none" stroke="#66bb6a" stroke-width="2" marker-end="url(#sg)"/>
-  <text x="285" y="389" text-anchor="middle" fill="#66bb6a" font-size="9">4. 전달</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 964 620" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">호출 위치와 대상이 정하는 Service Discovery 스펙트럼</title><desc id="dd">클러스터 안팎의 호출자 위치, 내부·외부 대상, L4·L7·DNS 계층에 따라 ClusterIP, 수동 EndpointSlice(Selector-less), ExternalName, Headless Service, NodePort, LoadBalancer, Ingress 7가지 디스커버리 메커니즘의 반환값과 역할을 대조한 매트릭스</desc>
+<rect width="964" height="620" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 13-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">호출 위치와 대상이 정하는 Service Discovery 스펙트럼</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">누가 어디서 부르는지에 따라 가상 IP, Pod IP 배열, CNAME, L7 라우팅으로 메커니즘이 갈립니다</text>
+<rect x="12" y="96" width="196" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="110" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">메커니즘</text>
+<text x="110" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">리소스 · 핵심 설정</text>
+<rect x="220" y="96" width="172" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="306" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호출자 위치</text>
+<text x="306" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">클라이언트 범위</text>
+<rect x="404" y="96" width="172" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="490" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">대상 위치</text>
+<text x="490" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">라우팅 목적지</text>
+<rect x="588" y="96" width="172" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="674" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">계층 · 메커니즘</text>
+<text x="674" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#5E6B7E">L4 / L7 / DNS</text>
+<rect x="772" y="96" width="172" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="858" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">결과 · 트레이드오프</text>
+<text x="858" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">전달 결과와 제약</text>
+<rect x="12" y="164" width="196" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="185" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">1 ClusterIP</text>
+<text x="24" y="204" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기본 내부 Service</text>
+<rect x="220" y="164" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="306" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">클러스터 안 Pod</text>
+<rect x="404" y="164" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="490" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">내부 selector Pod</text>
+<rect x="588" y="164" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="674" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">L4 가상 IP</text>
+<rect x="772" y="164" width="172" height="48" rx="4" fill="#3FB98C10" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="858" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">단일 VIP · DNAT</text>
+<rect x="12" y="220" width="196" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="241" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 수동 EndpointSlice</text>
+<text x="24" y="260" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Selector-less Service</text>
+<rect x="220" y="220" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="306" y="249" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">클러스터 안 Pod</text>
+<rect x="404" y="220" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="490" y="249" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">외부 IP · 포트</text>
+<rect x="588" y="220" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="674" y="249" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">L4 가상 IP</text>
+<rect x="772" y="220" width="172" height="48" rx="4" fill="#3FB98C10" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="858" y="249" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">VIP · 포트 리매핑</text>
+<rect x="12" y="276" width="196" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="297" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">3 ExternalName</text>
+<text x="24" y="316" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">DNS CNAME 별칭</text>
+<rect x="220" y="276" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="306" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">클러스터 안 Pod</text>
+<rect x="404" y="276" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="490" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">외부 도메인</text>
+<rect x="588" y="276" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="674" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">DNS 별칭 전용</text>
+<rect x="772" y="276" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="858" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">CNAME · 프록시 없음</text>
+<rect x="12" y="332" width="196" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="353" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">4 Headless Service</text>
+<text x="24" y="372" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">clusterIP: None</text>
+<rect x="220" y="332" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="306" y="361" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">클러스터 안 Pod</text>
+<rect x="404" y="332" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="490" y="361" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">개별 Pod 직결</text>
+<rect x="588" y="332" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="674" y="361" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">DNS A·AAAA 목록</text>
+<rect x="772" y="332" width="172" height="48" rx="4" fill="#3FB98C10" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="858" y="361" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Pod IP 배열 반환</text>
+<rect x="12" y="388" width="196" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="409" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">5 NodePort</text>
+<text x="24" y="428" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">포트 :30000~32767</text>
+<rect x="220" y="388" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="306" y="417" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">클러스터 밖</text>
+<rect x="404" y="388" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="490" y="417" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">내부 selector Pod</text>
+<rect x="588" y="388" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="674" y="417" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">L4 모든 노드 포트</text>
+<rect x="772" y="388" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="858" y="417" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">기본 SNAT · Local</text>
+<rect x="12" y="444" width="196" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="465" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">6 LoadBalancer</text>
+<text x="24" y="484" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">클라우드 L4 LB</text>
+<rect x="220" y="444" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="306" y="473" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">클러스터 밖</text>
+<rect x="404" y="444" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="490" y="473" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">내부 selector Pod</text>
+<rect x="588" y="444" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="674" y="473" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">L4 공인 LB</text>
+<rect x="772" y="444" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="858" y="473" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">서비스당 LB 1개</text>
+<rect x="12" y="500" width="196" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="521" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">7 Ingress</text>
+<text x="24" y="540" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">kind: Ingress</text>
+<rect x="220" y="500" width="172" height="48" rx="4" fill="#E3B34110" stroke="#E3B341" stroke-width="0.9"/>
+<text x="306" y="529" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">클러스터 밖</text>
+<rect x="404" y="500" width="172" height="48" rx="4" fill="#6A95D810" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="490" y="529" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">다수 내부 Service</text>
+<rect x="588" y="500" width="172" height="48" rx="4" fill="#F08A5914" stroke="#F08A59" stroke-width="1.4"/>
+<text x="674" y="520" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">L7 HTTP 라우팅</text>
+<text x="674" y="539" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">단일 LB fan-out</text>
+<rect x="772" y="500" width="172" height="48" rx="4" fill="#3FB98C10" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="858" y="529" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">단일 IP 경로 분기</text>
+<line x1="12" y1="572" x2="916" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="594" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="584" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">내부 · DNS</text>
+<rect x="248" y="584" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="270" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">전달 · 반환 결과</text>
+<rect x="422" y="584" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="444" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">외부 · 제약</text>
+<rect x="557" y="584" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="579" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">L7 단일 진입</text>
 </svg>

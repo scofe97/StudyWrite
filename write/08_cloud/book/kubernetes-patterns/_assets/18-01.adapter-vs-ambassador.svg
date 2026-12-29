@@ -1,82 +1,97 @@
-<svg viewBox="0 0 900 380" width="100%"
-     xmlns="http://www.w3.org/2000/svg"
-     role="img"
-     font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>어댑터와 앰배서더는 같은 부모에서 반대 방향으로 갈립니다</title>
-  <desc>사이드카의 두 특화 패턴이 방향에서 어떻게 대칭인지를 한 장으로 비교합니다. 가운데 세로선을 기준으로 왼쪽이 바깥세상이고 오른쪽이 앱입니다. 위쪽 줄은 Adapter입니다. 바깥에 있는 모니터링 서버 같은 소비자가 요청을 보내면 어댑터가 그것을 받아 앱의 출력을 통일된 형식으로 바꿔 응답합니다. 화살표가 바깥에서 앱 쪽으로 들어오므로 inbound이고 서버 앞에 서는 reverse proxy입니다. 아래쪽 줄은 Ambassador입니다. 앱이 캐시나 레지스트리 같은 외부 의존을 부르려 할 때 앰배서더가 그 호출을 대신 받아 바깥으로 내보냅니다. 화살표가 앱에서 바깥으로 나가므로 outbound이고 클라이언트를 대신하는 forward proxy입니다. 두 화살표가 정확히 반대를 가리키는 것이 이 그림의 요점입니다. 맨 아래는 둘의 공통점으로 어느 쪽이든 메인 앱 컨테이너는 그대로 두고 특수 로직만 별도 컨테이너로 격리한다는 점이 같습니다.</desc>
-
-  <rect width="900" height="380" fill="#0d0d0d"/>
-
-  <text x="24" y="30" fill="#e8e4df" font-size="15" font-weight="700">화살표가 정반대입니다</text>
-
-  <!-- column headers -->
-  <text x="150" y="62" text-anchor="middle" fill="#b8b3ad" font-size="10" font-weight="700">바깥세상</text>
-  <text x="700" y="62" text-anchor="middle" fill="#b8b3ad" font-size="10" font-weight="700">앱</text>
-
-  <!-- center divider -->
-  <line x1="450" y1="70" x2="450" y2="266" stroke="#4a4640" stroke-dasharray="4 4"/>
-
-  <!-- ===== Adapter : inbound ===== -->
-  <text x="24" y="100" fill="#5b9bd5" font-size="11" font-weight="700">Adapter</text>
-  <text x="24" y="116" fill="#b8b3ad" font-size="9">17장</text>
-
-  <rect x="110" y="82" width="150" height="44" fill="#0d0d0d" stroke="#dceaf7"/>
-  <text x="185" y="102" text-anchor="middle" fill="#dceaf7" font-size="10" font-weight="700">모니터링 서버</text>
-  <text x="185" y="118" text-anchor="middle" fill="#dceaf7" font-size="9">소비자</text>
-
-  <path d="M 264 104 L 490 104" stroke="#5b9bd5" stroke-width="2" marker-end="url(#bm)"/>
-  <text x="377" y="96" text-anchor="middle" fill="#5b9bd5" font-size="9" font-weight="700">들어옵니다 · inbound</text>
-
-  <rect x="494" y="82" width="140" height="44" fill="#dceaf7"/>
-  <text x="564" y="102" text-anchor="middle" fill="#10243a" font-size="10" font-weight="700">adapter</text>
-  <text x="564" y="118" text-anchor="middle" fill="#10243a" font-size="9">reverse proxy</text>
-
-  <rect x="658" y="82" width="218" height="44" fill="#cdeccf"/>
-  <text x="767" y="108" text-anchor="middle" fill="#14521d" font-size="10" font-weight="700">앱의 출력을 통일합니다</text>
-
-  <line x1="24" y1="152" x2="876" y2="152" stroke="#4a4640"/>
-
-  <!-- ===== Ambassador : outbound ===== -->
-  <text x="24" y="196" fill="#66bb6a" font-size="11" font-weight="700">Ambassador</text>
-  <text x="24" y="212" fill="#b8b3ad" font-size="9">18장</text>
-
-  <rect x="110" y="178" width="150" height="44" fill="#0d0d0d" stroke="#f5edda"/>
-  <text x="185" y="198" text-anchor="middle" fill="#f5edda" font-size="10" font-weight="700">캐시 · 레지스트리</text>
-  <text x="185" y="214" text-anchor="middle" fill="#f5edda" font-size="9">외부 의존</text>
-
-  <path d="M 490 200 L 264 200" stroke="#66bb6a" stroke-width="2" marker-end="url(#gm)"/>
-  <text x="377" y="192" text-anchor="middle" fill="#66bb6a" font-size="9" font-weight="700">나갑니다 · outbound</text>
-
-  <rect x="494" y="178" width="140" height="44" fill="#f5edda"/>
-  <text x="564" y="198" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">ambassador</text>
-  <text x="564" y="214" text-anchor="middle" fill="#0d0d0d" font-size="9">forward proxy</text>
-
-  <rect x="658" y="178" width="218" height="44" fill="#cdeccf"/>
-  <text x="767" y="204" text-anchor="middle" fill="#14521d" font-size="10" font-weight="700">앱의 호출을 대신합니다</text>
-
-  <!-- localhost note -->
-  <text x="564" y="248" text-anchor="middle" fill="#b8b3ad" font-size="9">앱은 localhost 로만 부릅니다</text>
-
-  <line x1="24" y1="278" x2="876" y2="278" stroke="#4a4640"/>
-
-  <!-- shared -->
-  <rect x="24" y="292" width="418" height="44" fill="#0d0d0d" stroke="#b8b3ad"/>
-  <text x="44" y="312" fill="#e8e4df" font-size="10" font-weight="700">둘 다 Sidecar 의 특화</text>
-  <text x="44" y="329" fill="#b8b3ad" font-size="9">메인 앱은 그대로 둡니다</text>
-
-  <rect x="458" y="292" width="418" height="44" fill="#0d0d0d" stroke="#b8b3ad"/>
-  <text x="478" y="312" fill="#e8e4df" font-size="10" font-weight="700">특수 로직만 격리</text>
-  <text x="478" y="329" fill="#b8b3ad" font-size="9">단일 목적으로 재사용합니다</text>
-
-  <rect x="24" y="346" width="852" height="26" fill="rgb(212,168,83)"/>
-  <text x="450" y="364" text-anchor="middle" fill="#0d0d0d" font-size="10" font-weight="700">방향 하나로 갈라집니다</text>
-
-  <defs>
-    <marker id="bm" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 z" fill="#5b9bd5"/>
-    </marker>
-    <marker id="gm" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 z" fill="#66bb6a"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">프록시 3종의 트래픽 방향과 Pod 경계 비교</title><desc id="dd">Pod 경계를 같은 열에 정렬해 Adapter(외부→앱 Inbound 정규화), Ambassador(앱→외부 Outbound 명시 호출), Service Mesh Sidecar(Envoy 양방향 투명 가로채기와 istiod 중앙 제어)의 화살표 방향 차이를 보여주는 아키텍처 도식</desc>
+<rect width="960" height="592" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 18-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">프록시 3종의 트래픽 방향과 Pod 경계 비교</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">실선=요청·진입 흐름, 점선=응답 반환입니다(Service Mesh 행의 역방향 응답선은 생략)</text>
+<text x="112" y="112" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#5E6B7E">패턴 · 관리 주체</text>
+<text x="452" y="112" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#5E6B7E">Pod 경계 · 공유 네트워크 네임스페이스</text>
+<text x="848" y="112" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#5E6B7E">Pod 바깥 대상</text>
+<rect x="24" y="128" width="176" height="104" rx="6" fill="#6A95D80C" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="112" y="158" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">Adapter · Ch17</text>
+<text x="112" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">Inbound 정규화</text>
+<text x="112" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">앱 팀 Pod 정의</text>
+<rect x="220" y="128" width="464" height="104" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="6 4"/>
+<rect x="24" y="248" width="176" height="104" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.4"/>
+<text x="112" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">Ambassador · Ch18</text>
+<text x="112" y="302" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">Outbound 프록시</text>
+<text x="112" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">앱 팀 Pod 정의</text>
+<rect x="220" y="248" width="464" height="104" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="#F08A59" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="24" y="368" width="176" height="104" rx="6" fill="#3FB98C0C" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="112" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">Service Mesh</text>
+<text x="112" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">양방향 투명 가로채기</text>
+<text x="112" y="446" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">istiod 자동 주입</text>
+<rect x="220" y="368" width="464" height="104" rx="8" fill="#F5F5F3" fill-opacity="0.02" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="6 4"/>
+<path d="M 772 168 L 672 168" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="730" y="158" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 수집</text>
+<path d="M 672 196 L 772 196" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="730" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">정규화</text>
+<path d="M 504 168 L 396 168" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="450" y="158" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 읽기</text>
+<path d="M 396 196 L 504 196" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="450" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">원본 출력</text>
+<path d="M 396 288 L 504 288" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="450" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">1 명시 호출</text>
+<path d="M 504 316 L 396 316" fill="none" stroke="#F08A59" stroke-width="1.3" marker-end="url(#acc)" stroke-dasharray="5 4"/>
+<text x="450" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">응답 반환</text>
+<path d="M 672 288 L 772 288" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="730" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 전송</text>
+<path d="M 772 316 L 672 316" fill="none" stroke="#F08A59" stroke-width="1.3" marker-end="url(#acc)" stroke-dasharray="5 4"/>
+<text x="730" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">외부 응답</text>
+<path d="M 396 408 L 504 408" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="450" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">1 Out 가로채기</text>
+<path d="M 504 436 L 396 436" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="450" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4 In 전달</text>
+<path d="M 672 408 L 772 408" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="730" y="398" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2 Out 요청</text>
+<path d="M 772 436 L 672 436" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="730" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3 In 진입</text>
+<path d="M 588 492 L 588 460" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="600" y="486" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정책 · 인증서 배포</text>
+<rect x="232" y="144" width="160" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="312" y="172" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">main 앱</text>
+<text x="312" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Adapter 존재 모름</text>
+<rect x="508" y="144" width="160" height="72" rx="6" fill="#6A95D80E" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="588" y="172" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">Adapter</text>
+<text x="588" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">/metrics 변환</text>
+<rect x="776" y="144" width="160" height="72" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="856" y="172" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Prometheus</text>
+<text x="856" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 수집기</text>
+<rect x="232" y="264" width="160" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="312" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">main 앱</text>
+<text x="312" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">localhost:&lt;포트&gt;</text>
+<rect x="508" y="264" width="160" height="72" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<text x="588" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Ambassador</text>
+<text x="588" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">mTLS · 재시도 · 샤딩</text>
+<rect x="776" y="264" width="160" height="72" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.0"/>
+<text x="856" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">DB · 캐시 · API</text>
+<text x="856" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원격 서비스</text>
+<rect x="232" y="384" width="160" height="72" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="312" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">main 앱</text>
+<text x="312" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원래 목적지 호출</text>
+<rect x="508" y="384" width="160" height="72" rx="6" fill="#3FB98C0E" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="588" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Envoy 사이드카</text>
+<text x="588" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전역 mTLS · 관측</text>
+<rect x="776" y="384" width="160" height="72" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="856" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">타 Pod · 외부</text>
+<text x="856" y="436" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">양방향 대상</text>
+<rect x="490" y="492" width="196" height="36" rx="6" fill="#3FB98C0C" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="588" y="515" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">istiod 컨트롤 플레인</text>
+<line x1="12" y1="544" x2="912" y2="544" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="566" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="556" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="566" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Adapter (Inbound)</text>
+<rect x="365" y="556" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="387" y="566" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Ambassador (핵심)</text>
+<rect x="604" y="556" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="626" y="566" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">서비스 메시 (양방향)</text>
 </svg>

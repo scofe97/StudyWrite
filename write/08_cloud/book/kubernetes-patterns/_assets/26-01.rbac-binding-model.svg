@@ -1,49 +1,106 @@
-<svg viewBox="0 0 860 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>Subject·Role·RoleBinding의 M대N 관계</title>
-  <desc>Kubernetes Patterns 그림 26-3의 재현입니다. RoleBinding이 subject 목록과 하나의 Role을 연결합니다. subject는 사람 사용자, 그룹, ServiceAccount 세 종류이며 ServiceAccount만 namespace 필드를 가질 수 있어 다른 namespace의 Pod에도 권한을 줄 수 있습니다. Role은 리소스와 그에 허용된 동작의 목록을 담습니다. subject와 Role 사이는 다대다 관계입니다. 하나의 subject가 여러 Role을 가질 수 있고 하나의 Role이 여러 subject에 적용될 수 있으며, 그 연결을 만드는 것이 RoleBinding입니다. Role과 RoleBinding은 모두 특정 namespace에 묶이며 그 namespace의 리소스에만 적용됩니다.</desc>
-
-  <defs>
-    <marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="rgb(212,168,83)"/>
-    </marker>
-  </defs>
-
-  <rect width="860" height="400" fill="#0d0d0d"/>
-  <text x="24" y="30" fill="#e8e4df" font-size="15">RBAC 연결 모델</text>
-
-  <!-- namespace boundary -->
-  <rect x="24" y="52" width="812" height="286" fill="#0d0d0d" stroke="#b8b3ad" stroke-width="1.5"/>
-  <text x="812" y="74" text-anchor="end" fill="#b8b3ad" font-size="10" font-weight="700">범위: Namespace</text>
-
-  <!-- RoleBinding -->
-  <rect x="330" y="92" width="200" height="56" fill="#dceaf7"/>
-  <text x="430" y="116" text-anchor="middle" fill="#10243a" font-size="11" font-weight="700">RoleBinding</text>
-  <text x="430" y="134" text-anchor="middle" fill="#10243a" font-size="9">subjects + roleRef</text>
-
-  <!-- Subject -->
-  <rect x="60" y="234" width="220" height="82" fill="#dceaf7"/>
-  <text x="170" y="258" text-anchor="middle" fill="#10243a" font-size="11" font-weight="700">Subject</text>
-  <text x="170" y="278" text-anchor="middle" fill="#10243a" font-size="9">User · Group</text>
-  <text x="170" y="294" text-anchor="middle" fill="#10243a" font-size="9">ServiceAccount</text>
-  <text x="170" y="308" text-anchor="middle" fill="#10243a" font-size="9">SA만 namespace 지정</text>
-
-  <!-- Role (stacked) -->
-  <rect x="596" y="248" width="200" height="74" fill="#dceaf7"/>
-  <rect x="588" y="240" width="200" height="74" fill="#dceaf7"/>
-  <rect x="580" y="232" width="200" height="74" fill="#dceaf7"/>
-  <text x="680" y="256" text-anchor="middle" fill="#10243a" font-size="11" font-weight="700">Role</text>
-  <text x="680" y="276" text-anchor="middle" fill="#10243a" font-size="9">apiGroups·resources</text>
-  <text x="680" y="292" text-anchor="middle" fill="#10243a" font-size="9">verbs</text>
-  <text x="680" y="306" text-anchor="middle" fill="#10243a" font-size="9">허용 규칙만</text>
-
-  <!-- binding arrows -->
-  <path d="M370 148 L200 228" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ba)"/>
-  <path d="M492 148 L646 226" fill="none" stroke="rgb(212,168,83)" stroke-width="2" marker-end="url(#ba)"/>
-  <text x="252" y="182" fill="rgb(212,168,83)" font-size="9">subjects</text>
-  <text x="560" y="182" fill="rgb(212,168,83)" font-size="9">roleRef</text>
-
-  <!-- M:N relation -->
-  <line x1="286" y1="274" x2="574" y2="274" stroke="#b8b3ad" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <rect x="386" y="258" width="90" height="32" fill="#0d0d0d"/>
-  <text x="431" y="279" text-anchor="middle" fill="#e8e4df" font-size="11" font-weight="700">M 대 N</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 608" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="p_subj" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#445E86"/></marker>
+<marker id="p_ns" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#876F33"/></marker>
+<marker id="p_ref" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8E5840"/></marker>
+<marker id="p_rule" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2D725C"/></marker>
+</defs>
+<title id="dt">RoleBinding이 Subject와 Role을 잇는 YAML 필드 연결</title><desc id="dd">중앙 RoleBinding(dev-rolebinding)의 subjects가 좌측 User·Group·ServiceAccount를 가리키고, 불변 roleRef(kind·name·apiGroup)가 우측 동일 네임스페이스 Role(developer-ro)의 규칙을 연결하는 필드 연결도.</desc>
+<rect width="960" height="608" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 26-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">RoleBinding이 Subject와 Role을 잇는 YAML 필드 연결</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">같은 색 테두리가 한 쌍이며 화살표는 참조하는 쪽(RoleBinding)에서 대상(Subject·Role)으로 향합니다</text>
+<rect x="24" y="210" width="276" height="219" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="38" y="231" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Subject 3종 (요청 주체)</text>
+<rect x="32" y="244.0" width="260" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="38.0" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">User: alice</text>
+<text x="50.8" y="279" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 인증 사용자</text>
+<rect x="32" y="310.0" width="260" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="38.0" y="323" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">Group: developers</text>
+<text x="50.8" y="345" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">소속 그룹</text>
+<rect x="32" y="376.0" width="260" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="38.0" y="389" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">ServiceAccount: contractor</text>
+<text x="50.8" y="411" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">namespace: default</text>
+<rect x="356" y="100" width="280" height="439" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="370" y="121" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">RoleBinding · dev-rolebinding</text>
+<text x="370.0" y="147" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<text x="382.8" y="169" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">name: dev-rolebinding</text>
+<rect x="364" y="178.0" width="264" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="382.8" y="191" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">namespace: default</text>
+<text x="370.0" y="213" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">subjects:</text>
+<text x="370.0" y="235" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">-</text>
+<text x="382.8" y="235" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: User</text>
+<rect x="364" y="244.0" width="264" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="382.8" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: alice</text>
+<text x="382.8" y="279" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiGroup: rbac.authorization.k8s.io</text>
+<text x="370.0" y="301" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">-</text>
+<text x="382.8" y="301" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: Group</text>
+<rect x="364" y="310.0" width="264" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="382.8" y="323" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: developers</text>
+<text x="382.8" y="345" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiGroup: rbac.authorization.k8s.io</text>
+<text x="370.0" y="367" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">-</text>
+<text x="382.8" y="367" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: ServiceAccount</text>
+<rect x="364" y="376.0" width="264" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="382.8" y="389" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: contractor</text>
+<text x="382.8" y="411" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">namespace: default</text>
+<text x="382.8" y="433" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiGroup: ""</text>
+<rect x="364" y="442.0" width="264" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="370.0" y="455" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">roleRef: # immutable</text>
+<text x="508.4" y="455" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">(수정 불가)</text>
+<rect x="364" y="464.0" width="264" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="382.8" y="477" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">kind: Role</text>
+<rect x="364" y="486.0" width="264" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="382.8" y="499" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: developer-ro</text>
+<rect x="364" y="508.0" width="264" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="382.8" y="521" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">apiGroup: rbac.authorization.k8s.io</text>
+<rect x="696" y="122" width="240" height="307" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="710" y="143" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Role · developer-ro</text>
+<text x="710.0" y="169" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<rect x="704" y="178.0" width="224" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="722.8" y="191" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">namespace: default</text>
+<rect x="704" y="200.0" width="224" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="722.8" y="213" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: developer-ro</text>
+<text x="710.0" y="235" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">rules:</text>
+<rect x="704" y="244.0" width="224" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="710.0" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">-</text>
+<text x="722.8" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">apiGroups: [""]</text>
+<text x="722.8" y="279" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">resources:</text>
+<rect x="704" y="288.0" width="224" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="722.8" y="301" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">-</text>
+<text x="735.6" y="301" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">pods</text>
+<rect x="704" y="310.0" width="224" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="722.8" y="323" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">-</text>
+<text x="735.6" y="323" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">services</text>
+<text x="722.8" y="345" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">verbs:</text>
+<rect x="704" y="354.0" width="224" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="722.8" y="367" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">-</text>
+<text x="735.6" y="367" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">get</text>
+<rect x="704" y="376.0" width="224" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="722.8" y="389" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">-</text>
+<text x="735.6" y="389" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">list</text>
+<rect x="704" y="398.0" width="224" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="722.8" y="411" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">-</text>
+<text x="735.6" y="411" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">watch</text>
+<path d="M 364 253 L 294 253" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_subj)"/>
+<path d="M 364 319 L 294 319" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_subj)"/>
+<path d="M 364 385 L 294 385" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_subj)"/>
+<path d="M 628 187 L 702 187" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#p_ns)"/>
+<path d="M 628 495 L 668 495 L 668 209 L 702 209" fill="none" stroke="#8E5840" stroke-width="1.4" marker-end="url(#p_ref)"/>
+<line x1="12" y1="560" x2="912" y2="560" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="582" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="572" width="14" height="12" rx="2" fill="#445E8622" stroke="#445E86" stroke-width="1.1"/>
+<text x="122" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">주체 연결</text>
+<rect x="209" y="572" width="14" height="12" rx="2" fill="#876F3322" stroke="#876F33" stroke-width="1.1"/>
+<text x="231" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">동일 NS 경계</text>
+<rect x="357" y="572" width="14" height="12" rx="2" fill="#8E584022" stroke="#8E5840" stroke-width="1.1"/>
+<text x="379" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">불변 roleRef</text>
+<rect x="531" y="572" width="14" height="12" rx="2" fill="#2D725C22" stroke="#2D725C" stroke-width="1.1"/>
+<text x="553" y="582" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">허용 규칙 (rules)</text>
 </svg>

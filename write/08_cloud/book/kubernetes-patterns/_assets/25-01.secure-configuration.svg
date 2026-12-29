@@ -1,80 +1,83 @@
-<svg viewBox="0 0 900 600" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Pretendard', -apple-system, 'Noto Sans KR', sans-serif">
-  <title>Secure Configuration — 민감한 설정을 안전하게 다루기</title>
-  <desc>Kubernetes Patterns 25장. Secure Configuration은 비밀번호·토큰·인증서 같은 민감한 설정을 안전하게 저장·배포·주입하는 패턴입니다. Kubernetes Secret은 기본이 base64 인코딩일 뿐 암호화가 아니므로(누구나 디코딩 가능) 그 자체로는 안전하지 않습니다. 세 가지 보완 축이 있습니다. 저장(at rest) — etcd 저장 시 암호화(EncryptionConfiguration)로 디스크 유출을 막고, 접근은 RBAC으로 제한합니다. GitOps로 Secret을 다루려면 평문을 Git에 올리면 안 되므로 out-of-cluster 암호화가 필요합니다 — Sealed Secrets(controller의 공개키로 암호화한 SealedSecret CR을 Git에 커밋, 클러스터 안 controller만 복호화), External Secrets Operator(Vault·AWS Secrets Manager 등 외부 저장소를 참조해 Secret으로 동기화), sops(파일 단위 암호화). 주입(injection) — 앱에 전달하는 방법으로 볼륨 마운트(Secret을 파일로, 회전 시 자동 갱신 — 환경변수보다 권장), Secrets Store CSI Driver(외부 저장소를 CSI 볼륨으로 직접 마운트, Kubernetes Secret을 안 거침), Vault Agent 사이드카 주입(init/사이드카가 Vault에서 받아 공유 볼륨에 씀)이 있습니다. 원칙 — Secret은 이미지·Git·로그에 평문으로 남기지 않고, 최소 권한으로 접근을 좁히며, 가능하면 짧게 사는 동적 시크릿을 씁니다.</desc>
-
-  <rect x="0" y="0" width="900" height="600" fill="#0d0d0d"/>
-  <text x="24" y="34" fill="#e8e4df" font-size="16">Secure Configuration — 민감한 설정을 안전하게 다루기</text>
-  <text x="24" y="57" fill="rgb(138,133,128)" font-size="11">Kubernetes Secret은 <tspan fill="#e57373">base64 인코딩일 뿐 암호화가 아니다</tspan>. 누구나 디코딩 가능 — 그 자체로는 안전하지 않다.</text>
-
-  <!-- axis 1: at rest -->
-  <text x="24" y="88" fill="#e8e4df" font-size="12">① 저장 (at rest) — 클러스터 안에서 지키기</text>
-  <rect x="24" y="98" width="418" height="66" fill="#dceaf7"/>
-  <text x="36" y="117" fill="#10243a" font-size="9" font-weight="700">etcd 암호화 + RBAC</text>
-  <text x="36" y="134" fill="#10243a" font-size="8.5">EncryptionConfiguration으로 etcd 저장 시 암호화(디스크 유출 방어).</text>
-  <text x="36" y="150" fill="#10243a" font-size="8.5">Secret 접근을 RBAC으로 좁힘 — 아무 ServiceAccount나 못 읽게.</text>
-
-  <rect x="458" y="98" width="418" height="66" fill="#f2d4d4"/>
-  <text x="470" y="117" fill="#7a1f1f" font-size="9" font-weight="700">주의 — 기본 Secret은 안전하지 않다</text>
-  <text x="470" y="134" fill="#7a1f1f" font-size="8.5">암호화 안 켜면 etcd에 평문에 가깝게 저장.</text>
-  <text x="470" y="150" fill="#7a1f1f" font-size="8.5">평문 Secret을 Git에 절대 커밋하지 않는다.</text>
-
-  <!-- axis 2: GitOps / out-of-cluster -->
-  <text x="24" y="192" fill="#e8e4df" font-size="12">② GitOps로 다루기 — out-of-cluster 암호화 (Git에 안전하게 올리기)</text>
-  <rect x="24" y="202" width="276" height="86" fill="#f5edda"/>
-  <text x="36" y="221" fill="#0d0d0d" font-size="9.5" font-weight="700">Sealed Secrets</text>
-  <text x="36" y="238" fill="#0d0d0d" font-size="8.5">controller 공개키로 암호화한</text>
-  <text x="36" y="251" fill="#0d0d0d" font-size="8.5">SealedSecret CR을 Git에 커밋.</text>
-  <text x="36" y="266" fill="#0d0d0d" font-size="8.5">클러스터 안 controller만 복호화</text>
-  <text x="36" y="279" fill="#0d0d0d" font-size="8.5">→ 평소 Secret으로 풀림.</text>
-
-  <rect x="312" y="202" width="276" height="86" fill="#f5edda"/>
-  <text x="324" y="221" fill="#0d0d0d" font-size="9.5" font-weight="700">External Secrets Operator</text>
-  <text x="324" y="238" fill="#0d0d0d" font-size="8.5">Vault·AWS Secrets Manager 등</text>
-  <text x="324" y="251" fill="#0d0d0d" font-size="8.5">외부 저장소를 참조(ExternalSecret CR).</text>
-  <text x="324" y="266" fill="#0d0d0d" font-size="8.5">외부의 진짜 값을 K8s Secret으로</text>
-  <text x="324" y="279" fill="#0d0d0d" font-size="8.5">동기화. Git엔 참조만.</text>
-
-  <rect x="600" y="202" width="276" height="86" fill="#f5edda"/>
-  <text x="612" y="221" fill="#0d0d0d" font-size="9.5" font-weight="700">sops</text>
-  <text x="612" y="238" fill="#0d0d0d" font-size="8.5">파일 단위 암호화(KMS·age·PGP).</text>
-  <text x="612" y="251" fill="#0d0d0d" font-size="8.5">YAML의 값만 암호화, 키는 평문 →</text>
-  <text x="612" y="266" fill="#0d0d0d" font-size="8.5">diff 가독. CI/CD에서 복호화해</text>
-  <text x="612" y="279" fill="#0d0d0d" font-size="8.5">적용.</text>
-
-  <!-- axis 3: injection -->
-  <text x="24" y="316" fill="#e8e4df" font-size="12">③ 주입 (injection) — 앱에 전달하기</text>
-  <rect x="24" y="326" width="276" height="94" fill="#cdeccf"/>
-  <text x="36" y="345" fill="#14521d" font-size="9.5" font-weight="700">볼륨 마운트 (권장)</text>
-  <text x="36" y="362" fill="#14521d" font-size="8.5">Secret을 파일로 마운트.</text>
-  <text x="36" y="376" fill="#14521d" font-size="8.5">회전 시 파일 자동 갱신.</text>
-  <text x="36" y="390" fill="#14521d" font-size="8.5">환경변수보다 나음 — env는</text>
-  <text x="36" y="404" fill="#14521d" font-size="8.5">로그·크래시 덤프·자식 프로세스로</text>
-  <text x="36" y="416" fill="#14521d" font-size="8.5">새기 쉽다.</text>
-
-  <rect x="312" y="326" width="276" height="94" fill="#dceaf7"/>
-  <text x="324" y="345" fill="#10243a" font-size="9.5" font-weight="700">Secrets Store CSI Driver</text>
-  <text x="324" y="362" fill="#10243a" font-size="8.5">외부 저장소(Vault·클라우드 KMS)를</text>
-  <text x="324" y="376" fill="#10243a" font-size="8.5">CSI 볼륨으로 직접 마운트.</text>
-  <text x="324" y="390" fill="#10243a" font-size="8.5">Kubernetes Secret을 안 거침 →</text>
-  <text x="324" y="404" fill="#10243a" font-size="8.5">etcd에 시크릿이 아예 안 남을 수도.</text>
-
-  <rect x="600" y="326" width="276" height="94" fill="#dceaf7"/>
-  <text x="612" y="345" fill="#10243a" font-size="9.5" font-weight="700">Vault Agent 사이드카</text>
-  <text x="612" y="362" fill="#10243a" font-size="8.5">init/사이드카가 Vault에서 받아</text>
-  <text x="612" y="376" fill="#10243a" font-size="8.5">공유 볼륨(emptyDir)에 씀.</text>
-  <text x="612" y="390" fill="#10243a" font-size="8.5">앱은 그 파일만 읽음 —</text>
-  <text x="612" y="404" fill="#10243a" font-size="8.5">앱 코드는 Vault를 몰라도 됨(15·16장).</text>
-
-  <!-- principles -->
-  <rect x="24" y="434" width="852" height="76" fill="#f5edda"/>
-  <text x="36" y="454" fill="#0d0d0d" font-size="10.5" font-weight="700">원칙</text>
-  <text x="36" y="473" fill="#0d0d0d" font-size="9">평문으로 남기지 않기 — <tspan font-weight="700">이미지·Git·로그</tspan>에 시크릿 평문 금지.</text>
-  <text x="36" y="489" fill="#0d0d0d" font-size="9">최소 권한 — RBAC으로 <tspan font-weight="700">"이 Secret을 누가 읽는가"</tspan>를 좁게.</text>
-  <text x="36" y="505" fill="#0d0d0d" font-size="9">짧게 살기 — 가능하면 <tspan font-weight="700">동적 시크릿</tspan>(짧은 TTL, 자동 회전)으로 유출 시 피해 창을 줄인다.</text>
-
-  <!-- bottom line -->
-  <rect x="24" y="522" width="852" height="56" fill="#dceaf7"/>
-  <text x="36" y="542" fill="#10243a" font-size="9.5" font-weight="700">요지</text>
-  <text x="36" y="560" fill="#10243a" font-size="9">Secret 리소스는 "설정을 분리하는" 20장의 연장이지만, 민감 데이터는 <tspan font-weight="700">저장·전송·주입 전 구간</tspan>에서 별도로 지켜야 한다.</text>
-  <text x="36" y="573" fill="#10243a" font-size="8.5">base64는 인코딩이지 보안이 아니다 — 이 문장 하나가 25장의 출발점.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 532" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">시크릿 평문 잔존 경계와 두 해법 축</title><desc id="dd">클러스터 외부(Git·CI/CLI·KMS/SMS)와 Kubernetes 클러스터 경계 위에서 K8s Secret 생성 계열과 CSI·사이드카 우회 계열의 평문 존재 구간을 대조합니다.</desc>
+<rect width="960" height="532" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">KUBERNETES PATTERNS · 25-01</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">시크릿 평문 잔존 경계와 두 해법 축</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">경로 A는 클러스터에 K8s Secret을 남기고, 경로 B는 외부 SMS에서 Pod tmpfs로 직접 주입합니다</text>
+<rect x="24" y="92" width="212" height="368" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="36" y="114" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">외부 · Git / CI / SMS</text>
+<rect x="316" y="92" width="620" height="368" rx="8" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="330" y="114" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">Kubernetes 클러스터 (API · etcd · Pod 런타임)</text>
+<line x1="332" y1="324" x2="920" y2="324" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="6 4"/>
+<text x="332" y="134" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">경로 A · 외부 암호화·동기화 (K8s Secret 생성)</text>
+<text x="332" y="348" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">경로 B · 중앙 SMS 직접 주입 (K8s Secret 우회)</text>
+<text x="224" y="236" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: Git 선언</text>
+<path d="M 224 276 H 268 Q 272 276 272 272 V 230 Q 272 226 276 226 H 330" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="300" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">A1</text>
+<path d="M 224 384 H 288 Q 292 384 292 380 V 268 Q 292 264 296 264 H 330" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="276" y="372" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">A2 ESO 조회</text>
+<path d="M 496 242 L 550 242" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="523" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">A3</text>
+<path d="M 716 242 L 762 242" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="739" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">A4</text>
+<path d="M 68 248 L 68 206" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="78" y="232" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">S1</text>
+<path d="M 224 162 H 630 Q 634 162 634 166 V 194" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="440" y="154" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">S2  sops --decrypt API 적용</text>
+<path d="M 224 416 L 330 416" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="276" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">B1</text>
+<path d="M 496 408 L 762 408" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="629" y="394" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">B2  etcd · K8s Secret 우회</text>
+<text x="629" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">클러스터 영속 저장 없음</text>
+<rect x="36" y="128" width="188" height="76" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="130" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">CI · CLI 복호화</text>
+<text x="130" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">sops --decrypt</text>
+<text x="130" y="194" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로컬 age · KMS 호출</text>
+<rect x="36" y="248" width="188" height="76" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="130" y="272" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">Git 저장소</text>
+<text x="130" y="294" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">암호문 · 참조 YAML</text>
+<text x="130" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Sealed · ESO · SOPS</text>
+<rect x="36" y="364" width="188" height="80" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="130" y="388" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">외부 KMS · SMS</text>
+<text x="130" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">원본 · 키 래핑 API</text>
+<text x="130" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Vault · AWS SM · KMS</text>
+<rect x="332" y="196" width="164" height="92" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="414" y="224" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">복호화 · 동기화</text>
+<text x="414" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">Controller · ESO</text>
+<text x="414" y="270" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Sealed · ESO 전용</text>
+<rect x="552" y="196" width="164" height="92" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="634" y="224" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">etcd · K8s Secret</text>
+<text x="634" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">Base64 객체 생성</text>
+<text x="634" y="270" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">RBAC · etcd 통제</text>
+<rect x="764" y="196" width="156" height="92" rx="6" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="842" y="224" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">Pod 파일 볼륨</text>
+<text x="842" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Secret 볼륨 마운트</text>
+<text x="842" y="270" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">파일 경로로 소비</text>
+<rect x="332" y="368" width="164" height="80" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="414" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">CSI Driver · Agent</text>
+<text x="414" y="414" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">SA JWT 인증 조회</text>
+<text x="414" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">온디맨드 · 주기 회전</text>
+<rect x="764" y="368" width="156" height="80" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<text x="842" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">Pod tmpfs 볼륨</text>
+<text x="842" y="414" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">메모리 직접 마운트</text>
+<text x="842" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">secretObjects 제외</text>
+<line x1="12" y1="480" x2="912" y2="480" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="502" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="492" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">외부 선언·복호화</text>
+<rect x="261" y="492" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="283" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">K8s Secret 잔존</text>
+<rect x="474" y="492" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="496" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">중앙 SMS 직결</text>
+<rect x="635" y="492" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="657" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">tmpfs 우회 주입</text>
 </svg>
