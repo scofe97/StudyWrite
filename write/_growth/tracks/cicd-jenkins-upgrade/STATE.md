@@ -4,8 +4,8 @@ scope: durable
 level: 기본
 last_verified: null
 blocked_count: null
-next_lesson: "G2 잔여(문항 2-3 07-05 master.key · 07-06 데이터 이관) 또는 G3 잔여 읽기 확인(rev 13 03-verify 6~8항목 · jcmd)"
-updated: 2026-12-28
+next_lesson: "G2 잔여(문항 2-3 07-05 master.key · 07-06 데이터 이관) 및 G4(현장 차이 대조 · 3분 구두 방어)"
+updated: 2026-12-30
 ---
 
 # cicd-jenkins-upgrade 학습 상태
@@ -18,15 +18,20 @@ updated: 2026-12-28
 
 G1 Phase 1~2는 2026-12-28 완료했다(사전 점검·4대 파괴 축·JVM 분리·`ref/plugins`, 판정 표 이견 없음). G2 Phase 1 `07-04 §4` 롤백 경계도 자력 도출을 통과했고, 문항 2-3은 보류 중이다.
 
-2026-12-28 G3 비운영 검증 클러스터 Stage 1~5 리허설을 완료했다(`rev 13` `03-verify` 6~8항목·`jcmd`만 SSH 타임아웃으로 미확인).
+G3를 2026-12-30 완료했다(2026-12-28 비운영 검증 클러스터 Stage 1~5 리허설 + 2026-12-30 `rev 13` 잔여 읽기 확인 및 오프라인 반입 번들·Linux `x86_64` Corretto 실측 마감).
 - 전환·보정: `2.580.3-jdk21` 43초 기동, `03-verify` 8/8 PASS.
   Jenkins URL(`<jenkinsUrl>`) `:2443→:443` 수정·배포(`rev 10→11`)를 `config-reload` 핫 리로드로 반영(`401` 없음)해 경고를 해소했다.
 - 에이전트·연동: SSH 에이전트 Java 21 자동 재연결, JNLP/WebSocket 에이전트 연결 성공(`Use WebSocket` 숨김 확인, 후속 종료 유지).
   플랫폼 연동 API 8종 8/8 PASS, `2.580.3` 빌드 SUCCESS(`2.58s`).
 - Stage 5 R2 롤백: 43초 만에 `2.462.3` 복귀(`SEVERE 0`, 플러그인 `140/140`, SSH 에이전트 Java 21 유지).
   `users/` 해시 폴더 변경으로 `UserIdMigrator` 중복 분할 확인.
-- 최종 재전환: 컨트롤러 완화 옵션 제거 후 `rev 13` `2.580.3-jdk21` 33초 전환(`deployed`, `plugins.bak-20261223`·Cold 스냅샷 2개·빌드용 `JAVA_TOOL_OPTIONS` 보존).
-  SSH 타임아웃으로 `03-verify` 6~8항목·`jcmd`·에이전트 재연결 로그는 미확인.
+- 최종 재전환·마감(2026-12-30): 컨트롤러 완화 옵션 제거 후 `rev 13` `2.580.3-jdk21` 33초 전환(`deployed`, `plugins.bak-20261223`·Cold 스냅샷 2개·빌드용 `JAVA_TOOL_OPTIONS` 보존).
+  순수 읽기 확인으로 `rev 13` `03-verify` 8/8 PASS를 마쳤다.
+  6~8항목: 플러그인 149개 일치·비활성 0건, JCasC `excludeClientIPFromCrumb` 0건, 기동·기동 후 `SEVERE`·로딩 오류 0건.
+  컨트롤러 `/proc/<PID>/cmdline` 완화 옵션은 0건(`jcmd` 미사용)이다.
+  SSH 에이전트는 `online`(`Remoting 3386`, `ESTABLISHED` 소켓 유지)을 확인했다.
+  오프라인 반입 번들 `SHA256SUMS` 154건을 검증했다(`baked.tar` 블롭 15개·플러그인 149개 일치·스크립트 2종 `bash -n`).
+  Linux `x86_64` Corretto `21.0.13.1.2` `java -version`·`keytool`(`cacerts` 151→152 임포트) 실측도 통과했다.
 
 ## 현재 난이도 레벨
 기본
@@ -51,7 +56,6 @@ G1 Phase 1~2는 2026-12-28 완료했다(사전 점검·4대 파괴 축·JVM 분�
 
 ## 다음 레슨 후보 + 고른 이유
 - G2 잔여: 문항 2-3(`07-05` `master.key` 분리 보관) 재개 후 `07-06` 데이터 이관 — G2 Phase 1 자력 도출 흐름을 이어간다.
-- G3 잔여 읽기 확인: `rev 13` `03-verify` 6~8항목 출력·`jcmd` 완화 옵션 제거·SSH 에이전트 최종 재연결 확인(연결 복구 시 짧은 읽기 점검).
 - G4: 비운영 검증 클러스터 리허설·현장 차이 대조 및 3분 구두 방어.
 
 ## 볼 자료 (셋 이내)
