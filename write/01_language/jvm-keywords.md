@@ -12,7 +12,7 @@ related:
   - ../09_spring/spring-keywords.md
   - ../05_data/data-keywords.md
   - ../troubleshooting/01_language/README.md
-updated: 2026-12-17
+updated: 2026-12-29
 ---
 
 # JVM 개발 키워드
@@ -33,6 +33,7 @@ updated: 2026-12-17
 | 컨테이너 네이티브 메모리와 OOMKilled | 필수 | [컨테이너 OOMKilled 실습](../01_language/book/Inside%20the%20Java%20Virtual%20Machine%20JVM%20Advanced%20Features%20and%20Best%20Practices/ch02_automatic-memory-management/01-05.%EC%8B%A4%EC%A0%84%20%E2%80%94%20Docker%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%84%A4%EC%9D%B4%ED%8B%B0%EB%B8%8C%20%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80%20OOMKilled.md) · [OS 로드맵](../02_os/os-keywords.md) | |
 | 힙 밖 — Metaspace · 스레드 스택 · direct buffer | 추천 | [footprint](../01_language/book/jpf_java-performance/08-01.footprint%20%E2%80%94%20committed%20vs%20reserved%EC%99%80%20%EC%B8%A1%EC%A0%95%C2%B7%EC%B5%9C%EC%86%8C%ED%99%94.md) · [힙 밖에서 쌓이는 메모리](../troubleshooting/_concepts/runtime-%ED%9E%99-%EB%B0%96%EC%97%90%EC%84%9C-%EC%8C%93%EC%9D%B4%EB%8A%94-%EB%A9%94%EB%AA%A8%EB%A6%AC.md) | Java Performance 8장 |
 | 자바 기술의 자리와 성능 진화사 | 선택 | [JVM 성능 진화사](../01_language/book/Inside%20the%20Java%20Virtual%20Machine%20JVM%20Advanced%20Features%20and%20Best%20Practices/ch01_java-tech/03-01.Java%EC%99%80%20JVM%EC%9D%98%20%EC%84%B1%EB%8A%A5%20%EC%A7%84%ED%99%94%EC%82%AC.md) | 심층 자바 가상 머신 1장 |
+| OpenJDK 배포판 · 라이선스 · TCK · 보안 기본값 | 추천 | [JDK 배포판이 여럿인 이유](docs/jvm/04-01.JDK%20%EB%B0%B0%ED%8F%AC%ED%8C%90%EC%9D%B4%20%EC%97%AC%EB%9F%BF%EC%9D%B8%20%EC%9D%B4%EC%9C%A0.md) | OpenJDK 헌장·GPLv2+CPE · OCTLA · jdk17u/21u |
 
 
 

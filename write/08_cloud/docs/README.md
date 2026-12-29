@@ -12,8 +12,9 @@ related:
   - karpenter/README.md
   - keda/README.md
   - chaos-mesh/README.md
+  - docker/README.md
   - cmd/README.md
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 # 08_cloud/docs
@@ -36,6 +37,7 @@ updated: 2026-12-27
 | [karpenter/](karpenter/README.md) | Karpenter 공식 문서 (`karpenter.sh`) |
 | [keda/](keda/README.md) | KEDA 공식 문서 (`keda.sh`) |
 | [chaos-mesh/](chaos-mesh/README.md) | Chaos Mesh 공식 문서 (`chaos-mesh.org`) |
+| [docker/](docker/README.md) | docs.docker.com 공식 문서 |
 
 Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫폼보다 전달 절차에 속해서 [07_devops](../../07_devops/README.md) 로 옮겼습니다. 각각 [`helm/`](../../07_devops/docs/helm/README.md)·[`kustomize/`](../../07_devops/docs/kustomize/README.md) 개념 폴더와 [Blue/Green 무중단 전환과 아키텍처 결정 기록](../../07_devops/book/aic_ai-infra-claude/05-02.Blue-Green%20%EB%AC%B4%EC%A4%91%EB%8B%A8%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md)·[점진적 배포 Canary와 claude-context](../../07_devops/book/aic_ai-infra-claude/06-02.%EC%A0%90%EC%A7%84%EC%A0%81%20%EB%B0%B0%ED%8F%AC%20Canary%EC%99%80%20claude-context.md) 정독 노트에 있습니다.
 
@@ -47,7 +49,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 본문 68편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+> 제품별 현재 본문 69편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
 
 ### kubernetes
 
@@ -87,6 +89,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | karpenter | (바로 아래) | 01-02 | [Karpenter Consolidation·Disruption·PDB 운영](karpenter/01-02.Karpenter%20Consolidation%C2%B7Disruption%C2%B7PDB%20%EC%9A%B4%EC%98%81.md) |
 | keda | (바로 아래) | 01-01 | [KEDA 아키텍처·ScaledObject·Scale-to-Zero](keda/01-01.KEDA%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7ScaledObject%C2%B7Scale-to-Zero.md) |
 | chaos-mesh | (바로 아래) | 01-01 | [Chaos Mesh 아키텍처·장애 주입·가드레일](chaos-mesh/01-01.Chaos%20Mesh%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%9E%A5%EC%95%A0%20%EC%A3%BC%EC%9E%85%C2%B7%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC.md) |
+| docker | (바로 아래) | 01-01 | [Docker 디스크 점유 구조와 볼륨·로그·캐시 정리](docker/01-01.Docker%20%EB%94%94%EC%8A%A4%ED%81%AC%20%EC%A0%90%EC%9C%A0%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EB%B3%BC%EB%A5%A8%C2%B7%EB%A1%9C%EA%B7%B8%C2%B7%EC%BA%90%EC%8B%9C%20%EC%A0%95%EB%A6%AC.md) |
 
 ### public-cloud — 공통 개념 축
 

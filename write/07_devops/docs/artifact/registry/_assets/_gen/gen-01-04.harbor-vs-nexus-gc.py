@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 타입 스펙: type-process
-# 01-05.harbor-vs-nexus-gc — Harbor 2단계 vs Nexus 3단계 PV 공간 확보 절차 비교
+# 01-04.harbor-vs-nexus-gc — Harbor 2단계 vs Nexus 3단계 PV 공간 확보 절차 비교
 import pathlib
 import sys
 
@@ -34,7 +34,7 @@ assert W % 4 == 0 and H % 4 == 0
 d = D13(
     W,
     H,
-    "DEVOPS · CONTAINER · 01-05 PROCESS",
+    "DEVOPS · REGISTRY · 01-04 PROCESS",
     "Harbor 와 Nexus 의 단계별 PV 용량 회수 절차",
     "Harbor 의 Tag Retention 과 GC 2단계, Nexus 의 Cleanup Policy 와 Delete unused manifests, Compact blob store 3단계 PV 공간 확보 절차 비교",
     lead="정책 정리만으로는 디스크가 줄지 않으며 실제 PV 공간은 디스크 회수 열에서 확보됩니다",
@@ -136,6 +136,6 @@ d.legend(
     ],
 )
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(ASSETS / "01-05.harbor-vs-nexus-gc.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(ASSETS / "01-04.harbor-vs-nexus-gc.svg")
 d.save(out_path)
-print("ok gen-01-05.harbor-vs-nexus-gc")
+print("ok gen-01-04.harbor-vs-nexus-gc")

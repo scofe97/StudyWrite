@@ -27,7 +27,7 @@ related:
   - ../../artifact/container/01-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EB%B9%8C%EB%8D%94%20%EC%A2%85%EB%A5%98%C2%B7%EC%84%A0%ED%83%9D.md
   - ../../artifact/container/01-05.빌드%20캐시·원격%20레지스트리·PV%20관리.md
   - ../../../../08_cloud/book/cks-study-guide/06-01.%EC%9D%B4%EB%AF%B8%EC%A7%80%20%EC%9E%91%EA%B2%8C%20%EB%A7%8C%EB%93%A4%EA%B3%A0%20%EB%AF%B8%EB%A6%AC%20%EA%B2%80%EC%82%AC%ED%95%98%EA%B8%B0%20%E2%80%94%20%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EC%9D%B4%EB%AF%B8%EC%A7%80%C2%B7%EB%A9%80%ED%8B%B0%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%C2%B7Hadolint%C2%B7Kubesec.md
-updated: 2026-12-17
+updated: 2026-12-29
 ---
 
 # docker buildx 참조 시트
@@ -590,7 +590,7 @@ docker buildx create \
 
 기본 `docker` 드라이버는 Docker Engine 내장 BuildKit 을 써서 설정을 바꿀 수 없습니다.[^docker-driver] `registry`·`local` 원격 캐시(`mode=max` 포함)도 containerd 이미지 스토어가 켜져야 돕니다.[^cache-backends]
 
-`docker-container` 드라이버는 전용 컨테이너와 Docker 볼륨에서 BuildKit 을 돌립니다. 이 구성으로 `mode=max` 원격 캐시와 멀티 플랫폼 빌드를 지원합니다.[^docker-container-driver] 위 명령은 실행하지 않았습니다.
+`docker-container` 드라이버는 전용 컨테이너와 Docker 볼륨에서 BuildKit 을 돌립니다. 이 구성으로 `mode=max` 원격 캐시와 멀티 플랫폼 빌드를 지원합니다.[^docker-container-driver] 위 명령은 실행하지 않았습니다. 드라이버 3종(`docker`·`docker-container`·`kubernetes`) 비교는 [Buildx 드라이버와 원격 캐시](../../artifact/container/01-05.빌드%20캐시·원격%20레지스트리·PV%20관리.md#3-buildx-드라이버와-원격-캐시)가 정본입니다.
 
 ### 캐시 마운트의 원격 내보내기 경계
 
@@ -602,9 +602,7 @@ docker buildx create \
 # 마운트 캐시 (RUN --mount=type=cache)              패키지 캐시를 빌더 로컬 스토리지에만 유지한다
 ```
 
-`--cache-from` 으로 원격 캐시를 가져와도 `RUN --mount=type=cache` 의 내용은 복원되지 않습니다.[^cache-mount] 빌드마다 새 컨테이너를 띄우는 일회성 CI 러너에서는 캐시 마운트가 매번 빈 디렉터리로 시작합니다.
-
-마운트 캐시 효과를 보려면 영속 볼륨(PV)을 붙인 상시 `docker-container` 나 `kubernetes` 드라이버 빌더를 씁니다. 일회성 러너에서는 레이어 캐시(`--cache-to`)를 주로 쓰거나 CI 플랫폼 전용 캐시 복원을 따로 붙입니다.
+`--cache-from` 으로 원격 캐시를 가져와도 `RUN --mount=type=cache` 의 내용은 복원되지 않습니다.[^cache-mount] 일회성 CI 러너에서 빈 디렉터리로 시작하는 원인과 상시 빌더 PV 연동·우회 설계는 [캐시 마운트와 원격 내보내기 경계](../../artifact/container/01-05.빌드%20캐시·원격%20레지스트리·PV%20관리.md#캐시-마운트와-원격-내보내기-경계)가 정본입니다.
 
 ### 사설 레지스트리 캐시 호환성과 대안
 
@@ -637,9 +635,7 @@ docker buildx build \
   .
 ```
 
-BuildKit v0.21 미만은 캐시를 OCI 이미지 인덱스로 올립니다.[^cache-backends] Harbor 에서 `404` 로 거절되면 `oci-mediatypes=true,image-manifest=true` 를 명시합니다.[^harbor-18941]
-
-단일 매니페스트에서도 설정 타입은 `application/vnd.buildkit.cacheconfig.v0` 입니다.[^buildkit-cacheconfig] Nexus 3 처럼 비표준 캐시 푸시를 거절하는 환경에서는 `type=inline` 이나 `type=local` 로 우회합니다.[^nexus-issues] 위 명령은 원격 사설 레지스트리가 없어 실행하지 않았습니다.
+Harbor 와 Nexus 3 가 캐시 매니페스트를 거절하는 원인과 2단계 실측·대안 비교는 [Harbor·Nexus OCI 호환](../../artifact/container/01-05.빌드%20캐시·원격%20레지스트리·PV%20관리.md#4-harbornexus-oci-호환)이 정본입니다.[^harbor-18941][^nexus-issues] 단일 이미지 매니페스트에서도 설정 타입은 `application/vnd.buildkit.cacheconfig.v0` 입니다.[^buildkit-cacheconfig] 위 명령은 원격 사설 레지스트리가 없어 실행하지 않았습니다.
 
 
 

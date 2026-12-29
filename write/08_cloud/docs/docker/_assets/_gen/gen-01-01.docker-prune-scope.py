@@ -95,7 +95,7 @@ assert W % 4 == 0 and H % 4 == 0 and W <= 1000 and H - (LEG_Y + 24) >= 16
 d = D(
     W,
     H,
-    "DEVOPS · CONTAINER · 05-01 MATRIX",
+    "CLOUD · DOCKER · 01-01 MATRIX",
     "정리 명령 6종과 디스크 점유 대상 6종의 삭제·보존 경계",
     "docker rm, rm -v, system prune, system prune -a --volumes, volume prune, builder prune 6종이 "
     "쓰기 계층, 이미지, 빌드 캐시, 익명 볼륨, 이름 볼륨, 실행 중 json-file 로그를 삭제·보존하는 경계 행렬",
@@ -143,6 +143,6 @@ d.legend(
     ],
 )
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(ASSETS / "05-01.docker-prune-scope.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(ASSETS / "01-01.docker-prune-scope.svg")
 d.save(out_path)
 print(f"ok {pathlib.Path(out_path).name}")

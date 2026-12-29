@@ -10,7 +10,7 @@
 </defs>
 <title id="dt">Harbor 와 Nexus 의 단계별 PV 용량 회수 절차</title><desc id="dd">Harbor 의 Tag Retention 과 GC 2단계, Nexus 의 Cleanup Policy 와 Delete unused manifests, Compact blob store 3단계 PV 공간 확보 절차 비교</desc>
 <rect width="960" height="428" fill="#0D1117"/>
-<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 01-05 PROCESS</text>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · REGISTRY · 01-04 PROCESS</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Harbor 와 Nexus 의 단계별 PV 용량 회수 절차</text>
 <text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">정책 정리만으로는 디스크가 줄지 않으며 실제 PV 공간은 디스크 회수 열에서 확보됩니다</text>
 <rect x="120" y="152" width="824" height="104" fill="#F5F5F306"/>

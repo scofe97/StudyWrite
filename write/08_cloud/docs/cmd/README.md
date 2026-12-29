@@ -7,7 +7,7 @@ related:
   - ../kubernetes/README.md
   - ../../../07_devops/docs/cmd/README.md
   - ../../../02_os/docs/cmd/README.md
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # 클라우드 명령어 시트
@@ -22,7 +22,7 @@ updated: 2026-12-21
 
 이 폴더 안에 쓴 시트는 [docker](container/01-01.docker.md)·[docker 컨테이너 실행·조회](container/01-02.docker%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%8B%A4%ED%96%89%C2%B7%EC%A1%B0%ED%9A%8C.md)·[docker 그룹·소켓 권한 감사](container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md)·[docker compose](container/01-04.docker%20compose.md)·[podman](container/02-01.podman.md)·[nerdctl](container/03-01.nerdctl.md) 여섯 편입니다. 나머지는 분류와 후보 명령만 정해 두었습니다. 시트를 쓰면 해당 분류의 표에 한 행을 더합니다.
 
-- [container: 컨테이너 실행과 조회](#container--컨테이너-실행과-조회)
+- [container: 실행과 조회](#container--실행과-조회)
 - [k8s: 클러스터 조작](#k8s--클러스터-조작)
 
 시트의 절 순서와 코드 블록 안 `#` 줄의 뜻은 [리눅스 명령어 시트](../../../02_os/docs/cmd/README.md)의 「이 폴더를 쓰는 법」을 그대로 따릅니다. 개요, 핵심 문법, 종료 코드, 유스케이스, 주의사항과 동작 원리, 관련 문서 순서입니다. 실측한 환경과 도구 버전은 시트마다 개요에 적습니다.
@@ -37,7 +37,7 @@ updated: 2026-12-21
 
 
 
-## container — 컨테이너 실행과 조회
+## container — 실행과 조회
 
 > 컨테이너를 띄우고, 안을 들여다보고, 로그와 상태를 읽는 도구입니다. 후보는 `docker`·`docker compose`·`podman`·`ctr`·`crictl` 입니다.
 
@@ -50,8 +50,10 @@ updated: 2026-12-21
 | [docker 그룹·소켓 권한 감사](container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md) | `getent group` | `docker` 그룹이 왜 호스트 root 와 같은 권한인지 재현하고, `gpasswd -d` 로 회수하고, 허용 목록과 멤버를 비교해 감사할 때 |
 | [docker compose](container/01-04.docker%20compose.md) | `docker compose` | 여러 컨테이너 스택을 올리고 `up -d --no-deps` 단독 교체, `down` 과 `stop` 차이, `pull_policy`, 단일 파일 마운트 `inode` 를 다룰 때 |
 | [podman](container/02-01.podman.md) | `podman` | 데몬 없이 rootless 컨테이너·pod 를 띄우고, UID 매핑·저장소 분리·short-name 해석·Kubernetes YAML 생성·Quadlet 등록을 다룰 때 |
-| [nerdctl](container/03-01.nerdctl.md) | `nerdctl` | containerd 위의 컨테이너·이미지를 docker 문법으로 보고 실행하고, namespace 를 가르고, tar 로 반입한 이미지를 저장소에 올릴 때 |
+| [nerdctl](container/03-01.nerdctl.md) | `nerdctl` | containerd 위의 컨테이너·이미지를 docker 문법으로 보고 실행하고, namespace 를 가르고, tar 로 반입한 이미지를 저장소에 올릴 때. docker 와의 설정 파일·실행 계정·`load` 출력 차이도 다룹니다 |
 | [컨테이너 런타임 인터페이스·crictl](../kubernetes/architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md) | `crictl` | 워커 노드에서 `docker ps` 로 보이지 않는 Pod 컨테이너와 샌드박스를 CRI 소켓으로 볼 때 |
+
+`docker system df` 와 `docker system/volume/builder prune` 진단·정리는 별도 개념 문서가 맡습니다. 로그 회전 설정까지 [Docker 디스크 점유 구조와 볼륨·로그·캐시 정리](../docker/01-01.Docker%20%EB%94%94%EC%8A%A4%ED%81%AC%20%EC%A0%90%EC%9C%A0%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EB%B3%BC%EB%A5%A8%C2%B7%EB%A1%9C%EA%B7%B8%C2%B7%EC%BA%90%EC%8B%9C%20%EC%A0%95%EB%A6%AC.md) 에서 봅니다.
 
 
 
@@ -61,7 +63,11 @@ container 시트는 writing-method 기준으로 다시 쓰는 중입니다. `01-
 
 - [docker](container/01-01.docker.md)
   - 재작성: writing-method 기준으로 다시 씁니다.
-  - 보강할 명령: `docker info` (엔진 설정을 확인하는 절이 없습니다), `docker login <저장소>`·`docker logout` (로그인 절이 없습니다. 비밀 표준입력 옵션도 함께 적습니다), `docker manifest inspect <이미지>` (명령이 없습니다), `docker pull --platform <플랫폼> <이미지>` (플랫폼 옵션이 없습니다).
+  - 보강할 명령:
+    - `docker info`: 엔진 설정을 확인하는 절이 없습니다.
+    - `docker login <저장소>`·`docker logout`: 로그인 절이 없습니다. 비밀 표준입력 옵션도 함께 적습니다.
+    - `docker manifest inspect <이미지>`: 명령이 없습니다.
+    - `docker pull --platform <플랫폼> <이미지>`: 플랫폼 옵션이 없습니다.
 - [docker 그룹·소켓 권한 감사](container/01-03.docker%20%EA%B7%B8%EB%A3%B9%C2%B7%EC%86%8C%EC%BC%93%20%EA%B6%8C%ED%95%9C%20%EA%B0%90%EC%82%AC.md)
   - 재작성: writing-method 기준으로 다시 씁니다.
   - 보강할 명령: 없음. 재작성만 합니다.

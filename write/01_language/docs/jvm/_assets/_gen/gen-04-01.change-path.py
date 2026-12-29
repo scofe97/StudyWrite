@@ -1,5 +1,5 @@
 # 타입 스펙: type-process
-# 02-02.change-path — JDK-8245545 변경이 업데이트 저장소에서 배포판으로 들어오는 길
+# 04-01.change-path — JDK-8245545 변경이 업데이트 저장소에서 배포판으로 들어오는 길
 import pathlib
 import sys
 
@@ -10,7 +10,7 @@ W, H = 1000, 508
 
 d = D(
     W, H,
-    "CONTAINER · 02-02",
+    "JVM · 04-01",
     "변경이 들어오는 길 — JDK-8245545 추적",
     "1·2단계 비공개 입구·일정을 옆에 두고, 원 이슈 JDK-8245545(Fix Version 24)와 3단계 jdk-updates 저장소에서 4단계 판별 백포트·태그·Corretto 빌드로 이어지는 경로와 6단계 릴리스 노트",
     lead="원 이슈 JDK-8245545(Fix Version 24)의 백포트 추적 · 1·2단계는 거쳤다는 자료 없음",
@@ -144,6 +144,6 @@ d.legend(LEG_Y, [
     ("비공개 수정 입구", MUTED),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "02-02.change-path.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "04-01.change-path.svg")
 d.save(out_path)
-print("ok gen-02-02.change-path")
+print("ok gen-04-01.change-path")

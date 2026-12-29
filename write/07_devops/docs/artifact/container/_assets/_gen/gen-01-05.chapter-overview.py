@@ -36,8 +36,8 @@ d = D13(
     H,
     "DEVOPS · CONTAINER · 01-05 OVERVIEW",
     "빌드 캐시와 원격 레지스트리·PV 관리 지도",
-    "일회성 CI 빌더의 캐시 소멸부터 레이어·마운트 구분, buildx 원격 캐시, Harbor·Nexus 호환, 양쪽 PV·GC 회수까지의 5단계 흐름",
-    lead="1절 캐시 소멸 원인에서 출발해 3절 원격 캐시 구성과 5절 PV·GC 회수까지 차례로 짚습니다",
+    "일회성 CI 빌더의 캐시 소멸부터 레이어·마운트 구분, buildx 원격 캐시, Harbor·Nexus 호환, 빌더 PV·GC 관리까지의 5단계 흐름",
+    lead="1절 캐시 소멸 원인에서 출발해 3절 원격 캐시 구성과 5절 빌더 PV·GC 관리까지 차례로 짚습니다",
 )
 
 STEPS = [
@@ -45,7 +45,7 @@ STEPS = [
     ("02", "§2", "레이어·마운트", "COPY 무효화", "cache mount", INFO, False),
     ("03", "§3", "원격 캐시", "buildx 드라이버", "registry max", ACC, True),
     ("04", "§4", "레지스트리 호환", "Harbor 수용", "Nexus 검증", INFO, False),
-    ("05", "§5", "PV·GC 회수", "untagged 정리", "StatefulSet PVC", OK, False),
+    ("05", "§5", "빌더 PV·GC", "StatefulSet PVC", "gcpolicy · prune", OK, False),
 ]
 
 N = len(STEPS)

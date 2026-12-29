@@ -8,7 +8,7 @@ related:
   - ../virtualization/README.md
   - ../../../08_cloud/book/networking-and-kubernetes/README.md
   - ../../../08_cloud/docs/kubernetes/README.md
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # 02_os/docs/kernel
@@ -21,7 +21,7 @@ updated: 2026-12-21
 > 이미 파일이 있는 묶음만 장 번호를 붙이고, 아직 쓰지 않은 주제는 번호 없는 후보 묶음으로 둡니다.
 
 - `01` 자원 제어 (`cgroup`)
-  - [01-01.cgroup v2](./01-01.cgroup%20v2.md) — 단일 트리·컨트롤러·PSI·QoS 매핑과 throttling·OOM 분석
+  - [01-01.cgroup v2](./01-01.cgroup%20v2.md) — 단일 트리·v1/v2 대조·PSI·QoS와 cpu.max·memory.max 실측·OOM 분석
   - [01-02.cgroup v2 위임·rootless 자원 제한](./01-02.cgroup%20v2%20%EC%9C%84%EC%9E%84%C2%B7rootless%20%EC%9E%90%EC%9B%90%20%EC%A0%9C%ED%95%9C.md) — systemd `Delegate=` 위임과 rootless 한도
   - 확장 후보: `cgroup 경로와 컨테이너·Pod 신원 연결`, `blk-cgroup · io.max` (`cgroup namespace` 는 `04-01` 에 포함)
 - `02` 마운트·VFS·컨테이너 스토리지

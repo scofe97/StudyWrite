@@ -1,5 +1,5 @@
 # 타입 스펙: type-architecture
-# 02-02.big-picture — OpenJDK 소스에서 배포판·내 이미지 JDK까지의 분화 구조
+# 04-01.big-picture — OpenJDK 소스에서 배포판·내 이미지 JDK까지의 분화 구조
 import sys
 import pathlib
 
@@ -11,7 +11,7 @@ W, H = 1000, 628
 d = D(
     W,
     H,
-    "CONTAINER · 02-02",
+    "JVM · 04-01",
     "OpenJDK 소스에서 배포판까지의 분화",
     "업스트림 OpenJDK 소스가 배포처를 거쳐 이미지에 도달할 때 판 번호를 따라 같이 오는 요소와 배포처마다 달라지는 요소의 구분",
     lead="판 번호를 따라 같이 오는 보안 기본값과 배포처에서 달라지는 요소",
@@ -228,7 +228,7 @@ d.legend(
 out_path = (
     sys.argv[1]
     if len(sys.argv) > 1
-    else str(pathlib.Path(__file__).resolve().parent.parent / "02-02.big-picture.svg")
+    else str(pathlib.Path(__file__).resolve().parent.parent / "04-01.big-picture.svg")
 )
 d.save(out_path)
-print("ok gen-02-02.big-picture")
+print("ok gen-04-01.big-picture")

@@ -10,7 +10,7 @@
 </defs>
 <title id="dt">cpu.max 50000 100000 이 만드는 실행과 정지</title><desc id="dd">100ms 마다 50ms 분량을 쓰면 멈춘다. 프로세스가 둘이면 같은 50ms 를 나눠 각각 약 25ms 만 실행한다</desc>
 <rect width="960" height="456" fill="#0D1117"/>
-<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 04-02</text>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LINUX · KERNEL · 01-01</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">cpu.max 50000 100000 이 만드는 실행과 정지</text>
 <text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">막대 = CPU 를 받은 구간(길이 ms) · 빈칸 = 못 받은 구간 · 처음 500ms</text>
 <line x1="176.0" y1="124" x2="176.0" y2="340" stroke="rgba(191,192,192,0.22)" stroke-width="0.8" stroke-dasharray="3 5"/>

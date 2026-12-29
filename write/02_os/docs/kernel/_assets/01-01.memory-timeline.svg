@@ -10,7 +10,7 @@
 </defs>
 <title id="dt">memory.max 를 넘는 순간의 값 흐름</title><desc id="dd">8MiB 씩 잡으면 memory.current 가 오르다가 64MiB 요청에서 SIGKILL 로 끝나고 4096바이트로 떨어진다</desc>
 <rect width="960" height="496" fill="#0D1117"/>
-<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 04-02</text>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LINUX · KERNEL · 01-01</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">memory.max 를 넘는 순간의 값 흐름</text>
 <text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">memory.max 64M · memory.swap.max 0 · 값 단위 MiB</text>
 <line x1="88" y1="344" x2="928" y2="344" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>

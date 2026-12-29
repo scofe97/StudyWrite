@@ -36,7 +36,7 @@ def badge(d_obj, cx, cy, num, c):
 d = D(
     W,
     H,
-    "DEVOPS · CONTAINER · 05-01 ARCHITECTURE",
+    "CLOUD · DOCKER · 01-01 ARCHITECTURE",
     "docker rm 직후 /var/lib/docker 5대 경로 (overlay2 기준)",
     "overlay2 기준 CI 테스트 컨테이너 pg-test를 docker rm으로 삭제할 때 쓰기 계층은 회수되지만 "
     "VOLUME 익명 볼륨, 이미지 레이어, BuildKit 빌드 캐시, 실행 중 컨테이너의 json-file 로그가 호스트에 남는 구조",
@@ -121,6 +121,6 @@ d.legend(
     ],
 )
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(ASSETS / "05-01.docker-disk-anatomy.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(ASSETS / "01-01.docker-disk-anatomy.svg")
 d.save(out_path)
 print(f"ok {pathlib.Path(out_path).name}")

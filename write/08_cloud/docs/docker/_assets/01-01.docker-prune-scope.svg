@@ -10,7 +10,7 @@
 </defs>
 <title id="dt">정리 명령 6종과 디스크 점유 대상 6종의 삭제·보존 경계</title><desc id="dd">docker rm, rm -v, system prune, system prune -a --volumes, volume prune, builder prune 6종이 쓰기 계층, 이미지, 빌드 캐시, 익명 볼륨, 이름 볼륨, 실행 중 json-file 로그를 삭제·보존하는 경계 행렬</desc>
 <rect width="960" height="564" fill="#0D1117"/>
-<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DEVOPS · CONTAINER · 05-01 MATRIX</text>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CLOUD · DOCKER · 01-01 MATRIX</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">정리 명령 6종과 디스크 점유 대상 6종의 삭제·보존 경계</text>
 <text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">v23.0+ 기준 · system·builder 기본 빌드 캐시는 동일(internal·frontend·shared 제외) · 실행 로그는 6종 미대상</text>
 <rect x="16" y="96" width="192" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>

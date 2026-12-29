@@ -1,6 +1,6 @@
 # 타입 스펙: type-line
-# 04-02.memory-timeline — memory.max 64M · swap.max 0 에서 8MiB 씩 잡을 때의 memory.current 와 memory.events
-# 값 출처: 04-02 실습의 한 번 실행 출력(run.out). 줄 번호는 아래 주석.
+# 01-01.memory-timeline — memory.max 64M · swap.max 0 에서 8MiB 씩 잡을 때의 memory.current 와 memory.events
+# 값 출처: 01-01(구 container/04-02 이관) 실습의 한 번 실행 출력.
 import pathlib
 import sys
 
@@ -9,19 +9,19 @@ from dd import D, INK, MUTED, RULE, ACC, WARN, BAD, INFO, KR, MONO
 
 # (할당 MiB, memory.current 바이트, memory.events max, oom_kill)
 STEPS = [
-    (8, 20836352, 0, 0),      # run.out:145
-    (16, 29224960, 0, 0),     # run.out:146
-    (24, 37613568, 0, 0),     # run.out:147
-    (32, 46002176, 0, 0),     # run.out:148
-    (40, 54390784, 0, 0),     # run.out:149
-    (48, 62779392, 0, 0),     # run.out:150
-    (56, 66932736, 3013, 0),  # run.out:151
+    (8, 20836352, 0, 0),
+    (16, 29224960, 0, 0),
+    (24, 37613568, 0, 0),
+    (32, 46002176, 0, 0),
+    (40, 54390784, 0, 0),
+    (48, 62779392, 0, 0),
+    (56, 66932736, 3013, 0),
 ]
-AFTER_BYTES = 4096            # run.out:163
-AFTER_MAX, AFTER_KILL = 19238, 1  # run.out:157, 159
+AFTER_BYTES = 4096
+AFTER_MAX, AFTER_KILL = 19238, 1
 
 W, H = 960, 496
-d = D(W, H, "DEVOPS · CONTAINER · 04-02", "memory.max 를 넘는 순간의 값 흐름",
+d = D(W, H, "LINUX · KERNEL · 01-01", "memory.max 를 넘는 순간의 값 흐름",
       "8MiB 씩 잡으면 memory.current 가 오르다가 64MiB 요청에서 SIGKILL 로 끝나고 4096바이트로 떨어진다",
       lead="memory.max 64M · memory.swap.max 0 · 값 단위 MiB")
 
@@ -70,6 +70,6 @@ d.t(24, 400, "max", 12, MUTED, MONO, "start")
 d.t(24, 424, "oom_kill", 12, MUTED, MONO, "start")
 
 d.legend(444, [("memory.current", INFO), ("상한 · max 횟수", WARN), ("강제 종료", BAD), ("주목 값", ACC)])
-out = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "04-02.memory-timeline.svg")
+out = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "01-01.memory-timeline.svg")
 d.save(out)
-print("ok gen-04-02.memory-timeline")
+print("ok gen-01-01.memory-timeline")

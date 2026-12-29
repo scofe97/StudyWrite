@@ -1,5 +1,5 @@
 # 타입 스펙: type-timeline
-# 02-02.timeline — OpenJDK 공개·주기와 Oracle JDK 라이선스 연표
+# 04-01.timeline — OpenJDK 공개·주기와 Oracle JDK 라이선스 연표
 import pathlib
 import sys
 
@@ -10,7 +10,7 @@ W, H = 1000, 516
 
 d = D(
     W, H,
-    "CONTAINER · 02-02",
+    "JVM · 04-01",
     "OpenJDK 공개·주기와 Oracle JDK 라이선스 연표",
     "2006년 OpenJDK 비공식 운영부터 2028년 9월(계획)까지 소스 공개·릴리스 주기와 Oracle JDK 라이선스 변화를 두 레인에 배치한 연표",
     lead="6개월 주기 전환 이후 Oracle JDK 라이선스 이름이 BCL · OTN · NFTC 로 바뀐 흐름",
@@ -98,6 +98,6 @@ d.legend(LEG_Y, [
     ("계획(점선)", MUTED),
 ])
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "02-02.timeline.svg")
+out_path = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "04-01.timeline.svg")
 d.save(out_path)
-print("ok gen-02-02.timeline")
+print("ok gen-04-01.timeline")

@@ -5,7 +5,7 @@ status: draft
 related:
   - ../README.md
   - ../../jvm-keywords.md
-updated: 2026-12-20
+updated: 2026-12-29
 ---
 
 # JVM 실행 엔진·보안 보강
@@ -26,6 +26,8 @@ updated: 2026-12-20
 - 03 패키징·클래스패스와 실행 JAR
   - 03-01 [패키지·JAR·클래스패스](03-01.%ED%8C%A8%ED%82%A4%EC%A7%80%C2%B7JAR%C2%B7%ED%81%B4%EB%9E%98%EC%8A%A4%ED%8C%A8%EC%8A%A4.md) — 컴파일 출력 구조, JAR 레이아웃, `-cp` 와 `-jar` 실행 차이, 클래스패스 탐색과 오류 구분
   - 03-02 [웹 애플리케이션 빌드 — WAR와 실행 JAR](03-02.%EC%9B%B9%20%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%20%EB%B9%8C%EB%93%9C%20%E2%80%94%20WAR%EC%99%80%20%EC%8B%A4%ED%96%89%20JAR.md) — `WEB-INF`·`BOOT-INF` 산출물 구조, 중첩 JAR 실행과 `JarLauncher`, 외부 WAR 와 provided 스코프
+- 04 OpenJDK 배포판과 호환성
+  - 04-01 [JDK 배포판이 여럿인 이유](04-01.JDK%20%EB%B0%B0%ED%8F%AC%ED%8C%90%EC%9D%B4%20%EC%97%AC%EB%9F%BF%EC%9D%B8%20%EC%9D%B4%EC%9C%A0.md) — OpenJDK 소스·라이선스(GPLv2+CPE)·TCK·`cacerts`·업데이트 판별 보안 기본값 변화와 배포판 비교
 
 
 
@@ -34,4 +36,4 @@ updated: 2026-12-20
 > 이 폴더가 딛고 서는 이웃입니다.
 
 - [docs MOC](../README.md) — 언어 공식문서 정독 전체 목록
-- [JVM 로드맵](../../jvm-keywords.md) — 3단계 「실행 엔진과 컴파일」 · 7단계 「장애 진단」
+- [JVM 로드맵](../../jvm-keywords.md) — 1단계 「실행 모델」 · 3단계 「실행 엔진과 컴파일」 · 7단계 「장애 진단」
