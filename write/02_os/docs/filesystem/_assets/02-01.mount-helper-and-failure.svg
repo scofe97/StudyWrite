@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 612" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">mount.nfs 헬퍼 위임과 hard · soft · ESTALE 분기</title><desc id="dd">상단 트랙은 mount(8)이 /sbin/mount.nfs 헬퍼로 위임돼 마운트 성공 또는 nfs-common 누락 오류로 갈리는 경로를, 중단 트랙은 서버 무응답 시 hard(TASK_KILLABLE D 상태 대기)와 soft(EIO 반환 및 조용한 데이터 손상 위험)의 분기를, 하단 트랙은 서버 디렉터리 이동(inode 유지)과 재생성(inode·gen 변경 ESTALE)의 파일 핸들 판정 결과를 대조하는 데이터 흐름도.</desc>
+<rect width="996" height="612" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA-FLOW · 02-01 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">mount.nfs 헬퍼 위임과 hard · soft · ESTALE 분기</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 마운트 요청(A), 서버 무응답(B), 서버 디렉터리 변경(C)이 커널·핸들 판정으로 갈립니다</text>
+<rect x="12" y="140" width="968" height="136" fill="#F5F5F3" fill-opacity="0.02"/>
+<line x1="12" y1="140" x2="980" y2="140" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="12" y1="276" x2="980" y2="276" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<rect x="12" y="412" width="968" height="136" fill="#F5F5F3" fill-opacity="0.02"/>
+<line x1="12" y1="412" x2="980" y2="412" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="12" y1="548" x2="980" y2="548" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<line x1="104" y1="92" x2="104" y2="548" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<rect x="124" y="96" width="128" height="32" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="188" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 진입 · 사건</text>
+<rect x="300" y="96" width="152" height="32" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="376" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 위임 · 재전송</text>
+<rect x="500" y="96" width="152" height="32" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.2"/>
+<text x="576" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">3 커널 · 핸들 판정</text>
+<rect x="732" y="96" width="240" height="32" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="852" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4 결과 · 복구</text>
+<text x="58" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#6A95D8">A · 마운트</text>
+<text x="58" y="224" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#8B98A9">mount(8)</text>
+<text x="58" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">B · 무응답</text>
+<text x="58" y="360" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#8B98A9">hard · soft</text>
+<text x="58" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">C · 핸들</text>
+<text x="58" y="496" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#8B98A9">ESTALE</text>
+<path d="M 260 208 L 290 208" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="275" y="196" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">A1</text>
+<path d="M 460 208 L 490 208" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="475" y="196" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">A2</text>
+<path d="M 260 344 L 290 344" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="275" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B1</text>
+<path d="M 460 344 L 490 344" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="475" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B2</text>
+<path d="M 260 480 L 290 480" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="275" y="468" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">C1</text>
+<path d="M 460 480 L 490 480" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="475" y="468" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">C2</text>
+<path d="M 660 208 L 680 208 L 680 178 L 722 178" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 660 208 L 680 208 L 680 238 L 722 238" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="701" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">A3a</text>
+<text x="701" y="228" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">A3b</text>
+<path d="M 660 344 L 680 344 L 680 314 L 722 314" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 660 344 L 680 344 L 680 374 L 722 374" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="701" y="304" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B3a</text>
+<text x="701" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">B3b</text>
+<path d="M 660 480 L 680 480 L 680 450 L 722 450" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 660 480 L 680 480 L 680 510 L 722 510" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="701" y="440" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">C3a</text>
+<text x="701" y="500" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">C3b</text>
+<rect x="116" y="152" width="144" height="112" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="188" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F5F5F3">mount -t nfs</text>
+<text x="188" y="224" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">호스트:/경로</text>
+<rect x="116" y="288" width="144" height="112" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="188" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">서버 응답 중단</text>
+<text x="188" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#E3B341">망 단절 · 재부팅</text>
+<rect x="116" y="424" width="144" height="112" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="188" y="470" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">서버 경로 변경</text>
+<text x="188" y="496" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F0616D">mv 대 재생성</text>
+<rect x="292" y="152" width="168" height="112" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="376" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">헬퍼 조회 · 위임</text>
+<text x="376" y="212" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">/sbin/mount.nfs</text>
+<text x="376" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">주소 · 옵션 전처리</text>
+<rect x="292" y="288" width="168" height="112" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="376" y="320" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">RPC 재전송 대기</text>
+<text x="376" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">timeo=600 (60초)</text>
+<text x="376" y="372" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#8B98A9">TCP retrans=2</text>
+<rect x="292" y="424" width="168" height="112" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.0"/>
+<text x="376" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">구 핸들 재전송</text>
+<text x="376" y="484" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">fsid · inode · gen</text>
+<text x="376" y="508" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">캐시 핸들 사용</text>
+<rect x="492" y="152" width="168" height="384" rx="8" fill="#F08A5914" stroke="#F08A59" stroke-width="1.6"/>
+<text x="576" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">커널 mount(2)</text>
+<text x="576" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">헬퍼 경유 vs 직통</text>
+<text x="576" y="320" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F08A59">커널 · 핸들 판정</text>
+<text x="576" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">hard vs soft 분기</text>
+<text x="576" y="368" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정합성 대 응답성</text>
+<text x="576" y="468" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">fh_verify 대조</text>
+<text x="576" y="492" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">inode · gen 일치 확인</text>
+<rect x="724" y="152" width="256" height="52" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="852" y="173" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">마운트 성공</text>
+<text x="852" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">vers=4.1 · findmnt 확인</text>
+<rect x="724" y="212" width="256" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="852" y="233" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">헬퍼 누락 오류</text>
+<text x="852" y="253" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">nfs-common 설치 필요</text>
+<rect x="724" y="288" width="256" height="52" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="852" y="309" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">hard: TASK_KILLABLE 대기</text>
+<text x="852" y="329" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">ps D · load 상승 · SIGKILL 가능</text>
+<rect x="724" y="348" width="256" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="852" y="369" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">soft: EIO 반환</text>
+<text x="852" y="389" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">조용한 데이터 손상 위험</text>
+<rect x="724" y="424" width="256" height="52" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="852" y="445" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">mv 이동: 정상 지속</text>
+<text x="852" y="465" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">inode 유지 · no_subtree_check</text>
+<rect x="724" y="484" width="256" height="52" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="852" y="505" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">재생성: ESTALE 반환</text>
+<text x="852" y="525" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">umount 후 재마운트 복구</text>
+<line x1="12" y1="564" x2="976" y2="564" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="586" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="575" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">마운트 경로</text>
+<rect x="191" y="575" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="211" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대기 · 재전송</text>
+<rect x="314" y="575" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="334" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">커널 · 핸들 판정 (강조)</text>
+<rect x="508" y="575" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="528" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 · 지속</text>
+<rect x="618" y="575" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="638" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">오류 · 손상 위험</text>
+</svg>

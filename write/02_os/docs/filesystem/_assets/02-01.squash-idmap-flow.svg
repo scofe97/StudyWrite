@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">AUTH_SYS · idmap · exports 스쿼시와 권한 판정</title><desc id="dd">클라이언트 프로세스의 UID 0·UID 1000과 보조 그룹이 AUTH_SYS 숫자 전송(16그룹 초과 시 --manage-gids)을 거치며, NFSv4 속성 표시(idmap Y 숫자 직송 대 N 도메인 불일치 nobody)와 분리되어 서버 exports 스쿼시 규칙(root_squash 65534 강등·유지·all_squash)과 로컬 POSIX·NFSv4 ACL 판정을 통해 허용 또는 EACCES·EPERM 으로 갈리는 흐름도.</desc>
+<rect width="960" height="740" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · 02-01 §3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">AUTH_SYS · idmap · exports 스쿼시와 권한 판정</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 클라이언트 요청의 숫자 UID·GID가 스쿼시와 ACL 판정으로 흐르며, NFSv4 속성 표시와 갈립니다</text>
+<path d="M 312 136 L 312 162" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="328" y="154" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">1</text>
+<path d="M 488 192 L 606 192" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="548" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">1a 속성 교환</text>
+<path d="M 752 226 L 752 248 L 652 248 L 652 274" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="636" y="266" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Y (기본)</text>
+<path d="M 752 226 L 752 248 L 848 248 L 848 274" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="864" y="266" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">N (idmap)</text>
+<path d="M 312 220 L 312 274" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="328" y="252" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 숫자 판정</text>
+<path d="M 164 312 L 112 312 L 112 394" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="122" y="376" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">2a root_squash</text>
+<path d="M 312 348 L 312 394" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="324" y="376" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2b 유지</text>
+<path d="M 460 312 L 512 312 L 512 394" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="524" y="360" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">2c all_squash</text>
+<path d="M 112 452 L 112 484 L 308 484" fill="none" stroke="#8B98A9" stroke-width="1.3"/>
+<path d="M 512 452 L 512 484 L 316 484" fill="none" stroke="#8B98A9" stroke-width="1.3"/>
+<path d="M 312 452 L 312 480" fill="none" stroke="#8B98A9" stroke-width="1.3"/>
+<path d="M 312 488 L 312 508" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="328" y="502" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">3</text>
+<path d="M 472 544 L 610 544" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="540" y="532" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3a 일치 · 허용</text>
+<path d="M 312 578 L 312 622" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<text x="328" y="606" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3b 불일치 · DENY</text>
+<rect x="140" y="96" width="344" height="40" rx="20" fill="#0D1117"/>
+<rect x="140" y="96" width="344" height="40" rx="20" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="312" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">시작: 클라이언트 요청 (UID 0 · UID 1000)</text>
+<rect x="136" y="164" width="352" height="56" rx="6" fill="#0D1117"/>
+<rect x="136" y="164" width="352" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="312" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">AUTH_SYS 숫자 UID · GID 전송</text>
+<text x="312" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">보조 그룹 ≤16 · 초과 시 --manage-gids</text>
+<polygon points="752,158 896,192 752,226 608,192" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="752" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">nfs4_disable_idmapping</text>
+<text x="752" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">값은?</text>
+<rect x="568" y="276" width="168" height="56" rx="6" fill="#0D1117"/>
+<rect x="568" y="276" width="168" height="56" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="652" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">숫자 "1000" 직송</text>
+<text x="652" y="320" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ls · chown 정상</text>
+<rect x="760" y="276" width="176" height="56" rx="6" fill="#0D1117"/>
+<rect x="760" y="276" width="176" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="848" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">불일치 시 nobody</text>
+<text x="848" y="320" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">chown EINVAL 거부</text>
+<polygon points="312,276 460,312 312,348 164,312" fill="#0D1117"/>
+<polygon points="312,276 460,312 312,348 164,312" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="312" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">exports 스쿼시 규칙?</text>
+<text x="312" y="328" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">root · all · none</text>
+<rect x="24" y="396" width="176" height="56" rx="6" fill="#0D1117"/>
+<rect x="24" y="396" width="176" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="112" y="420" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">UID 0 → 65534</text>
+<text x="112" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">nobody 강등 (기본)</text>
+<rect x="224" y="396" width="176" height="56" rx="6" fill="#0D1117"/>
+<rect x="224" y="396" width="176" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="312" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">UID 0 · 1000 유지</text>
+<text x="312" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">일반 또는 no_root</text>
+<rect x="424" y="396" width="176" height="56" rx="6" fill="#0D1117"/>
+<rect x="424" y="396" width="176" height="56" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="512" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">전체 → 익명 치환</text>
+<text x="512" y="440" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">anonuid · anongid</text>
+<circle cx="312" cy="484" r="4" fill="#8B98A9"/>
+<polygon points="312,510 472,544 312,578 152,544" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="312" y="540" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">로컬 POSIX · NFSv4 ACL</text>
+<text x="312" y="560" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">ACE 순서 평가 통과?</text>
+<rect x="612" y="520" width="324" height="48" rx="20" fill="#0D1117"/>
+<rect x="612" y="520" width="324" height="48" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="774" y="540" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">접근 허용 (읽기 · 쓰기)</text>
+<text x="774" y="560" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실제 인가는 숫자 UID 기준</text>
+<rect x="144" y="624" width="336" height="48" rx="20" fill="#0D1117"/>
+<rect x="144" y="624" width="336" height="48" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="312" y="644" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">접근 거부 (EACCES · EPERM)</text>
+<text x="312" y="664" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">권한 불일치 · root_squash 차단</text>
+<line x1="12" y1="692" x2="940" y2="692" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="714" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="703" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="714" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">신원 전달 · 기본 판정</text>
+<rect x="262" y="703" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="282" y="714" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스쿼시 · idmap 주의</text>
+<rect x="433" y="703" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="453" y="714" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스쿼시 분기 (강조)</text>
+<rect x="590" y="703" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="610" y="714" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">허용 · 정상</text>
+<rect x="700" y="703" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="720" y="714" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">거부 (EACCES · EPERM)</text>
+</svg>

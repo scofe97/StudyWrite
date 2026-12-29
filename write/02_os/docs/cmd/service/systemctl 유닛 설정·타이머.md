@@ -8,6 +8,7 @@ source:
 related:
   - ./systemctl.md
   - ../README.md
+  - ../../filesystem/01-03.%EB%93%9C%EB%A1%AD%EC%9D%B8%20%EC%84%A4%EC%A0%95%20%EA%B3%84%EC%B8%B5%C2%B7%EC%82%AC%EC%A0%84%EC%88%9C%20%EB%B3%91%ED%95%A9.md
 updated: 2026-11-13
 ---
 
@@ -89,7 +90,7 @@ systemctl start cmd-lab-demo
 
 > 유닛을 고칠 때는 원본을 건드리지 않고 drop-in 조각에 쓰며, 조각 파일을 손으로 만들었다면 `daemon-reload` 를 해야 합니다.
 
-`systemctl edit` 는 `<유닛>.d/override.conf` 라는 drop-in 을 편집기로 열고, 저장하면 `daemon-reload` 까지 알아서 합니다.[^edit] 비대화형 실습을 위해 `SYSTEMD_EDITOR` 환경 변수로 편집기를 `editor.sh` 로 바꿨습니다.[^editor]
+`systemctl edit` 는 `<유닛>.d/override.conf` 라는 drop-in 을 편집기로 열고, 저장하면 `daemon-reload` 까지 알아서 합니다.[^edit] 비대화형 실습을 위해 `SYSTEMD_EDITOR` 환경 변수로 편집기를 `editor.sh` 로 바꿨습니다.[^editor] 리눅스 공통 `*.d/` 3계층 동명 마스킹·사전순과 누적 지시어 초기화 규칙은 [드롭인 설정 계층·사전순 병합](../../filesystem/01-03.%EB%93%9C%EB%A1%AD%EC%9D%B8%20%EC%84%A4%EC%A0%95%20%EA%B3%84%EC%B8%B5%C2%B7%EC%82%AC%EC%A0%84%EC%88%9C%20%EB%B3%91%ED%95%A9.md)이 정본입니다.
 
 ```bash
 # 편집기 창에는 템플릿이 뜬다. 첫 안내 주석 아래부터
@@ -276,6 +277,7 @@ systemctl daemon-reload; systemctl reset-failed 'cmd-lab*'
 - [리눅스 명령어 시트](../README.md) — 다른 명령 시트 목록
 - [systemctl 참조 시트](./systemctl.md) — 이 시트가 이어받는 실습 준비와 상태 조회·제어 예
 - [systemd 단위 파일은 어디에 있고 어떻게 켜지는가](../../filesystem/01-02.systemd%20%EB%8B%A8%EC%9C%84%20%ED%8C%8C%EC%9D%BC%EC%9D%80%20%EC%96%B4%EB%94%94%EC%97%90%20%EC%9E%88%EA%B3%A0%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EC%BC%9C%EC%A7%80%EB%8A%94%EA%B0%80.md) — 단위 파일이 놓이는 자리와 `enable`·target 흐름
+- [드롭인 설정 계층·사전순 병합](../../filesystem/01-03.%EB%93%9C%EB%A1%AD%EC%9D%B8%20%EC%84%A4%EC%A0%95%20%EA%B3%84%EC%B8%B5%C2%B7%EC%82%AC%EC%A0%84%EC%88%9C%20%EB%B3%91%ED%95%A9.md) — 3계층 동명 마스킹·ASCII 사전순·누적 지시어 초기화 정본
 
 
 

@@ -34,7 +34,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 02_os
@@ -80,11 +80,11 @@ updated: 2026-12-29
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · Linux 사용 | 15편 | — |
+| 1단계 · Linux 사용 | 22편 | — |
 | 2단계 · 실행 모델 | 20편 | 주소 공간 · heap · stack · 프로세스 메모리 배치 |
 | 3단계 · 컨테이너 기반 | 18편 | — |
-| 4단계 · 성능 분석 | 28편 | — |
-| 5단계 · 관측과 보안 | 29편 | 비밀의 수명 — 생성·사용·파기 · zeroing · `explicit_bzero` · `OPENSSL_cleanse` |
+| 4단계 · 성능 분석 | 29편 | — |
+| 5단계 · 관측과 보안 | 36편 | 비밀의 수명 — 생성·사용·파기 · zeroing · `explicit_bzero` · `OPENSSL_cleanse` |
 | 6단계 · 커널 내부 | 18편 | — |
 
 ### network-keywords.md
@@ -95,11 +95,11 @@ updated: 2026-12-29
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 연결 | 66편 | 4-tuple · 듣는 소켓과 연결 소켓의 구분 |
-| 2단계 · Linux 경로 | 39편 | — |
+| 1단계 · 연결 | 79편 | 4-tuple · 듣는 소켓과 연결 소켓의 구분 |
+| 2단계 · Linux 경로 | 46편 | — |
 | 3단계 · 관측 | 33편 | — |
 | 4단계 · Kubernetes | 38편 | — |
-| 5단계 · 클라우드 네트워크 | 11편 | — |
+| 5단계 · 클라우드 네트워크 | 20편 | — |
 | 6단계 · 데이터패스와 정책 | 33편 | — |
 | 7단계 · 운영 경계 | 36편 | identity 와 trust 의 차이 · 인증과 인가의 차이 |
 | 8단계 · 오버레이와 신뢰 | 11편 | traffic correlation · metadata · timing side-channel · 암호화가 숨기는 것과 숨기지 않는 것 |
@@ -118,7 +118,7 @@ updated: 2026-12-29
 | [docs/kernel/](./docs/kernel/README.md) | 커널·컨테이너 메커니즘 9편 — `01` 자원 제어(cgroup v2·위임), `02` 마운트·VFS·스토리지(mount propagation·OverlayFS 기본 구조·Netflix 사례), `03` 커널 보안(SELinux), `04` 프로세스 격리(namespace 8종·user namespace), `05` 커널 관측 인터페이스(PSI·procfs) |
 | [docs/performance/](./docs/performance/README.md) | 성능 측정·꼬리 지연 1편 — `01` Coordinated Omission·Open-Loop·백분위수 합산·팬아웃 꼬리 증폭·HdrHistogram (공식 문서·논문 기반) |
 | [docs/virtualization/](./docs/virtualization/README.md) | 가상화와 경계 기술 8편(`00~05` 구성) — `00` 가상화 개요·하이퍼바이저 유형·분류 지도(1편), `01` 하드웨어 가상화(CPU·메모리, 2편), `02` KVM·QEMU·I/O(2편), `03` 경계 기술(microVM·Kata/gVisor·macOS/WSL2, 3편), `04` 비교·관측, `05` 관리 계층·클라우드 가상화(ESXi·libvirt·OpenStack·KubeVirt) |
-| [docs/filesystem/](./docs/filesystem/README.md) | 디렉터리 배치(FHS 두 축·`/opt` 번들·OSTree 불변 OS)와 파일시스템 구현(예정) — OverlayFS·mount propagation 은 `docs/kernel/` 이 정본 |
+| [docs/filesystem/](./docs/filesystem/README.md) | 파일시스템·설정 계층·NFS·암호화 7편 — `01` 디렉터리·설정 계층(FHS 두 축·`/opt` 번들·OSTree 불변 OS, systemd 단위 경로·활성화, `*.d/` 드롭인 설정 계층·사전순 병합), `02` 네트워크 파일시스템(NFSv4·`exports`·`mount.nfs`), `03` 로컬 파일시스템·LVM·ZFS(2편), `04` 블록 계층 암호화(`dm-crypt`·LUKS·`crypttab`, 1편). OverlayFS·mount propagation 은 `docs/kernel/` 이 정본 |
 | [ostep_operating-systems-three-easy-pieces/](./book/ostep_operating-systems-three-easy-pieces/README.md) | OS 동작 원리(가상화·병행성·지속성·분산·보안)를 문제와 선택지 중심으로 푸는 정독본 12편 (『Operating Systems: Three Easy Pieces』 기반) |
 | [learning-modern-linux/](./book/learning-modern-linux/README.md) | 클라우드 네이티브 환경을 전제로 리눅스를 한 바퀴 도는 개론 — 커널·셸·접근 제어·파일시스템·네트워크·관측 (책 기반) |
 | [tlpi_the-linux-programming-interface/](./book/tlpi_the-linux-programming-interface/README.md) | 명령 아래의 시스템 콜 층 — 파일 I/O·파일 속성·ACL·시그널·세션·자원 제한·데몬·IPC·소켓을 시스템 콜과 glibc 함수로. `learning-modern-linux/` 가 명령, `linux-kernel-programming/` 이 커널 구현을 맡는다 (책 기반) |
@@ -132,8 +132,8 @@ updated: 2026-12-29
 | 경로 | 범위 |
 |------|------|
 | [네트워크 로드맵](./network-keywords.md) | 연결·리눅스 경로·관측·프록시·오버레이까지 네트워크 문제를 해석하는 학습 순서 |
-| [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(8편), `02` DNS(1편), `03` 진단·관측(4편), `04` HTTP 파싱 경계·전송(2편), `05` L2 스위칭·루프(1편), `06` 호스트 경로·라우팅(2편), `07` 터널링·오버레이(3편), `08` Netfilter 심화(1편) 총 22편. TLS·프로토콜·운영 진단 이론은 이 폴더가 정본 (RFC·공식 문서 기반) |
-| [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·L4/L7·TLS·Envoy 12편 — `01` Nginx·HAProxy·Envoy 공통 메커니즘(헤더 전달·타임아웃·헬스체크·드레인·TLS 체인·Server-First 교착·업스트림 keepalive·인증 위임), `02` 쿠버네티스 프록시 계층·Envoy 426 설계, `03` WebSocket 프로토콜 전환·스트리밍 (공식 문서·RFC 기반) |
+| [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(8편), `02` DNS(1편), `03` 진단·관측(4편), `04` HTTP 파싱 경계·전송(2편), `05` L2 스위칭·루프(1편), `06` 호스트 경로·라우팅·시계 동기화(3편 — NTP·chrony 포함), `07` 터널링·오버레이(3편), `08` Netfilter 심화(1편) 총 23편. TLS·프로토콜·운영 진단 이론은 이 폴더가 정본 (RFC·공식 문서 기반) |
+| [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·포워드 프록시·L4/L7·TLS·Envoy 18편 — `00` HAProxy 구조·앞단 진단(1편), `01` Nginx·HAProxy·Envoy 공통 메커니즘(10편), `02` 쿠버네티스 프록시 계층·Envoy 426 설계(4편), `03` WebSocket 프로토콜 전환·스트리밍(1편), `04` 포워드 프록시(Squid·SSL Bump, SOCKS5·Dante, 2편) (공식 문서·RFC 기반) |
 | [docs/mail/](./docs/mail/README.md) | 인터넷 메일이 지금 모양이 된 이유를 RFC 로 따라가는 9편(역사·역할·배달·메일함·전송 보안·발신자 인증·대형 서비스·MTA·앱 발송) |
 | [networking-and-kubernetes/](../08_cloud/book/networking-and-kubernetes/README.md) | 커널 네트워크 메커니즘의 정본 — netns·veth·bridge·netfilter·conntrack·TC·eBPF·kube-proxy·CNI (책 기반, `08_cloud` 소재) |
 | [learning-coredns/](../08_cloud/book/learning-coredns/README.md) | 이름 해석의 *서버* 편 — Corefile·플러그인 체인·존 데이터·쿠버네티스 연동. resolver 클라이언트 측(네트워크 개발 키워드 3단계 · 관측 · N&K 04-03 §5)과 편을 나눠 가진다 (책 기반, `08_cloud` 소재) |

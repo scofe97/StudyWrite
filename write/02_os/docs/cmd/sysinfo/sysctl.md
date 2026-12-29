@@ -9,6 +9,7 @@ source:
 related:
   - ../README.md
   - ../service/systemctl.md
+  - ../../filesystem/01-03.%EB%93%9C%EB%A1%AD%EC%9D%B8%20%EC%84%A4%EC%A0%95%20%EA%B3%84%EC%B8%B5%C2%B7%EC%82%AC%EC%A0%84%EC%88%9C%20%EB%B3%91%ED%95%A9.md
   - ../../../book/learning-modern-linux/05-01.모든%20것이%20파일이라는%20말은%20손잡이가%20하나라는%20뜻이다.md
   - ../../../book/learning-modern-linux/06-01.먼저%20켜지는%20것%20하나가%20나머지%20전부를%20켠다.md
   - ../../../book/learning-modern-linux/07-02.포트가%20있어야%20서비스를%20가리킬%20수%20있고%20이름이%20있어야%20사람이%20기억한다.md
@@ -320,7 +321,7 @@ sudo sysctl --pattern '^net.ipv4.ip_unprivileged' --system | grep -E 'cmdlab|^ne
 net.ipv4.ip_unprivileged_port_start = 90
 ```
 
-`/usr/lib/sysctl.d/90-cmdlab.conf`(70)는 읽히지 않고 `/etc/sysctl.d/90-cmdlab.conf`(90)만 적용됩니다.[^sysctld] 그래서 `/etc` 에서 벤더 파일을 이기려면 같은 이름으로 덮거나, 사전순으로 뒤인 이름의 파일을 둡니다.
+`/usr/lib/sysctl.d/90-cmdlab.conf`(70)는 읽히지 않고 `/etc/sysctl.d/90-cmdlab.conf`(90)만 적용됩니다.[^sysctld] 그래서 `/etc` 에서 벤더 파일을 이기려면 같은 이름으로 덮거나, 사전순으로 뒤인 이름의 파일을 둡니다. 리눅스 3계층 `*.d/` 동명 마스킹과 사전순 병합 규칙의 정본은 [드롭인 설정 계층·사전순 병합](../../filesystem/01-03.%EB%93%9C%EB%A1%AD%EC%9D%B8%20%EC%84%A4%EC%A0%95%20%EA%B3%84%EC%B8%B5%C2%B7%EC%82%AC%EC%A0%84%EC%88%9C%20%EB%B3%91%ED%95%A9.md)입니다.
 
 ```bash
 # 이 예가 /usr/lib 에 둔 파일은 여기서 지운다. 벤더 디렉터리를 비교하는 뒤 예에 섞이지 않게 한다
