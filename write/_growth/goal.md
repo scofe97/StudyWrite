@@ -60,4 +60,4 @@
 | 트랙 | 예상 기간 | 핵심 범위 |
 |---|---|---|
 | [`cicd-event-backpressure`](tracks/cicd-event-backpressure/goal.md) | 3주 | Strimzi KRaft·Local PV I/O 격리 · 정원(`Quota`) `SKIP LOCKED` 큐·Consumer 배압 · Transactional Outbox·Avro·DLQ·타임아웃/커넥션 풀 복원력 |
-| [`k8s-multicluster-control`](tracks/k8s-multicluster-control/goal.md) | 3주 | `List-Watch`/Informer·Flux `HelmRelease` 카탈로그 제어 · CAPI·Velero CSI DR·호스트 HA Fencing · 이기종 K8s/OpenShift 차트·MIG/Time-Slicing·DCGM 관측 |
+| [`k8s-multicluster-control`](tracks/k8s-multicluster-control/goal.md) | 4주 | `List-Watch`/Informer·Flux `HelmRelease`·Redis 리스/멱등성 · CAPI·Velero `snapshotMoveData` DR·호스트 HA · 온프레미스 HA 3계층/`stacked etcd`·이기종 차트 · `MIG`+`Time-Slicing` 중첩·DCGM 복합 라벨 |
