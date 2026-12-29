@@ -11,7 +11,7 @@ related:
   - ../08_cloud/k8s-keywords.md
   - ../06_observability/observability-keywords.md
   - ../02_os/project/network-fundamentals-lab/README.md
-updated: 2026-12-25
+updated: 2026-12-29
 ---
 
 # 네트워크 개발 키워드
@@ -51,7 +51,8 @@ updated: 2026-12-25
 | ClientHello · ServerHello · 확장 협상 | 필수 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 9장 · High Performance Browser Networking 4장 |
 | key_share · supported_groups · HelloRetryRequest | 추천 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 5·9장 |
 | ECDHE · X25519 · secp256r1 · forward secrecy · 정적 RSA 키 교환은 PFS 가 없어 TLS 1.3 에서 제거 | 필수 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 5장 · [RFC 8446 §1.2](https://www.rfc-editor.org/rfc/rfc8446#section-1.2) |
-| 양자 내성 키 교환 — ML-KEM · X25519MLKEM768 하이브리드 | 추천 |  | Real-World Cryptography 14장 |
+| 양자 내성 키 교환 — ML-KEM · X25519MLKEM768 하이브리드 · ML-DSA 서명 · MTC(Merkle Tree Certificates) · AWS-LC | 추천 |  | Real-World Cryptography 14장 |
+| PQC ClientHello MTU 분할 · TCP IW10 · QUIC 3배 증폭 제한 — 하이브리드 키 교환으로 커진 핸드셰이크의 단편화와 지연 | 추천 |  |  |
 | Noise Protocol Framework — TLS 밖의 handshake 패턴 | 선택 |  | Real-World Cryptography 5·9장 |
 | HKDF · 키 스케줄 · 트래픽 비밀 분리 | 추천 |  | Real-World Cryptography 3장 |
 | AEAD · AES-GCM · ChaCha20-Poly1305 · cipher suite | 필수 | [TLS 1.2·1.3 비교](docs/network/01-01.TLS%201.2%C2%B71.3%20%EB%B9%84%EA%B5%90.md) | Real-World Cryptography 4장 |

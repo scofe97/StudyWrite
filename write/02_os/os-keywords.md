@@ -11,7 +11,7 @@ related:
   - network-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/README.md
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # OS 개발 키워드
@@ -33,7 +33,7 @@ updated: 2026-12-21
 | UsrMerge — `/bin`→`/usr/bin` · Alpine 예외 | 추천 | [UsrMerge 적용 범위](../02_os/docs/filesystem/01-01.FHS%EC%99%80%20%EB%B6%88%EB%B3%80%20OS%20%E2%80%94%20%ED%8C%8C%EC%9D%BC%EC%9D%84%20%EC%96%B4%EB%94%94%EC%97%90%20%EB%91%90%EB%8A%94%EA%B0%80.md#usrmerge-%EC%9D%98-%EC%A0%81%EC%9A%A9-%EB%B2%94%EC%9C%84) | |
 | 로그 회전 — logrotate · journald 보존 한도 | 추천 | [로그와 디스크](../02_os/book/learning-modern-linux/08-01.%EC%9E%AC%EB%8A%94%20%EA%B2%83%EC%9D%80%20%EB%B0%94%EA%B9%A5%EC%9D%B4%EA%B3%A0%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B2%83%EC%9D%80%20%EC%95%88%EC%9D%B4%EB%8B%A4.md#4-%EB%A1%9C%EA%B7%B8%EA%B0%80-%EB%94%94%EC%8A%A4%ED%81%AC%EB%A5%BC-%EB%A8%B9%EC%A7%80-%EC%95%8A%EA%B2%8C-%ED%95%9C%EB%8B%A4) | |
 | fstab · `nofail` · 부팅 마운트 | 추천 | [부팅 마운트 fstab](../02_os/book/learning-modern-linux/05-02.%ED%82%A4%EC%9A%B8%20%EB%95%8C%EB%8A%94%20%EC%95%84%EB%9E%98%20%EC%B8%B5%EB%B6%80%ED%84%B0%20%EC%A4%84%EC%9D%BC%20%EB%95%8C%EB%8A%94%20%EC%9C%84%20%EC%B8%B5%EB%B6%80%ED%84%B0.md#5-%EB%B6%80%ED%8C%85-%EB%95%8C-%EB%8B%A4%EC%8B%9C-%EB%B6%99%EC%9D%B4%EA%B8%B0--fstab) | |
-| NAS · NFS — 파일 단위로 나눠 쓰는 네트워크 스토리지와 마운트 | 추천 | [NFS 마운트](../02_os/book/learning-modern-linux/07-03.%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%20%EC%9D%BC%EC%9D%80%20%EA%B2%B0%EA%B5%AD%20%EB%AA%87%20%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%EC%9C%BC%EB%A1%9C%20%EC%A4%84%EC%96%B4%EB%93%A0%EB%8B%A4.md) |  |
+| NAS · NFS — 파일 단위로 나눠 쓰는 네트워크 스토리지와 마운트 | 추천 | [NFS 마운트](../02_os/book/learning-modern-linux/07-03.%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%20%EC%9D%BC%EC%9D%80%20%EA%B2%B0%EA%B5%AD%20%EB%AA%87%20%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%EC%9C%BC%EB%A1%9C%20%EC%A4%84%EC%96%B4%EB%93%A0%EB%8B%A4.md) · [NFS 공유 스토리지의 권한과 한계](../08_cloud/docs/kubernetes/storage/01-01.NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md#3-nfs-%EA%B3%B5%EC%9C%A0-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80%EC%9D%98-%EA%B6%8C%ED%95%9C%EA%B3%BC-%ED%95%9C%EA%B3%84) |  |
 | inode · 저널링 파일시스템 | 선택 | | How Linux Works 4장 |
 | XFS 읽기 속도 — WSL2(`wsl --mount`·VHDX·`/mnt/c` 9P) 와 네이티브 리눅스 비교 | 선택 | [filesystem README](../02_os/docs/filesystem/README.md) | |
 | NTFS 파티션 — 커널 `ntfs3` · FUSE `ntfs-3g` · MFT · 권한·대소문자 | 선택 | [filesystem README](../02_os/docs/filesystem/README.md) | |
@@ -167,7 +167,7 @@ updated: 2026-12-21
 | 격리 우회 — 설정 하나로 무너지는 경계 | 추천 | [컨테이너 격리 깨뜨리기](../08_cloud/book/container-security/09-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EA%B2%A9%EB%A6%AC%20%EA%B9%A8%EB%9C%A8%EB%A6%AC%EA%B8%B0%20%E2%80%94%20%EC%84%A4%EC%A0%95%20%ED%95%98%EB%82%98%EB%A1%9C%20%EB%AC%B4%EB%84%88%EC%A7%80%EB%8A%94%20%EA%B2%BD%EA%B3%84.md) | Container Security 9장 |
 | AppArmor · SELinux · 강제 접근 통제(MAC) · 프로파일(profile) · MCS(`s0:cX,cY`) 컨테이너 격리 · 보호와 보안 | 선택 | [SELinux](docs/kernel/03-01.SELinux.md) · [컨테이너 격리 강화](../08_cloud/book/container-security/08-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EA%B2%A9%EB%A6%AC%20%EA%B0%95%ED%99%94%20%E2%80%94%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8B%B1%EC%9D%98%20%EC%84%B8%20%EA%B0%88%EB%9E%98.md) | Operating System Concepts 14·15장 |
 | eBPF 보안 활용 | 선택 | [LSM 훅·TOCTOU](../02_os/book/learning-ebpf/09-01.%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%BD%9C%20%EC%9E%85%EA%B5%AC%20%EA%B2%80%EC%82%AC%EB%8A%94%20TOCTOU%20%EC%97%90%20%EB%9A%AB%EB%A0%A4%20%EB%B3%B4%EC%95%88%20%EB%8F%84%EA%B5%AC%EB%8A%94%20LSM%20%ED%9B%85%EA%B3%BC%20%EC%BB%A4%EB%84%90%20%ED%95%A8%EC%88%98%EC%97%90%EC%84%9C%20%ED%8C%90%EC%A0%95%ED%95%98%EA%B3%A0%20SIGKILL%20%EB%A1%9C%20%EB%A7%89%EB%8A%94%EB%8B%A4.md) | Learning eBPF 9장 |
-| Landlock | 선택 |  | [Landlock](https://docs.kernel.org/userspace-api/landlock.html) |
+| Landlock · 비특권 OS 샌드박스 — bubblewrap · macOS Seatbelt 로 AI 에이전트·비신뢰 프로세스의 파일·네트워크 격리 | 선택 |  | [Landlock](https://docs.kernel.org/userspace-api/landlock.html) |
 | BPF map 용량과 유형 — 가득 찰 때의 동작 · 용도별 맵 분리 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [BPF maps](https://docs.kernel.org/bpf/maps.html) |
 | 스택 심볼 해석 — `/proc/PID/maps` · ELF 심볼 · strip 된 바이너리 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | |
 | eBPF 오버헤드 측정 — `kernel.bpf_stats_enabled` | 선택 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [kernel sysctl](https://docs.kernel.org/admin-guide/sysctl/kernel.html) |
@@ -177,6 +177,7 @@ updated: 2026-12-21
 | 불변 감사 로그 · 로그 무결성 · 로그 보존 정책 · 로그 아카이빙 | 선택 | [불변 감사 로그](../08_cloud/book/cks-study-guide/07-01.%EC%8B%A4%ED%96%89%20%EC%A4%91%EC%9D%B8%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%A7%80%EC%BC%9C%EB%B3%B4%EA%B8%B0%20%E2%80%94%20Falco%C2%B7%EB%B6%88%EB%B3%80%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8.md) | |
 | 위협 인텔리전스 · 위협 헌팅 · SIEM · SOAR · 포렌식 | 선택 | | |
 | IAM 사용자 · IAM 역할 · 신뢰 정책 · 권한 정책 · 리소스 기반 정책 · STS AssumeRole | 선택 | [AWS IAM 정책·역할·STS](../08_cloud/docs/public-cloud/01-01.AWS%20IAM%20%EC%A0%95%EC%B1%85%C2%B7%EC%97%AD%ED%95%A0%C2%B7STS.md) | |
+| 클라우드 위협 탐지·형상 점검 — AWS GuardDuty · Security Hub · CSPM | 추천 |  |  |
 | 침해 지표(IOC) | 선택 | | |
 | 경로 순회와 심볼릭 링크 탈출 — `../` · 허용 디렉터리 밖을 가리키는 링크 · 루트에 묶인 파일 접근 | 추천 | | |
 | 파일 접근 제한과 프로세스 격리의 갈림 — 파일 도구의 경로 검사와 실행한 명령의 OS 수준 격리 | 추천 | | |
@@ -202,6 +203,7 @@ updated: 2026-12-21
 | KVM 구조 · 성능 튜닝 | 대체 | [KVM·QEMU 구조와 vCPU 실행 루프](../02_os/docs/virtualization/02-01.KVM%C2%B7QEMU%20%EA%B5%AC%EC%A1%B0%EC%99%80%20vCPU%20%EC%8B%A4%ED%96%89%20%EB%A3%A8%ED%94%84.md) · [IO 가상화·virtio·VFIO·SR-IOV](../02_os/docs/virtualization/02-02.IO%20%EA%B0%80%EC%83%81%ED%99%94%C2%B7virtio%C2%B7VFIO%C2%B7SR-IOV.md) | Mastering KVM Virtualization 1·2 · 15장 |
 | microVM · 미니멀 VMM — Firecracker · Cloud Hypervisor · `jailer` · `seccomp` · 스냅샷 복원 | 선택 | [Firecracker·Cloud Hypervisor와 microVM](./docs/virtualization/03-01.Firecracker%C2%B7Cloud%20Hypervisor%EC%99%80%20microVM.md) | [Firecracker 설계](https://github.com/firecracker-microvm/firecracker/blob/v1.19.0/docs/design.md) · [Cloud Hypervisor README](https://github.com/cloud-hypervisor/cloud-hypervisor/blob/v55.0/README.md) |
 | 크로스 OS 컨테이너 구동 — macOS `Hypervisor.framework` · `Virtualization.framework` · Windows WSL2 | 선택 | [macOS HVF·VF와 Windows WSL2 컨테이너 구동 구조](./docs/virtualization/03-03.macOS%20HVF%C2%B7VF%EC%99%80%20Windows%20WSL2%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EA%B5%AC%EB%8F%99%20%EA%B5%AC%EC%A1%B0.md) | [Apple Virtualization](https://developer.apple.com/documentation/virtualization) · [WSL2 버전 비교](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) |
+| 라이브 마이그레이션 — Pre-copy · Post-copy · 정지 구간 · 쿠버네티스 노드·etcd 영향과 `drain` 비교 | 선택 | [라이브 마이그레이션과 쿠버네티스 노드](./docs/virtualization/05-03.%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98%EA%B3%BC%20%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EB%85%B8%EB%93%9C.md) | [QEMU Migration](https://www.qemu.org/docs/master/devel/migration/main.html) · [OpenStack Live Migration](https://docs.openstack.org/nova/latest/admin/live-migration-usage.html) |
 | kdump · crash 분석 | 선택 |  | [kdump](https://docs.kernel.org/admin-guide/kdump/kdump.html) |
 | io_uring · VFS 구현 · LSM 훅 | 선택 |  | [io_uring(7)](https://man7.org/linux/man-pages/man7/io_uring.7.html) |
 

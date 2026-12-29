@@ -9,7 +9,7 @@ related:
   - ../README.md
   - ../08_cloud/k8s-keywords.md
   - ../06_observability/observability-keywords.md
-updated: 2026-12-14
+updated: 2026-12-29
 ---
 
 # AI 개발 키워드 — DevOps 축
@@ -60,8 +60,8 @@ updated: 2026-12-14
 | 결과 압축과 오류 · 재시도 | 필수 |  | |
 | JSON-RPC 와 도구 스키마 | 추천 | [flats: MCP·JSON-RPC](../10_AI/project/flats/04-01.MCP%C2%B7JSON-RPC%C2%B7Same-origin%C2%B7CSRF%C2%B7DNS%20rebinding.md) | Claude Code 7장 |
 | MCP 삼자 — 호스트 · 클라이언트 · 서버 | 필수 |  | Claude Code 7장 |
-| Tools · Resources · Prompts | 필수 |  | Claude Code 7장 |
-| 전송 방식과 인증 | 추천 |  | |
+| Tools · Resources · Prompts | 필수 | [MCP: 도구 적재](docs/claude-code/03-03.MCP.md#도구가-컨텍스트에-실리는-방식) · [프롬프트](docs/claude-code/03-03.MCP.md#슬래시-명령-프롬프트) · [리소스](docs/claude-code/03-03.MCP.md#골뱅이-멘션을-통한-인라인-리소스) | Claude Code 7장 |
+| 전송 방식과 인증 | 추천 | [MCP: 전송 프로토콜](docs/claude-code/03-03.MCP.md#네-가지-전송-프로토콜) · [인증 수명주기](docs/claude-code/03-03.MCP.md#세션-작업-디렉터리와-인증-수명주기) | |
 | 읽기 전용과 쓰기의 분리 | 필수 |  | Claude Code 5장 |
 | 승인 게이트와 감사 로그 | 필수 | [flats: 승인·신뢰 모델](../10_AI/project/flats/04-04.approval%C2%B7trust%20model.md) | |
 | MCP 엔드포인트 하나로 여러 작업 공간 묶기 — 작업 공간 붙이기와 떼기 · 별칭으로 경로 가르기 | 선택 | | |
@@ -140,6 +140,7 @@ updated: 2026-12-14
 | 주입 3종 — 프롬프트 · 도구 · 유출 | 필수 |  | AI Agents 12장 |
 | 외부 데이터를 지시로 읽지 않기 | 필수 |  | AI Agents 12장 |
 | 샌드박스와 최소 권한 | 필수 |  | AI Agents 12장 |
+| 프록시 자격증명 브로커링 · 승인 피로 · 중앙 정책 거버넌스 — 에이전트에 원시 시크릿을 주지 않고 경계 프록시에서 주입·통제 | 추천 |  |  |
 | 시크릿 가리기와 개인정보 마스킹 | 필수 |  | |
 | 자동화 수준 나누기 — 조회는 자동 · 재시작은 승인 · DB 와 권한 변경은 엄격한 승인 | 추천 | | |
 | 실행 안전장치 — allowlist · 사전 조건 검사 · dry-run · timeout · 실행 뒤 검증 · 실패 시 중단 | 추천 | | |
@@ -178,6 +179,7 @@ updated: 2026-12-14
 | 추론 두 단계 — prefill 과 decode · TTFT · TPOT | 추천 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | AI Engineering 9장 |
 | KV Cache 와 PagedAttention | 추천 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | Continuous Batching — 처리량과 지연의 교환 | 추천 | | [vLLM 공식 문서](https://docs.vllm.ai/) |
+| Disaggregated Inference(Prefill/Decode 분리) · Prefix-Cache 라우팅 | 추천 |  |  |
 | Tensor Parallelism · Pipeline Parallelism — 모델을 여러 GPU 에 나누기 | 선택 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | CUDA · NVIDIA Driver · CUDA Runtime 의 층 | 선택 | | |
 | GPU 워크로드 확장 — 대기열과 GPU 지표로 KEDA · HPA, 노드는 Karpenter | 추천 | | [KEDA](https://keda.sh/docs/) |
@@ -186,9 +188,10 @@ updated: 2026-12-14
 | Dynamic Batching — 서버가 추론 요청을 모아 batch 를 만드는 방식. Continuous Batching 과 같은 말이 아님 | 선택 |  | [Triton Batchers](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html) |
 | Quantization — 모델 정밀도를 낮춰 메모리 사용을 줄이는 교환 | 선택 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM Quantization](https://docs.vllm.ai/en/latest/features/quantization/) |
 | CUDA 프로그래밍 용어 — kernel(GPU 에서 실행하는 함수) · host memory 와 device memory · stream(비동기 작업의 순서 단위). 모델을 만드는 쪽에 가까워 용어까지만 | 선택 |  | [Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html) · [CUDA Streams](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html) |
-| KServe — Kubernetes 위 모델 서빙(CNCF incubating, 확인 2026-11-30) | 선택 |  | [KServe](https://kserve.github.io/website/docs/intro) · [CNCF](https://www.cncf.io/projects/kserve/) |
+| 추론 서비스 분리(원격 gRPC vs 임베디드 JNI) · 큐잉 · 섀도 카나리 · 원자 제어플레인 | 추천 |  |  |
+| KServe — Kubernetes 위 표준 모델 추론 서빙 계층(CNCF incubating, 확인 2026-11-30 · 2026-12-27). 원래 Kubeflow 서빙 서브프로젝트(KFServing)에서 시작해 독립했고 서버리스 배포 모드에서는 하부 Knative Serving 으로 유휴 모델 파드 `scale-to-zero` 와 리비전 기반 카나리 트래픽 분할을 처리(공식 문서는 주로 예측형 추론에 권장하고 GPU·장시간 생성형 추론은 표준 Kubernetes 배포 방식을 권장). 이 표의 서빙 정독 기준은 vLLM 이라 비교·참조 자리 | 선택 |  | [KServe](https://kserve.github.io/website/docs/intro) · [CNCF](https://www.cncf.io/projects/kserve/) · [Knative 모드](https://kserve.github.io/website/docs/admin-guide/serverless) · [KFServing 전환](https://kserve.github.io/website/blog/kfserving-transition) |
 | TensorRT-LLM · Triton Inference Server — NVIDIA 추론 도구. NVIDIA 는 Dynamo 를 Triton 의 후속으로 소개(확인 2026-11-30). 이 표의 서빙 정독 기준은 vLLM 이라 이름과 자리까지만 | 선택 |  | [TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/) · [Dynamo](https://developer.nvidia.com/dynamo) |
-| ML Pipeline 과 Kubeflow — Kubernetes 위 컨테이너 기반 ML workflow(Kubeflow Pipelines) · Continuous Training · Continuous Inference(뜻은 미확인). CI 파이프라인과 다름. 모델을 만드는 쪽에 가까워 이름과 자리까지만 | 선택 |  | [Kubeflow Pipelines](https://www.kubeflow.org/docs/components/pipelines/overview/) |
+| ML Pipeline 과 Kubeflow — Kubernetes 위 컨테이너 기반 ML workflow(Kubeflow Pipelines) · Continuous Training · Continuous Inference(뜻은 미확인). Kubeflow(CNCF graduated, 확인 2026-12-27)는 `Pipelines`(컨테이너 워크플로 그래프) · `Notebooks` · `Training Operator`(후속 `Trainer`) 분산 학습 · `Katib` 하이퍼파라미터 튜닝을 묶으며 추론 서빙은 `KServe` 로 분화. CI 파이프라인과 다름. 모델을 만드는 쪽에 가까워 이름과 자리까지만 | 선택 |  | [Kubeflow 공식 문서](https://www.kubeflow.org/docs/) · [Kubeflow Pipelines](https://www.kubeflow.org/docs/components/pipelines/overview/) |
 | Ray — 분산 컴퓨팅. Ray Cluster(head·worker node) · task(비동기로 실행하는 함수) · actor(상태를 가진 worker). 모델 서빙 로드맵에서는 용어까지만 | 선택 |  | [Ray Core](https://docs.ray.io/en/latest/ray-core/key-concepts.html) · [Ray Cluster](https://docs.ray.io/en/latest/cluster/key-concepts.html) |
 
 

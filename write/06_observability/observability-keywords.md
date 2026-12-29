@@ -10,7 +10,7 @@ related:
   - ../02_os/os-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/network-keywords.md
-updated: 2026-12-25
+updated: 2026-12-29
 ---
 
 # 관측 가능성 개발 키워드
@@ -126,6 +126,7 @@ updated: 2026-12-25
 | VictoriaMetrics · Grafana Mimir | 추천 | [VictoriaMetrics·Mimir](../06_observability/book/mastering_prometheus/09-02.VictoriaMetrics%20%EC%99%80%20Grafana%20Mimir.md) · [Grafana Mimir](docs/lgtm/02-03.Grafana%20Mimir.md) | Mastering Prometheus 9장 |
 | Prometheus 와 OpenTelemetry 통합 · OTLP 수신구 | 추천 | [Prometheus와 OTel](../06_observability/book/mastering_prometheus/14-01.Prometheus%20%EC%99%80%20OpenTelemetry%20%ED%86%B5%ED%95%A9%20%E2%80%94%20%EA%B7%9C%EA%B2%A9%C2%B7Collector%C2%B7OTLP%20%EC%88%98%EC%8B%A0%EA%B5%AC.md) | Mastering Prometheus 14장 |
 | 서버 측 보안 | 선택 | | Prometheus Up & Running 20장 |
+| Zero-Trust Telemetry — OTel Tail Sampling 인젝션 · Prometheus Federation 라벨 오염 · AIOps 오탐 역조치 방어 | 추천 |  |  |
 
 
 
