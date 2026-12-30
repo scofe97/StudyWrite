@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 572" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">감사·워크로드·호스트 침해 흔적 교차 헌팅 흐름</title><desc id="dd">AuditEvent JSON, Pod status.containerStatuses, 노드 auth.log 와 conntrack 세 원천에서 실제 필드 필터(resource=secrets, token·403→200, imageID=@sha256:, ss·conntrack·SSH·DNS)를 거쳐 권한 영속화·자격증명 탈취·변조 파드·C2 호스트 접속 징후를 추출하고 UTC·IP 교차 기준 단일 침해 타임라인으로 병합하는 흐름이다.</desc>
+<rect width="960" height="572" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · K8S THREAT HUNTING CORRELATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">감사·워크로드·호스트 침해 흔적 교차 헌팅 흐름</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">세 원천 로그와 파드 상태에서 핵심 필드를 추출해 단일 UTC 침해 타임라인으로 합칩니다</text>
+<rect x="128" y="92" width="160" height="24" rx="12" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="208" y="109" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 침해 의심 시점</text>
+<path d="M 208 116 L 208 136" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="104" y="188" width="832" height="104" fill="#F5F5F305"/>
+<line x1="12" y1="188" x2="936" y2="188" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="58" y="234" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">AUDIT</text>
+<text x="58" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API 감사</text>
+<line x1="12" y1="292" x2="936" y2="292" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="58" y="338" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">POD</text>
+<text x="58" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">파드 상태</text>
+<rect x="104" y="396" width="832" height="104" fill="#F5F5F305"/>
+<line x1="12" y1="396" x2="936" y2="396" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="58" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">HOST</text>
+<text x="58" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">노드 통신</text>
+<line x1="12" y1="500" x2="936" y2="500" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="104" y1="136" x2="104" y2="500" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="188" y="138" width="40" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="208" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">01</text>
+<text x="208" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">SOURCE</text>
+<rect x="396" y="138" width="40" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="416" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">02</text>
+<text x="416" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">FILTER</text>
+<rect x="604" y="138" width="40" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="624" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">03</text>
+<text x="624" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">DETECT</text>
+<rect x="812" y="138" width="40" height="18" rx="9" fill="#F08A5924" stroke="#F08A59" stroke-width="1.1"/>
+<text x="832" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">04</text>
+<text x="832" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">TIMELINE</text>
+<path d="M 288 240 L 334 240" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="312" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1a</text>
+<path d="M 496 240 L 542 240" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="520" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">2a</text>
+<path d="M 288 344 L 334 344" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="312" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1b</text>
+<path d="M 496 344 L 542 344" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="520" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">2b</text>
+<path d="M 288 448 L 334 448" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="312" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1c</text>
+<path d="M 496 448 L 542 448" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="520" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">2c</text>
+<path d="M 704 240 L 832 240 L 832 306" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<text x="768" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">3a</text>
+<path d="M 704 344 L 750 344" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<text x="728" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">3b</text>
+<path d="M 704 448 L 832 448 L 832 382" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<text x="768" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">3c</text>
+<rect x="128" y="204" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="128" y="204" width="160" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="208" y="226" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">AuditEvent</text>
+<text x="208" y="246" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">sourceIPs · status</text>
+<text x="208" y="264" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">objectRef · verb</text>
+<rect x="128" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="128" y="308" width="160" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="208" y="330" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Pod status</text>
+<text x="208" y="350" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">containerStatuses</text>
+<text x="208" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ownerReferences</text>
+<rect x="128" y="412" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="128" y="412" width="160" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="208" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 기록</text>
+<text x="208" y="454" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">auth.log · ss</text>
+<text x="208" y="472" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">conntrack · DNS</text>
+<rect x="336" y="204" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="336" y="204" width="160" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.0"/>
+<text x="416" y="226" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">jq · LogQL</text>
+<text x="416" y="246" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">resource=secrets</text>
+<text x="416" y="264" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">token · 403→200</text>
+<rect x="336" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="336" y="308" width="160" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.0"/>
+<text x="416" y="330" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">스펙 · 이미지</text>
+<text x="416" y="350" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">imageID=@sha256:</text>
+<text x="416" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">privileged=true</text>
+<rect x="336" y="412" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="336" y="412" width="160" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.0"/>
+<text x="416" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">소켓 · SSH 추출</text>
+<text x="416" y="454" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ss · conntrack</text>
+<text x="416" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">SSH · DNS 질의</text>
+<rect x="544" y="204" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="544" y="204" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="624" y="226" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">계정 · Secret</text>
+<text x="624" y="246" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CSR · SA토큰</text>
+<text x="624" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대량 list · exec</text>
+<rect x="544" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="544" y="308" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="624" y="330" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">변조 · 단독 파드</text>
+<text x="624" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">digest 불일치</text>
+<text x="624" y="368" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">컨트롤러 부재</text>
+<rect x="544" y="412" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="544" y="412" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="624" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">C2 · 호스트 접속</text>
+<text x="624" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 소켓 · DNS</text>
+<text x="624" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">SSH 로그인 이력</text>
+<rect x="752" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="752" y="308" width="160" height="72" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="832" y="330" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">침해 타임라인</text>
+<text x="832" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">UTC · IP 교차 정렬</text>
+<text x="832" y="368" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">격리 대상 확정</text>
+<line x1="12" y1="524" x2="936" y2="524" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="548" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="537" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="110" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원천 로그·상태</text>
+<rect x="230" y="537" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="252" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">필드 추출·대조</text>
+<rect x="372" y="537" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="394" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">침해 징후</text>
+<rect x="480" y="537" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="502" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">타임라인 병합(핵심)</text>
+</svg>

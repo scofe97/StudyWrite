@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">인터넷망(DMZ)·업무망 클러스터 분리와 망연계 경계</title><desc id="dd">외부 인터넷(0.0.0.0/0)에서는 DMZ 클러스터 443 Ingress 만 공개하고 6443 API 서버는 공인 차단하며, 관리망(198.51.100.0/28) Bastion·IdP Allowlist 로만 각 클러스터 6443 에 접근한다. DMZ 와 업무망은 컨트롤 플레인·etcd·레지스트리를 완전 분리하고 승인된 망연계 중계로만 연동한다.</desc>
+<rect width="980" height="700" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · DMZ &amp; WORKNET CLUSTER ISOLATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">인터넷망(DMZ)·업무망 클러스터 분리와 망연계 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">대민 443 과 관리 6443 경로를 갈라두고 DMZ·업무망은 제어면·etcd·레지스트리를 완전히 분리합니다</text>
+<rect x="204" y="104" width="760" height="92" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="216.0" y="94.2" width="329.0" height="19.5" fill="#0D1117"/>
+<text x="224" y="108.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">관리망 (Bastion · IdP · 198.51.100.0/28)</text>
+<rect x="204" y="260" width="240" height="296" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="333.8" y="250.2" width="100.2" height="19.5" fill="#0D1117"/>
+<text x="341.76" y="264.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">DMZ 클러스터</text>
+<rect x="496" y="260" width="176" height="296" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="508.0" y="250.2" width="89.1" height="19.5" fill="#0D1117"/>
+<text x="516" y="264.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">망연계 경계</text>
+<rect x="724" y="260" width="240" height="296" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="736.0" y="250.2" width="115.1" height="19.5" fill="#0D1117"/>
+<text x="744" y="264.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">업무망 클러스터</text>
+<path d="M 132 316 L 194 316" fill="none" stroke="#F0616D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="190" y1="310" x2="202" y2="322" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="190" y1="322" x2="202" y2="310" stroke="#F0616D" stroke-width="2.0"/>
+<path d="M 132 408 L 214 408" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<line x1="584" y1="196" x2="584" y2="224" stroke="#6A95D8" stroke-width="1.5"/>
+<circle cx="584" cy="224" r="4" fill="#6A95D8"/>
+<path d="M 584 224 L 268 224 L 268 286" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 584 224 L 900 224 L 900 286" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 432 408 L 506 408" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 660 408 L 734 408" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 432 316 L 462 316" fill="none" stroke="#F0616D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="464" y1="310" x2="476" y2="322" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="464" y1="322" x2="476" y2="310" stroke="#F0616D" stroke-width="2.0"/>
+<path d="M 478 316 L 508 316" fill="none" stroke="#F0616D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 660 316 L 690 316" fill="none" stroke="#F0616D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="692" y1="310" x2="704" y2="322" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="692" y1="322" x2="704" y2="310" stroke="#F0616D" stroke-width="2.0"/>
+<path d="M 706 316 L 736 316" fill="none" stroke="#F0616D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 584 592 L 584 534" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 508 504 L 434 504" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 660 504 L 734 504" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="16" y="288" width="116" height="152" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="74" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">외부 인터넷</text>
+<text x="74" y="370" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0.0.0.0/0</text>
+<text x="74" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">시작: 외부</text>
+<rect x="220" y="128" width="324" height="52" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="382" y="150" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Bastion · IdP (OIDC)</text>
+<text x="382" y="170" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">MFA · 단기 토큰 · 6443 전용</text>
+<rect x="624" y="128" width="324" height="52" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="786" y="150" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">GitOps · Audit 수집</text>
+<text x="786" y="170" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PR 승인 · 중앙 감사</text>
+<rect x="216" y="288" width="104" height="56" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="268" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">API :6443</text>
+<text x="268" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">공인 차단</text>
+<rect x="328" y="288" width="104" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="380" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">DMZ etcd</text>
+<text x="380" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">:2379</text>
+<rect x="216" y="376" width="216" height="64" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="324" y="402" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Ingress(:443) · 웹</text>
+<text x="324" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">Egress 기본 차단</text>
+<rect x="216" y="476" width="216" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="324" y="500" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">DMZ 레지스트리</text>
+<text x="324" y="520" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">독립 미러</text>
+<rect x="508" y="288" width="152" height="56" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="584" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">제어면 공유 금지</text>
+<text x="584" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">L3·etcd 차단</text>
+<rect x="508" y="376" width="152" height="64" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="584" y="402" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">망연계 중계</text>
+<text x="584" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">지정 API만</text>
+<rect x="508" y="476" width="152" height="56" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="584" y="500" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">반입 스캔</text>
+<text x="584" y="520" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서명·취약점</text>
+<rect x="488" y="592" width="192" height="36" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="584" y="615" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">외부 · CI 이미지 반입</text>
+<rect x="736" y="288" width="104" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="788" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">업무 etcd</text>
+<text x="788" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">:2379</text>
+<rect x="848" y="288" width="104" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="900" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">API :6443</text>
+<text x="900" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">사설 전용</text>
+<rect x="736" y="376" width="216" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="844" y="402" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">업무 API · 핵심 파드</text>
+<text x="844" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">Egress 기본 차단</text>
+<rect x="736" y="476" width="216" height="56" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="844" y="500" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">업무 레지스트리</text>
+<text x="844" y="520" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">독립 미러</text>
+<text x="164" y="302" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">1 :6443</text>
+<text x="170" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">2 :443</text>
+<text x="424" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">3a Allowlist</text>
+<text x="744" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">3b Allowlist</text>
+<text x="470" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">4a</text>
+<text x="698" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">4b</text>
+<text x="470" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">5</text>
+<text x="698" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">5</text>
+<text x="596" y="578" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">6 반입</text>
+<text x="470" y="490" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">6a</text>
+<text x="698" y="490" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">6b</text>
+<line x1="12" y1="652" x2="964" y2="652" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="674" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="76" y="663" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.2"/>
+<text x="96" y="674" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">망연계 중계(초점)</text>
+<rect x="220" y="663" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="240" y="674" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대민 443 허용</text>
+<rect x="340" y="663" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="360" y="674" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">관리 6443·독립 저장</text>
+<rect x="500" y="663" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="520" y="674" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">반입·Egress 통제</text>
+<rect x="642" y="663" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="662" y="674" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">공인 6443·직통 차단</text>
+</svg>

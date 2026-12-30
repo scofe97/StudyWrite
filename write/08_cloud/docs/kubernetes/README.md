@@ -125,8 +125,9 @@ updated: 2026-12-30
   - 후보: OIDC 사용자 인증·Dex ([k8s-keywords.md](../../k8s-keywords.md) 5단계)
 - 02 — 파드 보안: [PodSecurity·securityContext·PSA](security/02-01.PodSecurity%C2%B7securityContext%C2%B7PSA.md)
 - 03 — 정책 강제: [Kyverno·Admission 파이프라인과 정책 강제](security/03-01.Kyverno%C2%B7Admission%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%EA%B3%BC%20%EC%A0%95%EC%B1%85%20%EA%B0%95%EC%A0%9C.md) — `ValidatingAdmissionPolicy`(CEL)·Kyverno·Gatekeeper 정책 엔진 비교
-- 04 — 비밀·암호화 (후보): Secret 저장 암호화(`EncryptionConfiguration`·KMS), External Secrets Operator(ESO)
-- 05 — 감사·포렌식·점검: [Audit Policy·감사 로그와 프록시·IAM 추적 경계](security/05-01.Audit%20Policy%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8%EC%99%80%20%ED%94%84%EB%A1%9D%EC%8B%9C%C2%B7IAM%20%EC%B6%94%EC%A0%81%20%EA%B2%BD%EA%B3%84.md), [컨테이너 포렌식 체크포인팅과 Kubelet Checkpoint API](security/05-02.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%ED%8F%AC%EB%A0%8C%EC%8B%9D%20%EC%B2%B4%ED%81%AC%ED%8F%AC%EC%9D%B8%ED%8C%85%EA%B3%BC%20Kubelet%20Checkpoint%20API.md)
+- 04 — 비밀·암호화: [etcd 접근 통제·EncryptionConfiguration·무중단 키 회전](security/04-01.etcd%20%EC%A0%91%EA%B7%BC%20%ED%86%B5%EC%A0%9C%C2%B7EncryptionConfiguration%C2%B7%EB%AC%B4%EC%A4%91%EB%8B%A8%20%ED%82%A4%20%ED%9A%8C%EC%A0%84.md)
+  - 후보: External Secrets Operator(ESO)
+- 05 — 감사·포렌식·점검: [Audit Policy·감사 로그와 프록시·IAM 추적 경계](security/05-01.Audit%20Policy%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8%EC%99%80%20%ED%94%84%EB%A1%9D%EC%8B%9C%C2%B7IAM%20%EC%B6%94%EC%A0%81%20%EA%B2%BD%EA%B3%84.md), [컨테이너 포렌식 체크포인팅과 Kubelet Checkpoint API](security/05-02.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%ED%8F%AC%EB%A0%8C%EC%8B%9D%20%EC%B2%B4%ED%81%AC%ED%8F%AC%EC%9D%B8%ED%8C%85%EA%B3%BC%20Kubelet%20Checkpoint%20API.md), [침해 흔적 헌팅·초동 격리·증거 보존](security/05-03.%EC%B9%A8%ED%95%B4%20%ED%9D%94%EC%A0%81%20%ED%97%8C%ED%8C%85%C2%B7%EC%B4%88%EB%8F%99%20%EA%B2%A9%EB%A6%AC%C2%B7%EC%A6%9D%EA%B1%B0%20%EB%B3%B4%EC%A1%B4.md), [보안 현황 전수 감사·망분리 클러스터 경계](security/05-04.%EB%B3%B4%EC%95%88%20%ED%98%84%ED%99%A9%20%EC%A0%84%EC%88%98%20%EA%B0%90%EC%82%AC%C2%B7%EB%A7%9D%EB%B6%84%EB%A6%AC%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EA%B2%BD%EA%B3%84.md)
   - 후보: CIS Benchmark
 - 06 — 위협 모델링: [STRIDE 기반 Kubernetes 위협 모델링](security/06-01.STRIDE%20%EA%B8%B0%EB%B0%98%20Kubernetes%20%EC%9C%84%ED%98%91%20%EB%AA%A8%EB%8D%B8%EB%A7%81.md) — 5대 신뢰 경계, STRIDE 6축 공격 연쇄, 4층 보완 통제와 잔여 위험 판정
 

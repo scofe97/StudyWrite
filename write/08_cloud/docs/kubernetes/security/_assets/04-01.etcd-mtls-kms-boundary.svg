@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 584" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">etcd mTLS·KMS v2 신뢰 경계와 포트 차단</title><desc id="dd">존 밖 kubectl·컨트롤러의 Secret 쓰기 요청이 컨트롤 플레인 kube-apiserver 로 들어오면, kube-apiserver 가 KMS v2 플러그인을 Status 1분 폴링으로 감시하고 기동·key_id 변경 시에만 외부 KMS 존으로 KEK 시드 래핑(A1·A2)을 왕복하며, 매 쓰기마다 로컬 KDF 로 DEK 를 파생해 etcd 2379 클라이언트 mTLS 와 2380 피어 mTLS(--peer-client-cert-auth)로 저장(B1~B3)하고 워커 노드 존의 2379 직접 접근을 차단하는 구조다.</desc>
+<rect width="1000" height="584" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · ETCD MTLS &amp; KMS V2 TRUST BOUNDARY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">etcd mTLS·KMS v2 신뢰 경계와 포트 차단</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">기동·KEK 변경 시 시드 래핑(A1·A2), 쓰기마다 로컬 KDF·mTLS 저장(B1~B3), 워커 2379 차단</text>
+<rect x="16" y="340" width="160" height="164" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="28" y="330.25" width="107.0" height="19.5" fill="#0D1117"/>
+<text x="36" y="344.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">워커 노드 존</text>
+<rect x="268" y="112" width="464" height="392" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="280" y="102.25" width="133.0" height="19.5" fill="#0D1117"/>
+<text x="288" y="116.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">컨트롤 플레인 존</text>
+<rect x="836" y="112" width="152" height="392" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="848" y="102.25" width="120.0" height="19.5" fill="#0D1117"/>
+<text x="856" y="116.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">외부 KMS 존</text>
+<path d="M 164 224 L 276 224" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 412 188 L 412 152 L 596 152 L 596 184" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 440 208 L 548 208" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 552 240 L 444 240" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 720 208 L 844 208" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 848 240 L 724 240" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 864 380 L 864 268" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 360 264 L 360 360" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 440 420 L 548 420" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 164 420 L 256 420" fill="none" stroke="#F0616D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="250" y1="414" x2="262" y2="426" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="250" y1="426" x2="262" y2="414" stroke="#F0616D" stroke-width="2.0"/>
+<rect x="20" y="188" width="144" height="76" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="92" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: Secret 쓰기</text>
+<text x="92" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">kubectl · 컨트롤러</text>
+<rect x="28" y="380" width="136" height="80" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="96" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">침해 워커 노드</text>
+<text x="96" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">:2379 직접 시도</text>
+<rect x="280" y="188" width="160" height="76" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<text x="360" y="218" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">kube-apiserver</text>
+<text x="360" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">캐시 시드 · 로컬 KDF</text>
+<rect x="552" y="188" width="168" height="76" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.2"/>
+<text x="636" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">KMS v2 플러그인</text>
+<text x="636" y="244" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">unix://kms.sock</text>
+<rect x="280" y="364" width="160" height="116" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="360" y="392" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#3FB98C">etcd :2379</text>
+<text x="360" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">--client-cert-auth</text>
+<text x="360" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">127.0.0.1 · 사설 IP</text>
+<text x="360" y="462" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">/registry/secrets/</text>
+<rect x="552" y="380" width="168" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="636" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">etcd 피어 :2380</text>
+<text x="636" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">--peer-client-cert-auth</text>
+<rect x="848" y="188" width="128" height="76" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.2"/>
+<text x="912" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">원격 KMS · HSM</text>
+<text x="912" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">KEK 격리 보관</text>
+<rect x="848" y="380" width="128" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="912" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">KEK 회전 정책</text>
+<text x="912" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">90일 회전 권고</text>
+<text x="216" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">B1 쓰기 요청</text>
+<text x="216" y="244" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">:6443 TLS</text>
+<text x="504" y="140" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">Status 1분 폴링</text>
+<text x="496" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">A1 gRPC 시드</text>
+<text x="496" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">래핑 시드 반환</text>
+<text x="784" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">A2 원격 TLS</text>
+<text x="784" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">KEK로 시드 래핑</text>
+<text x="876" y="316" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">key_id 변경</text>
+<text x="876" y="338" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">새 KEK 활성</text>
+<text x="372" y="296" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">B2 로컬 KDF · DEK 파생</text>
+<text x="372" y="318" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">k8s:enc:kms:v2:</text>
+<text x="372" y="340" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">:2379 mTLS · etcd/ca.crt</text>
+<text x="496" y="408" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">B3 :2380</text>
+<text x="496" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">피어 mTLS</text>
+<text x="216" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">차단 :2379</text>
+<text x="216" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F0616D">방화벽·mTLS</text>
+<line x1="12" y1="532" x2="976" y2="532" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="556" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="545" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.2"/>
+<text x="104" y="556" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">암호화 관문(초점)</text>
+<rect x="234" y="545" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="254" y="556" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">매 쓰기 mTLS·KDF</text>
+<rect x="384" y="545" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="404" y="556" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기동·회전 시드 래핑</text>
+<rect x="546" y="545" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="566" y="556" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">요청·피어·회전</text>
+<rect x="675" y="545" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="695" y="556" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">직접 접근 차단</text>
+</svg>

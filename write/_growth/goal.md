@@ -49,6 +49,7 @@
 |---|---|---|
 | [`cicd-jenkins-upgrade`](tracks/cicd-jenkins-upgrade/goal.md) | 1~2주 | Jenkins `2.462.3` → `2.580.3` 업그레이드 4축 · 백업·R2/R3 롤백 · 데이터 이관 · 설치 환경 리허설 |
 | [`cicd-gitlab-upgrade`](tracks/cicd-gitlab-upgrade/goal.md) | 2주 | GitLab `17.8.5` → `18.10.8`(연습 목표) 연습 · `19.7.0` 경로 참고 · 필수 정지점(`17.8.7`) · 백업 3요소 · 롤백 복원 · 데이터 이관 |
+| [`security-k8s-audit`](tracks/security-k8s-audit/goal.md) | 2주 | K8s 5대 영역 읽기 전용 전수 감사 · `etcd` mTLS/`EncryptionConfiguration` 무중단 키 회전 · Audit/런타임 침해 헌팅 · 무삭제 파드 격리·증거 보존 |
 
 
 

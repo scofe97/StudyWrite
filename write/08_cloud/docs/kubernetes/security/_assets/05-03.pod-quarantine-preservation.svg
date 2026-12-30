@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 572" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">침해 의심 파드 무삭제 초동 격리·증거 보존 4단계</title><desc id="dd">침해 파드 확정 직후 삭제 없이 진행하는 4단계 절차와 금지 행동 대비. 1단계 빈 Ingress·Egress NetworkPolicy 선적용과 kubectl cordon, 2단계 라벨 분리(app- 제거, quarantine=true 로 RS·Service 이탈 및 정책 매칭 — 허용 합산·기존 세션 별도 확인), 3단계 휘발성 동결(/checkpoint, nsenter ss), 4단계 로그·etcd 스냅샷 SHA-256 봉인·통보 순으로 진행하며 각 단계의 금지 행동(drain, delete pod, kubectl exec, 노드 재부팅)을 하단 행에서 대조한다.</desc>
+<rect width="960" height="572" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROCESS · NON-DESTRUCTIVE CONTAINMENT &amp; PRESERVATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">침해 의심 파드 무삭제 초동 격리·증거 보존 4단계</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">삭제와 재부팅을 막고 정책 선적용·cordon → 라벨 분리 → 휘발성 동결 → 해시 봉인 순으로 보존합니다</text>
+<rect x="128" y="92" width="160" height="24" rx="12" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="208" y="109" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 침해 파드 확정</text>
+<path d="M 208 116 L 208 136" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="104" y="188" width="832" height="104" fill="#F5F5F305"/>
+<line x1="12" y1="188" x2="936" y2="188" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="58" y="234" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">ACTION</text>
+<text x="58" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">실행 조치</text>
+<line x1="12" y1="292" x2="936" y2="292" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="58" y="338" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">EFFECT</text>
+<text x="58" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">보존 · 결과</text>
+<rect x="104" y="396" width="832" height="104" fill="#F0616D0C"/>
+<line x1="12" y1="396" x2="936" y2="396" stroke="#F0616D" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="58" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">FORBID</text>
+<text x="58" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">금지 행동</text>
+<line x1="12" y1="500" x2="936" y2="500" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="104" y1="136" x2="104" y2="500" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="188" y="138" width="40" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="208" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">01</text>
+<text x="208" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정책 · cordon</text>
+<rect x="396" y="138" width="40" height="18" rx="9" fill="#F08A5924" stroke="#F08A59" stroke-width="1.1"/>
+<text x="416" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">02</text>
+<text x="416" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">라벨 분리</text>
+<rect x="604" y="138" width="40" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="624" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">03</text>
+<text x="624" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">휘발성 동결</text>
+<rect x="812" y="138" width="40" height="18" rx="9" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="832" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">04</text>
+<text x="832" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">증적 봉인</text>
+<path d="M 288 240 L 334 240" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 496 240 L 542 240" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 704 240 L 750 240" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 208 276 L 208 306" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<path d="M 416 276 L 416 306" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<path d="M 624 276 L 624 306" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<path d="M 832 276 L 832 306" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<rect x="128" y="204" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="128" y="204" width="160" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="208" y="226" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 정책 · cordon</text>
+<text x="208" y="246" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">빈 Ingress·Egress</text>
+<text x="208" y="264" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kubectl cordon</text>
+<rect x="336" y="204" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="336" y="204" width="160" height="72" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="416" y="226" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 라벨 분리</text>
+<text x="416" y="246" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">app- 제거</text>
+<text x="416" y="264" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">quarantine=true</text>
+<rect x="544" y="204" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="544" y="204" width="160" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="624" y="226" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3 휘발성 동결</text>
+<text x="624" y="246" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">/checkpoint</text>
+<text x="624" y="264" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">nsenter · ss</text>
+<rect x="752" y="204" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="752" y="204" width="160" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="832" y="226" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4 증적 봉인</text>
+<text x="832" y="246" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로그 · etcd 스냅샷</text>
+<text x="832" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">sha256sum · 통보</text>
+<rect x="128" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="128" y="308" width="160" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="208" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">차폐 정책 선적용</text>
+<text x="208" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">노드 신규 배치 차단</text>
+<rect x="336" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="336" y="308" width="160" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.0"/>
+<text x="416" y="330" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">RS 이탈 · 정책 매칭</text>
+<text x="416" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 대체 파드 생성</text>
+<text x="416" y="368" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">합산 · 세션 확인</text>
+<rect x="544" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="544" y="308" width="160" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="624" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">휘발성 증거 보존</text>
+<text x="624" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">메모리 · 소켓 유지</text>
+<rect x="752" y="308" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="752" y="308" width="160" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="832" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">무결성 · 통보</text>
+<text x="832" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">해시 확정 · 읽기 전용</text>
+<rect x="128" y="412" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="128" y="412" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="208" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">drain 금지</text>
+<text x="208" y="464" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">파드 축출 · 종료</text>
+<rect x="336" y="412" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="336" y="412" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="416" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">delete pod 금지</text>
+<text x="416" y="464" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">휘발성 증거 소실</text>
+<rect x="544" y="412" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="544" y="412" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="624" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">exec 금지</text>
+<text x="624" y="464" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">현장 변조 · 노출</text>
+<rect x="752" y="412" width="160" height="72" rx="6" fill="#0D1117"/>
+<rect x="752" y="412" width="160" height="72" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.1"/>
+<text x="832" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">재부팅 금지</text>
+<text x="832" y="464" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">디스크 · 로그 덮임</text>
+<line x1="12" y1="524" x2="936" y2="524" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="548" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="537" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="110" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실행 조치</text>
+<rect x="192" y="537" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="214" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">라벨 분리(핵심)</text>
+<rect x="338" y="537" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="360" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">보존 · 결과</text>
+<rect x="458" y="537" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="480" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">조건부 점검</text>
+<rect x="575" y="537" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="597" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">금지 행동</text>
+</svg>
