@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 712" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">VM·컨테이너 가상 네트워크 데이터패스 대조</title><desc id="dd">게스트·컨테이너 격리 공간, 호스트 유저공간(Ring 3), 호스트 커널 데이터패스(Ring 0), 물리 NIC 네 계층에서 세 패킷 경로를 비교한다. 경로 A는 vhost-net 활성 전제로 VM virtio-net이 A1(vhost-net Ring 0 직결)을 통해 TAP으로 건너뛰고(QEMU는 TAP fd 제어만 수행), A2 Linux Bridge, A3 물리 NIC로 송출된다. 경로 B는 컨테이너 A eth0이 B1 호스트 veth, B2 openvswitch.ko(br-int)로 들어가 캐시 미스 시에만 B3 upcall로 ovs-vswitchd 판정 후 Megaflow를 적재하며, 히트 시 B4로 직행해 genev_sys_6081(Geneve 터널 포트)과 B5를 거쳐 물리 NIC로 나간다. 경로 C는 컨테이너 B eth0(veth·netkit)이 C1 eBPF tc·netkit 훅을 거쳐 목적지에 따라 C2a bpf_redirect_neigh(Pod→물리 NIC) 또는 C2b bpf_redirect_peer(Pod→피어 Netns 컨테이너)로 갈라진다.</desc>
+<rect width="960" height="712" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 05-04 · ARCHITECTURE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">VM·컨테이너 가상 네트워크 데이터패스 대조</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">VM(vhost-net·TAP·Bridge), 컨테이너(veth·OVS/OVN), eBPF 단축 경로의 계층 경유 차이</text>
+<rect x="16" y="244" width="192" height="372" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="28" y="234.25" width="115.1" height="19.5" fill="#0D1117"/>
+<text x="36" y="248.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">게스트·컨테이너</text>
+<rect x="268" y="100" width="536" height="96" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="284" y="90.25" width="187.6" height="19.5" fill="#0D1117"/>
+<text x="292" y="104.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">호스트 유저공간 (Ring 3)</text>
+<rect x="268" y="244" width="536" height="372" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="620" y="234.25" width="161.6" height="19.5" fill="#0D1117"/>
+<text x="628" y="248.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">호스트 커널 (Ring 0)</text>
+<text x="890" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">물리 계층</text>
+<path d="M 336 180 L 336 276" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="3 3"/>
+<text x="326" y="224" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TAP fd (제어)</text>
+<path d="M 192 304 L 276 304" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<text x="234" y="292" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">A1</text>
+<text x="238" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">vhost-net</text>
+<path d="M 392 304 L 420 304" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<text x="406" y="292" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">A2</text>
+<path d="M 540 304 L 836 304" fill="none" stroke="#6A95D8" stroke-width="1.6" marker-end="url(#info)"/>
+<text x="716" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">A3 커널 브리지 송출</text>
+<path d="M 192 400 L 276 400" fill="none" stroke="#E3B341" stroke-width="1.8" marker-end="url(#warn)"/>
+<text x="230" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B1</text>
+<path d="M 384 400 L 420 400" fill="none" stroke="#E3B341" stroke-width="1.8" marker-end="url(#warn)"/>
+<text x="402" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B2</text>
+<path d="M 560,372 V 312 a 8,8 0 0,0 0,-16 V 184" fill="none" stroke="#E3B341" stroke-width="1.2" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="552" y="224" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">B3 upcall (미스 시)</text>
+<path d="M 588,180 V 296 a 8,8 0 0,1 0,16 V 368" fill="none" stroke="#F08A59" stroke-width="1.3" marker-end="url(#acc)" stroke-dasharray="4 3"/>
+<text x="596" y="224" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Megaflow 적재</text>
+<path d="M 604 400 L 668 400" fill="none" stroke="#E3B341" stroke-width="2.2" marker-end="url(#warn)"/>
+<text x="636" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B4</text>
+<text x="636" y="419" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">히트 직행</text>
+<path d="M 796 400 L 836 400" fill="none" stroke="#E3B341" stroke-width="1.8" marker-end="url(#warn)"/>
+<text x="816" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">B5</text>
+<path d="M 192 496 L 276 496" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="230" y="484" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">C1</text>
+<path d="M 508 496 L 836 496" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="672" y="482" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">C2a bpf_redirect_neigh</text>
+<text x="672" y="515" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">Pod→NIC (이웃 조회)</text>
+<path d="M 472 524 L 472 572 L 192 572" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="374" y="560" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">C2b bpf_redirect_peer</text>
+<text x="374" y="592" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#3FB98C">Pod↔Pod (타 Netns)</text>
+<rect x="276" y="124" width="120" height="56" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="336" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">QEMU</text>
+<text x="336" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">장치 제어</text>
+<rect x="504" y="124" width="224" height="56" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="616" y="148" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">ovs-vswitchd</text>
+<text x="616" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">OpenFlow 판정</text>
+<rect x="32" y="276" width="160" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="112" y="300" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">VM 게스트</text>
+<text x="112" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">virtio-net</text>
+<rect x="32" y="372" width="160" height="56" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="112" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">컨테이너 A</text>
+<text x="112" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">eth0 (veth 쌍)</text>
+<rect x="32" y="468" width="160" height="56" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="112" y="492" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">컨테이너 B</text>
+<text x="112" y="512" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">eth0 (veth·netkit)</text>
+<rect x="32" y="544" width="160" height="56" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="112" y="568" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">피어 컨테이너</text>
+<text x="112" y="588" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">타 Netns (veth·netkit)</text>
+<rect x="276" y="276" width="116" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="334" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">TAP</text>
+<text x="334" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">/dev/net/tun</text>
+<rect x="420" y="276" width="120" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="480" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Linux Bridge</text>
+<text x="480" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">FDB · netfilter</text>
+<rect x="276" y="372" width="108" height="56" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="330" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">호스트 veth</text>
+<text x="330" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">L2 피어</text>
+<rect x="420" y="372" width="184" height="56" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.6"/>
+<text x="512" y="396" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">openvswitch.ko</text>
+<text x="512" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">br-int · Megaflow</text>
+<rect x="668" y="372" width="128" height="56" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="732" y="396" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">genev_sys_6081</text>
+<text x="732" y="416" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Geneve 터널 포트</text>
+<rect x="276" y="468" width="232" height="56" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="392" y="492" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">eBPF tc / netkit</text>
+<text x="392" y="512" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">veth · netkit BPF 훅</text>
+<rect x="836" y="276" width="108" height="248" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="890" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">물리 NIC</text>
+<text x="890" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">언더레이</text>
+<text x="890" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">송수신</text>
+<line x1="12" y1="636" x2="936" y2="636" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="660" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#8B98A9">LEGEND</text>
+<rect x="92" y="649" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="114" y="660" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">A VM·Bridge</text>
+<rect x="220" y="649" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="242" y="660" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">B veth·OVS/OVN</text>
+<rect x="372" y="649" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="394" y="660" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Megaflow(초점)</text>
+<rect x="518" y="649" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="540" y="660" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">C eBPF 우회</text>
+<line x1="92" y1="682" x2="120" y2="682" stroke="#8B98A9" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="128" y="686" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">점선: 제어·upcall(미스)·캐시 적재</text>
+</svg>

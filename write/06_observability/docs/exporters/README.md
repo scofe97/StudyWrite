@@ -15,7 +15,7 @@ updated: 2026-12-30
 
 ---
 
-> Prometheus exporter의 멀티 타깃 수집 구조와 최소 권한 계정, 카디널리티 가드, 외부 합성 모니터링 프로브와 단명 배치 메트릭 수집·미실행 경보 운영을 다룹니다.
+> Prometheus exporter의 멀티 타깃 수집 구조와 최소 권한 계정, 카디널리티 가드, 외부 합성 모니터링 프로브, 단명 배치 메트릭 수집·미실행 경보, 프록시 3종 메트릭 노출 구조와 경보 운영을 다룹니다.
 
 ## 번호별 주제
 
@@ -26,6 +26,8 @@ updated: 2026-12-30
 - 02 합성 모니터링·프로브·배치 exporter
   - [02-01.Blackbox Exporter·합성 모니터링](02-01.Blackbox%20Exporter·합성%20모니터링.md) — `/probe` 4종 모듈, 멀티 타깃 relabeling, 단계별 지연·인증서 만료 알림과 SSRF 방어
   - [02-02.Pushgateway와 단명 배치 메트릭·미실행 경보](02-02.Pushgateway%EC%99%80%20%EB%8B%A8%EB%AA%85%20%EB%B0%B0%EC%B9%98%20%EB%A9%94%ED%8A%B8%EB%A6%AD%C2%B7%EB%AF%B8%EC%8B%A4%ED%96%89%20%EA%B2%BD%EB%B3%B4.md) — 단명 배치 수집 경로(Pushgateway·`textfile`), `honor_labels`·`PUT`/`POST`/`DELETE` 규약, 타임스탬프 게이지·`increase()`/`absent()` 경보
+- 03 프록시·로드밸런서 exporter
+  - [03-01.프록시 메트릭·Nginx·Envoy·HAProxy exporter](03-01.%ED%94%84%EB%A1%9D%EC%8B%9C%20%EB%A9%94%ED%8A%B8%EB%A6%AD%C2%B7Nginx%C2%B7Envoy%C2%B7HAProxy%20exporter.md) — Nginx `stub_status`·`nginx-prometheus-exporter` 한계와 보완 경로, Envoy `/stats/prometheus`, HAProxy `PROMEX`와 경보식
 
 
 

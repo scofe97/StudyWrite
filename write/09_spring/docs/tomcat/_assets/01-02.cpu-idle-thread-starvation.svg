@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 632" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="open-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polyline points="1 1, 7 4, 1 7" fill="none" stroke="#F0616D" stroke-width="1.4"/></marker>
+</defs>
+<title id="dt">CPU 한산 중 작업 스레드 풀 고갈과 미취소 실행</title><desc id="dd">Nginx, Tomcat 작업 스레드 풀(200/200 I/O 대기, CPU 5%), 느린 외부 API·DB 사이에서 #201 요청이 TaskQueue에 갇혀 60s proxy_read_timeout 504를 받고, 앞단 FIN 뒤에도 취소 없이 실행 후 응답 쓰기에서 ClientAbortException이 발생하는 흐름</desc>
+<rect width="920" height="632" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · CPU IDLE THREAD STARVATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">CPU 한산 중 작업 스레드 풀 고갈과 미취소 실행</text>
+<text x="12" y="76" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">200개 작업 스레드가 대기하면 CPU 5%에서도 #201이 큐에 갇혀 60s 504를 맞고, 종료 뒤에도 실행된다</text>
+<rect x="72.0" y="104" width="216" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="180" y="126" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Nginx (앞단 프록시)</text>
+<text x="180" y="145" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">proxy_read_timeout 60s</text>
+<rect x="368.0" y="104" width="216" height="52" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.4"/>
+<text x="476" y="126" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Tomcat 작업 스레드 풀</text>
+<text x="476" y="145" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">200/200 I/O 대기 · CPU 5%</text>
+<rect x="664.0" y="104" width="216" height="52" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="772" y="126" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">느린 외부 API · DB</text>
+<text x="772" y="145" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">응답 75s · 락 점유</text>
+<line x1="180" y1="160" x2="180" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="476" y1="160" x2="476" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="772" y1="160" x2="772" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<text x="56" y="184" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#5E6B7E">t=0s</text>
+<line x1="60" y1="180" x2="68" y2="180" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="340" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#5E6B7E">t=60s</text>
+<line x1="60" y1="336" x2="68" y2="336" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="444" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#5E6B7E">t=75s</text>
+<line x1="60" y1="440" x2="68" y2="440" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="548" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#5E6B7E">t&gt;75s</text>
+<line x1="60" y1="544" x2="68" y2="544" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="472" y="172" width="8" height="380" fill="#161B22" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="768" y="224" width="8" height="224" fill="#161B22" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="768" y="484" width="8" height="20" fill="#161B22" stroke="#8B98A9" stroke-width="0.8"/>
+<path d="M 186 180 L 468 180" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="328.0" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 시작: 요청 #1~200 유입</text>
+<text x="328.0" y="197" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">작업 스레드 200/200 할당</text>
+<path d="M 482 232 L 764 232" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="624.0" y="223" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2 동기 I/O 대기 (75s)</text>
+<text x="624.0" y="249" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">I/O 대기 · CPU 5% (#201 대표)</text>
+<path d="M 186 284 L 468 284" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="328.0" y="275" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">3 요청 #201 전달</text>
+<text x="328.0" y="301" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">TaskQueue(대기열) · 가용 0</text>
+<line x1="480" y1="336" x2="492" y2="336" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="490.0" y="324" width="164" height="24" rx="4" fill="#0D1117" stroke="#E3B341" stroke-width="1.1"/>
+<text x="572" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">TaskQueue 60s 정체</text>
+<rect x="98.0" y="324" width="164" height="24" rx="4" fill="#0D1117" stroke="#F0616D" stroke-width="1.1"/>
+<text x="180" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">60s 만료 → 504 반환</text>
+<path d="M 186 388 L 468 388" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#open-bad)" stroke-dasharray="5 4"/>
+<text x="328.0" y="379" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">4 #201 소켓 종료 (FIN)</text>
+<text x="328.0" y="405" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">proxy_read_timeout 60s</text>
+<path d="M 766 440 L 484 440" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="6 4"/>
+<text x="624.0" y="431" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5 선행 응답 완료 (75s)</text>
+<text x="624.0" y="457" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">작업 스레드 1개 복귀</text>
+<path d="M 482 492 L 764 492" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="624.0" y="483" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">6 #201 미취소 실행</text>
+<text x="624.0" y="509" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">종료 뒤에도 쿼리·락 실행</text>
+<path d="M 470 544 L 188 544" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="6 4"/>
+<text x="328.0" y="535" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">7 #201 응답 쓰기 실패</text>
+<text x="328.0" y="561" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Broken pipe → ClientAbort</text>
+<line x1="12" y1="588" x2="872" y2="588" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="610" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="599" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="114" y="610" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">요청 유입</text>
+<rect x="197" y="599" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="219" y="610" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">큐·I/O 대기</text>
+<rect x="320" y="599" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="342" y="610" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">포화 대상(Focal)</text>
+<rect x="480" y="599" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="502" y="610" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">504·미취소·실패</text>
+<rect x="630" y="599" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="652" y="610" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">선행 완료</text>
+</svg>

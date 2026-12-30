@@ -9,6 +9,7 @@ source:
 related:
   - ./lsof 포트·스크립트용 출력.md
   - ../README.md
+  - ../../filesystem/03-03.inode%C2%B7%EC%98%88%EC%95%BD%20%EB%B8%94%EB%A1%9D%C2%B7ENOSPC%20%EC%9B%90%EC%9D%B8%20%EB%AA%A8%EB%8D%B8.md
   - ../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md
 updated: 2026-11-13
 ---

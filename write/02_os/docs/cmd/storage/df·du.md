@@ -8,6 +8,7 @@ source:
 related:
   - ../README.md
   - ../resource/lsof.md
+  - ../../filesystem/03-03.inode%C2%B7%EC%98%88%EC%95%BD%20%EB%B8%94%EB%A1%9D%C2%B7ENOSPC%20%EC%9B%90%EC%9D%B8%20%EB%AA%A8%EB%8D%B8.md
   - ../service/journalctl 저장 공간·읽기 권한.md
   - ../text/sort·uniq·wc.md
   - ../../../book/learning-modern-linux/08-01.%EC%9E%AC%EB%8A%94%20%EA%B2%83%EC%9D%80%20%EB%B0%94%EA%B9%A5%EC%9D%B4%EA%B3%A0%20%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B2%83%EC%9D%80%20%EC%95%88%EC%9D%B4%EB%8B%A4.md

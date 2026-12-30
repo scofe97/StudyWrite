@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 576" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">OOMKilled 오프힙 격차 5단계 추적과 처방</title><desc id="dd">Rebalance 파드 OOMKilled 발생 시 3개 관측·조치 레인(JVM·앱, cgroup 지표, NMT·덤프)을 거쳐 1 Heap 단독 관측(4.37 GB, Max 91% · 6 GB 73%, 원인 미상) → 2 cgroup 지표 대조(memory.current ≈ 6.0 GB, memory.max 도달, SIGKILL Exit 137) → 3 격차 산출(6.0 - 4.37 ≈ 1.63 GB, 관측 ~1.03 GB, 사각지대 ~0.60 GB) → 4 NMT와 힙 덤프 교차(G1 GC ~100~150 MB는 NMT, JImage 153 MB·Artery·Netty는 힙 덤프, focal 04 TRACE) → 5 헤드룸·풀 조정(2/4/8 GB 컨테이너별 50/60/70% 차등, Artery 프레임·풀 축소, 버퍼 풀 128 미만)으로 이어지는 5단계 프로세스 도식.</desc>
+<rect width="980" height="576" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROCESS · 02-01 §6</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">OOMKilled 오프힙 격차 5단계 추적과 처방</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Heap 4.37 GB 와 memory.current 6.0 GB 의 격차를 NMT(G1)·덤프(JImage·Artery·Netty)로 가른 뒤 차등 조정합니다</text>
+<rect x="624" y="96" width="172" height="420" fill="#F08A5909" stroke="none"/>
+<rect x="172" y="98" width="44" height="18" rx="9" fill="#5E6B7E1E" stroke="#5E6B7E" stroke-width="1.0"/>
+<text x="194" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">01</text>
+<text x="194" y="131" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#8B98A9">OBSERVE</text>
+<rect x="344" y="98" width="44" height="18" rx="9" fill="#5E6B7E1E" stroke="#5E6B7E" stroke-width="1.0"/>
+<text x="366" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">02</text>
+<text x="366" y="131" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#8B98A9">COMPARE</text>
+<rect x="516" y="98" width="44" height="18" rx="9" fill="#5E6B7E1E" stroke="#5E6B7E" stroke-width="1.0"/>
+<text x="538" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">03</text>
+<text x="538" y="131" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#8B98A9">DIFF</text>
+<rect x="684" y="98" width="52" height="18" rx="9" fill="#F08A5930" stroke="#F08A59" stroke-width="1.6"/>
+<text x="710" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">04</text>
+<text x="710" y="131" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="700" fill="#F08A59">TRACE</text>
+<rect x="860" y="98" width="44" height="18" rx="9" fill="#5E6B7E1E" stroke="#5E6B7E" stroke-width="1.0"/>
+<text x="882" y="111" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F5F5F3">05</text>
+<text x="882" y="131" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#8B98A9">REMEDIATE</text>
+<rect x="108" y="144" width="860" height="124" fill="#F5F5F306"/>
+<line x1="16" y1="144" x2="968" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="54" y="192" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#3FB98C">APP</text>
+<text x="54" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">JVM · 앱</text>
+<line x1="16" y1="268" x2="968" y2="268" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="54" y="316" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#E3B341">CG</text>
+<text x="54" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">cgroup 지표</text>
+<rect x="108" y="392" width="860" height="124" fill="#F5F5F306"/>
+<line x1="16" y1="392" x2="968" y2="392" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="54" y="440" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">NMT</text>
+<text x="54" y="460" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">NMT · 덤프</text>
+<line x1="16" y1="516" x2="968" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="108" y1="96" x2="108" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 272 206 L 366 206 L 366 280" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 444 330 L 458 330" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 616 330 L 710 330 L 710 404" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<path d="M 788 454 L 882 454 L 882 256" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<rect x="818" y="332" width="128" height="20" rx="3" fill="#0D1117"/>
+<text x="882" y="346" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11.5" font-weight="600" fill="#F08A59">고정 오프힙 실측 반영</text>
+<rect x="116" y="158" width="156" height="96" rx="6" fill="#0D1117"/>
+<rect x="116" y="158" width="156" height="96" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<rect x="122" y="164" width="26" height="14" rx="3" fill="#F0616D26" stroke="none"/>
+<text x="135" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#F0616D">APP</text>
+<text x="153" y="176" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="700" fill="#F5F5F3">1. Heap 관측</text>
+<text x="194" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">Heap 4.37 GB</text>
+<text x="194" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">Max 91% / 6 GB 73%</text>
+<text x="194" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">원인 미상 · 착시</text>
+<rect x="288" y="282" width="156" height="96" rx="6" fill="#0D1117"/>
+<rect x="288" y="282" width="156" height="96" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="294" y="288" width="26" height="14" rx="3" fill="#E3B34126" stroke="none"/>
+<text x="307" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#E3B341">CG</text>
+<text x="325" y="300" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="700" fill="#F5F5F3">2. 지표 대조</text>
+<text x="366" y="324" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">memory.current ≈ 6 GB</text>
+<text x="366" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">memory.max 도달</text>
+<text x="366" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">SIGKILL · Exit 137</text>
+<rect x="460" y="282" width="156" height="96" rx="6" fill="#0D1117"/>
+<rect x="460" y="282" width="156" height="96" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="466" y="288" width="26" height="14" rx="3" fill="#E3B34126" stroke="none"/>
+<text x="479" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#E3B341">CG</text>
+<text x="497" y="300" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="700" fill="#F5F5F3">3. 격차 산출</text>
+<text x="538" y="324" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">6.0 - 4.37 ≈ 1.63 GB</text>
+<text x="538" y="344" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">관측 ~1.03 GB</text>
+<text x="538" y="364" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">사각지대 ~0.60 GB</text>
+<rect x="632" y="406" width="156" height="96" rx="6" fill="#0D1117"/>
+<rect x="632" y="406" width="156" height="96" rx="6" fill="#F08A591E" stroke="#F08A59" stroke-width="1.8"/>
+<rect x="638" y="412" width="26" height="14" rx="3" fill="#F08A5926" stroke="none"/>
+<text x="651" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#F08A59">NMT</text>
+<text x="669" y="424" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="700" fill="#F08A59">4. NMT·덤프 교차</text>
+<text x="710" y="448" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">NMT: G1 ~100~150 MB</text>
+<text x="710" y="468" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">덤프: JImage 153 MB</text>
+<text x="710" y="488" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">덤프: Artery · Netty</text>
+<rect x="804" y="158" width="156" height="96" rx="6" fill="#0D1117"/>
+<rect x="804" y="158" width="156" height="96" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="810" y="164" width="26" height="14" rx="3" fill="#3FB98C26" stroke="none"/>
+<text x="823" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8.5" font-weight="700" fill="#3FB98C">APP</text>
+<text x="841" y="176" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="700" fill="#F5F5F3">5. 헤드룸·풀 조정</text>
+<text x="882" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">2/4/8 GB → 50/60/70%</text>
+<text x="882" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Artery 프레임·풀 축소</text>
+<text x="882" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">버퍼 풀 &lt; 128</text>
+<line x1="12" y1="528" x2="968" y2="528" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="550" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="539" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="112" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">힙 단독 관측 · 미상</text>
+<rect x="254.5" y="539" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="274.5" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">지표 대조 · 격차</text>
+<rect x="396.7" y="539" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="416.7" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">NMT·덤프 분리</text>
+<rect x="521.7" y="539" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="541.7" y="550" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">헤드룸 · 풀 축소</text>
+</svg>

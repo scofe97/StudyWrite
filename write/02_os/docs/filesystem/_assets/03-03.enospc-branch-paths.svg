@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1064" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">ENOSPC 반환 여섯 갈래 커널 경로</title><desc id="dd">비디스크 시스템 콜(inotify·shmget·clone)은 관문 1만 거치고, 파일 I/O 시스템 콜(open·mkdir·write)은 관문 2~6을 순서대로 거칩니다. 모든 마름모는 예(우측 거부), 아니오(하단 통과)로 극성이 통일되며 관문 4 ext4 예약 구간은 비특권(&lt;5%+resv_clusters)과 root(&lt;resv_clusters) 경계를 구분합니다.</desc>
+<rect width="960" height="1064" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · 03-03 §1</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">ENOSPC 반환 여섯 갈래 커널 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 비디스크(상단)·파일 I/O(하단) 두 진입 경로 — 예는 거부, 아니오는 통과</text>
+<text x="24" y="108" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#6A95D8">비디스크 · inotify · shmget · clone</text>
+<line x1="20" y1="336" x2="940" y2="336" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="6 4"/>
+<text x="24" y="360" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#6A95D8">파일 I/O · open · mkdir · write</text>
+<path d="M 216 152 L 216 178" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="230" y="172" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 진입</text>
+<path d="M 216 252 L 216 282" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="230" y="272" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">아니오 · 확보</text>
+<path d="M 216 408 L 216 438" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="230" y="428" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 진입</text>
+<path d="M 216 512 L 216 542" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="230" y="532" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3 아니오 · open·mkdir</text>
+<path d="M 216 616 L 216 646" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="230" y="636" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">4 아니오 · 블록 할당</text>
+<path d="M 216 720 L 216 750" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="230" y="740" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">5 아니오 · ≥5%+resv · root(≥resv)</text>
+<path d="M 216 824 L 216 854" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="230" y="844" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">6 아니오 · 풀 확보</text>
+<path d="M 216 928 L 216 958" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="230" y="948" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">7 아니오 · 블록 확보</text>
+<path d="M 416 216 L 578 216" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="498" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">1a 예</text>
+<path d="M 416 476 L 578 476" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="498" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2a 예</text>
+<path d="M 416 580 L 578 580" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="498" y="570" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3a 예</text>
+<path d="M 416 684 L 578 684" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="498" y="674" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">4a 예</text>
+<path d="M 416 788 L 578 788" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="498" y="778" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">5a 예</text>
+<path d="M 416 892 L 578 892" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="498" y="882" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">6a 예</text>
+<rect x="24" y="116" width="384" height="36" rx="20" fill="#0D1117"/>
+<rect x="24" y="116" width="384" height="36" rx="20" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="216" y="139" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">시작: inotify · shmget · clone</text>
+<rect x="72" y="284" width="288" height="36" rx="20" fill="#0D1117"/>
+<rect x="72" y="284" width="288" height="36" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="216" y="307" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">비디스크 자원 확보 완료</text>
+<rect x="24" y="372" width="384" height="36" rx="20" fill="#0D1117"/>
+<rect x="24" y="372" width="384" height="36" rx="20" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="216" y="395" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">시작: open · mkdir · write</text>
+<rect x="44" y="960" width="344" height="36" rx="20" fill="#0D1117"/>
+<rect x="44" y="960" width="344" height="36" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="216" y="983" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">정상 할당 · 쓰기 완료</text>
+<polygon points="216,180 416,216 216,252 16,216" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="216" y="213" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">1. 비디스크 한도 초과?</text>
+<text x="216" y="231" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">watches≥8192(RAM 1%)·userns</text>
+<polygon points="216,440 416,476 216,512 16,476" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="216" y="473" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">2. 디스크 쿼터 초과?</text>
+<text x="216" y="491" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">user·group·XFS proj</text>
+<polygon points="216,544 416,580 216,616 16,580" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="216" y="577" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">3. inode 고갈?</text>
+<text x="216" y="595" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">IFree=0 · IUse%=100%</text>
+<polygon points="216,648 416,684 216,720 16,684" fill="#0D1117"/>
+<polygon points="216,648 416,684 216,720 16,684" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="216" y="681" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">4. ext4 예약 구간 거부?</text>
+<text x="216" y="699" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">&lt;5%+resv · root&lt;resv</text>
+<polygon points="216,752 416,788 216,824 16,788" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="216" y="785" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">5. 풀 · 청크 고갈?</text>
+<text x="216" y="803" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">thin Data%=100% · Btrfs</text>
+<polygon points="216,856 416,892 216,928 16,892" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="216" y="889" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">6. 데이터 블록 고갈?</text>
+<text x="216" y="907" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">Use%=100% · Avail=0</text>
+<rect x="580" y="190" width="360" height="52" rx="20" fill="#0D1117"/>
+<rect x="580" y="190" width="360" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="760" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">비디스크 -ENOSPC(28)</text>
+<text x="760" y="231" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">inotify·shmmni=4096·userns</text>
+<rect x="580" y="450" width="360" height="52" rx="20" fill="#0D1117"/>
+<rect x="580" y="450" width="360" height="52" rx="20" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="760" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">-EDQUOT(122) · XFS 예외</text>
+<text x="760" y="491" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">일반 EDQUOT · XFS ENOSPC</text>
+<rect x="580" y="554" width="360" height="52" rx="20" fill="#0D1117"/>
+<rect x="580" y="554" width="360" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="760" y="576" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">inode 고갈 -ENOSPC(28)</text>
+<text x="760" y="595" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">IFree=0 · Use%=40%(여유60%)</text>
+<rect x="580" y="658" width="360" height="52" rx="20" fill="#0D1117"/>
+<rect x="580" y="658" width="360" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="760" y="680" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">예약 거부 -ENOSPC(28)</text>
+<text x="760" y="699" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">uid=1000:5%+resv · root:resv_clusters</text>
+<rect x="580" y="762" width="360" height="52" rx="20" fill="#0D1117"/>
+<rect x="580" y="762" width="360" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="760" y="784" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">스토리지 풀 -ENOSPC(28)</text>
+<text x="760" y="803" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">thin Data%=100% · Btrfs 메타</text>
+<rect x="580" y="866" width="360" height="52" rx="20" fill="#0D1117"/>
+<rect x="580" y="866" width="360" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="760" y="888" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">블록 고갈 -ENOSPC(28)</text>
+<text x="760" y="907" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">열린 FD(NLINK=0)·마운트 가림</text>
+<line x1="12" y1="1016" x2="940" y2="1016" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="1038" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="1027" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="1038" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 판정</text>
+<rect x="178" y="1027" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="198" y="1038" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">쿼터 분기</text>
+<rect x="272" y="1027" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="292" y="1038" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예약 구간 (강조)</text>
+<rect x="416" y="1027" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="436" y="1038" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">할당 완료</text>
+<rect x="510" y="1027" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="530" y="1038" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">거부 (-ENOSPC)</text>
+</svg>

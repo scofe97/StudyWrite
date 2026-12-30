@@ -11,7 +11,7 @@ related:
   - ../../spring-keywords.md
   - ../spring-security/README.md
   - ../../01_core/02-02.%EB%82%B4%EC%9E%A5%20%ED%86%B0%EC%BA%A3%EA%B3%BC%20SpringApplication%20%E2%80%94%20JAR%EB%A1%9C%20WAS%EB%A5%BC%20%ED%92%88%EB%8B%A4.md
-updated: 2026-12-18
+updated: 2026-12-30
 review:
   status: pending
 ---
@@ -25,9 +25,8 @@ review:
 
 > 이미 파일이 있는 묶음만 장 번호를 붙이고, 아직 쓰지 않은 주제는 번호 없는 후보 묶음으로 둡니다.
 
-- `01` 요청 처리·런타임: Servlet `AsyncContext` 비동기 디스패치·비루트 `context-path` 보안 경계·`SseEmitter` 초기 헤더 플러시([01-01](./01-01.Servlet%20AsyncContext%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EB%94%94%EC%8A%A4%ED%8C%A8%EC%B9%98%C2%B7SseEmitter%20%ED%94%8C%EB%9F%AC%EC%8B%9C.md)).
+- `01` 요청 처리·런타임: Servlet `AsyncContext` 비동기 디스패치·비루트 `context-path` 보안 경계·`SseEmitter` 초기 헤더 플러시([01-01](./01-01.Servlet%20AsyncContext%C2%B7%EB%B9%84%EB%8F%99%EA%B8%B0%20%EB%94%94%EC%8A%A4%ED%8C%A8%EC%B9%98%C2%B7SseEmitter%20%ED%94%8C%EB%9F%AC%EC%8B%9C.md)), `maxThreads`·`maxConnections`·`acceptCount` 커넥터 세 상한과 스레드 풀 고갈([01-02](./01-02.maxThreads%C2%B7maxConnections%C2%B7acceptCount%C2%B7%EC%8A%A4%EB%A0%88%EB%93%9C%20%ED%92%80%20%EA%B3%A0%EA%B0%88.md)).
 - `02` 버전·호환성: BOM `tomcat.version` 오버라이드, `10.1.42`·`43` 멀티파트 상한, `TomcatConnectorCustomizer`, 전역 예외 마스킹, `RELAXED_*_CHARS`([02-01](./02-01.Tomcat%20%EB%B2%84%EC%A0%84%20%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C%C2%B7%EB%B3%B4%EC%95%88%20%ED%95%98%EB%93%9C%EB%8B%9D%20%ED%98%B8%ED%99%98%EC%84%B1.md)).
-- 후보 — 01-02 커넥터 세 상한과 커널 큐: maxThreads·maxConnections·acceptCount 와 커널 somaxconn/accept 큐 층위 관계
 
 
 

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1008" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">프록시 502·503·504 반환 주체와 실패 단계 분기</title><desc id="dd">Nginx, Envoy, HAProxy 다단 경로에서 502·503·504 발생 시 1단계 반환 주체(1a 아니오: Envoy via_upstream 및 flag -, 1b 예: Nginx ua='-'·error.log·HAProxy &lt;NOSRV&gt;)를 가른 뒤, 2단계 선택·연결·큐 실패(no live·111·UF·UH·SC·sC·sQ·PC), 3단계 헤더 수신 전 단절·초과(prematurely·104·UC·UPE·SH·PH·too big), 4단계 응답 대기 초과(reading header 110·UT·sH) 및 그 외 자체 응답(limit_req 503·NC·NR·LH·LR)으로 조치 트랙을 나누는 결정 흐름도.</desc>
+<rect width="960" height="1008" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROXY · 00-02 · 5XX TRIAGE FLOWCHART</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">프록시 502·503·504 반환 주체와 실패 단계 분기</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시작: 502·503·504 로그·플래그를 반환 주체부터 확인해 자체 생성 트랙으로 분기합니다.</text>
+<path d="M 220 144 L 220 196" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 220 308 L 220 380" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 220 492 L 220 544" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 220 656 L 220 708" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 220 820 L 220 868" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)" stroke-dasharray="5 3"/>
+<path d="M 392 252 L 552 252" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<path d="M 392 436 L 552 436" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 392 600 L 552 600" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 392 764 L 552 764" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="68" y="100" width="304" height="44" rx="20" fill="#161B22" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="220.0" y="127.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: 프록시 502 · 503 · 504 발생</text>
+<polygon points="220,196 392,252 220,308 48,252" fill="#F08A591F" stroke="#F08A59" stroke-width="1.4"/>
+<text x="220" y="246" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1. 프록시 자체 생성인가?</text>
+<text x="220" y="267" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로그·상세 코드로 주체 판별</text>
+<rect x="552" y="220" width="360" height="64" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="732.0" y="245" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">업스트림 자체 반환 5xx</text>
+<text x="732.0" y="267" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">요청 ID로 앱 로그·트레이스 대조</text>
+<polygon points="220,380 392,436 220,492 48,436" fill="#161B22" stroke="#E3B341" stroke-width="1.3"/>
+<text x="220" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2. 선택·연결·큐 실패인가?</text>
+<text x="220" y="444" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">no live·111·UF·UH</text>
+<text x="220" y="460" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">SC·sC·sQ·PC</text>
+<rect x="552" y="396" width="360" height="80" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.3"/>
+<text x="732.0" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">트랙 A: 선택·연결·큐 점검</text>
+<text x="732.0" y="441" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">no live·111·UF·UH·SC·sC·sQ·PC</text>
+<text x="732.0" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">그룹·소켓·DROP·큐·maxconn (§2~§5)</text>
+<polygon points="220,544 392,600 220,656 48,600" fill="#161B22" stroke="#F0616D" stroke-width="1.3"/>
+<text x="220" y="588" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3. 헤더 전 단절·초과인가?</text>
+<text x="220" y="608" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">prematurely·104·UC·UPE</text>
+<text x="220" y="624" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">SH·PH·too big</text>
+<rect x="552" y="560" width="360" height="80" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.3"/>
+<text x="732.0" y="584" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">트랙 B: 단절·헤더·프로토콜 점검</text>
+<text x="732.0" y="605" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">prematurely·104·UC·UPE·SH·PH·too big</text>
+<text x="732.0" y="626" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">워커 종료·유휴 역전·버퍼·TLS (§2~§5)</text>
+<polygon points="220,708 392,764 220,820 48,764" fill="#161B22" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="220" y="758" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4. 응답 대기 기한 초과인가?</text>
+<text x="220" y="779" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">reading header 110·UT·sH</text>
+<rect x="552" y="732" width="360" height="64" rx="20" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="732.0" y="757" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">트랙 C: 앱·DB·외부 호출 지연</text>
+<text x="732.0" y="779" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스레드 풀·커넥션 풀·트레이스 (§5)</text>
+<rect x="56" y="868" width="328" height="64" rx="20" fill="#161B22" stroke="#8B98A9" stroke-width="1.3"/>
+<text x="220.0" y="893" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">그 외 자체 생성 5xx·4xx (§2~§4)</text>
+<text x="220.0" y="915" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">limit_req 503·NC·NR·LH·LR</text>
+<text x="232" y="174" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 주체 확인</text>
+<text x="232" y="330" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">1b 예 (자체 생성)</text>
+<text x="232" y="348" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Nginx: ua="-" · error.log</text>
+<text x="232" y="364" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">HAProxy: &lt;NOSRV&gt;</text>
+<text x="232" y="522" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2b 아니오</text>
+<text x="232" y="686" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3b 아니오</text>
+<text x="232" y="848" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">4b 아니오</text>
+<text x="472" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">1a 아니오</text>
+<text x="472" y="270" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Envoy: via_upstream</text>
+<text x="472" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">flag -</text>
+<text x="472" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2a 예</text>
+<text x="472" y="588" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3a 예</text>
+<text x="472" y="752" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">4a 예</text>
+<line x1="12" y1="960" x2="912" y2="960" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="982" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="971" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="116" y="982" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 판별</text>
+<rect x="200" y="971" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="220" y="982" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">업스트림 반환</text>
+<rect x="330" y="971" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="350" y="982" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">선택·연결·큐</text>
+<rect x="455" y="971" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="475" y="982" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단절·헤더 초과</text>
+<rect x="593" y="971" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="613" y="982" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">시작·응답 지연</text>
+</svg>

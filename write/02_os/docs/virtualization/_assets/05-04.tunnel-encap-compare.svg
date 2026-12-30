@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 816" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">IP-in-IP·VXLAN·Geneve 캡슐화 바이트·비트 비교</title><desc id="dd">상단은 IPv4 언더레이 기준 세 터널 프로토콜의 와이어 바이트 폭을 동일 축척으로 정렬 비교한다. 외부 Ethernet 14B는 L2 헤더라 L3 MTU 산정에서 제외된다. IP-in-IP는 외부 IPv4 20B(p=4)만 더해 L3 +20B이고, VXLAN은 외부 IPv4 20B(p=17)·UDP 8B(4789, Linux 기본 8472)·VXLAN 8B 고정·내부 Ethernet 14B로 L3 +50B 고정이다. Geneve는 UDP 6081·기본 8B에 4바이트 배수 가변 TLV 옵션(최대 252B=63×4, 예시 폭 12B 점선)을 더해 L3 +50B+TLV이다. 하단은 32비트/행 고정 축척으로 VXLAN(RFC 7348, Flags bit4=I 0x08, Reserved, VNI)과 Geneve 기본 헤더(RFC 8926, Ver, Opt Len, O 제어, C 필수, Reserved, Protocol Type, VNI) 및 4B TLV 옵션 헤더(Option Class, C 필수, Type, R 24-26/3b, Length 27-31/5b)를 대조한다.</desc>
+<rect width="960" height="816" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">VIRTUALIZATION · 05-04 · PACKET STRUCTURE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">IP-in-IP·VXLAN·Geneve 캡슐화 바이트·비트 비교</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 Eth 14B는 L3 MTU 제외 · 하단은 32bit/행 고정 비트 축척(RFC 7348·RFC 8926)</text>
+<text x="12" y="108" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">바이트 폭 (IPv4 · Eth 14B 제외)</text>
+<line x1="148" y1="140" x2="940" y2="140" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="148" y1="136" x2="148" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="148" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0B</text>
+<line x1="238" y1="136" x2="238" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="238" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10B</text>
+<line x1="328" y1="136" x2="328" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="328" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">20B</text>
+<line x1="418" y1="136" x2="418" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="418" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">30B</text>
+<line x1="508" y1="136" x2="508" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="508" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">40B</text>
+<line x1="598" y1="136" x2="598" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="598" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">50B</text>
+<line x1="688" y1="136" x2="688" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="688" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">60B</text>
+<line x1="778" y1="136" x2="778" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="778" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">70B</text>
+<line x1="868" y1="136" x2="868" y2="144" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="868" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">80B</text>
+<text x="136" y="172" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">IP-in-IP</text>
+<text x="136" y="188" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#3FB98C">L3 +20B</text>
+<rect x="148" y="152" width="126" height="48" rx="0" fill="#161B22" stroke="#8B98A9" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="211.0" y="173.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">외부 Eth</text>
+<text x="211.0" y="190.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">14B</text>
+<rect x="274" y="152" width="180" height="48" rx="0" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="364.0" y="173.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">외부 IPv4</text>
+<text x="364.0" y="190.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">20B p=4</text>
+<rect x="454" y="152" width="486" height="48" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="697.0" y="181.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">내부 IP (Eth 없음)</text>
+<text x="136" y="236" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">VXLAN</text>
+<text x="136" y="252" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#6A95D8">L3 +50B</text>
+<rect x="148" y="216" width="126" height="48" rx="0" fill="#161B22" stroke="#8B98A9" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="211.0" y="237.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">외부 Eth</text>
+<text x="211.0" y="254.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">14B</text>
+<rect x="274" y="216" width="180" height="48" rx="0" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="364.0" y="237.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">외부 IPv4</text>
+<text x="364.0" y="254.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">20B p=17</text>
+<rect x="454" y="216" width="72" height="48" rx="0" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="490.0" y="237.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">UDP</text>
+<text x="490.0" y="254.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">8B:4789</text>
+<rect x="526" y="216" width="72" height="48" rx="0" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="562.0" y="237.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">VXLAN</text>
+<text x="562.0" y="254.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">8B 고정</text>
+<rect x="598" y="216" width="126" height="48" rx="0" fill="#F5F5F310" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="661.0" y="237.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">내부 Eth</text>
+<text x="661.0" y="254.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">14B</text>
+<rect x="724" y="216" width="216" height="48" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="832.0" y="245.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">내부 IP</text>
+<text x="454" y="284" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">↑ Linux 기본 8472</text>
+<text x="136" y="336" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">Geneve</text>
+<text x="136" y="352" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F08A59">L3 +50B+TLV</text>
+<rect x="148" y="316" width="126" height="48" rx="0" fill="#161B22" stroke="#8B98A9" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="211.0" y="337.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">외부 Eth</text>
+<text x="211.0" y="354.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">14B</text>
+<rect x="274" y="316" width="180" height="48" rx="0" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="364.0" y="337.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">외부 IPv4</text>
+<text x="364.0" y="354.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">20B p=17</text>
+<rect x="454" y="316" width="72" height="48" rx="0" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="490.0" y="337.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">UDP</text>
+<text x="490.0" y="354.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">8B:6081</text>
+<rect x="526" y="316" width="72" height="48" rx="0" fill="#F08A5918" stroke="#F08A59" stroke-width="1.3"/>
+<text x="562.0" y="337.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Geneve</text>
+<text x="562.0" y="354.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">8B 기본</text>
+<rect x="598" y="316" width="108" height="48" rx="0" fill="#F08A5924" stroke="#F08A59" stroke-width="1.5" stroke-dasharray="4 2"/>
+<text x="652.0" y="337.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">TLV 예시</text>
+<text x="652.0" y="354.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">12B·4×N</text>
+<rect x="706" y="316" width="126" height="48" rx="0" fill="#F5F5F310" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="769.0" y="337.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">내부 Eth</text>
+<text x="769.0" y="354.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">14B</text>
+<rect x="832" y="316" width="108" height="48" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="886.0" y="345.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">내부 IP</text>
+<text x="652" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">최대 252B (63×4)</text>
+<line x1="12" y1="404" x2="936" y2="404" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="12" y="432" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">비트 구조 (32b/행)</text>
+<line x1="148" y1="460" x2="916" y2="460" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<line x1="148" y1="456" x2="148" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="148" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0</text>
+<line x1="196" y1="456" x2="196" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="196" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">2</text>
+<line x1="244" y1="456" x2="244" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="244" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">4</text>
+<line x1="340" y1="456" x2="340" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="340" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">8</text>
+<line x1="388" y1="456" x2="388" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="388" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">10</text>
+<line x1="532" y1="456" x2="532" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="532" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">16</text>
+<line x1="724" y1="456" x2="724" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="724" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">24</text>
+<line x1="916" y1="456" x2="916" y2="464" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="916" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">32</text>
+<text x="136" y="490" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">VXLAN</text>
+<text x="136" y="505" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0</text>
+<rect x="148" y="472" width="192" height="42" rx="0" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="244.0" y="490.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">Flags (bit4=I)</text>
+<text x="244.0" y="507.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">0–7/8b(0x08)</text>
+<rect x="340" y="472" width="576" height="42" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="628.0" y="490.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">Reserved</text>
+<text x="628.0" y="507.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">8–31/24b</text>
+<text x="136" y="539" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">32</text>
+<rect x="148" y="514" width="576" height="42" rx="0" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="436.0" y="532.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">VNI</text>
+<text x="436.0" y="549.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">32–55/24b</text>
+<rect x="724" y="514" width="192" height="42" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="820.0" y="532.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">Reserved</text>
+<text x="820.0" y="549.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">56–63/8b</text>
+<text x="136" y="590" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Geneve</text>
+<text x="136" y="605" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0</text>
+<rect x="148" y="572" width="48" height="42" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="172.0" y="590.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">Ver</text>
+<text x="172.0" y="607.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">2b</text>
+<rect x="196" y="572" width="144" height="42" rx="0" fill="#F08A5924" stroke="#F08A59" stroke-width="1.6"/>
+<text x="268.0" y="590.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Opt Len</text>
+<text x="268.0" y="607.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">2–7/6b</text>
+<rect x="340" y="572" width="24" height="42" rx="0" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="352.0" y="598.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">O</text>
+<rect x="364" y="572" width="24" height="42" rx="0" fill="#E3B34118" stroke="#E3B341" stroke-width="1.0"/>
+<text x="376.0" y="598.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">C</text>
+<rect x="388" y="572" width="144" height="42" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="460.0" y="590.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">Reserved</text>
+<text x="460.0" y="607.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">10–15/6b</text>
+<rect x="532" y="572" width="384" height="42" rx="0" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="724.0" y="590.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Protocol Type</text>
+<text x="724.0" y="607.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">16–31/16b</text>
+<text x="136" y="639" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">32</text>
+<rect x="148" y="614" width="576" height="42" rx="0" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="436.0" y="632.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">VNI</text>
+<text x="436.0" y="649.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">32–55/24b</text>
+<rect x="724" y="614" width="192" height="42" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="820.0" y="632.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">Reserved</text>
+<text x="820.0" y="649.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">56–63/8b</text>
+<text x="148" y="675" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">b8 O: 제어(OAM) · b9 C: 필수</text>
+<text x="136" y="710" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">TLV 헤더</text>
+<text x="136" y="725" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0</text>
+<rect x="148" y="692" width="384" height="42" rx="0" fill="#F08A5914" stroke="#F08A59" stroke-width="1.0"/>
+<text x="340.0" y="710.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Option Class</text>
+<text x="340.0" y="727.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">0–15/16b</text>
+<rect x="532" y="692" width="24" height="42" rx="0" fill="#E3B34118" stroke="#E3B341" stroke-width="1.0"/>
+<text x="544.0" y="718.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">C</text>
+<rect x="556" y="692" width="168" height="42" rx="0" fill="#F08A5914" stroke="#F08A59" stroke-width="1.0"/>
+<text x="640.0" y="710.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Type</text>
+<text x="640.0" y="727.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">17–23/7b</text>
+<rect x="724" y="692" width="72" height="42" rx="0" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="760.0" y="710.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">R</text>
+<text x="760.0" y="727.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">24–26/3b</text>
+<rect x="796" y="692" width="120" height="42" rx="0" fill="#F08A5918" stroke="#F08A59" stroke-width="1.0"/>
+<text x="856.0" y="710.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Length</text>
+<text x="856.0" y="727.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">27–31/5b</text>
+<line x1="12" y1="756" x2="936" y2="756" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="780" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="92" y="769" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="114" y="780" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">IP-in-IP (+20B)</text>
+<rect x="252" y="769" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="274" y="780" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">외부 UDP·VNI·O</text>
+<rect x="398" y="769" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="420" y="780" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">C 플래그 (폐기)</text>
+<rect x="543" y="769" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="565" y="780" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Geneve TLV(초점)</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 728" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">프록시 3종 메트릭 노출 구조와 관측 깊이</title><desc id="dd">Nginx OSS의 stub_status·별도 exporter·access_log 보완 경로·상용 Plus /api 분리와 Envoy 내장 /stats/prometheus, HAProxy 내장 PROMEX /metrics의 수집 구조 및 관측 깊이 대조</desc>
+<rect width="1000" height="728" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">EXPORTERS · PROXY METRICS ARCHITECTURE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">프록시 3종 메트릭 노출 구조와 관측 깊이</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">별도 exporter를 거치는 Nginx OSS와 내장 엔드포인트를 쓰는 Envoy·HAProxy의 수집 경로와 한계를 대조합니다</text>
+<text x="20" y="108" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">지표·로그 방향 →</text>
+<text x="598" y="108" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">Pull 15~30초 · Push</text>
+<text x="842" y="108" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">관측 깊이 요약</text>
+<rect x="20" y="128" width="420" height="268" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="119.0" width="194.56" height="18.0" fill="#0D1117"/>
+<text x="40" y="132.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">NGINX · OSS · LOG · PLUS</text>
+<rect x="20" y="420" width="420" height="104" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="411.0" width="202.0" height="18.0" fill="#0D1117"/>
+<text x="40" y="424.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">ENVOY · /stats/prometheus</text>
+<rect x="20" y="544" width="420" height="104" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="535.0" width="135.04" height="18.0" fill="#0D1117"/>
+<text x="40" y="548.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">HAPROXY · PROMEX</text>
+<line x1="668" y1="236" x2="704" y2="236" stroke="#F0616D" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="668" y1="476" x2="704" y2="476" stroke="#3FB98C" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="668" y1="600" x2="704" y2="600" stroke="#E3B341" stroke-width="1.1" stroke-dasharray="3 3"/>
+<path d="M 164 172 L 228 172" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 424 172 L 528 172" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 164 236 L 228 236" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 424 236 L 528 236" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 164 296 L 228 296" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 424 296 L 528 296" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 164 356 L 228 356" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 424 356 L 528 356" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<path d="M 164 476 L 228 476" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 424 476 L 528 476" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 164 600 L 228 600" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 424 600 L 528 600" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<rect x="182" y="163" width="28" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="196" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">N3</text>
+<rect x="182" y="227" width="28" height="18" rx="9" fill="#0D1117" stroke="#F0616D" stroke-width="1.2"/>
+<text x="196" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">N1</text>
+<rect x="462" y="227" width="28" height="18" rx="9" fill="#0D1117" stroke="#F0616D" stroke-width="1.2"/>
+<text x="476" y="240" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F0616D">N2</text>
+<rect x="182" y="287" width="28" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="196" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">N4</text>
+<rect x="182" y="347" width="28" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="196" y="360" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">N5</text>
+<rect x="182" y="467" width="28" height="18" rx="9" fill="#0D1117" stroke="#F08A59" stroke-width="1.2"/>
+<text x="196" y="480" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">E1</text>
+<rect x="462" y="467" width="28" height="18" rx="9" fill="#0D1117" stroke="#F08A59" stroke-width="1.2"/>
+<text x="476" y="480" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">E2</text>
+<rect x="182" y="591" width="28" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.2"/>
+<text x="196" y="604" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">H1</text>
+<rect x="462" y="591" width="28" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.2"/>
+<text x="476" y="604" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">H2</text>
+<text x="476" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">Push</text>
+<rect x="32" y="148" width="132" height="172" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="98" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">JSON access_log</text>
+<text x="98" y="228" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Nginx OSS 워커</text>
+<text x="98" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F0616D">/stub_status</text>
+<text x="98" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">access_log</text>
+<rect x="228" y="148" width="196" height="48" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="326" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">Alloy</text>
+<text x="326" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">JSON 로그 수집</text>
+<rect x="228" y="212" width="196" height="48" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="326" y="232" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">exporter :9113</text>
+<text x="326" y="250" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">전역 8개 지표</text>
+<rect x="228" y="272" width="196" height="48" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="326" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">로그 파서</text>
+<text x="326" y="310" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">v1.11.0 정체</text>
+<rect x="32" y="332" width="132" height="48" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="98" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">Nginx Plus</text>
+<text x="98" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">상용 /api</text>
+<rect x="228" y="332" width="196" height="48" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="326" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">exp --nginx.plus</text>
+<text x="326" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">상용 L7 지표</text>
+<rect x="32" y="452" width="132" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="98" y="472" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Envoy 워커</text>
+<text x="98" y="490" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">통계·xDS·TLS</text>
+<rect x="228" y="452" width="196" height="48" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<text x="326" y="472" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">:15090 / :19001</text>
+<text x="326" y="490" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">/stats/prometheus</text>
+<rect x="32" y="576" width="132" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="98" y="596" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">HAProxy 워커</text>
+<text x="98" y="614" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">USE_PROMEX=1</text>
+<rect x="228" y="576" width="196" height="48" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="326" y="596" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">PROMEX /metrics</text>
+<text x="326" y="614" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#F5F5F3">:8405 · ?scope=</text>
+<rect x="528" y="148" width="140" height="48" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="598" y="168" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">Loki</text>
+<text x="598" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">LogQL 집계</text>
+<rect x="528" y="212" width="140" height="412" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.2"/>
+<text x="598" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F5F5F3">Prometheus</text>
+<text x="598" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TSDB · 경보식</text>
+<text x="598" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">GET /metrics</text>
+<rect x="704" y="148" width="276" height="172" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="716" y="176" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">전역 합계 · 사각지대</text>
+<text x="716" y="206" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">5xx·업스트림 지연 없음</text>
+<text x="716" y="232" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">_total 2개 누락</text>
+<text x="716" y="258" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">파서 v1.11.0 정체</text>
+<text x="716" y="284" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#6A95D8">보완: Alloy · Loki</text>
+<rect x="704" y="420" width="276" height="104" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="716" y="446" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">L7 전체 · 사전 감지</text>
+<text x="716" y="470" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">히스토그램 · 코드 분리</text>
+<text x="716" y="492" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서킷 잔여량(옵션 필요)</text>
+<text x="716" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">TLS 만료 · xDS 거부</text>
+<rect x="704" y="544" width="276" height="104" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<text x="716" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">L7 부분 · 평균 한계</text>
+<text x="716" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">코드 · 큐 · 연결 오류</text>
+<text x="716" y="616" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">지연: 이동 평균 Gauge</text>
+<text x="716" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TLS 만료 없음 · xDS 없음</text>
+<line x1="12" y1="672" x2="952" y2="672" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="694" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="684" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="694" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 초점</text>
+<rect x="209" y="684" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="231" y="694" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">보완·로그</text>
+<rect x="318" y="684" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="340" y="694" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">L7 전체</text>
+<rect x="427" y="684" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="449" y="694" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">L7 부분</text>
+<rect x="536" y="684" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="558" y="694" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">사각지대</text>
+</svg>

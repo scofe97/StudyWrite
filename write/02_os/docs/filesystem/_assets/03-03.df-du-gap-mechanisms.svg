@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 716" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">df(statfs)와 du가 어긋나는 세 구조</title><desc id="dd">유저 공간(프로세스 FD·df·du·lsof -nP +L1), VFS(dentry·마운트·statfs 중계), 파일시스템(superblock·블록) 세 구획에서 A unlink 후 열린 FD(NLINK=0·4GiB 미반환), B 마운트 가림(신규 마운트가 원본 10GiB 은닉·mount --bind 확인), C ext4 예약 블록(100GiB 중 5%+resv_clusters 차감·Avail=0·Use%=100%) 세 조건이 모두 VFS 를 거쳐 갈리는 아키텍처 도식.</desc>
+<rect width="960" height="716" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 03-03 §3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">df(statfs)와 du가 어긋나는 세 구조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: du(dentry 조회)와 df(statfs 조회)가 VFS 를 거쳐 볼륨을 읽을 때 세 조건에서 갈립니다</text>
+<rect x="16" y="96" width="240" height="552" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">유저 공간 · 도구 · FD</text>
+<rect x="352" y="96" width="248" height="552" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="368" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">VFS · dentry · 마운트</text>
+<rect x="696" y="96" width="248" height="552" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="712" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">FS superblock · 블록</text>
+<line x1="20" y1="304" x2="940" y2="304" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="6 4"/>
+<line x1="20" y1="484" x2="940" y2="484" stroke="rgba(191,192,192,0.22)" stroke-width="0.9" stroke-dasharray="6 4"/>
+<text x="24" y="144" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">A · 열린 삭제 FD (4GiB)</text>
+<text x="24" y="328" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">B · 마운트 가림 (10GiB)</text>
+<text x="24" y="508" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">C · ext4 예약 (100GiB)</text>
+<path d="M 248 186 L 358 186" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="304" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">A1 조회</text>
+<path d="M 248 254 L 358 254" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="304" y="244" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">A2 statfs</text>
+<path d="M 592 254 L 702 254" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="648" y="244" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">A2 집계</text>
+<path d="M 248 370 L 358 370" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="304" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">B1 조회</text>
+<path d="M 248 438 L 358 438" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="304" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">B2 --bind</text>
+<path d="M 592 438 L 702 438" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="648" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">B2 실점유</text>
+<path d="M 248 546 L 358 546" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="304" y="536" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">C1 조회</text>
+<path d="M 248 606 L 358 606" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="304" y="596" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">C2 statfs</text>
+<path d="M 592 606 L 702 606" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="648" y="596" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">C2 차감</text>
+<rect x="24" y="160" width="224" height="52" rx="6" fill="#0D1117"/>
+<rect x="24" y="160" width="224" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="136" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">du -xh /var/log</text>
+<text x="136" y="201" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대상 0B</text>
+<rect x="360" y="160" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="360" y="160" width="232" height="52" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="476" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">dentry 제거(unlink)</text>
+<text x="476" y="201" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">NLINK=0 · 트리 소실</text>
+<rect x="24" y="228" width="224" height="52" rx="6" fill="#0D1117"/>
+<rect x="24" y="228" width="224" height="52" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.1"/>
+<text x="136" y="250" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">앱 fd/3 · df -h</text>
+<text x="136" y="269" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">lsof -nP +L1</text>
+<rect x="360" y="228" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="360" y="228" width="232" height="52" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.1"/>
+<text x="476" y="250" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">FD → inode 참조</text>
+<text x="476" y="269" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">statfs(2) 중계</text>
+<rect x="704" y="228" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="704" y="228" width="232" height="52" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="820" y="250" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">inode · 블록 4GiB</text>
+<text x="820" y="269" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">f_bfree 미반환 · +4GiB</text>
+<rect x="24" y="344" width="224" height="52" rx="6" fill="#0D1117"/>
+<rect x="24" y="344" width="224" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="136" y="366" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">du -xh /data</text>
+<text x="136" y="385" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">신규 마운트 · 대상 0B</text>
+<rect x="360" y="344" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="360" y="344" width="232" height="52" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="476" y="366" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">신규 마운트 덮음</text>
+<text x="476" y="385" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원본 10GiB 은닉</text>
+<rect x="24" y="412" width="224" height="52" rx="6" fill="#0D1117"/>
+<rect x="24" y="412" width="224" height="52" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="136" y="434" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">df -h · mount --bind</text>
+<text x="136" y="453" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Used +10GiB · 원본 노출</text>
+<rect x="360" y="412" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="360" y="412" width="232" height="52" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="476" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">비재귀 원본 /data</text>
+<text x="476" y="453" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">바인드 뷰 · 원본 조회</text>
+<rect x="704" y="412" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="704" y="412" width="232" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="820" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">원본 FS 블록 10GiB</text>
+<text x="820" y="453" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">하위 파일 유지</text>
+<rect x="24" y="524" width="224" height="44" rx="6" fill="#0D1117"/>
+<rect x="24" y="524" width="224" height="44" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="136" y="551" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">du 합계 95GiB</text>
+<rect x="360" y="524" width="232" height="44" rx="6" fill="#0D1117"/>
+<rect x="360" y="524" width="232" height="44" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="476" y="551" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">dentry 95GiB</text>
+<rect x="24" y="580" width="224" height="52" rx="6" fill="#0D1117"/>
+<rect x="24" y="580" width="224" height="52" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="136" y="602" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">df -h · uid=1000</text>
+<text x="136" y="621" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Avail=0 · 95/(95+0)=100%</text>
+<rect x="360" y="580" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="360" y="580" width="232" height="52" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="476" y="602" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">ext4_statfs() 전달</text>
+<text x="476" y="621" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">f_bavail 차감</text>
+<rect x="704" y="580" width="232" height="52" rx="6" fill="#0D1117"/>
+<rect x="704" y="580" width="232" height="52" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="820" y="602" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">5GiB + resv_clusters</text>
+<text x="820" y="621" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">100−95−5=0 · ≤16MiB</text>
+<line x1="12" y1="668" x2="940" y2="668" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="690" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="679" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">du 순회 · FS 블록</text>
+<rect x="242" y="679" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="262" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">dentry 제거 · 가림</text>
+<rect x="408" y="679" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="428" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">열린 FD 미반환 (강조)</text>
+<rect x="589" y="679" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="609" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">--bind 노출 경로</text>
+<rect x="739" y="679" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="759" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예약 차감 · 거부</text>
+</svg>

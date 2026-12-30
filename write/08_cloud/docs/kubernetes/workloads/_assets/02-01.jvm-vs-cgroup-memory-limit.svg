@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 448" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">JVM 시야와 커널 cgroup 시야의 메모리 격차</title><desc id="dd">동일한 0~6.0 GB 축 위에서 JVM 시야(MaxRAMPercentage 80% 한도 4.8 GB 안 Used Heap 4.37 GB = Max 대비 91%, 6 GB 대비 73%, GC 여유 0.43 GB)와 커널 cgroup 시야(memory.current (+캐시·커널) = Heap 4.37 GB + 관측 오프힙 ~1.03 GB[Non-Heap 397 MB · Buffer Pool 630 MB] + 사각지대 ~0.60 GB[NMT G1 GC ~100~150 MB · 힙 덤프 JImage 153 MB · 기타] = limits.memory / memory.max 6.0 GB 도달 → SIGKILL Exit 137)를 대조하는 가로 비례 누적 막대 도식.</desc>
+<rect width="960" height="448" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">STACKED BAR · 02-01 §2</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">JVM 시야와 커널 cgroup 시야의 메모리 격차</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">JVM 은 4.37 GB 를 4.8 GB 안으로 보지만, 커널 memory.current 는 오프힙 ~1.63 GB 를 더해 6.0 GB 에서 종료합니다</text>
+<line x1="192" y1="132" x2="192" y2="360" stroke="#F5F5F340" stroke-width="1.0"/>
+<text x="192" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0 GB</text>
+<line x1="288" y1="132" x2="288" y2="360" stroke="#F5F5F314" stroke-width="0.8"/>
+<text x="288" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">1 GB</text>
+<line x1="384" y1="132" x2="384" y2="360" stroke="#F5F5F314" stroke-width="0.8"/>
+<text x="384" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">2 GB</text>
+<line x1="480" y1="132" x2="480" y2="360" stroke="#F5F5F314" stroke-width="0.8"/>
+<text x="480" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">3 GB</text>
+<line x1="576" y1="132" x2="576" y2="360" stroke="#F5F5F314" stroke-width="0.8"/>
+<text x="576" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">4 GB</text>
+<line x1="672" y1="132" x2="672" y2="360" stroke="#F5F5F314" stroke-width="0.8"/>
+<text x="672" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">5 GB</text>
+<line x1="768" y1="132" x2="768" y2="360" stroke="#F0616D" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="768" y="380" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">6 GB</text>
+<line x1="192" y1="360" x2="768" y2="360" stroke="#F5F5F340" stroke-width="1.0"/>
+<line x1="653" y1="132" x2="653" y2="208" stroke="#3FB98C" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="649" y="124" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">Max Heap 4.8 GB</text>
+<text x="768" y="108" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">limits.memory = 6.0 GB</text>
+<text x="768" y="124" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#F0616D">cgroup memory.max</text>
+<text x="180" y="170" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F5F5F3">JVM 시야</text>
+<text x="180" y="190" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">MaxRAM 80% (4.8 GB)</text>
+<rect x="612" y="148" width="41" height="52" rx="2" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="192" y="148" width="420" height="52" rx="4" fill="#0D1117"/>
+<rect x="192" y="148" width="420" height="52" rx="4" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="402" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13.5" font-weight="700" fill="#F5F5F3">Used Heap 4.37 GB</text>
+<text x="402" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="600" fill="#6A95D8">Max 대비 91% (6 GB 대비 73%)</text>
+<line x1="655" y1="174" x2="784" y2="174" stroke="#3FB98C" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="653" cy="174" r="3" fill="#3FB98C"/>
+<rect x="788" y="152" width="160" height="44" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="868" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">정상 구간 착시</text>
+<text x="868" y="189" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">GC 여유 0.43 GB</text>
+<text x="180" y="258" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F5F5F3">커널 cgroup 시야</text>
+<text x="180" y="278" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11.5" font-weight="400" fill="#8B98A9">memory.current + 캐시·커널</text>
+<rect x="192" y="236" width="420" height="52" rx="4" fill="#0D1117"/>
+<rect x="192" y="236" width="420" height="52" rx="4" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="402" y="258" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13.5" font-weight="700" fill="#F5F5F3">JVM Heap 4.37 GB</text>
+<text x="402" y="278" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">JMX · Grafana 관측</text>
+<rect x="612" y="236" width="99" height="52" rx="3" fill="#0D1117"/>
+<rect x="612" y="236" width="99" height="52" rx="3" fill="#E3B34116" stroke="#E3B341" stroke-width="1.2"/>
+<text x="661" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#E3B341">관측 ~1.03</text>
+<text x="661" y="277" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#8B98A9">1,027 MB</text>
+<rect x="711" y="236" width="57" height="52" rx="3" fill="#0D1117"/>
+<rect x="711" y="236" width="57" height="52" rx="3" fill="#F08A5924" stroke="#F08A59" stroke-width="1.8"/>
+<text x="739" y="258" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="700" fill="#F08A59">~0.60</text>
+<text x="739" y="277" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="600" fill="#F5F5F3">GB</text>
+<line x1="614" y1="292" x2="614" y2="296" stroke="#E3B341" stroke-width="1.0"/>
+<line x1="709" y1="292" x2="709" y2="296" stroke="#E3B341" stroke-width="1.0"/>
+<line x1="614" y1="296" x2="709" y2="296" stroke="#E3B341" stroke-width="1.0"/>
+<rect x="330" y="300" width="368" height="20" fill="#0D1117"/>
+<text x="697" y="314" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="500" fill="#E3B341">Non-Heap 397 MB · Buffer Pool 630 MB (Artery·Netty)</text>
+<line x1="713" y1="292" x2="713" y2="324" stroke="#F08A59" stroke-width="1.2"/>
+<line x1="766" y1="292" x2="766" y2="324" stroke="#F08A59" stroke-width="1.2"/>
+<line x1="713" y1="324" x2="766" y2="324" stroke="#F08A59" stroke-width="1.2"/>
+<rect x="444" y="328" width="322" height="20" fill="#0D1117"/>
+<text x="764" y="342" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">G1 GC ~100~150 MB(NMT) · JImage 153 MB(덤프)</text>
+<path d="M 768 262 L 786 262" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<rect x="788" y="240" width="160" height="44" rx="6" fill="#F0616D18" stroke="#F0616D" stroke-width="1.5"/>
+<text x="868" y="259" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">cgroup OOM Killer</text>
+<text x="868" y="277" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="600" fill="#F5F5F3">SIGKILL · Exit 137</text>
+<line x1="12" y1="404" x2="948" y2="404" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="426" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="415" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="108" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">JVM Heap 4.37 GB</text>
+<rect x="243.6" y="415" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="263.6" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">Max Heap 여유 0.43 GB</text>
+<rect x="431.79999999999995" y="415" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="451.79999999999995" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">관측 오프힙 ~1.03 GB</text>
+<rect x="604.3" y="415" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="624.3" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">사각지대 ~0.60 GB</text>
+<rect x="756.6999999999999" y="415" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="776.6999999999999" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">6 GB 한도 · OOM</text>
+</svg>

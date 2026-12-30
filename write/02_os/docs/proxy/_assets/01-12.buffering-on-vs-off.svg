@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 808" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">응답 버퍼링 켜짐 대 꺼짐과 느린 클라이언트 배압</title><desc id="dd">느린 클라이언트, Nginx, 업스트림 3생명선에서 proxy_buffering on 은 업스트림이 예시 50ms 만에 버퍼에 응답을 쏟고 워커로 복귀하는 반면, proxy_buffering off 또는 X-Accel-Buffering: no 는 proxy_buffer_size 단위로 즉시 플러시하되 느린 TCP ACK 배압으로 업스트림 워커가 예시 15s 내내 점유되는 차이를 보여 준다.</desc>
+<rect width="960" height="808" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROXY · 01-12 · BUFFERING ON VS OFF</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">응답 버퍼링 켜짐 대 꺼짐과 느린 클라이언트 배압</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">예시 시나리오: 버퍼링 켜짐은 느린 수신(15s)을 Nginx 가 흡수하고, 꺼짐은 즉시 플러시 대신 워커를 15s 점유합니다.</text>
+<rect x="40" y="160" width="880" height="572" rx="4" fill="#F5F5F308" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<rect x="40" y="160" width="44" height="18" rx="2" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1"/>
+<text x="62" y="172" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="600" fill="#8B98A9">ALT</text>
+<line x1="48" y1="396" x2="912" y2="396" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<line x1="176" y1="148" x2="176" y2="744" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="480" y1="148" x2="480" y2="744" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="784" y1="148" x2="784" y2="744" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="92" y="162" width="148" height="17" rx="2" fill="#0D1117"/>
+<text x="96" y="174" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">[proxy_buffering on]</text>
+<rect x="48" y="402" width="319" height="17" rx="2" fill="#0D1117"/>
+<text x="52" y="414" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">[proxy_buffering off / X-Accel-Buffering: no]</text>
+<rect x="66" y="96" width="220" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="176" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">느린 클라이언트</text>
+<text x="176" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">모바일 · 스트리밍 수신</text>
+<rect x="370" y="96" width="220" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="480" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">리버스 프록시 Nginx</text>
+<text x="480" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">워커 메모리 · 디스크</text>
+<rect x="674" y="96" width="220" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="784" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">업스트림 (WAS)</text>
+<text x="784" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">워커 스레드 풀</text>
+<rect x="476" y="212" width="8" height="156" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<rect x="780" y="248" width="8" height="52" rx="1" fill="#F5F5F314" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="476" y="452" width="8" height="220" rx="1" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<rect x="780" y="488" width="8" height="196" rx="1" fill="#F5F5F314" stroke="#F0616D" stroke-width="0.9"/>
+<path d="M 178 216 L 472 216" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="328.0" y="207" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">A1 시작: GET /report</text>
+<path d="M 486 252 L 776 252" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="632.0" y="243" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">A2 요청 전달</text>
+<path d="M 778 296 L 488 296" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="632.0" y="287" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">A3 전체 응답 (예: 50ms)</text>
+<text x="632.0" y="313" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">proxy_buffers · 디스크 스필 저장</text>
+<rect x="690" y="331" width="188" height="26" rx="4" fill="#0D1117"/>
+<rect x="690" y="331" width="188" height="26" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="784" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">50ms 만에 워커 복귀</text>
+<path d="M 474 360 L 178 360" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="328.0" y="351" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">A4 느린 전달 (예: 15s)</text>
+<text x="328.0" y="377" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Nginx 가 15s 지연 흡수</text>
+<path d="M 178 456 L 472 456" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="328.0" y="447" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">B1 시작: GET /events</text>
+<path d="M 486 492 L 776 492" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="632.0" y="483" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">B2 요청 전달</text>
+<path d="M 778 540 L 488 540" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)" stroke-dasharray="4 3"/>
+<text x="632.0" y="531" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">B3 헤더 + 4k/8k 청크</text>
+<text x="632.0" y="557" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">헤더·1회 청크용 (버퍼 유지)</text>
+<path d="M 474 584 L 178 584" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="328.0" y="575" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">B4 즉시 플러시 (SSE)</text>
+<text x="328.0" y="601" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">비버퍼링 즉시 전달(논블로킹)</text>
+<path d="M 180 628 L 364 628" fill="none" stroke="#F0616D" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="359" y1="623" x2="369" y2="633" stroke="#F0616D" stroke-width="2.2"/>
+<line x1="359" y1="633" x2="369" y2="623" stroke="#F0616D" stroke-width="2.2"/>
+<text x="328.0" y="615" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">B5 TCP ACK 정체</text>
+<text x="328.0" y="646" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">다운스트림 쓰기 막힘</text>
+<path d="M 486 668 L 776 668" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="632.0" y="659" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">B6 recv() 중단 (배압)</text>
+<text x="632.0" y="685" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">업스트림 송신 버퍼 포화</text>
+<rect x="688" y="695" width="192" height="26" rx="4" fill="#0D1117"/>
+<rect x="688" y="695" width="192" height="26" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.1"/>
+<text x="784" y="712" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">15s 내내 워커 점유</text>
+<line x1="12" y1="760" x2="912" y2="760" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="782" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="772" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="782" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청·플러시</text>
+<rect x="222" y="772" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="244" y="782" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">워커 복귀</text>
+<rect x="331" y="772" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="353" y="782" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">지연 흡수</text>
+<rect x="440" y="772" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="462" y="782" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">청크(Focal)</text>
+<rect x="601" y="772" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="623" y="782" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">배압·점유</text>
+</svg>
