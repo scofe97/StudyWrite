@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 676" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">쿠버네티스 4층 보완 통제와 잔여 위험</title><desc id="dd">공급망 서명, 제어면 인증·인가·어드미션(APF 포함), 런타임·네트워크·저장소 격리(etcd KMS 포함), 감사·eBPF 탐지의 네 방어선이 STRIDE 6축을 덮으며 앞 층이 놓친 위협을 좁히고, 마지막에도 잔여 위험이 남아 별도 대응이 필요함을 보여 준다.</desc>
+<rect width="920" height="676" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LAYERS · COMPENSATING SECURITY CONTROLS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">쿠버네티스 4층 보완 통제와 잔여 위험</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">각 층은 앞 층의 구멍을 메우지만 단일 층으로 6축을 다 막지 못해 끝까지 잔여 위험이 남습니다</text>
+<rect x="96" y="92" width="784" height="32" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="488" y="113" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">초기 위협: 변조 이미지 · 탈취 자격 · 침해 파드 · API 폭주</text>
+<path d="M 488 124 L 488 152" fill="none" stroke="#F0616D" stroke-width="1.3" marker-end="url(#bad)"/>
+<text x="44" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">초기</text>
+<text x="44" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">위협</text>
+<path d="M 44 296 L 44 384" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="44" y="404" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">위험</text>
+<text x="44" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">축소</text>
+<path d="M 488 222 L 488 254" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<text x="502" y="242" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">통과: 런타임 취약점 · 탈취 자격</text>
+<path d="M 488 322 L 488 354" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<text x="502" y="342" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">통과: 기존 파드 · 허용 이미지 취약점</text>
+<path d="M 488 422 L 488 454" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<text x="502" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">통과: 커널 제로데이 · 허용 경로 악용</text>
+<path d="M 488 522 L 488 550" fill="none" stroke="#F0616D" stroke-width="1.3" marker-end="url(#bad)"/>
+<text x="502" y="540" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">미차단 잔여 위험</text>
+<rect x="96" y="156" width="784" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<rect x="108" y="176" width="108" height="24" rx="4" fill="#6A95D822" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="162" y="192" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#6A95D8">L1 · 공급망</text>
+<text x="232" y="182" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">빌드 · 레지스트리 통제</text>
+<text x="232" y="204" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">이미지 서명 · 다이제스트 고정 · CVE 스캔 · SBOM</text>
+<text x="864" y="192" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">예방: T</text>
+<rect x="96" y="256" width="784" height="64" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<rect x="108" y="276" width="108" height="24" rx="4" fill="#F08A5922" stroke="#F08A59" stroke-width="0.9"/>
+<text x="162" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#F08A59">L2 · 제어면</text>
+<text x="232" y="282" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">인증 · 인가 · 어드미션</text>
+<text x="232" y="304" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">단기 SA · OIDC · kubelet TLS · PSA · Kyverno · APF</text>
+<text x="864" y="292" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">예방: S · T · D · E</text>
+<rect x="96" y="356" width="784" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<rect x="108" y="376" width="108" height="24" rx="4" fill="#6A95D822" stroke="#6A95D8" stroke-width="0.9"/>
+<text x="162" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#6A95D8">L3 · 격리·저장</text>
+<text x="232" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">런타임 · 네트워크 · 저장소 보호</text>
+<text x="232" y="404" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">seccomp · gVisor · Default Deny · Quota · etcd KMS</text>
+<text x="864" y="392" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">격리: I · D · E</text>
+<rect x="96" y="456" width="784" height="64" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<rect x="108" y="476" width="108" height="24" rx="4" fill="#3FB98C22" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="162" y="492" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="700" fill="#3FB98C">L4 · 탐지</text>
+<text x="232" y="482" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">Audit Log · eBPF 런타임 탐지</text>
+<text x="232" y="504" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">API 감사 기록 · Falco/Tetragon 이상 경보</text>
+<text x="864" y="492" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">탐지: R 방지 · 전 축 경보</text>
+<rect x="196" y="552" width="584" height="52" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.3"/>
+<text x="488" y="574" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">잔여 위험: 커널 제로데이 · 적법 자격 오남용 · nodes/proxy 우회</text>
+<text x="488" y="594" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">대응: 완화 · 회피 · 전가 · 수용 전략 판정 및 기록</text>
+<line x1="12" y1="628" x2="872" y2="628" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="650" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="640" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">핵심 제어면 관문(L2)</text>
+<rect x="259" y="640" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="281" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">예방·격리·저장(L1·L3)</text>
+<rect x="433" y="640" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="455" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">탐지·감사 층(L4)</text>
+<rect x="572" y="640" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="594" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">앞 층 통과 위협</text>
+<rect x="700" y="640" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="722" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">초기·잔여 위험</text>
+</svg>

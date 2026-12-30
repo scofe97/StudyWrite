@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 648" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">대용량 모델 가중치 적재 4경로 병목 비교</title><desc id="dd">이미지 번들링, 공유 PVC, runai_streamer, ModelPack과 ImageVolume 및 Dragonfly P2P가 원본 저장소에서 GPU VRAM까지 거치는 단계와 동시 확장 병목 지점 비교</desc>
+<rect width="944" height="648" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">MODEL WEIGHT LOADING · 4-PATH DATA FLOW</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">대용량 모델 가중치 적재 4경로 병목 비교</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">20대 동시 확장 시 중앙 원본 병목이 어디서 터지고 Dragonfly P2P가 어느 단계에서 분산하는지 보여 줍니다</text>
+<rect x="0" y="136" width="944" height="104" fill="#F5F5F305"/>
+<line x1="16" y1="136" x2="924" y2="136" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="240" x2="924" y2="240" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="0" y="344" width="944" height="104" fill="#F5F5F305"/>
+<line x1="16" y1="344" x2="924" y2="344" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="448" x2="924" y2="448" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="552" x2="924" y2="552" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="148" y1="92" x2="148" y2="552" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="206.0" y="96" width="36" height="18" rx="9" fill="#F5F5F31E"/>
+<text x="224.0" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">01</text>
+<text x="224.0" y="130" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원본 저장소</text>
+<rect x="358.0" y="96" width="36" height="18" rx="9" fill="#F5F5F31E"/>
+<text x="376.0" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">02</text>
+<text x="376.0" y="130" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전송 · 초기 수신</text>
+<rect x="510.0" y="96" width="36" height="18" rx="9" fill="#F08A5933"/>
+<text x="528.0" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">03</text>
+<text x="528.0" y="130" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">버퍼 · P2P 복제</text>
+<rect x="662.0" y="96" width="36" height="18" rx="9" fill="#F5F5F31E"/>
+<text x="680.0" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">04</text>
+<text x="680.0" y="130" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">읽기 · 마운트</text>
+<rect x="814.0" y="96" width="36" height="18" rx="9" fill="#F5F5F31E"/>
+<text x="832.0" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">05</text>
+<text x="832.0" y="130" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">GPU VRAM</text>
+<text x="74.0" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">이미지 번들링</text>
+<text x="74.0" y="211" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">A · 결합 배포</text>
+<text x="74.0" y="297" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">공유 PVC</text>
+<text x="74.0" y="315" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">B · RWX 공유</text>
+<text x="74.0" y="401" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#8B98A9">runai_streamer</text>
+<text x="74.0" y="419" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">C · S3 직결</text>
+<text x="74.0" y="505" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">ModelPack · P2P</text>
+<text x="74.0" y="523" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">D · OCI 분산</text>
+<path d="M 285.0 197 L 315.0 197" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 437.0 197 L 771.0 197" fill="none" stroke="#F0616D" stroke-width="1.3" marker-end="url(#bad)"/>
+<path d="M 285.0 301 L 619.0 301" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<path d="M 741.0 301 L 771.0 301" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<path d="M 285.0 405 L 467.0 405" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<path d="M 589.0 405 L 771.0 405" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<path d="M 285.0 509 L 315.0 509" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 437.0 509 L 467.0 509" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<rect x="416.0" y="454" width="72" height="16" rx="2" fill="#0D1117"/>
+<text x="452.0" y="467" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">조각 복제</text>
+<path d="M 589.0 509 L 619.0 509" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<path d="M 741.0 509 L 771.0 509" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="163.0" y="164" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="171.0" y="178" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">IMG</text>
+<text x="224.0" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">OCI 레지스트리</text>
+<text x="224.0" y="215" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">런타임+가중치</text>
+<rect x="257.0" y="219" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="268.0" y="227" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="315.0" y="164" width="122" height="66" rx="6" fill="#F0616D18" stroke="#F0616D" stroke-width="1.2"/>
+<text x="323.0" y="178" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F0616D">IMG</text>
+<text x="376.0" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">디스크 압축 해제</text>
+<text x="376.0" y="215" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">DiskPressure</text>
+<rect x="321.0" y="219" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="332.0" y="227" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="409.0" y="219" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="420.0" y="227" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="771.0" y="164" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="779.0" y="178" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">IMG</text>
+<text x="832.0" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">GPU VRAM</text>
+<text x="832.0" y="215" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">적재 완료</text>
+<rect x="777.0" y="219" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="788.0" y="227" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="163.0" y="268" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="171.0" y="282" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">PVC</text>
+<text x="224.0" y="302" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">공유 스토리지</text>
+<text x="224.0" y="319" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">NFS · Lustre</text>
+<rect x="257.0" y="323" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="268.0" y="331" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="619.0" y="268" width="122" height="66" rx="6" fill="#E3B34118" stroke="#E3B341" stroke-width="1.2"/>
+<text x="627.0" y="282" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">PVC</text>
+<text x="680.0" y="302" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">동시 IOPS 읽기</text>
+<text x="680.0" y="319" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대역폭 병목</text>
+<rect x="625.0" y="323" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="636.0" y="331" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="713.0" y="323" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="724.0" y="331" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="771.0" y="268" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="779.0" y="282" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">PVC</text>
+<text x="832.0" y="302" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">GPU VRAM</text>
+<text x="832.0" y="319" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">적재 완료</text>
+<rect x="777.0" y="323" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="788.0" y="331" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="163.0" y="372" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="171.0" y="386" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">STR</text>
+<text x="224.0" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">객체 스토리지</text>
+<text x="224.0" y="423" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">S3 · MinIO</text>
+<rect x="257.0" y="427" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="268.0" y="435" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="467.0" y="372" width="122" height="66" rx="6" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="475.0" y="386" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">STR</text>
+<text x="528.0" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">CPU 버퍼</text>
+<text x="528.0" y="423" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">로컬 디스크 생략</text>
+<rect x="473.0" y="427" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="484.0" y="435" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="561.0" y="427" width="22" height="10" rx="3" fill="#4a7c59"/>
+<text x="572.0" y="435" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">LS</text>
+<rect x="771.0" y="372" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="779.0" y="386" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">STR</text>
+<text x="832.0" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">GPU VRAM</text>
+<text x="832.0" y="423" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">텐서 직결</text>
+<rect x="777.0" y="427" width="22" height="10" rx="3" fill="#4a7c59"/>
+<text x="788.0" y="435" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">LS</text>
+<rect x="163.0" y="476" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="171.0" y="490" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">P2P</text>
+<text x="224.0" y="510" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Harbor · OCI</text>
+<text x="224.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ModelPack 분리</text>
+<rect x="257.0" y="531" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="268.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="315.0" y="476" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="323.0" y="490" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">P2P</text>
+<text x="376.0" y="510" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Seed Peer</text>
+<text x="376.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원본 1회 수신</text>
+<rect x="321.0" y="531" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="332.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="409.0" y="531" width="22" height="10" rx="3" fill="#4a7c59"/>
+<text x="420.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">LS</text>
+<rect x="467.0" y="476" width="122" height="66" rx="6" fill="#F08A591E" stroke="#F08A59" stroke-width="1.6"/>
+<text x="475.0" y="490" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">P2P</text>
+<text x="528.0" y="510" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">내부 Peer P2P</text>
+<text x="528.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CRI 미러 분산</text>
+<rect x="473.0" y="531" width="22" height="10" rx="3" fill="#4a7c59"/>
+<text x="484.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">LS</text>
+<rect x="561.0" y="531" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="572.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="619.0" y="476" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="627.0" y="490" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">P2P</text>
+<text x="680.0" y="510" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">ImageVolume</text>
+<text x="680.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">읽기 전용 마운트</text>
+<rect x="625.0" y="531" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="636.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="713.0" y="531" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="724.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="771.0" y="476" width="122" height="66" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="779.0" y="490" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">P2P</text>
+<text x="832.0" y="510" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">GPU VRAM</text>
+<text x="832.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">적재 완료</text>
+<rect x="777.0" y="531" width="22" height="10" rx="3" fill="#9c6b50"/>
+<text x="788.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<line x1="12" y1="564" x2="896" y2="564" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="586" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="576" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="122" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">디스크 병목</text>
+<rect x="222" y="576" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="244" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">IOPS 병목</text>
+<rect x="357" y="576" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="379" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">디스크 생략</text>
+<rect x="479" y="576" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="501" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">P2P 분산</text>
+<text x="100" y="620" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">데이터 칩: FL=파일·아티팩트 · LS=스트림(조각)   |   왼쪽 칩=입력 · 오른쪽 칩=출력</text>
+</svg>

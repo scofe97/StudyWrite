@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 592" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">JobInstance 기준 JobExecution 상태 전이</title><desc id="dd">JobInstance 식별 파라미터 해시(JOB_KEY) 기준 STARTING, STARTED, STOPPING, STOPPED, FAILED, COMPLETED, ABANDONED 상태 전이와 재실행 거부 배지</desc>
+<rect width="960" height="592" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SPRING BATCH 6 · JOB EXECUTION STATE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">JobInstance 기준 JobExecution 상태 전이</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">중단·실패는 새 JobExecution으로 재시작하고, COMPLETED·ABANDONED는 동일 JOB_KEY 재실행을 거부합니다.</text>
+<rect x="24" y="100" width="912" height="428" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="36" y="91.0" width="380.56" height="18.0" fill="#0D1117"/>
+<text x="44" y="104.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">JobInstance (JOB_KEY = identifying JobParameters)</text>
+<circle cx="52" cy="188" r="6" fill="#F5F5F3"/>
+<text x="40" y="142" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: start()</text>
+<path d="M 60 188 L 96 188" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="100" y="160" width="132" height="56" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="166.0" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#6A95D8">STARTING</text>
+<text x="166.0" y="205" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실행 행 생성</text>
+<path d="M 232 188 L 320 188" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="278.0" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 실행 진입</text>
+<rect x="324" y="160" width="152" height="56" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="400.0" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#6A95D8">STARTED</text>
+<text x="400.0" y="205" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스텝·청크 실행 중</text>
+<path d="M 476 188 L 636 188" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="558.0" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2 정상 완료</text>
+<rect x="640" y="160" width="168" height="56" rx="8" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="724.0" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#3FB98C">COMPLETED</text>
+<text x="724.0" y="205" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">JOB_KEY 완료 잠금</text>
+<path d="M 808 188 L 884 188" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<circle cx="896" cy="188" r="9" fill="none" stroke="#3FB98C" stroke-width="1.6"/>
+<circle cx="896" cy="188" r="5" fill="#3FB98C"/>
+<path d="M 368 216 L 368 252 L 268 252 L 268 292" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="256" y="244" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">3a JobOperator.stop()</text>
+<rect x="176" y="296" width="184" height="56" rx="8" fill="#F08A5920" stroke="#F08A59" stroke-width="1.8"/>
+<text x="268.0" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#F08A59">STOPPING</text>
+<text x="268.0" y="341" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">중단 요청 · 승격 주의</text>
+<path d="M 436 216 L 436 252 L 484 252 L 484 292" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="476" y="276" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3b 예외 실패</text>
+<path d="M 544 260 L 544 292" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="504" y="234" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="600" fill="#8B98A9">고착: JobOperator.recover()</text>
+<text x="504" y="252" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">STARTING·STARTED·STOPPING</text>
+<rect x="404" y="296" width="164" height="56" rx="8" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="486.0" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#F0616D">FAILED</text>
+<text x="486.0" y="341" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실패 종료</text>
+<path d="M 740 216 L 740 292" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="752" y="260" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">동일 파라미터 재실행</text>
+<rect x="620" y="296" width="308" height="56" rx="20" fill="#F0616D10" stroke="#F0616D" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="774.0" y="319" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="600" fill="#F0616D">JobInstanceAlreadyCompleteException</text>
+<text x="774.0" y="340" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">완료 · 포기 인스턴스 재실행 거부</text>
+<rect x="176" y="404" width="184" height="56" rx="8" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="268.0" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#E3B341">STOPPED</text>
+<text x="268.0" y="449" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">체크포인트 보존</text>
+<path d="M 268 352 L 268 400" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="280" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">청크 커밋 · 정지</text>
+<rect x="696" y="404" width="152" height="56" rx="8" fill="#161B22" stroke="#8B98A9" stroke-width="1.2"/>
+<text x="772.0" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#8B98A9">ABANDONED</text>
+<text x="772.0" y="449" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">재시작 영구 제외</text>
+<path d="M 740 404 L 740 356" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="752" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">재실행</text>
+<path d="M 500 352 L 500 432 L 692 432" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="512" y="404" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12.5" font-weight="600" fill="#8B98A9">JobOperator.abandon()</text>
+<text x="512" y="422" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">STOPPING·STOPPED·FAILED</text>
+<text x="512" y="454" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12.5" font-weight="400" fill="#8B98A9">CLI: STOPPED 전용</text>
+<path d="M 848 432 L 884 432" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
+<circle cx="896" cy="432" r="9" fill="none" stroke="#8B98A9" stroke-width="1.6"/>
+<circle cx="896" cy="432" r="5" fill="#8B98A9"/>
+<path d="M 444 352 L 444 504 L 128 504" fill="none" stroke="#E3B341" stroke-width="1.5"/>
+<path d="M 268 460 L 268 504" fill="none" stroke="#E3B341" stroke-width="1.5"/>
+<path d="M 128 504 L 128 220" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="364" y="492" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4 새 JobExecution 재시작</text>
+<line x1="12" y1="548" x2="912" y2="548" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="570" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="560" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">실행 중</text>
+<rect x="196" y="560" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="218" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">중단 요청 (초점)</text>
+<rect x="370" y="560" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="392" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">중단 · 재시작</text>
+<rect x="518" y="560" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="540" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">실패 · 거부</text>
+<rect x="653" y="560" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="675" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">완료 잠금</text>
+<rect x="762" y="560" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="784" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">포기 · 종결</text>
+</svg>

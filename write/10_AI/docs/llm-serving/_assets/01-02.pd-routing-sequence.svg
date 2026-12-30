@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 672" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="arrow-open" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="7.5" markerHeight="6" orient="auto"><polyline points="0 0, 7 3, 0 6" fill="none" stroke="#8B98A9" stroke-width="1.2"/></marker>
+</defs>
+<title id="dt">단일 InferencePool 내 P/D 분리 라우팅 시퀀스</title><desc id="dd">Envoy Gateway가 EPP의 disagg-profile-handler로 Decode와 Prefill 파드를 고른 뒤 Decode 파드 사이드카가 Prefill과 NIXL KV 전송을 조율하고, 백그라운드에서는 ZMQ KV 블록 이벤트가 비동기로 발행되는 순서</desc>
+<rect width="960" height="672" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LLM-D V1.1 · P/D DISAGGREGATION SEQUENCE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">단일 InferencePool 내 P/D 분리 라우팅 시퀀스</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">EPP가 Decode 파드를 먼저 고른 뒤 캐시 미스 구간이 크면 Prefill 파드를 함께 지정하고, NIXL로 KV 블록을 당겨옵니다</text>
+<rect x="48.0" y="100" width="176" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="136.0" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Envoy 게이트웨이</text>
+<text x="136.0" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">HTTPRoute · ext_proc</text>
+<rect x="277.33333333333337" y="100" width="176" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="365.33333333333337" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">EPP 라우터</text>
+<text x="365.33333333333337" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">disagg-profile-handler</text>
+<rect x="506.66666666666674" y="100" width="176" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="594.6666666666667" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Prefill 파드</text>
+<text x="594.6666666666667" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">llm-d.ai/role=prefill</text>
+<rect x="736.0" y="100" width="176" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="824.0" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Decode 파드</text>
+<text x="824.0" y="140" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">role=decode + Sidecar</text>
+<line x1="136.0" y1="154" x2="136.0" y2="598" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="365.33333333333337" y1="154" x2="365.33333333333337" y2="598" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="594.6666666666667" y1="154" x2="594.6666666666667" y2="598" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="824.0" y1="154" x2="824.0" y2="598" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="132.0" y="240" width="8" height="334" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="361.33333333333337" y="244" width="8" height="100" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="820.0" y="394" width="8" height="180" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="590.6666666666667" y="442" width="8" height="66" fill="#F5F5F312" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="336" y="158" width="336" height="40" rx="4" fill="#F5F5F308" stroke="#F5F5F333" stroke-width="0.9" stroke-dasharray="4 3"/>
+<path d="M 588.6666666666667 184 L 372.33333333333337 184" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#arrow-open)" stroke-dasharray="4 3"/>
+<rect x="389.50000000000006" y="162" width="181" height="17" rx="2" fill="#0D1117"/>
+<text x="480.00000000000006" y="175" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">ZMQ KV 블록 이벤트</text>
+<text x="136.0" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: POST 요청</text>
+<path d="M 142.0 252 L 358.33333333333337 252" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="160.16666666666669" y="230" width="181" height="17" rx="2" fill="#0D1117"/>
+<text x="250.66666666666669" y="243" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 ext_proc 질의</text>
+<path d="M 371.33333333333337 282 L 417.33333333333337 282 L 417.33333333333337 302 L 372.33333333333337 302" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#ar)"/>
+<rect x="423.33333333333337" y="277" width="177" height="18" rx="2" fill="#0D1117"/>
+<text x="427.33333333333337" y="291" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 D 선택 후 P 지정</text>
+<rect x="423.33333333333337" y="296" width="212" height="17" rx="2" fill="#0D1117"/>
+<text x="427.33333333333337" y="309" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Filter-Score-Pick</text>
+<path d="M 359.33333333333337 336 L 143.0 336" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)" stroke-dasharray="4 3"/>
+<rect x="153.66666666666669" y="314" width="194" height="17" rx="2" fill="#0D1117"/>
+<text x="250.66666666666669" y="327" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3 P·D 엔드포인트 반환</text>
+<rect x="153.86666666666667" y="341" width="193.6" height="17" rx="2" fill="#0D1117"/>
+<text x="250.66666666666669" y="354" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">x-llm-d-prefiller-host-port</text>
+<path d="M 142.0 398 L 817.0 398" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="370.0" y="376" width="220" height="17" rx="2" fill="#0D1117"/>
+<text x="480.0" y="389" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4 Decode 사이드카 전달</text>
+<path d="M 818.0 446 L 601.6666666666667 446" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="612.3333333333334" y="424" width="194" height="17" rx="2" fill="#0D1117"/>
+<text x="709.3333333333334" y="437" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5 프롬프트 · KV 생성</text>
+<rect x="663.5333333333334" y="451" width="91.6" height="17" rx="2" fill="#0D1117"/>
+<text x="709.3333333333334" y="464" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">max_tokens=1</text>
+<path d="M 600.6666666666667 504 L 817.0 504" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="605.8333333333334" y="482" width="207" height="17" rx="2" fill="#0D1117"/>
+<text x="709.3333333333334" y="495" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">6 NIXL KV 블록 전송</text>
+<rect x="604.3333333333334" y="509" width="210.0" height="17" rx="2" fill="#0D1117"/>
+<text x="709.3333333333334" y="522" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">RDMA 권장 · TCP 가능</text>
+<path d="M 818.0 564 L 143.0 564" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)" stroke-dasharray="4 3"/>
+<rect x="396.0" y="542" width="168" height="17" rx="2" fill="#0D1117"/>
+<text x="480.0" y="555" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">7 토큰 스트리밍 응답</text>
+<line x1="12" y1="622" x2="912" y2="622" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="644" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="634" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="644" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">요청 진입</text>
+<rect x="209" y="634" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="231" y="644" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">EPP 결정 · 응답</text>
+<rect x="396" y="634" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="418" y="644" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">추론 전달</text>
+<rect x="505" y="634" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="527" y="644" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">NIXL 전송</text>
+</svg>

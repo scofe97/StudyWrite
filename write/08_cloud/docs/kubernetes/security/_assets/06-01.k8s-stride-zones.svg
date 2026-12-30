@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 664" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">쿠버네티스 신뢰 경계 3대 존과 STRIDE 공격 경로</title><desc id="dd">1절의 5대 신뢰 경계를 3대 존(공급망·외부 [1·5], 컨트롤 플레인 [2], 노드·파드·망 [3·4])으로 묶고 경계를 넘는 STRIDE 공격 경로(1 S 위장, 2 T 변조, 3 R 부인, 4a I IMDS 유출, 4b I 평문 Secret, 5 D 서비스 거부, 6 E 권한 상승)를 보여 준다.</desc>
+<rect width="960" height="664" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · KUBERNETES STRIDE TRUST BOUNDARIES</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">쿠버네티스 신뢰 경계 3대 존과 STRIDE 공격 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">점선 테두리는 3대 존(괄호는 1절의 5대 경계 번호), 화살표(1 S~6 E)는 경계를 넘는 공격 벡터입니다</text>
+<rect x="16" y="164" width="188" height="420" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="28" y="154.25" width="159.0" height="19.5" fill="#0D1117"/>
+<text x="36" y="168.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">1. 공급망 · 외부</text>
+<text x="110" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">(경계 1·5)</text>
+<rect x="324" y="164" width="292" height="420" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="336" y="154.25" width="146.0" height="19.5" fill="#0D1117"/>
+<text x="344" y="168.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">2. 컨트롤 플레인</text>
+<text x="470" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">(경계 2)</text>
+<rect x="736" y="164" width="208" height="420" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="748" y="154.25" width="146.0" height="19.5" fill="#0D1117"/>
+<text x="756" y="168.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">3. 노드 · 파드</text>
+<text x="840" y="188" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">(경계 3·4 · 동서망)</text>
+<path d="M 110 492 L 110 428" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<path d="M 192 224 L 212 224 L 212 132 L 840 132 L 840 204" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 192 360 L 228 360 L 228 244 L 336 244" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 192 408 L 244 408 L 244 512 L 316 512" fill="none" stroke="#E3B341" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="310" y1="506" x2="322" y2="518" stroke="#E3B341" stroke-width="1.8"/>
+<line x1="310" y1="518" x2="322" y2="506" stroke="#E3B341" stroke-width="1.8"/>
+<path d="M 748 376 L 644 376 L 644 244 L 604 244" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 816 344 L 816 284" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 816 480 L 816 428" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<path d="M 432 284 L 432 340" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<path d="M 488 344 L 488 288" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<rect x="28" y="208" width="164" height="72" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="110" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">이미지 레지스트리</text>
+<text x="110" y="260" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">미서명 · :latest</text>
+<rect x="28" y="344" width="164" height="80" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="110" y="372" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">외부 · CI/CD</text>
+<text x="110" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">kubectl · 공유 계정</text>
+<rect x="28" y="492" width="164" height="28" rx="14" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="110" y="511" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 외부·자격 침투</text>
+<rect x="340" y="208" width="260" height="76" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<text x="470" y="236" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">kube-apiserver (6443)</text>
+<text x="470" y="260" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">인증 · 인가 · 어드미션</text>
+<rect x="340" y="344" width="260" height="76" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="470" y="372" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">etcd (2379)</text>
+<text x="470" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Secret · 상태 저장소</text>
+<rect x="340" y="480" width="260" height="64" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="470" y="506" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">Audit Log</text>
+<text x="470" y="528" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">감사 기록 · 추적 지점</text>
+<rect x="748" y="208" width="184" height="72" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="840" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">kubelet · 런타임</text>
+<text x="840" y="260" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">10250 · containerd</text>
+<rect x="748" y="344" width="184" height="80" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="840" y="372" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">침해 파드 (진입점)</text>
+<text x="840" y="396" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">SA 토큰 · privileged</text>
+<rect x="748" y="480" width="184" height="64" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="840" y="506" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">IMDS · 호스트</text>
+<text x="840" y="528" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="400" fill="#8B98A9">169.254.169.254</text>
+<text x="526" y="120" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">2 T 미서명 이미지 변조</text>
+<text x="240" y="300" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#E3B341">5 D</text>
+<text x="240" y="320" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">API 폭주</text>
+<text x="256" y="468" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#E3B341">3 R</text>
+<text x="256" y="488" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">감사 누락</text>
+<text x="656" y="300" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F0616D">1 S</text>
+<text x="656" y="320" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">토큰 위장</text>
+<text x="828" y="318" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">6 E 노드 탈출</text>
+<text x="828" y="458" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4a I IMDS 유출</text>
+<text x="420" y="316" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">상태 저장</text>
+<text x="500" y="306" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#E3B341">4b I</text>
+<text x="500" y="326" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">평문 Secret</text>
+<line x1="12" y1="616" x2="912" y2="616" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="638" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="627" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.2"/>
+<text x="104" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">제어면 초점</text>
+<rect x="190" y="627" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.2"/>
+<text x="210" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">직접 침해(S·T·E)</text>
+<rect x="336" y="627" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="356" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">유출·거부·부인(I·D·R)</text>
+<rect x="516" y="627" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="536" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">감사 추적</text>
+<rect x="610" y="627" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="630" y="638" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상·진입</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Beta 폐기 유예(Rule #4a)와 저장 버전 승격(Rule #4b) 시간축</title><desc id="dd">상단은 v1.30에 도입된 Beta API가 v1.33에 폐기 예고될 때 예고 릴리스(v1.33)를 포함해 v1.33·v1.34·v1.35 세 마이너 릴리스 동안 서빙을 유지하고 v1.36부터 제거 가능해지는 Rule #4a 타임라인입니다. 하단은 X+3에서 신버전(v1beta2) 서빙을 추가해도 저장 버전은 v1beta1로 유지해 X+2 롤백을 지키고, X+4에서야 Storage Version을 v1beta2로 승격하는 Rule #4b 타임라인입니다.</desc>
+<rect width="960" height="504" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">GANTT · KUBERNETES API DEPRECATION &amp; STORAGE LIFETIME</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Beta 폐기 유예(Rule #4a)와 저장 버전 승격(Rule #4b) 시간축</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">폐기 예고 릴리스를 포함한 최소 3릴리스(9개월 중 긴 쪽) 유예와 1릴리스 지연 승격으로 롤백을 지킵니다</text>
+<rect x="24" y="96" width="912" height="196" rx="6" fill="#F5F5F3" fill-opacity="0.02" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="36" y="116" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">Rule #4a · Beta 폐기 유예 예시 (예고 릴리스 v1.33 포함 셈법)</text>
+<text x="274" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">v1.30</text>
+<text x="374" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">v1.31</text>
+<line x1="324" y1="144" x2="324" y2="284" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<text x="474" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">v1.32</text>
+<line x1="424" y1="144" x2="424" y2="284" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<text x="574" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">v1.33</text>
+<line x1="524" y1="144" x2="524" y2="284" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<text x="674" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">v1.34</text>
+<line x1="624" y1="144" x2="624" y2="284" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<text x="774" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">v1.35</text>
+<line x1="724" y1="144" x2="724" y2="284" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<text x="874" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">v1.36</text>
+<line x1="824" y1="144" x2="824" y2="284" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<line x1="36" y1="144" x2="924" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="40" y="168" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">v1beta1 활성</text>
+<rect x="228" y="152" width="292" height="24" rx="4" fill="#6A95D81c" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="374" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">도입 · 활성</text>
+<text x="40" y="204" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">v1beta1 유예</text>
+<rect x="528" y="188" width="292" height="24" rx="4" fill="#F08A5924" stroke="#F08A59" stroke-width="1.2"/>
+<text x="674" y="204" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">폐기 예고·유예 (3릴리스)</text>
+<text x="40" y="240" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">v1 GA 서빙</text>
+<rect x="528" y="224" width="392" height="24" rx="4" fill="#3FB98C1c" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="724" y="240" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">GA 서빙 (메이저 내 미제거)</text>
+<text x="40" y="276" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">v1beta1 제거</text>
+<rect x="828" y="260" width="92" height="24" rx="4" fill="#F0616D24" stroke="#F0616D" stroke-width="1.2"/>
+<text x="874" y="276" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">제거 가능</text>
+<rect x="24" y="308" width="912" height="132" rx="6" fill="#F5F5F3" fill-opacity="0.02" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="36" y="328" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">Rule #4b · 저장 버전 지연 승격과 롤백 안전 경계 (상대 릴리스)</text>
+<text x="310" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">X+2 (기준)</text>
+<text x="482" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">X+3 (동시 서빙)</text>
+<line x1="396" y1="360" x2="396" y2="432" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<text x="654" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">X+4 (승격)</text>
+<line x1="568" y1="360" x2="568" y2="432" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<text x="826" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">X+5 (이후)</text>
+<line x1="740" y1="360" x2="740" y2="432" stroke="rgba(191,192,192,0.22)" stroke-width="0.7" stroke-dasharray="3 4"/>
+<line x1="36" y1="360" x2="924" y2="360" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="40" y="384" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">서빙 API 버전</text>
+<rect x="228" y="368" width="164" height="24" rx="4" fill="#6A95D81c" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="310" y="384" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">v1beta1</text>
+<rect x="400" y="368" width="508" height="24" rx="4" fill="#3FB98C1c" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="654" y="384" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">v1beta2 + v1beta1(폐기) 동시 서빙</text>
+<text x="40" y="420" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">Storage Version</text>
+<rect x="228" y="404" width="336" height="24" rx="4" fill="#6A95D81c" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="396" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">v1beta1 유지 (X+3→X+2 안전)</text>
+<rect x="572" y="404" width="336" height="24" rx="4" fill="#3FB98C1c" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="740" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">v1beta2 승격 (X+4→X+3 안전)</text>
+<line x1="24" y1="452" x2="936" y2="452" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="24" y="476" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#5E6B7E">LEGEND</text>
+<rect x="104" y="464" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="126" y="475" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">활성 · 유지 구간</text>
+<rect x="262" y="464" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="284" y="475" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">폐기 유예 핵심 (3릴리스)</text>
+<rect x="475" y="464" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="497" y="475" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">GA · 동시 서빙·승격</text>
+<rect x="657" y="464" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="679" y="475" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">제거 가능 구간</text>
+</svg>

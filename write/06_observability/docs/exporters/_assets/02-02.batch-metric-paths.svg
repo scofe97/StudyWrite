@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">단명 배치 메트릭 수집 경로와 라벨·수명 경계</title><desc id="dd">스크레이프 주기보다 짧은 단명 배치 잡이 Pushgateway 경로 A와 Node Exporter textfile 경로 B를 거쳐 Prometheus 스크레이프와 경보 규칙(C1)으로 이어지는 구조와 라벨·수명 경계 대조</desc>
+<rect width="1000" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROMETHEUS · EPHEMERAL BATCH METRIC PATHS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">단명 배치 메트릭 수집 경로와 라벨·수명 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">스크레이프보다 짧은 배치 결과를 Pushgateway와 textfile 두 경로로 넘길 때 라벨과 수명이 갈립니다</text>
+<rect x="200" y="120" width="424" height="152" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="212" y="111.0" width="283.84" height="18.0" fill="#0D1117"/>
+<text x="220" y="124.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">PATH A · SERVICE-LEVEL (PUSHGATEWAY)</text>
+<rect x="200" y="304" width="424" height="156" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="212" y="295.0" width="261.52" height="18.0" fill="#0D1117"/>
+<text x="220" y="308.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">PATH B · MACHINE-LEVEL (TEXTFILE)</text>
+<rect x="772" y="120" width="212" height="340" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="784" y="111.0" width="149.92" height="18.0" fill="#0D1117"/>
+<text x="792" y="124.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">PROMETHEUS · ALERT</text>
+<text x="82" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: 배치 실행 종료</text>
+<path d="M 82 196 L 82 240" fill="none" stroke="#8B98A9" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="3 3"/>
+<path d="M 148 276 H 168 Q 176 276 176 268 V 210 Q 176 202 184 202 H 216" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<circle cx="176" cy="172" r="12" fill="#0D1117" stroke="#F08A59" stroke-width="1.2"/>
+<text x="176" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">A1</text>
+<text x="164" y="216" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">PUT</text>
+<path d="M 148 308 H 168 Q 176 308 176 316 V 382 Q 176 390 184 390 H 216" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<circle cx="176" cy="420" r="12" fill="#0D1117" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="176" y="424" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">B1</text>
+<text x="164" y="382" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">임시 쓰기</text>
+<path d="M 352 390 L 420 390" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<circle cx="386" cy="364" r="12" fill="#0D1117" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="386" y="368" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">B2</text>
+<text x="386" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">.prom 읽기</text>
+<path d="M 608 202 L 788 202" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<circle cx="698" cy="174" r="12" fill="#0D1117" stroke="#F08A59" stroke-width="1.2"/>
+<text x="698" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">A2</text>
+<text x="698" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">scrape</text>
+<text x="698" y="234" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">honor_labels: true</text>
+<path d="M 608 390 H 688 Q 696 390 696 382 V 264 Q 696 256 704 256 H 788" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<circle cx="728" cy="324" r="12" fill="#0D1117" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="728" y="328" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">B3</text>
+<text x="696" y="408" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">scrape</text>
+<text x="696" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">호스트 instance</text>
+<path d="M 878 268 L 878 336" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<circle cx="906" cy="302" r="12" fill="#0D1117" stroke="#E3B341" stroke-width="1.2"/>
+<text x="906" y="306" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">C1</text>
+<text x="862" y="306" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">규칙 평가</text>
+<rect x="16" y="240" width="132" height="104" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="82" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">단명 배치 Job</text>
+<text x="82" y="296" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">CronJob · CLI</text>
+<text x="82" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">수 초 실행 후 종료</text>
+<rect x="216" y="148" width="392" height="108" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.4"/>
+<text x="412" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="600" fill="#F08A59">Pushgateway :9091</text>
+<text x="412" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#F5F5F3">/metrics/job/&lt;JOB_NAME&gt; · PUT 교체</text>
+<text x="412" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">메모리 캐시 · TTL 없음(DELETE 전 유지)</text>
+<text x="412" y="242" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">push_time_seconds</text>
+<rect x="216" y="336" width="136" height="108" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="284" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">로컬 .prom 파일</text>
+<text x="284" y="386" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">*.prom.$$ → mv</text>
+<text x="284" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">삭제·교체 전 유지</text>
+<text x="284" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원자적 교체</text>
+<rect x="420" y="336" width="188" height="108" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="514" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">Node Exporter :9100</text>
+<text x="514" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#F5F5F3">textfile collector</text>
+<text x="514" y="412" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.2" font-weight="400" fill="#8B98A9">node_textfile_mtime_seconds</text>
+<text x="514" y="432" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">호스트 라벨 자동 상속</text>
+<rect x="788" y="148" width="180" height="120" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="878" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">Prometheus Scrape</text>
+<text x="878" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">스크레이프 시각 기록</text>
+<text x="878" y="238" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">TSDB 시계열 저장</text>
+<rect x="788" y="336" width="180" height="108" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="878" y="362" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">Alerting Rules</text>
+<text x="878" y="388" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">last_success_unixtime</text>
+<text x="878" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">time() 차이 판정</text>
+<text x="878" y="432" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">absent() 미실행 경보</text>
+<line x1="12" y1="488" x2="952" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="510" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="500" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Pushgateway 경로 A</text>
+<rect x="352" y="500" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="374" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">textfile 경로 B</text>
+<rect x="565" y="500" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="587" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Prometheus 수집</text>
+<rect x="778" y="500" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="800" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">경보 평가 C1</text>
+</svg>
