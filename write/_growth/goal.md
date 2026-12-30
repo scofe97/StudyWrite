@@ -54,10 +54,12 @@
 
 ## 심화·포트폴리오 보조 트랙
 
-- **성격 (2026-12-27)**: 정규 7트랙 밖 시각화·이벤트 배압·멀티클러스터 제어·DR·GPU 스케줄링을 심화 검증하는 보조 트랙이다.
+- **성격 (2026-12-27)**: 정규 7트랙 밖 시각화·이벤트 배압·멀티클러스터 제어·DR·GPU 스케줄링을 심화 검증한다. IDP 셀프서비스·제로트러스트 복원력도 함께 다룬다.
 - **운영 원칙**: 정규 7트랙과 업무 주도 보조 트랙의 순서와 범위는 건드리지 않는다. 선행 기반이 갖춰진 시점에 트랙별로 독립 착수한다.
 
 | 트랙 | 예상 기간 | 핵심 범위 |
 |---|---|---|
 | [`cicd-event-backpressure`](tracks/cicd-event-backpressure/goal.md) | 3주 | Strimzi KRaft·Local PV I/O 격리 · 정원(`Quota`) `SKIP LOCKED` 큐·Consumer 배압 · Transactional Outbox·Avro·DLQ·타임아웃/커넥션 풀 복원력 |
 | [`k8s-multicluster-control`](tracks/k8s-multicluster-control/goal.md) | 4주 | `List-Watch`/Informer·Flux `HelmRelease`·Redis 리스/멱등성 · CAPI·Velero `snapshotMoveData` DR·호스트 HA · 온프레미스 HA 3계층/`stacked etcd`·이기종 차트 · `MIG`+`Time-Slicing` 중첩·DCGM 복합 라벨 |
+| [`cicd-idp-platform`](tracks/cicd-idp-platform/goal.md) | 3주 | Backstage 카탈로그·Scaffolder · Crossplane GCP(GCS·GSA)+PVC DB 복합 API · Golden Path PR(`conftest`·Argo CD `ApplicationSet`) · Escape Hatch·`IAP` 전용 PR 폴링 감지·TTL 회수 |
+| [`k8s-resilience-mesh`](tracks/k8s-resilience-mesh/goal.md) | 3주 | OpenBao·Vault Raft HA·동적 DB 시크릿·PKI→Istio CA · L7 `AuthorizationPolicy`(`dry-run`)·`Sidecar` xDS·리비전 카나리 · k6 Open-loop 포화 곡선·Chaos Mesh GameDay · Go `controller-runtime`(`envtest`) Operator·진단/복구 CLI |
