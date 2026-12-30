@@ -6,9 +6,10 @@ related:
   - ../README.md
   - ../../README.md
   - ../karpenter/README.md
+  - ../knative/README.md
   - ../kubernetes/README.md
   - ../public-cloud/README.md
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # KEDA 공식문서
@@ -31,7 +32,7 @@ updated: 2026-12-19
 
 - `Pending` 파드에 맞춰 워커 노드를 띄우고 회수하는 일은 [karpenter/](../karpenter/README.md)가 맡습니다.
 - 기본 HPA 계산식과 세 차원 확장 입문은 [Elastic Scale](../../book/kubernetes-patterns/29-01.Elastic%20Scale%20%E2%80%94%20%EB%B6%80%ED%95%98%EC%97%90%20%EB%A7%9E%EC%B6%B0%20%EC%84%B8%20%EC%B0%A8%EC%9B%90%EC%9C%BC%EB%A1%9C%20%EC%9E%90%EB%8F%99%20%ED%99%95%EC%9E%A5.md)이 맡습니다.
-- Knative Serving·Eventing 같은 서버리스 실행 모델은 추후 `knative/` 폴더로 분리합니다.
+- Knative Serving·Eventing 같은 서버리스 실행 모델은 [knative/](../knative/README.md) 폴더가 맡습니다.
 
 
 
@@ -45,7 +46,7 @@ updated: 2026-12-19
 | HPA 와 VPA 를 같은 지표에 걸 때 생기는 충돌 (4단계) | 후보 | KEDA 밖의 기본 오토스케일 주제(`kubernetes/` 검토) |
 | 노드 오토스케일링 두 방식 — Cluster Autoscaler 와 Karpenter (4단계) | 다른 곳 정본 | `karpenter/01-01` |
 | FinOps · 사용량 추적 · 이그레스 비용 (7단계) | 다른 곳 정본 | `public-cloud/` |
-| 서버리스 · 콜드 스타트 · Knative Serving · Eventing · scale-to-zero (2단계) | 범위 밖 | 추후 `knative/` 및 `03_architecture/` |
+| 서버리스 · 콜드 스타트 · Knative Serving · Eventing · scale-to-zero (2단계) | 범위 밖 | [knative/](../knative/README.md) 및 `03_architecture/` |
 
 
 
@@ -55,3 +56,4 @@ updated: 2026-12-19
 - [08_cloud MOC](../../README.md) — 대분류 지도와 경계 기준
 - [k8s-keywords.md](../../k8s-keywords.md) — Kubernetes 키워드 연결표
 - [karpenter/](../karpenter/README.md) — 노드 공급과 회수 오토스케일링
+- [knative/](../knative/README.md) — HTTP 동시성 push 기반 Serving KPA·Scale-to-Zero 와 Eventing 라우팅

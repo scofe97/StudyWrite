@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="p_tpl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#445E86"/></marker>
+<marker id="p_trf" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#876F33"/></marker>
+<marker id="p_rev" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2D725C"/></marker>
+<marker id="p_rdy" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6E7987"/></marker>
+</defs>
+<title id="dt">Knative Service(ksvc) 4계층 CRD 소유 및 YAML 필드 연결</title><desc id="dd">serving.knative.dev/v1 Service(ksvc) 단일 리소스의 spec.template이 1:1 Configuration을 갱신하고, Configuration은 템플릿 변경마다 저장소 경로를 포함한 이미지 다이제스트(status.containerStatuses[0].imageDigest)를 고정한 불변 Revision(order-00001, order-00002)과 하위 Deployment(queue-proxy 포함)·KPA를 1:N으로 생성한다. 한편 ksvc의 spec.traffic은 1:1 Route로 동기화되며, Route는 revisionName으로 각 Revision의 metadata.name(stable 90%·canary 10%)을 가리키고 latestRevision: true(latest 0%) 항목으로 Configuration의 status.latestReadyRevisionName을 참조해 KIngress 규칙을 만든다.</desc>
+<rect width="960" height="620" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ER · KNATIVE SERVING V1 CRD FIELD OWNERSHIP</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Knative Service(ksvc) 4계층 CRD 소유 및 YAML 필드 연결</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">spec.template은 Configuration과 불변 Revision을 만들고, spec.traffic은 Route로 트래픽을 나눕니다</text>
+<path d="M 356 167 L 444 167 L 444 145 L 530 145" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_tpl)"/>
+<text x="376" y="157" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1</text>
+<text x="512" y="135" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1</text>
+<text x="444" y="129" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1:1 소유</text>
+<path d="M 120 232 L 120 322" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#p_trf)"/>
+<text x="110" y="248" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">1</text>
+<text x="110" y="314" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">1</text>
+<text x="132" y="282" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">spec.traffic 동기화</text>
+<path d="M 700 232 L 700 302" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_tpl)"/>
+<path d="M 700 260 L 936 260 L 936 481 L 918 481" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_tpl)"/>
+<text x="690" y="248" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1</text>
+<text x="690" y="294" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">N</text>
+<text x="928" y="471" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">N</text>
+<text x="712" y="284" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1:N 스냅샷 생성</text>
+<path d="M 356 369 L 396 369 L 396 189 L 530 189" fill="none" stroke="#6E7987" stroke-width="1.4" marker-end="url(#p_rdy)" stroke-dasharray="4 4"/>
+<text x="406" y="268" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">latestRevision 참조</text>
+<path d="M 356 391 L 432 391 L 432 349 L 530 349" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_rev)"/>
+<text x="478" y="337" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">90% · stable</text>
+<path d="M 356 413 L 432 413 L 432 481 L 530 481" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_rev)"/>
+<text x="478" y="469" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">10% · canary</text>
+<rect x="24" y="100" width="340" height="132" rx="6" fill="#F08A5914" stroke="#F08A59" stroke-width="1.5"/>
+<line x1="24" y1="130" x2="364" y2="130" stroke="#F08A5955" stroke-width="0.8"/>
+<text x="42" y="121" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Service (ksvc) · order</text>
+<text x="42" y="149" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">name: order</text>
+<rect x="32" y="158.0" width="324" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="42" y="171" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">spec.template: order:v2</text>
+<rect x="32" y="180.0" width="324" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="42" y="193" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">spec.traffic: 90/10/0%</text>
+<text x="42" y="215" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">url: order.default.example.com</text>
+<rect x="24" y="324" width="340" height="132" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<line x1="24" y1="354" x2="364" y2="354" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="42" y="345" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Route · order</text>
+<rect x="32" y="360.0" width="324" height="18" rx="3" fill="#6E798718" stroke="#6E7987" stroke-width="1.0"/>
+<text x="42" y="373" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">latest: latestRevision (0%)</text>
+<rect x="32" y="382.0" width="324" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="42" y="395" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">stable: order-00001 (90%)</text>
+<rect x="32" y="404.0" width="324" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="42" y="417" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">canary: order-00002 (10%)</text>
+<text x="42" y="439" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">owner: Service/order · KIngress</text>
+<rect x="524" y="100" width="392" height="132" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<line x1="524" y1="130" x2="916" y2="130" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="542" y="121" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Configuration · order</text>
+<rect x="532" y="136.0" width="376" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="542" y="149" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">spec.template: v2 상태</text>
+<text x="542" y="171" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">latestCreated: order-00002</text>
+<rect x="532" y="180.0" width="376" height="18" rx="3" fill="#6E798718" stroke="#6E7987" stroke-width="1.0"/>
+<text x="542" y="193" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">latestReady: order-00002</text>
+<text x="542" y="215" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">owner: Service/order</text>
+<rect x="524" y="304" width="392" height="110" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<line x1="524" y1="334" x2="916" y2="334" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="542" y="325" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Revision · order-00001</text>
+<rect x="532" y="340.0" width="376" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="542" y="353" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: order-00001</text>
+<text x="542" y="375" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">digest: order@sha256:a1..</text>
+<text x="542" y="397" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Deploy(queue-proxy) + KPA</text>
+<rect x="524" y="436" width="392" height="110" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<line x1="524" y1="466" x2="916" y2="466" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="542" y="457" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Revision · order-00002</text>
+<rect x="532" y="472.0" width="376" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="542" y="485" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: order-00002</text>
+<text x="542" y="507" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">digest: order@sha256:9f..</text>
+<text x="542" y="529" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Deploy(queue-proxy) + KPA</text>
+<line x1="12" y1="572" x2="912" y2="572" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="594" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="584" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="122" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Service 진입 (핵심)</text>
+<rect x="339" y="584" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="361" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Configuration·템플릿</text>
+<rect x="604" y="584" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="626" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">불변 Revision</text>
+<rect x="791" y="584" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="813" y="594" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Route·트래픽 규칙</text>
+</svg>
