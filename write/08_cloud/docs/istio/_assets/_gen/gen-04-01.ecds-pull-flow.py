@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 타입 스펙: type-sequence
-"""WasmPlugin ECDS 설정 전달, istio-agent 모듈 pull·캐시, Envoy AUTHN 로드 흐름 시퀀스.
+"""WasmPlugin ECDS 설정 전달, istio-agent 모듈 pull·캐시, Envoy LDS 슬롯 로드 흐름 시퀀스.
 
 선언이 SSOT다. 생성된 SVG 를 손으로 고치지 않는다 (writing-method Diagram Design 계약).
 """
@@ -45,20 +45,24 @@ class WasmSeq(Seq):
         w = (w + 3) // 4 * 4
         s.o.append(
             f'<rect x="{x - w // 2}" y="{y - 12}" width="{w}" height="24" rx="4" '
+            f'fill="{PAPER}"/>'
+        )
+        s.o.append(
+            f'<rect x="{x - w // 2}" y="{y - 12}" width="{w}" height="24" rx="4" '
             f'fill="{c}22" stroke="{c}" stroke-width="1.1"/>'
         )
         s.t(x, y + 4, txt, size, c, KR if has_kr(txt) else MONO)
 
 
-W, H = 960, 632
+W, H = 960, 728
 
 d = WasmSeq(
     W,
     H,
     "ISTIO · WASMPLUGIN ECDS FLOW",
     "istiod 가 ECDS 로 내리고 istio-agent 가 받아 캐시한다",
-    "istiod 가 WasmPlugin 을 ECDS 설정으로 보내면 istio-agent 가 OCI 레지스트리에서 모듈을 pull 해 로컬 캐시에 둔 뒤 경로를 치환해 Envoy AUTHN 자리에 싣고, 실패 시에는 failStrategy 에 따라 allow 또는 deny RBAC 대체 필터를 싣는다",
-    lead="원격 url 을 로컬 경로로 바꾼 뒤 Envoy HTTP 필터 체인의 AUTHN 자리에 로드한다",
+    "WasmPlugin 적용으로 시작해 istiod 가 ECDS 설정을 보내면 istio-agent 가 OCI 레지스트리에서 모듈을 pull 한다. 성공 시 바이너리를 검증·캐시하고 local.filename 으로 바꿔 Envoy 의 LDS phase 슬롯에 로드하며, 실패 시 NACK 없이 failStrategy 에 따라 allow 또는 deny RBAC 대체 필터를 넘긴다",
+    lead="LDS 가 phase 슬롯을 잡고 istio-agent 가 local.filename 치환 뒤 ECDS 를 넘긴다",
 )
 
 d.lanes(
@@ -71,42 +75,35 @@ d.lanes(
     y0=104,
     lane_w=176,
 )
-d.rails(564)
+d.rails(660)
+
+# 시작 요청 (트리거)
+d.state("istiod", "시작: WasmPlugin 적용", 172, INFO)
 
 # 1. ECDS 설정 푸시
 d.msg(
     "istiod",
     "istio-agent",
-    "ECDS 설정 푸시",
-    192,
+    "1 ECDS 설정 푸시",
+    220,
     c=INFO,
     mk="info",
-    sub="phase: AUTHN · oci://",
+    sub="TypedExtensionConfig·oci://",
 )
 
-# 2. OCI 모듈 pull 및 캐시 적재
+# 2. OCI 모듈 pull 요청
 d.msg(
     "istio-agent",
     "OCI 레지스트리",
-    "Wasm 모듈 pull",
-    244,
+    "2 Wasm 모듈 pull",
+    272,
     c=INFO,
     mk="info",
     sub="imagePullPolicy · sha256",
 )
-d.msg(
-    "OCI 레지스트리",
-    "istio-agent",
-    ".wasm 바이너리 반환",
-    296,
-    c=MUTED,
-    mk="ar",
-    dash="5 4",
-    sub="로컬 캐시 적재",
-)
 
-# 3. ALT 분기 프레임 (성공 vs fetch/검증 실패)
-fx, fy, fw, fh = 64, 332, 864, 224
+# 3. ALT 분기 프레임 (pull·검증 성공 vs 실패; istio-agent ~ Envoy 구간만 감싼다)
+fx, fy, fw, fh = 252, 308, 684, 340
 d.o.append(
     f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="4" '
     f'fill="rgba(245,245,243,0.04)" stroke="rgba(245,245,243,0.22)" stroke-width="1"/>'
@@ -118,44 +115,65 @@ d.o.append(
 d.t(fx + 20, fy + 12, "ALT", 8, MUTED, MONO, "middle")
 
 # 분기 1: pull·검증 성공
-d.t(128, 356, "[pull·검증 성공]", 13, MUTED, KR, "start")
+d.t(368, 332, "[pull·검증 성공]", 13, MUTED, KR, "start")
+d.msg(
+    "OCI 레지스트리",
+    "istio-agent",
+    "3a .wasm 바이너리 반환",
+    368,
+    c=MUTED,
+    mk="ar",
+    dash="5 4",
+    sub="sha256 검증·로컬 캐시",
+)
 d.msg(
     "istio-agent",
     "Envoy",
-    "ECDS 전달 (file://)",
-    384,
+    "4a ECDS 전달 (local.filename)",
+    420,
     c=ACC,
     mk="acc",
     sub="로컬 경로 치환",
-    label_x=712,
+    label_x=472,
 )
-d.state("Envoy", "AUTHN 자리 로드", 420, OK)
+d.state("Envoy", "LDS 슬롯 (예: AUTHN)", 456, OK)
 
 # 분기 구분선
-d.line(fx + 8, 440, fx + fw - 8, 440, "rgba(245,245,243,0.20)", 1.0, "4 3")
+d.line(fx + 8, 480, fx + fw - 8, 480, "rgba(245,245,243,0.20)", 1.0, "4 3")
 
 # 분기 2: pull·검증 실패
-d.t(128, 460, "[pull·검증 실패]", 13, MUTED, KR, "start")
+d.t(368, 504, "[pull·검증 실패]", 13, MUTED, KR, "start")
 d.msg(
+    "OCI 레지스트리",
     "istio-agent",
-    "Envoy",
-    "ECDS 전달 (RBAC 대체)",
-    492,
+    "3b 다운로드·검증 실패",
+    536,
     c=BAD,
     mk="bad",
     dash="5 4",
-    sub="FAIL_OPEN 만 allow",
-    label_x=712,
+    sub="NACK 없음 · 캐시 미적재",
 )
-d.state("Envoy", "allow·deny 필터", 528, WARN)
+d.msg(
+    "istio-agent",
+    "Envoy",
+    "4b ECDS 전달 (RBAC 대체)",
+    588,
+    c=BAD,
+    mk="bad",
+    dash="5 4",
+    sub="FAIL_OPEN: allow · 외: deny",
+    label_x=472,
+)
+d.state("Envoy", "allow·deny RBAC 필터", 624, WARN)
 
 d.legend(
-    580,
+    676,
     [
         ("설정·요청", INFO),
+        ("바이너리 반환", MUTED),
         ("ECDS 전달", ACC),
         ("필터 로드", OK),
-        ("실패 시 대체 전달", BAD),
+        ("실패·RBAC 대체", BAD),
         ("대체 필터", WARN),
     ],
 )

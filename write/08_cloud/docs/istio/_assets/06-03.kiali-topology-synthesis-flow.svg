@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 672" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Kiali 무상태 4원천 조합과 토폴로지·검증 합성 흐름</title><desc id="dd">Kiali는 데이터 플레인에 별도 에이전트나 시계열 DB를 두지 않고 UI 열람 시 Prometheus(기능상 필수 메트릭), Kubernetes API(워크로드·라벨·Istio CRD·MeshConfig), istiod(xDS 프록시 동기화·레지스트리, 선택), Tracing 백엔드(Tempo 또는 Jaeger 스팬, 선택) 네 원천에 병렬 질의를 보낸다(1a~1d). Prometheus 시계열의 canonical_service·connection_security_policy 라벨과 Kubernetes API의 CRD·MeshConfig를 Kiali 합성 엔진이 인메모리에서 교차 조인한 뒤(2), UI에 트래픽 그래프·mTLS 자물쇠와 정책 배지·KIA 경고를 출력한다(3). 선택적 istiod 상태는 토폴로지·KIA 합성 엔진과 독립적으로 조회해 Envoy·Ambient 제어면 상태 탭으로 출력하고, 선택적 Tracing 스팬은 istio.namespace·k8s.namespace.name 기반 권한 대리 확인 뒤 스팬 상관 패널로 직결된다.</desc>
+<rect width="1000" height="672" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · KIALI STATELESS 4-SOURCE TOPOLOGY SYNTHESIS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Kiali 무상태 4원천 조합과 토폴로지·검증 합성 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Prometheus·K8s를 인메모리 합성하고, 선택 istiod·Tracing은 독립 경로로 상태·상관 패널에 직결합니다</text>
+<rect x="196" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="214" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">01</text>
+<text x="214" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">START (4)</text>
+<rect x="416" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="434" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">02</text>
+<text x="434" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">EXTRACT</text>
+<rect x="636" y="98" width="36" height="16" rx="8" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="654" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">03</text>
+<text x="654" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">SYNTH</text>
+<rect x="856" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="874" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">04</text>
+<text x="874" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">UI</text>
+<line x1="16" y1="136" x2="984" y2="136" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="52" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">PROM</text>
+<text x="52" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Prometheus</text>
+<rect x="104" y="252" width="880" height="116" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="252" x2="984" y2="252" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="52" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">K8S</text>
+<text x="52" y="320" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">K8s API</text>
+<line x1="16" y1="368" x2="984" y2="368" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="52" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#E3B341">CTRL</text>
+<text x="52" y="436" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">istiod</text>
+<rect x="104" y="484" width="880" height="116" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="484" x2="984" y2="484" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="52" y="532" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">SPAN</text>
+<text x="52" y="552" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Tracing</text>
+<line x1="16" y1="600" x2="984" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="104" y1="96" x2="104" y2="600" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 298 194 L 350 194" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="324" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1a</text>
+<path d="M 298 310 L 350 310" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="324" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1b</text>
+<path d="M 298 426 L 350 426" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="324" y="414" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">1c</text>
+<path d="M 298 542 L 350 542" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<text x="324" y="530" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">1d</text>
+<path d="M 518 194 L 654 194 L 654 268" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<rect x="580" y="160" width="148" height="20" rx="4" fill="#0D1117"/>
+<text x="654" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 Prom·K8s 조인</text>
+<path d="M 518 310 L 570 310" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 518 426 L 570 426" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 738 426 L 790 426" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 518 542 L 570 542" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<path d="M 738 542 L 790 542" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<path d="M 738 294 L 764 294 L 764 194 L 790 194" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 738 314 L 790 314" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="754" y="242" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3 UI 출력</text>
+<rect x="130" y="152" width="168" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="214" y="174" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Prometheus</text>
+<text x="214" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">istio_requests_total</text>
+<text x="214" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">istio_tcp_sent_bytes_total</text>
+<rect x="130" y="268" width="168" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="214" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Kubernetes API</text>
+<text x="214" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Pod·Service·CRD</text>
+<text x="214" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">app·version 라벨</text>
+<rect x="130" y="384" width="168" height="84" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="214" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">istiod</text>
+<text x="214" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">xDS 동기화</text>
+<text x="214" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">레지스트리</text>
+<rect x="130" y="500" width="168" height="84" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="214" y="522" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Tempo·Jaeger</text>
+<text x="214" y="546" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">스팬 원천</text>
+<text x="214" y="568" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">선택 백엔드</text>
+<rect x="350" y="152" width="168" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="434" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">라벨 추출</text>
+<text x="434" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">canonical_service</text>
+<text x="434" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="400" fill="#8B98A9">connection_security_policy</text>
+<rect x="350" y="268" width="168" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="434" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">구조·정책</text>
+<text x="434" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">VS·DR·MeshConfig</text>
+<text x="434" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">selector·포트</text>
+<rect x="350" y="384" width="168" height="84" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="434" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">프록시 상태</text>
+<text x="434" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">SYNCED·STALE</text>
+<text x="434" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ztunnel·waypoint</text>
+<rect x="350" y="500" width="168" height="84" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="434" y="522" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">속성 추출</text>
+<text x="434" y="546" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">istio.namespace</text>
+<text x="434" y="568" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">k8s.namespace.name</text>
+<rect x="570" y="268" width="168" height="84" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="654" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">Kiali 합성 엔진</text>
+<text x="654" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">무상태 조인</text>
+<text x="654" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">토폴로지·KIA 검증</text>
+<rect x="570" y="384" width="168" height="84" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="654" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">Ambient 조회</text>
+<text x="654" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">합성 독립</text>
+<text x="654" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">제어면 상태</text>
+<rect x="570" y="500" width="168" height="84" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0" stroke-dasharray="5 4"/>
+<text x="654" y="522" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">스팬 대리 인가</text>
+<text x="654" y="546" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">합성 독립</text>
+<text x="654" y="568" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">권한 대리 확인</text>
+<rect x="790" y="152" width="168" height="84" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="874" y="174" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">그래프·mTLS</text>
+<text x="874" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">RPS·5xx·자물쇠</text>
+<text x="874" y="220" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Animation</text>
+<rect x="790" y="268" width="168" height="84" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="874" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">배지·KIA</text>
+<text x="874" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">CB·Fault·VS</text>
+<text x="874" y="336" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Error·Warn</text>
+<rect x="790" y="384" width="168" height="84" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="874" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Envoy·Ambient</text>
+<text x="874" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">프록시·ztunnel</text>
+<text x="874" y="452" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">제어면 건강</text>
+<rect x="790" y="500" width="168" height="84" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="874" y="522" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">스팬 패널</text>
+<text x="874" y="546" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">지연·로그</text>
+<text x="874" y="568" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Tracing</text>
+<line x1="12" y1="624" x2="952" y2="624" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="646" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="636" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">필수 원천 (Prom·K8s)</text>
+<rect x="352" y="636" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="374" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">제어면 독립 (istiod)</text>
+<rect x="591" y="636" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="613" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">합성 엔진 (핵심)</text>
+<rect x="765" y="636" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="787" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">UI 출력</text>
+<rect x="874" y="636" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="896" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">선택 추적 (점선)</text>
+</svg>

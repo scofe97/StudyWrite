@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 588" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">PeerAuthentication 3계층과 portLevelMtls 해석</title><desc id="dd">Istio PeerAuthentication 은 메시 전역(istio-system, PERMISSIVE), 네임스페이스(payments, STRICT), 워크로드(app: legacy-metrics, UNSET) 3계층 중 좁은 범위가 넓은 범위를 덮어쓰며 UNSET 은 상위 계층 값을 상속한다. 워크로드 정책 하위 필드인 portLevelMtls(9091: PERMISSIVE, 8080: UNSET)에서 컨테이너 타깃 포트별로 최종 모드가 분기되어 8080 은 상위 payments 의 STRICT 를 상속해 평문을 차단하고, 9091 은 PERMISSIVE 예외를 적용받는다. 루트 네임스페이스(istio-system)의 selector 정책은 무시되며, L1~L3 전 스코프에서 동일 범위 중복 시 CreationTimestamp 가 가장 이른 정책(동률 시 이름순)만 채택한다.</desc>
+<rect width="960" height="588" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LAYERS · PEERAUTHENTICATION SCOPE PRECEDENCE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">PeerAuthentication 3계층과 portLevelMtls 해석</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">메시·네임스페이스·워크로드 3계층 중 좁은 범위가 덮어쓰고, 워크로드 하위 portLevelMtls 가 타깃 포트를 오버라이드합니다</text>
+<text x="52" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">넓은 범위</text>
+<text x="52" y="136" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">상속 ↓</text>
+<line x1="52" y1="148" x2="52" y2="412" stroke="#8B98A9" stroke-width="1.4"/>
+<polygon points="52,420 47,410 57,410" fill="#F08A59"/>
+<text x="52" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">좁은 범위</text>
+<text x="52" y="460" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">우선 적용</text>
+<path d="M 624 142 L 684 142" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)" stroke-dasharray="5 4"/>
+<path d="M 120 356 L 120 412 L 144 412" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 624 396 L 656 396 L 656 308 L 684 308" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 624 420 L 684 420" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<rect x="108" y="104" width="516" height="76" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<line x1="172" y1="114" x2="172" y2="170" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="140" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#6A95D8">L1</text>
+<text x="140" y="158" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">MESH</text>
+<text x="188" y="134" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#6A95D8">메시 전역 · istio-system</text>
+<text x="188" y="160" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">selector 없음 · mtls: PERMISSIVE</text>
+<text x="610" y="134" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">기본값 PERMISSIVE</text>
+<rect x="108" y="192" width="516" height="76" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<line x1="172" y1="202" x2="172" y2="258" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="140" y="224" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#3FB98C">L2</text>
+<text x="140" y="246" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">NS</text>
+<text x="188" y="222" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#3FB98C">네임스페이스 · payments</text>
+<text x="188" y="248" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">selector 없음 · mtls: STRICT</text>
+<text x="610" y="222" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">메시 정책 덮어씀</text>
+<rect x="108" y="280" width="516" height="76" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<line x1="172" y1="290" x2="172" y2="346" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="140" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#3FB98C">L3</text>
+<text x="140" y="334" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">POD</text>
+<text x="188" y="310" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#3FB98C">워크로드 · app: legacy-metrics</text>
+<text x="188" y="336" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">selector 지정 · mtls: UNSET</text>
+<text x="610" y="310" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">payments STRICT 상속</text>
+<rect x="148" y="372" width="476" height="80" rx="6" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<line x1="220" y1="382" x2="220" y2="442" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="184" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#F08A59">PORT</text>
+<text x="184" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9" font-weight="600" fill="#8B98A9">L3 FIELD</text>
+<text x="236" y="404" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F08A59">portLevelMtls · 타깃 포트</text>
+<text x="236" y="430" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">9091: PERMISSIVE · 8080: UNSET</text>
+<text x="610" y="404" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">selector 필수</text>
+<rect x="688" y="100" width="256" height="84" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="704" y="124" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F0616D">루트 스코프 가드</text>
+<text x="704" y="148" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">istio-system selector: 무시</text>
+<text x="704" y="170" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">메시 전역은 selector 생략</text>
+<rect x="688" y="264" width="256" height="88" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="704" y="290" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#3FB98C">타깃 포트 8080 (API)</text>
+<text x="704" y="314" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">UNSET → STRICT 상속</text>
+<text x="704" y="338" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">mTLS 필수 · 평문 차단</text>
+<rect x="688" y="376" width="256" height="88" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="704" y="402" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#E3B341">타깃 포트 9091 (메트릭)</text>
+<text x="704" y="426" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">PERMISSIVE 예외 적용</text>
+<text x="704" y="450" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Service 포트 아님 · 컨테이너 기준</text>
+<rect x="108" y="480" width="836" height="40" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="124" y="505" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">전 스코프 중복 가드 (L1~L3 공통)</text>
+<text x="928" y="505" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">동일 범위 중복: 가장 먼저 만든 정책 우선 · 동률 시 이름순</text>
+<line x1="12" y1="540" x2="944" y2="540" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="562" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="551" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="110" y="562" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">메시 기본</text>
+<rect x="183" y="551" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="205" y="562" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">STRICT 적용</text>
+<rect x="298" y="551" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="320" y="562" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">PERMISSIVE 예외</text>
+<rect x="443" y="551" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="465" y="562" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">포트 오버라이드 (초점)</text>
+<rect x="626" y="551" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="648" y="562" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">가드 · 중복 규칙</text>
+</svg>

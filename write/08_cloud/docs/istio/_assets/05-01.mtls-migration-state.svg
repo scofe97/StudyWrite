@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">PERMISSIVE에서 STRICT mTLS로의 무중단 전환 상태 전이</title><desc id="dd">초기 PERMISSIVE 상태에서 1 감사 단계로 평문 트래픽 감사(reporter=destination 기준 비mTLS 0건 가드)를 수행한다. 평문 발신자가 남아 있으면 2b 경로로 예외 격리·주입(portLevelMtls 타깃 포트 지정 또는 비메시 발신자 사이드카 주입)을 마친 뒤 2c 재감사한다. 평문이 0건이면 2a 경로로 네임스페이스 STRICT 로 잠그고, 연결 reset 이나 503 장애가 나면 3a 실패 롤백을 거쳐 3b 경로로 PERMISSIVE 로 복귀해 원인을 격리한다. 모든 네임스페이스 검증이 끝나면 3 경로로 istio-system 에 메시 전역 STRICT 를 적용해 전환을 완료한다.</desc>
+<rect width="1000" height="560" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">STATE · ZERO-DOWNTIME MTLS MIGRATION LIFECYCLE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">PERMISSIVE에서 STRICT mTLS로의 무중단 전환 상태 전이</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">평문 트래픽 0건 가드를 통과한 네임스페이스부터 잠그고, 예외 격리와 롤백 경로를 열어 무중단으로 전환합니다</text>
+<circle cx="16" cy="184" r="6" fill="#F5F5F3"/>
+<path d="M 22 184 L 50 184" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 216 184 L 276 184" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="246" y="170" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 감사</text>
+<path d="M 464 184 L 540 184" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="502" y="170" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2a 0건</text>
+<text x="502" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">[통과]</text>
+<path d="M 708 184 L 784 184" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="746" y="170" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3 전체 NS</text>
+<text x="746" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">[완료]</text>
+<path d="M 936 184 L 964 184" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<circle cx="976" cy="184" r="8" fill="none" stroke="#3FB98C" stroke-width="1.4"/>
+<circle cx="976" cy="184" r="5" fill="#3FB98C"/>
+<path d="M 408 232 L 408 328" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="420" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">2b [평문 잔존]</text>
+<path d="M 336 332 L 336 236" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="324" y="286" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2c 재감사</text>
+<path d="M 626 232 L 626 328" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="638" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3a [reset · 503]</text>
+<path d="M 626 424 L 626 464 L 134 464 L 134 236" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)" stroke-dasharray="5 4"/>
+<text x="380" y="488" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3b 원인 격리 후 재전환</text>
+<rect x="52" y="136" width="164" height="96" rx="8" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="134" y="164" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#6A95D8">PERMISSIVE (기본)</text>
+<text x="134" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">자동 mTLS 활성화</text>
+<text x="134" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">평문 공존 허용</text>
+<rect x="280" y="136" width="184" height="96" rx="8" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<text x="372" y="164" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F08A59">평문 트래픽 감사</text>
+<text x="372" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">reporter="destination"</text>
+<text x="372" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#8B98A9">non-mTLS == 0</text>
+<rect x="544" y="136" width="164" height="96" rx="8" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="626" y="164" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="700" fill="#3FB98C">Namespace STRICT</text>
+<text x="626" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">네임스페이스 잠금</text>
+<text x="626" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">비메시 평문 차단</text>
+<rect x="788" y="136" width="148" height="96" rx="8" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="862" y="164" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">메시 전역 STRICT</text>
+<text x="862" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="500" fill="#F5F5F3">istio-system</text>
+<text x="862" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전역 mTLS 강제</text>
+<rect x="280" y="332" width="184" height="92" rx="8" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="372" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#E3B341">예외 격리 · 주입</text>
+<text x="372" y="386" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">portLevelMtls 예외</text>
+<text x="372" y="408" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">또는 발신 사이드카 주입</text>
+<rect x="544" y="332" width="164" height="92" rx="8" fill="#F0616D14" stroke="#F0616D" stroke-width="1.3"/>
+<text x="626" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#F0616D">실패 롤백</text>
+<text x="626" y="386" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">PERMISSIVE 복귀</text>
+<text x="626" y="408" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">xDS 전파 후 해소</text>
+<line x1="12" y1="512" x2="984" y2="512" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="534" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="523" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="110" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">초기 · 재감사</text>
+<rect x="211" y="523" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="233" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">평문 감사 가드 (초점)</text>
+<rect x="389" y="523" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="411" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예외 격리 · 주입</text>
+<rect x="533" y="523" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="555" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">STRICT 전환 완료</text>
+<rect x="681" y="523" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="703" y="534" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">장애 롤백</text>
+</svg>

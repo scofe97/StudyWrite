@@ -8,13 +8,15 @@ related:
   - openshift/README.md
   - cncf-certification/README.md
   - istio/README.md
+  - cilium/README.md
   - public-cloud/README.md
   - karpenter/README.md
   - keda/README.md
+  - knative/README.md
   - chaos-mesh/README.md
   - docker/README.md
   - cmd/README.md
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 08_cloud/docs
@@ -33,9 +35,11 @@ updated: 2026-12-29
 | [openshift/](openshift/README.md) | Red Hat OpenShift Container Platform 공식 문서 (`docs.redhat.com`) |
 | [cncf-certification/](cncf-certification/README.md) | CNCF·Linux Foundation 자격증 커리큘럼·시험 안내 |
 | [istio/](istio/README.md) | istio.io 공식 문서 |
+| [cilium/](cilium/README.md) | Cilium 공식 문서 (`docs.cilium.io`) |
 | [public-cloud/](public-cloud/README.md) | AWS·GCP·Azure 등 클라우드 공급자·FinOps 공식 문서 |
 | [karpenter/](karpenter/README.md) | Karpenter 공식 문서 (`karpenter.sh`) |
 | [keda/](keda/README.md) | KEDA 공식 문서 (`keda.sh`) |
+| [knative/](knative/README.md) | Knative 공식 문서 (`knative.dev`) |
 | [chaos-mesh/](chaos-mesh/README.md) | Chaos Mesh 공식 문서 (`chaos-mesh.org`) |
 | [docker/](docker/README.md) | docs.docker.com 공식 문서 |
 
@@ -49,7 +53,11 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 본문 69편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+> 제품별 현재 본문 85편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+
+- `istio/` 13편 — 01 데이터 플레인 · 02 컨트롤 플레인 · 03 트래픽 관리 · 04 확장 · 05 보안 · 06 관측성
+- `knative/` 4편 — 01 Serving · 02 Eventing
+- `cilium/` 1편 — 01 서비스 메시와 데이터패스
 
 ### kubernetes
 
@@ -57,12 +65,16 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 - 아키텍처 — 01 노드(kubelet·클러스터 소속) · 02 파드 실행 바닥(CRI·crictl·샌드박스·이미지 pull) · 03 컨트롤 루프·SSA·Operator 패턴
 - 스케줄링·축출 — 01 노드 압박 축출과 디스크 관리 · 02 GPU 노드(Device Plugin·Container Toolkit·DRA·GPU 공유)
-- 클러스터 운영 — 01 설치와 노드 수명 · 02 etcd 와 업그레이드 · 03 관측과 진단(모니터링·자원 지표·kubectl debug·볼륨 attach 진단)
+- 클러스터 운영 — 01 설치와 노드 수명 · 02 etcd 와 업그레이드 · 03 관측과 진단(지표·debug·attach·static pod) · 04 멀티 클러스터(Rancher·K9s·프록시·GitOps)
 - API — 01 접속과 인증 · 02 조회와 출력 · 03 API 서버 상태 · 04 List-Watch·Informer·resourceVersion·410 Gone
 - 워크로드 — 01 파드 수명과 갱신(파드 템플릿 변경·재기동) · 02 자원 한도와 장애 사례
-- 네트워킹 — 01 Service·Ingress 운영과 진단 · 02 CNI 와 가상화 네트워크(포트 보안·CNI 오버레이 선택) · 03 Ingress 이전과 외부 연결(Ingress·Istio·Gateway API 전환)
-- 스토리지 — 01 PVC 수명과 장애
-- 보안 — 01 신원·인가(TLS·API 접근 보안, ServiceAccount·워크로드 신원·RBAC) · 02 파드 보안(PodSecurity·securityContext·PSA)
+- 네트워킹
+  - 01 Service·Ingress 운영·진단 · 02 CNI·가상화 네트워크(포트 보안·오버레이·망 분리·API 주소 변경)
+  - 03 Ingress 이전·외부 연결(Istio·Gateway API) · 04 트래픽 분할·NetworkPolicy
+- 스토리지 — 01 PVC 수명과 장애(CSI 교체·PV 이전)
+- 보안
+  - 01 신원·인가(TLS·API·SA·RBAC·관리형 IAM) · 02 파드 보안(PodSecurity·securityContext·PSA)
+  - 03 정책 강제(Kyverno·Admission) · 05 감사·점검(Audit Policy·감사 로그)
 
 ### 그 밖 제품
 
@@ -78,7 +90,14 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | istio | (바로 아래) | 02-01 | [xDS 동기화 프로토콜](istio/02-01.xDS%20%EB%8F%99%EA%B8%B0%ED%99%94%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C.md) |
 | istio | (바로 아래) | 03-01 | [VirtualService 라우팅](istio/03-01.VirtualService%20%EB%9D%BC%EC%9A%B0%ED%8C%85.md) |
 | istio | (바로 아래) | 03-02 | [Gateway·TLS 종료·ext-authz](istio/03-02.Gateway%C2%B7TLS%20%EC%A2%85%EB%A3%8C%C2%B7ext-authz.md) |
+| istio | (바로 아래) | 03-03 | [장애 주입·서킷 브레이커 검증](istio/03-03.%EC%9E%A5%EC%95%A0%20%EC%A3%BC%EC%9E%85%C2%B7%EC%84%9C%ED%82%B7%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%BB%A4%20%EA%B2%80%EC%A6%9D.md) |
 | istio | (바로 아래) | 04-01 | [WasmPlugin 확장](istio/04-01.WasmPlugin%20%ED%99%95%EC%9E%A5.md) |
+| istio | (바로 아래) | 05-01 | [PeerAuthentication·mTLS 전환과 진단](istio/05-01.PeerAuthentication%C2%B7mTLS%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%A7%84%EB%8B%A8.md) |
+| istio | (바로 아래) | 05-02 | [AuthorizationPolicy·L7 인가와 평가 순서](istio/05-02.AuthorizationPolicy%C2%B7L7%20%EC%9D%B8%EA%B0%80%EC%99%80%20%ED%8F%89%EA%B0%80%20%EC%88%9C%EC%84%9C.md) |
+| istio | (바로 아래) | 06-01 | [Envoy L7 메트릭·Spring Boot Actuator 통합 관측](istio/06-01.Envoy%20L7%20%EB%A9%94%ED%8A%B8%EB%A6%AD%C2%B7Spring%20Boot%20Actuator%20%ED%86%B5%ED%95%A9%20%EA%B4%80%EC%B8%A1.md) |
+| istio | (바로 아래) | 06-02 | [분산 추적·Telemetry API와 헤더 전파 경계](istio/06-02.%EB%B6%84%EC%82%B0%20%EC%B6%94%EC%A0%81%C2%B7Telemetry%20API%EC%99%80%20%ED%97%A4%EB%8D%94%20%EC%A0%84%ED%8C%8C%20%EA%B2%BD%EA%B3%84.md) |
+| istio | (바로 아래) | 06-03 | [Kiali 토폴로지·설정 검증](istio/06-03.Kiali%20%ED%86%A0%ED%8F%B4%EB%A1%9C%EC%A7%80%C2%B7%EC%84%A4%EC%A0%95%20%EA%B2%80%EC%A6%9D.md) |
+| cilium | (바로 아래) | 01-01 | [Cilium Sidecarless 서비스 메시와 Ambient 비교](cilium/01-01.Cilium%20Sidecarless%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%A9%94%EC%8B%9C%EC%99%80%20Ambient%20%EB%B9%84%EA%B5%90.md) |
 | public-cloud | (바로 아래) | 01-01 | [AWS IAM 정책·역할·STS](public-cloud/01-01.AWS%20IAM%20정책·역할·STS.md) |
 | public-cloud | (바로 아래) | 02-01 | [AWS VPC·Transit Gateway·PrivateLink](public-cloud/02-01.AWS%20VPC·Transit%20Gateway·PrivateLink.md) |
 | public-cloud | (바로 아래) | 02-02 | [GCP IAP·AWS SSM 프록시 터널 접속](public-cloud/02-02.GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md) |
@@ -88,6 +107,10 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | karpenter | (바로 아래) | 01-01 | [Karpenter 아키텍처·NodePool·EC2NodeClass](karpenter/01-01.Karpenter%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7NodePool%C2%B7EC2NodeClass.md) |
 | karpenter | (바로 아래) | 01-02 | [Karpenter Consolidation·Disruption·PDB 운영](karpenter/01-02.Karpenter%20Consolidation%C2%B7Disruption%C2%B7PDB%20%EC%9A%B4%EC%98%81.md) |
 | keda | (바로 아래) | 01-01 | [KEDA 아키텍처·ScaledObject·Scale-to-Zero](keda/01-01.KEDA%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7ScaledObject%C2%B7Scale-to-Zero.md) |
+| knative | (바로 아래) | 01-01 | [Knative Serving·불변 Revision과 트래픽 분할](knative/01-01.Knative%20Serving%C2%B7%EB%B6%88%EB%B3%80%20Revision%EA%B3%BC%20%ED%8A%B8%EB%9E%98%ED%94%BD%20%EB%B6%84%ED%95%A0.md) |
+| knative | (바로 아래) | 01-02 | [KPA 오토스케일링·Scale-to-Zero와 Activator 경로](knative/01-02.KPA%20%EC%98%A4%ED%86%A0%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81%C2%B7Scale-to-Zero%EC%99%80%20Activator%20%EA%B2%BD%EB%A1%9C.md) |
+| knative | (바로 아래) | 02-01 | [Knative Eventing·CloudEvents와 Source·Broker·Trigger](knative/02-01.Knative%20Eventing%C2%B7CloudEvents%EC%99%80%20Source%C2%B7Broker%C2%B7Trigger.md) |
+| knative | (바로 아래) | 02-02 | [Eventing 전달 보장·백오프 재시도와 DeadLetterSink](knative/02-02.Eventing%20%EC%A0%84%EB%8B%AC%20%EB%B3%B4%EC%9E%A5%C2%B7%EB%B0%B1%EC%98%A4%ED%94%84%20%EC%9E%AC%EC%8B%9C%EB%8F%84%EC%99%80%20DeadLetterSink.md) |
 | chaos-mesh | (바로 아래) | 01-01 | [Chaos Mesh 아키텍처·장애 주입·가드레일](chaos-mesh/01-01.Chaos%20Mesh%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7%EC%9E%A5%EC%95%A0%20%EC%A3%BC%EC%9E%85%C2%B7%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC.md) |
 | docker | (바로 아래) | 01-01 | [Docker 디스크 점유 구조와 볼륨·로그·캐시 정리](docker/01-01.Docker%20%EB%94%94%EC%8A%A4%ED%81%AC%20%EC%A0%90%EC%9C%A0%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EB%B3%BC%EB%A5%A8%C2%B7%EB%A1%9C%EA%B7%B8%C2%B7%EC%BA%90%EC%8B%9C%20%EC%A0%95%EB%A6%AC.md) |
 
@@ -103,16 +126,18 @@ AWS 를 먼저 쓰되 GCP(BigQuery·Cloud Composer 등)와 Azure 도 같은 폴�
 
 ## 예정 주제 — 클라우드·장애 실험
 
-> 아직 첫 편이 없는 자리입니다. 새 폴더는 첫 문서를 쓸 때 만듭니다.
+> 예정했던 항목은 모두 첫 편을 마쳤습니다. 새 폴더는 첫 문서를 쓸 때 만듭니다.
 
-첫 문서를 쓸 때 위 「폴더 규칙」 표와 「문서 목록」 에 줄을 더합니다.
+첫 문서를 쓸 때 위 「폴더 규칙」 표와 「문서 목록」 에 줄을 더합니다. `chaos-mesh/`·`keda/`·`karpenter/` 는 앞서 옮겼습니다. `knative/`·`cilium/` 도 첫 편을 마쳐 위 표와 목록에 올렸습니다.
 
-| 자리 | 범위 | 첫 편 후보 | 1차 자료 |
-|---|---|---|---|
-| `istio/` (있음) | delay·abort 장애 주입 | `Fault Injection.md` | istio.io 공식 문서 |
-| `knative/` | 서버리스 실행 모델. 오토스케일 세 폴더 중 가장 뒤에 씁니다 | `Serving·Eventing.md` | Knative 공식 문서 |
+- `istio/` 장애 주입 — [03-03 장애 주입·서킷 브레이커 검증](istio/03-03.%EC%9E%A5%EC%95%A0%20%EC%A3%BC%EC%9E%85%C2%B7%EC%84%9C%ED%82%B7%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%BB%A4%20%EA%B2%80%EC%A6%9D.md) 으로 옮겼습니다.
+- `knative/` 서버리스 실행 모델 — HTTP 동시 요청 push 기반 KPA 와 불변 `Revision` L7 트래픽 분할을 다룹니다.
+  - `Activator`·`Queue-Proxy`·`Autoscaler` 기반 `scale-to-zero` 는 Serving 에 있습니다.
+  - CloudEvents 브로커·트리거는 Eventing 에 있습니다.
+  - 외부 메트릭 pull 방식인 [`keda/`](keda/README.md) 와 구분됩니다.
+  - 기본 원리·비교는 `Kubernetes Patterns` 3·29장 정독 노트에 먼저 정리되어 있습니다.
 
-`chaos-mesh/`·`keda/`·`karpenter/` 는 첫 편 작성을 마쳐 위 「폴더 규칙」 과 「문서 목록」 으로 옮겼습니다. 오토스케일은 `autoscaling/` 주제 폴더로 묶지 않고 제품 폴더를 따릅니다. HPA 는 쿠버네티스 기본 기능이라 [kubernetes/](kubernetes/README.md) 쪽에 둡니다. 부하 테스트와 자동 롤백 실습은 [07_devops](../../07_devops/README.md) 가 맡습니다.
+오토스케일은 `autoscaling/` 주제 폴더로 묶지 않고 제품 폴더를 따릅니다. HPA 는 쿠버네티스 기본 기능이라 [kubernetes/](kubernetes/README.md) 쪽에 둡니다. 부하 테스트와 자동 롤백 실습은 [07_devops](../../07_devops/README.md) 가 맡습니다.
 
 
 

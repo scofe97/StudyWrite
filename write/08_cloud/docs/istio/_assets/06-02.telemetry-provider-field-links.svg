@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 600" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="p_prov" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8E5840"/></marker>
+<marker id="p_otlp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2D725C"/></marker>
+<marker id="p_samp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#445E86"/></marker>
+<marker id="p_tag" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#876F33"/></marker>
+</defs>
+<title id="dt">MeshConfig 공급자 등록과 Telemetry 계층 덮어쓰기 필드</title><desc id="dd">MeshConfig 의 extensionProviders 에 등록한 otel-tracing 공급자와 OTLP gRPC 4317 주소를 istio-system 루트 Telemetry 가 providers.name 으로 참조하고, shop 네임스페이스 워크로드 Telemetry 가 randomSamplingPercentage(1.0 -&gt; 10.0) 를 덮어쓰며 customTags(env -&gt; tier) 를 병합 없이 전체 교체하는 필드 연결도.</desc>
+<rect width="916" height="600" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">YAML FIELD LINKS · MESHCONFIG &amp; TELEMETRY HIERARCHY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">MeshConfig 공급자 등록과 Telemetry 계층 덮어쓰기 필드</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">같은 색 테두리가 한 쌍입니다(네임스페이스 계층 생략 · 워크로드는 providers 상속 · 노랑 customTags 는 병합 없이 env 소멸 후 교체)</text>
+<rect x="44" y="100" width="364" height="175" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="64" y="121" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">MeshConfig</text>
+<text x="64.0" y="147" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">defaultConfig: {tracing: {}}</text>
+<text x="64.0" y="169" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">extensionProviders:</text>
+<rect x="52" y="178.0" width="348" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="77.2" y="191" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">- name: otel-tracing</text>
+<text x="90.4" y="213" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">opentelemetry:</text>
+<rect x="52" y="222.0" width="348" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="103.6" y="235" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">service: otlp.obs.svc.cluster.local</text>
+<rect x="52" y="244.0" width="348" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="103.6" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">port: 4317</text>
+<rect x="44" y="304" width="364" height="219" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="64" y="325" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">루트 Telemetry</text>
+<text x="64.0" y="351" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiVersion: telemetry.istio.io/v1</text>
+<text x="64.0" y="373" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: Telemetry</text>
+<text x="64.0" y="395" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata: {namespace: istio-system}</text>
+<text x="64.0" y="417" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<text x="77.2" y="439" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">tracing:</text>
+<rect x="52" y="448.0" width="348" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.0"/>
+<text x="90.4" y="461" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">- providers: [{name: otel-tracing}]</text>
+<rect x="52" y="470.0" width="348" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="103.6" y="483" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">randomSamplingPercentage: 1.0</text>
+<rect x="52" y="492.0" width="348" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="103.6" y="505" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">customTags: {env: {literal: {value: prod}}}</text>
+<rect x="516" y="100" width="372" height="87" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="536" y="121" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">OTLP 수집기</text>
+<rect x="524" y="134.0" width="356" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="536.0" y="147" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">otlp.obs</text>
+<rect x="524" y="156.0" width="356" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="536.0" y="169" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">:4317 gRPC</text>
+<rect x="516" y="304" width="372" height="219" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="536" y="325" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">워크로드 Telemetry</text>
+<text x="536.0" y="351" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">apiVersion: telemetry.istio.io/v1</text>
+<text x="536.0" y="373" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: Telemetry</text>
+<text x="536.0" y="395" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata: {namespace: shop}</text>
+<text x="536.0" y="417" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<text x="549.2" y="439" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">selector: {matchLabels: {app: order}}</text>
+<text x="549.2" y="461" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">tracing:</text>
+<rect x="524" y="470.0" width="356" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="562.4" y="483" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">- randomSamplingPercentage: 10.0</text>
+<rect x="524" y="492.0" width="356" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="575.6" y="505" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">customTags: {tier: {header: {name: x-tier}}}</text>
+<path d="M 52 457 L 20 457 L 20 187 L 50 187" fill="none" stroke="#8E5840" stroke-width="1.4" marker-end="url(#p_prov)"/>
+<path d="M 400 231 L 448 231 L 448 143 L 522 143" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_otlp)"/>
+<path d="M 400 253 L 476 253 L 476 165 L 522 165" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#p_otlp)"/>
+<path d="M 524 479 L 402 479" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#p_samp)"/>
+<path d="M 524 501 L 402 501" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#p_tag)"/>
+<line x1="12" y1="552" x2="868" y2="552" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="574" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="564" width="14" height="12" rx="2" fill="#8E584022" stroke="#8E5840" stroke-width="1.1"/>
+<text x="122" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">공급자 이름 참조</text>
+<rect x="261" y="564" width="14" height="12" rx="2" fill="#2D725C22" stroke="#2D725C" stroke-width="1.1"/>
+<text x="283" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">OTLP 전송 주소</text>
+<rect x="435" y="564" width="14" height="12" rx="2" fill="#445E8622" stroke="#445E86" stroke-width="1.1"/>
+<text x="457" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">샘플링 덮어쓰기</text>
+<rect x="583" y="564" width="14" height="12" rx="2" fill="#876F3322" stroke="#876F33" stroke-width="1.1"/>
+<text x="605" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">태그 전체 교체</text>
+</svg>

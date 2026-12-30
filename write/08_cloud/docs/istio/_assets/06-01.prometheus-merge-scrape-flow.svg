@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 764" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">enablePrometheusMerge 병합 스크레이프와 STRICT mTLS 수집 흐름</title><desc id="dd">파드 생성 시 1회 제어 평면 istiod 웹훅이 Spring Boot 원본 어노테이션(:8081/actuator/prometheus)을 ISTIO_PROMETHEUS_ANNOTATIONS 환경변수로 이관하고 K8s Pod 어노테이션을 :15020/stats/prometheus 로 재작성해 K8s API 를 거쳐 외부 Prometheus SD 가 발견한다(1a·1b). 주기 스크레이프 시 사이드카 없는 Prometheus 의 평문 GET :15020 요청이 ISTIO_INBOUND 제외 포트 15020 으로 15006 STRICT mTLS 를 우회해 파드 내부 pilot-agent handleStats 에 도달한다(2). 단일 앱 타깃 기준 handleStats 가 파드 루프백으로 Envoy :15090 을 먼저 수집(3)한 뒤 Spring Boot :8081 을 순차 수집(4, 다중 앱 타깃은 병렬)해 에이전트 자체 통계와 병합(5a·5b, 앱 실패 시 Envoy·Agent 유지)하여 Prometheus 로 응답 적재한다(6).</desc>
+<rect width="1000" height="764" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · ENABLEPROMETHEUSMERGE &amp; STRICT MTLS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">enablePrometheusMerge 병합 스크레이프와 STRICT mTLS 수집 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">파드 생성 시 istiod 웹훅이 :15020 으로 재작성하고, 수집 시 pilot-agent 가 루프백 수집(단일 순차·다중 병렬)·병합을 맡습니다</text>
+<rect x="180" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="198" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">01</text>
+<text x="198" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">INJECT · SD</text>
+<rect x="352" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="370" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">02</text>
+<text x="370" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">RECEIVE</text>
+<rect x="524" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="542" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">03</text>
+<text x="542" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">SCRAPE 1</text>
+<rect x="696" y="98" width="36" height="16" rx="8" fill="#F5F5F314" stroke="#8B98A9" stroke-width="0.9"/>
+<text x="714" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F5F5F3">04</text>
+<text x="714" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">SCRAPE 2</text>
+<rect x="868" y="98" width="36" height="16" rx="8" fill="#F08A5928" stroke="#F08A59" stroke-width="0.9"/>
+<text x="886" y="109" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">05</text>
+<text x="886" y="127" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">MERGE · INGEST</text>
+<line x1="16" y1="136" x2="984" y2="136" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#6A95D8">NO SIDECAR</text>
+<text x="56" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Prometheus</text>
+<rect x="112" y="248" width="872" height="112" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="248" x2="984" y2="248" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="294" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">생성 1회</text>
+<text x="56" y="316" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">istiod · K8s</text>
+<line x1="16" y1="360" x2="984" y2="360" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F08A59">PORT :15020</text>
+<text x="56" y="428" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">pilot-agent</text>
+<rect x="112" y="472" width="872" height="112" fill="#161B22" opacity="0.55"/>
+<line x1="16" y1="472" x2="984" y2="472" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="518" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">PORT :15090</text>
+<text x="56" y="540" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Envoy 프록시</text>
+<line x1="16" y1="584" x2="984" y2="584" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="56" y="630" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">PORT :8081</text>
+<text x="56" y="652" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Spring Boot</text>
+<line x1="16" y1="696" x2="984" y2="696" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="112" y1="96" x2="112" y2="696" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="116" y="364" width="864" height="328" rx="8" fill="none" stroke="#8B98A9" stroke-width="1.0" stroke-dasharray="6 4" opacity="0.65"/>
+<text x="714" y="382" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">APP POD · localhost 공유</text>
+<path d="M 198 606 L 198 338" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="210" y="532" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">1a 웹훅 재작성</text>
+<path d="M 198 270 L 198 226" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="210" y="240" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">1b SD 발견</text>
+<path d="M 276 192 L 370 192 L 370 382" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="360" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 평문 GET :15020</text>
+<path d="M 448 416 L 542 416 L 542 494" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="495" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">3 :15090</text>
+<path d="M 370 450 L 370 640 L 636 640" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="382" y="628" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4 :8081 (단일 순차·다중 병렬)</text>
+<path d="M 620 528 L 862 528 L 862 450" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="714" y="516" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">5a Envoy</text>
+<path d="M 792 640 L 910 640 L 910 450" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="922" y="548" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5b 앱</text>
+<path d="M 886 382 L 886 226" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<text x="872" y="308" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">6 병합 응답</text>
+<rect x="120" y="606" width="156" height="68" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="198" y="626" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">시작: 원본 설정</text>
+<text x="198" y="646" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">port: 8081</text>
+<text x="198" y="664" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">/actuator/prometheus</text>
+<rect x="120" y="270" width="156" height="68" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.0"/>
+<text x="198" y="290" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">istiod 웹훅·API</text>
+<text x="198" y="310" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">:15020 재작성</text>
+<text x="198" y="328" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">원본 ENV 이관</text>
+<rect x="120" y="158" width="156" height="68" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="198" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">K8s SD 발견</text>
+<text x="198" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">port: 15020</text>
+<text x="198" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">/stats/prometheus</text>
+<rect x="292" y="382" width="156" height="68" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="370" y="402" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">handleStats 수신</text>
+<text x="370" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">15020 제외 우회</text>
+<text x="370" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">15006 mTLS 미경유</text>
+<rect x="464" y="494" width="156" height="68" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="542" y="514" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Envoy 로컬 수집</text>
+<text x="542" y="534" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">localhost:15090</text>
+<text x="542" y="552" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">istio_requests_total</text>
+<rect x="636" y="606" width="156" height="68" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="714" y="626" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Actuator 로컬 수집</text>
+<text x="714" y="646" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">localhost:8081</text>
+<text x="714" y="664" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">JVM · HikariCP</text>
+<rect x="808" y="382" width="156" height="68" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="886" y="402" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">pilot-agent 병합</text>
+<text x="886" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">Envoy·앱·자체통계</text>
+<text x="886" y="440" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">앱 실패→Envoy·Agent</text>
+<rect x="808" y="158" width="156" height="68" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="886" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Prometheus 적재</text>
+<text x="886" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 스크레이프</text>
+<text x="886" y="216" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">STRICT 충돌 해소</text>
+<line x1="12" y1="716" x2="952" y2="716" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="738" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="728" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="122" y="738" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">생성 1회 · 웹훅 재작성</text>
+<rect x="326" y="728" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="348" y="738" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">K8s SD · 평문 수신 · 적재</text>
+<rect x="617" y="728" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="639" y="738" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">파드 루프백 수집</text>
+<rect x="778" y="728" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="800" y="738" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">단일 병합 허브</text>
+</svg>

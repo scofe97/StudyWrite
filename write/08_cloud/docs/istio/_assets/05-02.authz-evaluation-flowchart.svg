@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 888" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">AuthorizationPolicy 평가 순서와 기본 거부 전환 흐름</title><desc id="dd">product-service 인바운드로 들어온 POST /api/v1/products/internal/decrease-stock 요청(principal sa/order-service-sa)이 CUSTOM, DENY, ALLOW 정책 존재 유무, ALLOW 규칙 일치 네 갈림길을 차례로 통과하는 흐름이다. CUSTOM 외부 인가가 거부하거나 DENY 규칙이 일치하면 후속 평가를 멈추고 즉시 차단한다. 핵심 전환점인 ALLOW 정책 유무에서 정책이 0개이면 암묵적 전체 허용으로 통과하지만, 1개 이상 적용되는 순간 기본값이 거부로 뒤집혀 규칙이 일치하지 않는 모든 요청이 HTTP 403 RBAC: access denied 로 거부된다(일반 TCP 워크로드에서만 연결이 즉시 종료된다).</desc>
+<rect width="960" height="888" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · ISTIO AUTHORIZATIONPOLICY EVALUATION ORDER</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">AuthorizationPolicy 평가 순서와 기본 거부 전환 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">CUSTOM → DENY → ALLOW 순으로 평가하며, ALLOW 1개 부착 시 기본값이 거부로 뒤집힙니다 (AUDIT 은 표시만 기록해 흐름 비개입)</text>
+<path d="M 224 168 L 224 200" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 224 292 L 224 328" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 224 420 L 224 456" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 224 548 L 224 584" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<path d="M 224 676 L 224 716" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 356 248 L 448 248" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 356 376 L 448 376" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 356 504 L 448 504" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 356 632 L 448 632" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<path d="M 656 248 L 688 248 L 688 312" fill="none" stroke="#F0616D" stroke-width="1.4"/>
+<path d="M 656 376 L 688 376 L 688 312" fill="none" stroke="#F0616D" stroke-width="1.4"/>
+<circle cx="688" cy="312" r="4" fill="#F0616D"/>
+<path d="M 692 312 L 728 312" fill="none" stroke="#F0616D" stroke-width="1.4" marker-end="url(#bad)"/>
+<path d="M 656 504 L 836 504 L 836 528" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<path d="M 656 632 L 836 632 L 836 608" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<rect x="20" y="96" width="408" height="72" rx="24" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="224" y="118" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 시작: product-service 인바운드</text>
+<text x="224" y="138" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">POST /api/v1/products/internal/decrease-stock</text>
+<text x="224" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">principal: sa/order-service-sa</text>
+<polygon points="224,204 356,248 224,292 92,248" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="224" y="242" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 CUSTOM 정책</text>
+<text x="224" y="262" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">외부 인가 거부?</text>
+<polygon points="224,332 356,376 224,420 92,376" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="224" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3 DENY 정책</text>
+<text x="224" y="390" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">DENY 규칙 일치?</text>
+<polygon points="224,460 356,504 224,548 92,504" fill="#F08A5916" stroke="#F08A59" stroke-width="1.5"/>
+<text x="224" y="498" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4 ALLOW 정책 유무</text>
+<text x="224" y="518" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">1개 이상 적용?</text>
+<polygon points="224,588 356,632 224,676 92,632" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="224" y="626" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">5 ALLOW 규칙 일치</text>
+<text x="224" y="646" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">from · to · when 일치?</text>
+<rect x="36" y="720" width="376" height="72" rx="28" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="224" y="748" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">5b 403 RBAC: access denied</text>
+<text x="224" y="770" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">기본 거부 (none) · 일반 TCP 만 종료</text>
+<rect x="452" y="216" width="204" height="64" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="554" y="242" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">2a CUSTOM 거부</text>
+<text x="554" y="264" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ext-authz 코드 반환</text>
+<rect x="452" y="344" width="204" height="64" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="554" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">3a DENY 규칙 일치</text>
+<text x="554" y="392" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">403 RBAC · 우선 차단</text>
+<rect x="452" y="472" width="204" height="64" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="554" y="498" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4a ALLOW 0개</text>
+<text x="554" y="520" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">미보호 암묵적 허용</text>
+<rect x="452" y="600" width="204" height="64" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="554" y="626" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5a ALLOW 일치</text>
+<text x="554" y="648" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">sa/order-service-sa · POST</text>
+<rect x="732" y="276" width="208" height="72" rx="28" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="836" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">요청 즉시 차단</text>
+<text x="836" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">후속 중단 · 앱 미전달</text>
+<rect x="732" y="532" width="208" height="72" rx="28" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="836" y="560" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">인가 통과</text>
+<text x="836" y="582" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">업스트림 앱 전달</text>
+<text x="404" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">거부</text>
+<text x="240" y="314" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">통과 · 미일치</text>
+<text x="404" y="362" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">일치</text>
+<text x="240" y="442" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">미일치</text>
+<text x="404" y="490" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">0개</text>
+<text x="240" y="570" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">1개 이상 (기본 거부)</text>
+<text x="404" y="618" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">일치</text>
+<text x="240" y="700" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">미일치</text>
+<line x1="12" y1="836" x2="912" y2="836" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="858" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="848" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="858" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">평가 단계</text>
+<rect x="209" y="848" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="231" y="858" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">기본 거부 전환</text>
+<rect x="357" y="848" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="379" y="858" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">암묵적 허용</text>
+<rect x="479" y="848" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="501" y="858" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">명시 허용 통과</text>
+<rect x="627" y="848" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="649" y="858" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">차단 · 403</text>
+</svg>

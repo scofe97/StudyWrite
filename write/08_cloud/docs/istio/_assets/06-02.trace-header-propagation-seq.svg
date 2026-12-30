@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="open-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polyline points="0 0, 8 4, 0 8" fill="none" stroke="#3FB98C" stroke-width="1.3"/></marker>
+<marker id="open-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polyline points="0 0, 8 4, 0 8" fill="none" stroke="#F0616D" stroke-width="1.3"/></marker>
+</defs>
+<title id="dt">Envoy 프록시 스팬 생성과 애플리케이션 헤더 전파 경계</title><desc id="dd">Ingress Gateway 에서 시작된 POST /orders 요청이 Order Envoy 를 거쳐 Order Spring Boot App 에 전달되고, 내부 JDBC 자식 스팬(c3)이 동일 trace_id(4bf9) 아래 생성된 뒤 ALT 분기로 갈린다. 상단 전파 경로(4a, 5a)는 W3C 전파기가 traceparent(클라이언트 스팬 d4)를, remote-fields 가 x-request-id 를 유지해 Product Envoy 스팬(e5)이 OTLP Collector 에 동일 trace 4bf9 로 통합되는 과정을 보인다(Order Envoy 아웃바운드 홉은 생략, 각 홉 스팬도 개별 전송). 하단 누락 경로(4b, 5b)는 앱이 traceparent 와 x-request-id 를 전파하지 않아 생략된 아웃바운드 홉부터 새 trace 9a1c 고아 루트 스팬(f6)이 생성되어 트레이스가 단절되는 과정을 대조한다.</desc>
+<rect width="1000" height="720" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · ENVOY PROXY SPANS &amp; APP HEADER PROPAGATION</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Envoy 프록시 스팬 생성과 애플리케이션 헤더 전파 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">Envoy 는 인바운드·아웃바운드를 독립 처리하므로 앱이 traceparent(tp)와 x-request-id 를 이어야 합니다</text>
+<line x1="108" y1="144" x2="108" y2="620" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="304" y1="144" x2="304" y2="620" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="500" y1="144" x2="500" y2="620" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="696" y1="144" x2="696" y2="620" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="892" y1="144" x2="892" y2="620" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="436" y="352" width="520" height="256" rx="4" fill="#F5F5F3" fill-opacity="0.03" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="436" y="352" width="44" height="18" rx="2" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="458" y="364" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="516" y="368" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#3FB98C">[propagated: W3C + req-id]</text>
+<line x1="444" y1="480" x2="948" y2="480" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="516" y="498" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#F0616D">[dropped: app omits headers]</text>
+<rect x="104" y="188" width="8" height="44" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="300" y="204" width="8" height="88" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="496" y="260" width="8" height="80" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="496" y="392" width="8" height="72" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="692" y="404" width="8" height="64" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="888" y="436" width="8" height="36" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="496" y="516" width="8" height="72" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="692" y="528" width="8" height="64" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="888" y="560" width="8" height="36" fill="#F5F5F3" fill-opacity="0.08" stroke="#8B98A9" stroke-width="0.8"/>
+<rect x="20" y="152" width="176" height="24" rx="12" fill="#6A95D818" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="108" y="168" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: POST /orders</text>
+<path d="M 114 216 L 296 216" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="206" y="206" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1 tp: 00-4bf9..-a1-01</text>
+<text x="206" y="235" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">x-request-id: req-7f</text>
+<path d="M 310 272 L 492 272" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="402" y="262" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2 tp: 00-4bf9..-b2-01</text>
+<text x="402" y="291" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">인바운드 헤더 전달</text>
+<path d="M 504 308 L 528 308 L 528 324 L 506 324" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="536" y="314" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3 내부 JDBC 스팬 c3</text>
+<text x="536" y="331" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">trace:4bf9 · parent:b2</text>
+<path d="M 506 412 L 688 412" fill="none" stroke="#F08A59" stroke-width="2.0" marker-end="url(#acc)"/>
+<text x="598" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">4a tp: 00-4bf9..-d4-01</text>
+<text x="598" y="431" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">req-7f 유지 (클라이언트 d4)</text>
+<path d="M 702 448 L 884 448" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#open-ok)" stroke-dasharray="5 3"/>
+<text x="794" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5a 스팬 e5 (4bf9)</text>
+<text x="794" y="467" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 트레이스 통합</text>
+<path d="M 506 536 L 688 536" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="598" y="526" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">4b 헤더 누락</text>
+<text x="598" y="555" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">tp·req-id 없음</text>
+<path d="M 702 572 L 884 572" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#open-bad)" stroke-dasharray="5 3"/>
+<text x="794" y="562" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">5b 스팬 f6 (9a1c)</text>
+<text x="794" y="591" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">고아 루트 단절</text>
+<rect x="34" y="96" width="148" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="108" y="115" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Ingress GW</text>
+<text x="108" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Envoy</text>
+<rect x="230" y="96" width="148" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="304" y="115" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Order Envoy</text>
+<text x="304" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Sidecar</text>
+<rect x="426" y="96" width="148" height="44" rx="6" fill="#161B22" stroke="#F08A59" stroke-width="1.3"/>
+<text x="500" y="115" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Order App</text>
+<text x="500" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Spring Boot</text>
+<rect x="622" y="96" width="148" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="696" y="115" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Product Envoy</text>
+<text x="696" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Sidecar</text>
+<rect x="818" y="96" width="148" height="44" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="892" y="115" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">OTLP Collector</text>
+<text x="892" y="132" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">:4317 gRPC</text>
+<text x="20" y="644" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">참고: tp = traceparent · Order App→Product Envoy 아웃바운드 Order Envoy 생략 · 1~3번 스팬도 Collector 개별 전송</text>
+<line x1="12" y1="668" x2="952" y2="668" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="690" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="680" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">공통 인바운드·내부 스팬</text>
+<rect x="313" y="680" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="335" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">앱 헤더 전파(핵심 경계)</text>
+<rect x="539" y="680" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="561" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">동일 trace 통합 수집</text>
+<rect x="765" y="680" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="787" y="690" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">미전파 고아 스팬 단절</text>
+</svg>

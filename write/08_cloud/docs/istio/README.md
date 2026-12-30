@@ -6,7 +6,8 @@ related:
   - ../README.md
   - ../../README.md
   - ../../book/istio-in-action/README.md
-updated: 2026-12-04
+  - ../cilium/01-01.Cilium%20Sidecarless%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%A9%94%EC%8B%9C%EC%99%80%20Ambient%20%EB%B9%84%EA%B5%90.md
+updated: 2026-12-30
 ---
 
 # Istio 공식문서 정독
@@ -19,7 +20,7 @@ updated: 2026-12-04
 
 > 문서는 폴더 바로 아래에 두고, 주제 묶음과 편 순서에 따라 `NN-MM.` 번호를 붙입니다.
 
-파일 이름은 `{묶음}-{편}.{제목}.md` 꼴로 짓습니다. 묶음은 `01` 데이터 플레인, `02` 컨트롤 플레인, `03` 트래픽 관리, `04` 확장 네 갈래입니다. `05` 보안, `06` 관측성, `07` 운영·진단은 아직 문서가 없는 후보 묶음입니다. 다루는 대상이 둘 이상이면 `와/과` 대신 `·` 로 잇고, 제목의 ` — ` 부제는 파일명에서 뺍니다.
+파일 이름은 `{묶음}-{편}.{제목}.md` 꼴로 짓습니다. 묶음은 `01` 데이터 플레인, `02` 컨트롤 플레인, `03` 트래픽 관리, `04` 확장 여섯 갈래입니다. `07` 운영·진단은 아직 문서가 없는 후보 묶음입니다. 다루는 대상이 둘 이상이면 `와/과` 대신 `·` 로 잇고, 제목의 ` — ` 부제는 파일명에서 뺍니다.
 
 도식과 생성기는 문서 옆의 `_assets/` 와 `_assets/_gen/` 에 둡니다. 이름은 문서 번호와 맞춰 `_assets/{문서번호}.{주제}.svg`, `_assets/_gen/gen-{문서번호}.{주제}.py` 로 짓습니다. 도식 센서(`dd-verify-all.sh`)가 문서 앞머리 번호로 같은 폴더의 자산을 찾기 때문입니다.
 
@@ -29,7 +30,7 @@ updated: 2026-12-04
 
 ## 문서 목록
 
-> 01~04 묶음은 작성된 편과 아직 쓰지 않은 공식문서 후보를, 05~07 묶음은 후보만 모았습니다. 정독 노트(`book/istio-in-action`)가 이미 깊게 다룬 주제는 해당 편으로 링크합니다.
+> 01~06 묶음은 작성된 편과 아직 쓰지 않은 공식문서 후보를, 07 묶음은 후보만 모았습니다. 정독 노트(`book/istio-in-action`)가 이미 깊게 다룬 주제는 해당 편으로 링크합니다.
 
 ### 01 데이터 플레인
 
@@ -76,13 +77,13 @@ updated: 2026-12-04
 |------|-----------|
 | [03-01. VirtualService 라우팅](03-01.VirtualService%20%EB%9D%BC%EC%9A%B0%ED%8C%85.md) | 라우트를 넘기는 `delegate`, 이기는 라우트를 정하는 매치 순서, 경로를 바꾸는 `rewrite` 와 `redirect` 를 봅니다. |
 | [03-02. Gateway·TLS 종료·ext-authz](03-02.Gateway%C2%B7TLS%20%EC%A2%85%EB%A3%8C%C2%B7ext-authz.md) | 앞단 L4 패스스루와 Istio Gateway TLS 종료, `ext-authz` 외부 인증, `mesh` 게이트웨이, `excludeOutboundPorts` 예외를 봅니다. |
+| [03-03. 장애 주입·서킷 브레이커 검증](03-03.%EC%9E%A5%EC%95%A0%20%EC%A3%BC%EC%9E%85%C2%B7%EC%84%9C%ED%82%B7%20%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%BB%A4%20%EA%B2%80%EC%A6%9D.md) | 2홉 장애 주입으로 타임아웃·재시도·서킷 브레이커·이상치 퇴출을 `RESPONSE_FLAGS`·`pc endpoints`·`/stats` 로 증명합니다. |
 
 #### 아직 쓰지 않은 주제 후보
 
 | 주제 | 공식문서 URL | 왜 이 묶음인가 |
 |------|-------------|---------------|
 | Kubernetes Gateway API 통합 (`HTTPRoute`·GAMMA) | https://istio.io/latest/docs/tasks/traffic-management/ingress/gateway-api/ | Istio 공식 차세대 트래픽 API 로, 진입 게이트웨이와 메시 내부 라우팅을 표준 리소스로 묶습니다. |
-| 장애 주입 (`Fault Injection` — `delay`·`abort`) | https://istio.io/latest/docs/tasks/traffic-management/fault-injection/ | `VirtualService` 로 지연과 HTTP 오류를 주입해 앱의 복원력과 타임아웃 설정 오류를 시험합니다. 같은 `VirtualService` 에 재시도·타임아웃을 함께 두는 구성은 지원되지 않습니다. |
 | Egress Gateway 와 외부 TLS Origination | https://istio.io/latest/docs/tasks/traffic-management/egress/egress-gateway/ | 메시 밖 트래픽을 전용 Egress Gateway 로 모아 감사·방화벽·외부 TLS 발신을 통제합니다. (`ServiceEntry` 기초는 [book 05-01](../../book/istio-in-action/05-01.%EC%9C%84%ED%97%98%EC%97%90%20%EB%85%B8%EC%B6%9C%EB%90%98%EB%8A%94%20%ED%8A%B8%EB%9E%98%ED%94%BD%EC%9D%84%20%EC%A4%84%EC%97%AC%20%EA%B0%80%EB%8A%94%20%EC%88%9C%EC%84%9C.md)에 있음) |
 | 로컬리티 로드밸런싱 (`Locality Load Balancing`) | https://istio.io/latest/docs/tasks/traffic-management/locality-load-balancing/ | `DestinationRule` 이상치 감지와 결합해 같은 리전·존을 우선 호출하고 장애 시 인접 존으로 넘깁니다. |
 | `DestinationRule` 회복탄력성 (타임아웃·재시도·서킷 브레이커) | https://istio.io/latest/docs/concepts/traffic-management/ | book 에 있음 — [book 06-01](../../book/istio-in-action/06-01.%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%EA%B2%AC%EB%94%94%EB%8A%94%20%EC%9D%BC%EC%9D%84%20%ED%94%84%EB%A1%9D%EC%8B%9C%EB%A1%9C%20%EC%98%AE%EA%B2%BC%EC%9D%84%20%EB%95%8C.md) 이 커넥션 풀·이상치 감지를 이미 깊게 다룹니다. |
@@ -104,25 +105,30 @@ updated: 2026-12-04
 | Extension Providers 와 `CUSTOM` 외부 인가 연동 | https://istio.io/latest/docs/tasks/security/authorization/authz-custom/ | `MeshConfig` 의 `extensionProviders` 로 외부 서버를 등록하고 정책에서 호출하는 확장 경계입니다. |
 | `ProxyConfig` CRD (워크로드별 프록시 설정) | https://istio.io/latest/docs/reference/config/networking/proxy-config/ | 전역 `MeshConfig` 를 건드리지 않고 메시·네임스페이스·워크로드 단위로 `concurrency`·`environmentVariables`·프록시 이미지 종류를 정합니다. 필드는 동적으로 반영되지 않아 워크로드를 재시작해야 합니다. |
 
-### 05 보안 (아직 문서 없음)
+### 05 보안
 
-`PeerAuthentication`·`RequestAuthentication`·`AuthorizationPolicy` 로 mTLS, JWT 인증, 인가를 거는 방법을 묶습니다. 기초는 [book 09-01](../../book/istio-in-action/09-01.%EA%B1%B0%EC%9D%98%20%EC%95%88%EC%A0%84%ED%95%9C%20%EA%B8%B0%EB%B3%B8%EA%B0%92%EC%9D%84%20%EB%8B%AB%EC%95%84%20%EA%B0%80%EB%8A%94%20%EC%88%9C%EC%84%9C.md)이 맡고, 공식문서 편은 book 에 없는 `DRY-RUN`·Ambient 의 L4/L7 인가 분리를 다룹니다.
+`PeerAuthentication`·`RequestAuthentication`·`AuthorizationPolicy` 로 mTLS, JWT 인증, 인가를 거는 방법을 묶습니다. 기초는 [book 09-01](../../book/istio-in-action/09-01.%EA%B1%B0%EC%9D%98%20%EC%95%88%EC%A0%84%ED%95%9C%20%EA%B8%B0%EB%B3%B8%EA%B0%92%EC%9D%84%20%EB%8B%AB%EC%95%84%20%EA%B0%80%EB%8A%94%20%EC%88%9C%EC%84%9C.md)이 맡고, 공식문서 편은 `STRICT` 무중단 전환, `DRY-RUN`, Ambient 의 L4/L7 인가 분리를 다룹니다. JWT 단독 심화(`RequestAuthentication`) 편은 아직 없습니다. 기초는 book 09-01, `JWTRule.presence` 연동은 `05-02` 에 담겼습니다.
+
+| 제목 | 한 줄 소개 |
+|------|-----------|
+| [05-01. PeerAuthentication·mTLS 전환과 진단](./05-01.PeerAuthentication%C2%B7mTLS%20%EC%A0%84%ED%99%98%EA%B3%BC%20%EC%A7%84%EB%8B%A8.md) | 3계층 상속·포트 오버라이드와 `STRICT` 무중단 전환, 프로브·Ambient 예외, `v1.32` 검증 4단계를 봅니다. |
+| [05-02. AuthorizationPolicy·L7 인가와 평가 순서](./05-02.AuthorizationPolicy%C2%B7L7%20%EC%9D%B8%EA%B0%80%EC%99%80%20%ED%8F%89%EA%B0%80%20%EC%88%9C%EC%84%9C.md) | `CUSTOM → DENY → ALLOW` 평가 순서, 경로 정규화, `dry-run` 감사, Ambient `ztunnel`·`waypoint` 분리 경계를 봅니다. |
+
+### 06 관측성
+
+메트릭·분산 트레이싱·Kiali 검증을 `Telemetry` API 기준으로 다룹니다. 기초는 [book 07-01](../../book/istio-in-action/07-01.%EB%AF%B8%EB%A6%AC%20%EC%A0%95%ED%95%98%EC%A7%80%20%EC%95%8A%EC%95%98%EB%8D%98%20%EA%B2%83%EC%9D%84%20%EB%82%98%EC%A4%91%EC%97%90%20%EC%84%B8%EB%A0%A4%EB%A9%B4.md)과 [book 08-01](../../book/istio-in-action/08-01.%EB%A9%94%EC%8B%9C%EA%B0%80%20%EC%A0%88%EB%B0%98%EA%B9%8C%EC%A7%80%EB%A7%8C%20%ED%95%B4%20%EC%A3%BC%EB%8A%94%20%EC%9D%BC.md)이 맡고, 공식문서 편은 현재 설정 방식과 앱 연동 경계로 갈립니다.
+
+| 제목 | 한 줄 소개 |
+|------|-----------|
+| [06-01. Envoy L7 메트릭·Spring Boot Actuator 통합 관측](./06-01.Envoy%20L7%20%EB%A9%94%ED%8A%B8%EB%A6%AD%C2%B7Spring%20Boot%20Actuator%20%ED%86%B5%ED%95%A9%20%EA%B4%80%EC%B8%A1.md) | `:15020` 병합 스크레이프, `Telemetry` 메트릭 통제, Envoy·Actuator 맹점 보완과 RED→USE 진단을 봅니다. |
+| [06-02. 분산 추적·Telemetry API와 헤더 전파 경계](./06-02.%EB%B6%84%EC%82%B0%20%EC%B6%94%EC%A0%81%C2%B7Telemetry%20API%EC%99%80%20%ED%97%A4%EB%8D%94%20%EC%A0%84%ED%8C%8C%20%EA%B2%BD%EA%B3%84.md) | `Telemetry` 추적 3계층 상속과 Envoy·Spring Boot Micrometer Tracing 헤더 전파 경계를 봅니다. |
+| [06-03. Kiali 토폴로지·설정 검증](./06-03.Kiali%20%ED%86%A0%ED%8F%B4%EB%A1%9C%EC%A7%80%C2%B7%EC%84%A4%EC%A0%95%20%EA%B2%80%EC%A6%9D.md) | 4대 원천 기반 토폴로지·`KIAxxxx` 합성 원리, Ambient 시각화, `istioctl analyze` 경계, Operator 보안을 봅니다. |
+
+#### 아직 쓰지 않은 주제 후보
 
 | 주제 | 공식문서 URL | 왜 이 묶음인가 |
 |------|-------------|---------------|
-| 보안 개념 (mTLS·인증·인가 모델) | https://istio.io/latest/docs/concepts/security/ | 신원·인증·인가가 어떤 구조로 맞물리는지 공식 정의로 먼저 잡는 자리입니다. |
-| 인증 정책 (`PeerAuthentication`·`RequestAuthentication`) | https://istio.io/latest/docs/tasks/security/authentication/authn-policy/ | `STRICT` mTLS 를 메시·네임스페이스·워크로드 단위로 켜고 JWT 로 최종 사용자를 인증하는 실습입니다. |
-| HTTP 트래픽 인가 (`AuthorizationPolicy`) | https://istio.io/latest/docs/tasks/security/authorization/authz-http/ | `ALLOW` 정책으로 HTTP 요청을 허용 범위 안으로 제한하는 방법입니다. |
-
-### 06 관측성 (아직 문서 없음)
-
-메트릭·액세스 로그·분산 트레이싱을 `Telemetry` API 로 선언해 설정하는 방법과 Envoy 통계를 다룹니다. [book 07-01](../../book/istio-in-action/07-01.%EB%AF%B8%EB%A6%AC%20%EC%A0%95%ED%95%98%EC%A7%80%20%EC%95%8A%EC%95%98%EB%8D%98%20%EA%B2%83%EC%9D%84%20%EB%82%98%EC%A4%91%EC%97%90%20%EC%84%B8%EB%A0%A4%EB%A9%B4.md)과 [book 08-01](../../book/istio-in-action/08-01.%EB%A9%94%EC%8B%9C%EA%B0%80%20%EC%A0%88%EB%B0%98%EA%B9%8C%EC%A7%80%EB%A7%8C%20%ED%95%B4%20%EC%A3%BC%EB%8A%94%20%EC%9D%BC.md)이 기초를 다루고, 공식문서 편은 `Telemetry` API 기준의 현재 설정 방식으로 갈립니다.
-
-| 주제 | 공식문서 URL | 왜 이 묶음인가 |
-|------|-------------|---------------|
-| `Telemetry` API 개요 | https://istio.io/latest/docs/tasks/observability/telemetry/ | 메트릭·로그·트레이싱 설정이 메시·네임스페이스·워크로드로 상속되고 덮어써지는 구조의 출발점입니다. |
 | 액세스 로그 설정 | https://istio.io/latest/docs/tasks/observability/logs/telemetry-api/ | 액세스 로그를 `Telemetry` 로 켜고 OpenTelemetry 공급자로 보내는 방법입니다. |
-| 분산 트레이싱 설정 | https://istio.io/latest/docs/tasks/observability/distributed-tracing/telemetry-api/ | 추적 공급자를 등록하고 샘플링 비율과 태그를 `Telemetry` 로 정하는 방법입니다. |
 | Envoy 통계 | https://istio.io/latest/docs/ops/configuration/telemetry/envoy-stats/ | Envoy 가 기록하는 통계를 파드에서 읽는 방법과 클러스터 통계 이름을 정하는 방법입니다. |
 
 ### 07 운영·진단 (아직 문서 없음)
@@ -146,3 +152,4 @@ updated: 2026-12-04
 - [08_cloud MOC](../README.md) — 클라우드 인프라 대분류 지도
 - [Istio in Action 정독 인덱스](../../book/istio-in-action/README.md) — 사이드카 기반 Istio 기초 이론과 동작 원리 정독 노트
 - [쿠버네티스 공식문서 정독](../kubernetes/README.md) — 파드 네트워킹과 노드 런타임 아키텍처
+- [Cilium Sidecarless 서비스 메시와 Ambient 비교](../cilium/01-01.Cilium%20Sidecarless%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%A9%94%EC%8B%9C%EC%99%80%20Ambient%20%EB%B9%84%EA%B5%90.md) — eBPF 데이터패스 기반 Sidecarless 메시와 Istio Ambient 격리·공존 비교

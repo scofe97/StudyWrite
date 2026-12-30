@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 504" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">집행 지점별 인가 속성 지원과 Ambient L4·L7 분리 경계</title><desc id="dd">CNI NetworkPolicy, Ambient ztunnel(selector), Ambient waypoint(targetRefs), Sidecar Envoy 4개 집행 지점이 IP·CIDR·Port, SPIFFE 신원, HTTP 메서드·경로, JWT 주체·클레임, CUSTOM 외부 인가 5개 속성을 어떻게 처리하는지 격자 행렬로 비교한다. 핵심 경고 지점은 Ambient ztunnel 에 selector 로 HTTP·JWT L7 속성을 적었을 때다. ztunnel 은 L7 을 파싱하지 못해 ALLOW 정책의 L7 규칙을 생략하므로 남는 ALLOW 규칙이 없으면 전체 트래픽이 차단(fail-close)되며, L7 단독 DENY 규칙은 1.32.2 부터 적용 범위 전체를 차단하고 그 전 패치에서는 통과시키므로 반드시 targetRefs 로 waypoint 에 부착해야 한다.</desc>
+<rect width="980" height="504" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SECURITY MATRIX · ENFORCEMENT POINT VS AUTHORIZATION ATTRIBUTES</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">집행 지점별 인가 속성 지원과 Ambient L4·L7 분리 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">ztunnel 은 L4 만 평가해 HTTP·JWT 모두 ALLOW 제외(fail-close)·DENY 버전 차가 생기므로 waypoint targetRefs 로 분리합니다</text>
+<rect x="12" y="92" width="200" height="56" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="112" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">인가 속성</text>
+<text x="112" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">계층 기준</text>
+<rect x="224" y="92" width="168" height="56" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="308" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">CNI NetworkPolicy</text>
+<text x="308" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">L3·L4 커널</text>
+<rect x="408" y="92" width="168" height="56" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="492" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Ambient ztunnel</text>
+<text x="492" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">selector · L4</text>
+<rect x="592" y="92" width="168" height="56" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="676" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Ambient waypoint</text>
+<text x="676" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">targetRefs · L7</text>
+<rect x="776" y="92" width="168" height="56" rx="6" fill="#161B22" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="860" y="116" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Sidecar Envoy</text>
+<text x="860" y="134" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">selector · L4+L7</text>
+<rect x="12" y="160" width="200" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="189" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">IP · CIDR · Port</text>
+<text x="200" y="189" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">L3·L4</text>
+<rect x="224" y="160" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="308" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원</text>
+<text x="308" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ipBlock · ports</text>
+<rect x="408" y="160" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="492" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원</text>
+<text x="492" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ipBlocks · ports</text>
+<rect x="592" y="160" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="676" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원 (경유 시)</text>
+<text x="676" y="198" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">우회 방지 별도</text>
+<rect x="776" y="160" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="860" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원</text>
+<text x="860" y="198" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ipBlocks · ports</text>
+<rect x="12" y="216" width="200" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="245" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">SPIFFE 신원</text>
+<text x="200" y="245" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">mTLS</text>
+<rect x="224" y="216" width="168" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<text x="308" y="245" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">미지원</text>
+<rect x="408" y="216" width="168" height="48" rx="4" fill="#E3B34116" stroke="#E3B341" stroke-width="1.0"/>
+<text x="492" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">지원 (직접 수신)</text>
+<text x="492" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">경유 시 waypoint SA</text>
+<rect x="592" y="216" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="676" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원 (원본 신원)</text>
+<text x="676" y="254" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">HBONE mTLS</text>
+<rect x="776" y="216" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="860" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원 (mTLS)</text>
+<text x="860" y="254" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">STRICT 권장</text>
+<rect x="12" y="272" width="200" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="301" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">HTTP 메서드 · 경로</text>
+<text x="200" y="301" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">L7</text>
+<rect x="224" y="272" width="168" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<text x="308" y="301" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">미지원</text>
+<rect x="408" y="272" width="168" height="48" rx="4" fill="#F08A591E" stroke="#F08A59" stroke-width="1.5"/>
+<text x="492" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">불가 · L7 미파싱</text>
+<text x="492" y="310" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F08A59">ALLOW 제외 · DENY 상이</text>
+<rect x="592" y="272" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="676" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원</text>
+<text x="676" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">methods · paths</text>
+<rect x="776" y="272" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="860" y="292" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원</text>
+<text x="860" y="310" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">methods · paths</text>
+<rect x="12" y="328" width="200" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="357" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">JWT 주체 · 클레임</text>
+<text x="200" y="357" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">L7</text>
+<rect x="224" y="328" width="168" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<text x="308" y="357" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">미지원</text>
+<rect x="408" y="328" width="168" height="48" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="492" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">불가 · L7 미파싱</text>
+<text x="492" y="366" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ALLOW 제외 · DENY 상이</text>
+<rect x="592" y="328" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="676" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원 (JWT)</text>
+<text x="676" y="366" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">RequestAuthN</text>
+<rect x="776" y="328" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="860" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원 (JWT)</text>
+<text x="860" y="366" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">RequestAuthN</text>
+<rect x="12" y="384" width="200" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="24" y="413" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">CUSTOM 외부 인가</text>
+<text x="200" y="413" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ext</text>
+<rect x="224" y="384" width="168" height="48" rx="4" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.7"/>
+<text x="308" y="413" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#5E6B7E">미지원</text>
+<rect x="408" y="384" width="168" height="48" rx="4" fill="#F0616D14" stroke="#F0616D" stroke-width="1.0"/>
+<text x="492" y="404" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">미지원 (미적용)</text>
+<text x="492" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">UnsupportedValue</text>
+<rect x="592" y="384" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="676" y="404" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원 (Envoy)</text>
+<text x="676" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ext-authz 연동</text>
+<rect x="776" y="384" width="168" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="0.9"/>
+<text x="860" y="404" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지원 (Envoy)</text>
+<text x="860" y="422" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ext-authz 연동</text>
+<line x1="12" y1="456" x2="932" y2="456" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="478" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="468" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="122" y="478" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">지원</text>
+<rect x="170" y="468" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="192" y="478" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">조건부 · 주의</text>
+<rect x="318" y="468" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="340" y="478" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">L7 불가 · 미지원</text>
+<rect x="505" y="468" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="527" y="478" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">핵심 L7 오배치 경고</text>
+<rect x="705" y="468" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="727" y="478" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">계층 범위 밖</text>
+</svg>
