@@ -183,6 +183,7 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 | [tracepath](./net/tracepath.md) | `tracepath` | 비권한으로 홉별 경로와 경로 MTU(`pmtu`) 감소·블랙홀·비대칭 경로를 함께 추적할 때 |
 | [dig](./net/dig.md) | `dig` | `@서버` 분리 질의·레코드 타입·`+trace`·`+tcp`·`+dnssec` 로 DNS 응답 헤더·권한 위임·캐시 잔여 TTL 을 진단할 때 |
 | [nft](./net/nft.md) | `nft` | nftables 테이블·체인·핸들 조회·원자적 검증/적용(`-c -f`/`-f`)·set·`monitor trace` 로 패킷 필터링을 관리할 때 |
+| [ethtool](./net/ethtool.md) | `ethtool` | 인터페이스 링크 상태·드라이버 정보·통계·오프로드·링 버퍼를 조회하거나 바꿀 때 |
 
 
 
@@ -227,6 +228,8 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 | [df·du](./storage/df%C2%B7du.md) | `df` · `du` | 파일시스템 사용량과 inode 고갈을 보고, 큰 디렉터리를 찾고, `df` 와 `du` 가 어긋나는 까닭을 찾을 때 |
 | [dd](./storage/dd.md) | `dd` | 블록 단위로 복사하고, `USR1` 로 진행 통계를 받고, partial read 와 `iflag=fullblock`·쓰기 처리량을 볼 때 |
 | [fio](./storage/fio.md) | `fio` | 8KB 랜덤 I/O·`--fsync` WAL 동기 쓰기와 `clat p99` 기준선을 재거나, JSON·terse 출력과 `io_submit_mode=offload` 로 지연 왜곡을 점검할 때 |
+| [parted·fstab](./storage/parted%C2%B7fstab.md) | `parted` · `lsblk` · `blkid` · `findmnt` · `mount` · `umount` · `mkfs` · `xfs_growfs` · `resize2fs` | GPT 파티션 생성·정렬 확인부터 포맷·마운트, `/etc/fstab` 검증, 파티션·파일시스템 확장까지 다룰 때 |
+| [lvm](./storage/lvm.md) | `pvs` · `vgs` · `lvs` · `pvcreate` · `vgcreate` · `lvcreate` · `lvextend` · `lvreduce` · `lvconvert` | PV·VG·LV 생성·조회·무중단 확장·ext4 축소·스냅샷 구문·역순 해제를 다룰 때 |
 
 
 
@@ -301,11 +304,12 @@ SELinux 와 `update-ca-trust` 는 RHEL 계열 명령이라 이 분류의 출력�
 
 ## time — 날짜와 시간
 
-> 시각을 읽고, 형식을 바꾸고, 날짜 사이를 계산하는 도구입니다. 다른 후보는 `timedatectl`·`chronyc`·`hwclock` 입니다.
+> 시각을 읽고, 형식을 바꾸고, 날짜 사이를 계산하며 시간대·NTP·하드웨어 시계(RTC) 를 다루는 도구입니다.
 
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
 | [date](./time/date.md) | `date` | 날짜를 에포크 초로 바꾸거나, 파일 이름에 날짜를 넣거나, 인증서 만료까지 남은 날을 셀 때 |
+| [timedatectl·chronyc·hwclock](./time/timedatectl%C2%B7chronyc%C2%B7hwclock.md) | `timedatectl` · `chronyc` · `hwclock` | 시간대와 NTP 유닛을 제어하고, chrony 동기화 상태를 진단하고, 하드웨어 시계(RTC)를 읽고 쓸 때 |
 
 
 
