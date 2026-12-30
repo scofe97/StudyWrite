@@ -14,7 +14,7 @@ related:
   - ../resource/watch.md
   - ../ssh/ssh.md
   - ../../../book/learning-modern-linux/08-02.%EC%9E%90%EC%9B%90%EB%A7%88%EB%8B%A4%20%EC%B0%BD%EC%9D%B4%20%EB%94%B0%EB%A1%9C%20%EB%82%98%20%EC%9E%88%EC%96%B4%20%EC%96%B4%EB%8A%90%20%EC%B0%BD%EC%9D%84%20%EC%97%AC%EB%8A%90%EB%83%90%EA%B0%80%20%EA%B3%A7%20%EC%A7%84%EB%8B%A8%EC%9D%B4%EB%8B%A4.md
-updated: 2026-12-13
+updated: 2026-12-30
 ---
 
 # ss 참조 시트
@@ -73,6 +73,13 @@ ss -xa
 
 # 머리 줄을 빼고 다른 명령으로 센다 (다른 명령과 조합하기)
 ss -Htn 'dport = :18435' | wc -l
+
+# TCP 연결의 커널 타이머를 본다 (TCP 타이머와 IPv4·IPv6 필터)
+ss -tno 'dport = :18530'
+
+# IPv4·IPv6 듣는 소켓만 따로 본다 (TCP 타이머와 IPv4·IPv6 필터)
+ss -4tln 'sport = :18530'
+ss -6tln 'sport = :18530'
 ```
 
 ### 필터 표현
@@ -207,6 +214,7 @@ sleep 1
 python3 hold.py 127.0.0.1 80 &
 echo $! >> pids
 sleep 1
+# 18530~18532 타이머 소켓은 「다른 명령과 조합하기」 뒤 「TCP 타이머와 IPv4·IPv6 필터」 에서 띄워 pids 에 넣는다
 ```
 
 `pids` 에는 띄운 프로세스의 PID 가 한 줄씩 쌓입니다. 서버는 모두 `127.0.0.1` 과 `::1` 에만 묶여 밖에서 보이지 않습니다.
@@ -614,6 +622,67 @@ ss -tanH | awk '{print $1}' | sort | uniq -c
 ss -Htn 'dport = :18435' | wc -l    # 3
 ```
 
+### TCP 타이머와 IPv4·IPv6 필터
+
+> `-o` 는 커널 TCP 타이머를, `-4`·`-6` 은 주소 패밀리별 소켓을 골라 보여 줍니다.
+
+`-o` 는 연결 경과 시간이 아니라 `timer:(이름,남은 시간,재전송 횟수)` 를 찍습니다.[^timer] 아래 예는 `127.0.0.1` 의 `18530`~`18532` 와 `[::1]:18530` 임시 소켓을 먼저 띄워 실측했습니다.
+
+```bash
+# 18530(keepalive, IPv4·IPv6), 18531(TIME-WAIT), 18532(persist) 소켓을 띄워 pids 에 넣는다
+python3 -c 'import time; from socket import *
+def mk(af, a, p, r=0):
+    s = socket(af); s.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1); r and s.setsockopt(SOL_SOCKET, SO_RCVBUF, r); s.bind((a, p)); s.listen(4); return s
+l4, l6 = mk(AF_INET, "127.0.0.1", 18530), mk(AF_INET6, "::1", 18530)
+c0 = create_connection(("127.0.0.1", 18530)); c0.setsockopt(SOL_SOCKET, SO_KEEPALIVE, 1); a0 = l4.accept()[0]
+l1 = mk(AF_INET, "127.0.0.1", 18531); c1 = create_connection(("127.0.0.1", 18531)); l1.accept()[0].close(); c1.close()
+l2 = mk(AF_INET, "127.0.0.1", 18532, 4096); c2 = create_connection(("127.0.0.1", 18532)); c2.setblocking(0); a2 = l2.accept()[0]
+c2.send(b"x" * 131072); time.sleep(600)' &
+echo $! >> pids; sleep 1
+
+# keepalive 연결(18530)의 타이머를 본다
+#   -o   TCP 타이머 정보를 보인다 (--options)
+ss -tno 'dport = :18530'
+# State Recv-Q Send-Q Local Address:Port  Peer Address:Port
+# ESTAB 0      0          127.0.0.1:47032    127.0.0.1:18530 timer:(keepalive,119min,0)
+
+# 수신 버퍼가 찬 포트(18532)의 persist 타이머를 본다
+ss -tno 'dport = :18532'
+# State Recv-Q Send-Q Local Address:Port  Peer Address:Port
+# ESTAB 0      126976     127.0.0.1:34650    127.0.0.1:18532 timer:(persist,492ms,1)
+
+# 서버가 먼저 닫은 포트(18531)는 -a 없이 머리 줄만 나온다
+ss -tno 'sport = :18531 or dport = :18531'
+# State Recv-Q Send-Q Local Address:Port Peer Address:Port
+
+# -a 를 붙이면 TIME-WAIT 와 남은 만료 시간이 함께 나온다
+ss -tnao 'sport = :18531 or dport = :18531'
+```
+
+```bash
+State     Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN    0      4          127.0.0.1:18531      0.0.0.0:*
+TIME-WAIT 0      0          127.0.0.1:18531    127.0.0.1:50150 timer:(timewait,58sec,0)
+```
+
+`58sec` 는 만료까지 줄어드는 남은 시간입니다. 타이머 이름은 `on`·`keepalive`·`timewait`·`persist`·`unknown` 다섯 가지입니다.[^timer]
+
+```bash
+# IPv4 듣는 소켓만 고른다
+#   -4   IPv4 소켓만 보인다 (--ipv4)
+#   -6   IPv6 소켓만 보인다 (--ipv6)
+ss -4tln 'sport = :18530'
+# State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+# LISTEN 0      4          127.0.0.1:18530      0.0.0.0:*
+
+# IPv6 듣는 소켓만 고른다
+ss -6tln 'sport = :18530'
+# State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+# LISTEN 0      4              [::1]:18530         [::]:*
+```
+
+`-4` 와 `-6` 은 `-f` 의 별칭으로 동작합니다.[^family]
+
 ### 실습 정리
 
 ```bash
@@ -684,6 +753,48 @@ bash: -c: line 1: `ss -tn ( sport = :80 or dport = :80 )'
 
 「필터 표현으로 좁히기」 처럼 표현 전체를 작은따옴표로 감싸면 `ss` 가 괄호를 받습니다.
 
+### ss -u만으로 UDP 포트가 안 보일 때
+
+> `ss -u` 만 치면 `bind()` 만 한 `UNCONN` 포트가 빠지므로, 듣는 UDP 포트는 `-l` 이나 `-a` 를 붙여 찾습니다.
+
+`127.0.0.1:18533` 은 `bind()` 만 한 소켓이고 `18534` 는 `18533` 으로 `connect()` 한 소켓입니다. 「실습 정리」 뒤 절이라 소켓 생성과 정리를 한 블록에 묶었습니다.
+
+```bash
+# 18533(bind 전용)과 18534(18533 으로 connect) UDP 소켓을 띄운다
+python3 -c 'import time; from socket import *; a, b = socket(AF_INET, SOCK_DGRAM), socket(AF_INET, SOCK_DGRAM)
+a.bind(("127.0.0.1", 18533)); b.bind(("127.0.0.1", 18534)); b.connect(("127.0.0.1", 18533)); time.sleep(600)' & UP=$!; sleep 0.5
+
+# -u 만 주면 connect() 된 UDP 만 나오고 18533 은 빠진다
+ss -un 'sport = :18533 or sport = :18534'
+# Recv-Q Send-Q Local Address:Port  Peer Address:Port
+# 0      0          127.0.0.1:18534    127.0.0.1:18533
+
+# -l 은 UNCONN 소켓만 보인다
+ss -uln 'sport = :18533 or sport = :18534'
+# State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+# UNCONN 0      0          127.0.0.1:18533      0.0.0.0:*
+
+# 18533 은 listening 이 아니라 closed 에 매칭된다
+ss -un state listening 'sport = :18533 or sport = :18534'
+# Recv-Q Send-Q Local Address:Port Peer Address:Port
+
+ss -un state closed 'sport = :18533 or sport = :18534'
+# Recv-Q Send-Q Local Address:Port  Peer Address:Port
+# 0      0          127.0.0.1:18533      0.0.0.0:*
+
+# -a 를 붙이면 UNCONN 과 ESTAB 이 모두 나온다
+ss -uan 'sport = :18533 or sport = :18534'
+kill "$UP"; wait "$UP" 2>/dev/null || true
+```
+
+```bash
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+UNCONN 0      0          127.0.0.1:18533      0.0.0.0:*
+ESTAB  0      0          127.0.0.1:18534    127.0.0.1:18533
+```
+
+상태 필터를 주지 않은 `ss -u` 는 `connect()` 한 `ESTAB` 소켓만 고릅니다.[^udp-unconn] `bind()` 만 한 UDP 소켓은 `UNCONN` 으로 남아 `-l` 이나 `-a` 없이 `ss -u` 만 치면 빠집니다.
+
 
 
 ## 관련 문서
@@ -705,6 +816,7 @@ bash: -c: line 1: `ss -tn ( sport = :80 or dport = :80 )'
 > 검증 환경, 공식 문서, 각주 정의입니다.
 
 - 검증 환경: OrbStack Linux VM, Ubuntu 26.04 LTS, iproute2 6.19.0-1ubuntu1.1, net-tools 2.10-2ubuntu1 — 2026-11-16 실측
+- 검증 환경(보강): OrbStack Linux VM, Ubuntu 26.04.1 LTS, iproute2 6.19.0-1ubuntu1.1 — 2026-12-30 실측
 - [ss(8) — Ubuntu 26.04](https://manpages.ubuntu.com/manpages/resolute/en/man8/ss.8.html)
 - [sock_diag(7)](https://man7.org/linux/man-pages/man7/sock_diag.7.html)
 - [netstat(8) — Ubuntu 26.04](https://manpages.ubuntu.com/manpages/resolute/en/man8/netstat.8.html)
@@ -716,3 +828,6 @@ bash: -c: line 1: `ss -tn ( sport = :80 or dport = :80 )'
 [^queue]: `man sock_diag` (Linux man-pages) `idiag_rqueue` — "For listening sockets: the number of pending connections.", "For other sockets: the amount of data in the incoming queue."; `idiag_wqueue` — "For listening sockets: the backlog size." <https://man7.org/linux/man-pages/man7/sock_diag.7.html> `man netstat` (net-tools 2.10) Recv-Q — "Established: The count of bytes not copied by the user program connected to this socket.", Send-Q — "Established: The count of bytes not acknowledged by the remote host." netstat 는 듣는 소켓의 Recv-Q 를 "the current syn backlog" 로 적지만, 이 시트에서 대기 연결 3 개를 만들자 3 이 나와 sock_diag(7) 의 설명과 맞았습니다. <https://manpages.ubuntu.com/manpages/resolute/en/man8/netstat.8.html>
 [^summary]: `man ss` (iproute2 6.19.0) `-s` — "Print summary statistics. This option does not parse socket lists obtaining summary from various sources." <https://manpages.ubuntu.com/manpages/resolute/en/man8/ss.8.html>
 [^info]: `man ss` (iproute2 6.19.0) — `-i` "Show internal TCP information.", `rto:<icsk_rto>` "tcp re-transmission timeout value, the unit is millisecond", `rtt:<rtt>/<rttvar>` "rtt is the average round trip time, rttvar is the mean deviation of rtt, their units are millisecond", `mss:<mss>` "max segment size", `cwnd:<cwnd>` "congestion window size", `bytes_acked:<bytes_acked>` "bytes acked"; `-m` "Show socket memory usage.", `<rcv_buf>` "the total memory can be allocated for receiving packet", `<snd_buf>` "the total memory can be allocated for sending packet"; `-e` "Show detailed socket information." <https://manpages.ubuntu.com/manpages/resolute/en/man8/ss.8.html>
+[^timer]: `man ss` (iproute2 6.19.0) `-o, --options` — "Show timer information. For TCP protocol, the output format is: `timer:(<timer_name>,<expire_time>,<retrans>)`", `<timer_name>` "there are five kind of timer names: on : means one of these timers: TCP retrans timer, TCP early retrans timer and tail loss probe timer", "keepalive: tcp keep alive timer", "timewait: timewait stage timer", "persist: zero window probe timer", "unknown: none of the above timers", `<expire_time>` "how long time the timer will expire", `<retrans>` "how many times the retransmission occurred". <https://manpages.ubuntu.com/manpages/resolute/en/man8/ss.8.html>
+[^family]: `man ss` (iproute2 6.19.0) — `-4, --ipv4` "Display only IP version 4 sockets (alias for -f inet).", `-6, --ipv6` "Display only IP version 6 sockets (alias for -f inet6)." <https://manpages.ubuntu.com/manpages/resolute/en/man8/ss.8.html>
+[^udp-unconn]: iproute2 v6.19.0 `misc/ss.c` — `default_dbs` 의 `[UDP_DB]` 가 `.states = (1 << SS_ESTABLISHED)`(281–282행)이고 `filter_db_set` 이 이를 합치므로(373–381행), 상태 필터를 주지 않은 `ss -u` 는 `ESTAB` 소켓만 고릅니다. 같은 파일의 `SS_CONN`(252행)도 `SS_LISTEN`·`SS_CLOSE`·`SS_TIME_WAIT`·`SS_SYN_RECV` 를 빼므로 `man ss` 의 `connected`("all the states except for listening and closed", `misc/ss.c` 5849–5850행)와 다릅니다. `bind()` 만 한 `UNCONN` 소켓이 `state closed` 에 매칭되고 `state listening` 에는 나오지 않으며 `-l`·`-a` 로 보인 것은 이 시트의 Ubuntu 26.04 실측입니다. <https://raw.githubusercontent.com/iproute2/iproute2/v6.19.0/misc/ss.c> <https://manpages.ubuntu.com/manpages/resolute/en/man8/ss.8.html>

@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../../book/learning-modern-linux/README.md
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 리눅스 명령어 시트
@@ -88,7 +88,8 @@ updated: 2026-12-29
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
 | [ls](./file/ls.md) | `ls` | 디렉터리를 나열하고 `-l` 열(종류·권한·`s`·`t`·`+`·링크 수·크기·시각)을 읽거나 정렬·시각 형식을 바꿀 때 |
-| [rsync](./file/rsync.md) | `rsync` | 원본 끝 슬래시에 따라 복사 위치가 바뀌는 것을 알고 동기화하거나, `-a` 에 들지 않는 `-A`·`-X`·`-H` 를 붙이거나, `--delete` 를 `-n` 으로 먼저 볼 때 |
+| [rsync](./file/rsync.md) | `rsync` | 원본 끝 슬래시와 SSH 전송으로 동기화하거나, `-a` 에 들지 않는 `-A`·`-X`·`-H` 를 붙이거나, `--delete` 를 `-n` 으로 먼저 볼 때 |
+| [rsync 데몬·필터링](./file/rsync%20%EB%8D%B0%EB%AA%AC%C2%B7%ED%95%84%ED%84%B0%EB%A7%81.md) | `rsync` · `rsyncd` | `--exclude`·`--include` 필터로 선택 복사하거나, `-L`·`--remove-source-files` 와 `rsyncd.conf`·`::모듈`·`rsync://` 데몬 접속을 다룰 때 |
 | [split·cat](./file/split%C2%B7cat.md) | `split` · `cat` | 크기 제한이 있는 전송 매체에 맞춰 큰 파일을 조각으로 나누고, 받는 쪽에서 순서대로 합칠 때 |
 | [sha256sum·cmp](./file/sha256sum%C2%B7cmp.md) | `sha256sum` · `cmp` | 옮긴 파일·조각이 원본과 같은지 해시 파일로 대조하거나 바이트 단위로 비교할 때 |
 
@@ -167,13 +168,13 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 
 | 시트 | 다루는 명령 | 이런 때 찾습니다 |
 |------|------------|----------------|
-| [ss](./net/ss.md) | `ss` | 듣는 포트와 연결 상태를 보고, 필터로 좁히고, 소켓 큐와 그 소켓을 쥔 프로세스를 찾을 때 |
+| [ss](./net/ss.md) | `ss` | 듣는 포트와 연결 상태를 보고, 필터·TCP 타이머·IPv4/IPv6 조건으로 좁히고, 소켓 큐와 그 소켓을 쥔 프로세스를 찾을 때 |
 | [netstat](./net/netstat.md) | `netstat` | 듣는 포트·연결·라우팅 표를 옛 도구로 볼 때와 `ss`·`ip` 로 바꿔 쓸 때 |
 | [firewall-cmd](./net/firewall-cmd.md) | `firewall-cmd` | firewalld 의 zone·서비스·포트 규칙을 보고 넣고, runtime 과 permanent 를 나눠 다룰 때 |
 | [iptables](./net/iptables.md) | `iptables` · `iptables-save` · `iptables-restore` | Netfilter 체인에 필터·NAT 규칙을 넣고, 카운터·LOG·TRACE 로 매칭을 확인하고, 규칙을 저장·복원할 때 |
-| [nc](./net/nc.md) | `nc` · `ncat` | TCP·UDP 포트 열림을 확인하고, 포트를 열어 파일·요청을 주고받으며, 구현별 옵션 차이를 가릴 때 |
+| [nc](./net/nc.md) | `nc` · `ncat` | TCP·UDP 포트 열림과 데이터그램 송수신을 확인하고, 출발지 IP 지정·파일·요청 입출력을 다루며, 구현별 옵션 충돌을 가릴 때 |
 | [traceroute](./net/traceroute.md) | `traceroute` | 홉별 응답과 TCP SYN 탐색(`-T -p` / macOS `-P tcp -p`)으로 방화벽·ACL 차단 구간을 좁힐 때 |
-| [tcpdump](./net/tcpdump.md) | `tcpdump` | CLI 서버에서 BPF 필터로 SYN·SYN-ACK·RST·ICMP 를 직접 잡아 송수신·드롭 여부를 증명할 때 |
+| [tcpdump](./net/tcpdump.md) | `tcpdump` | CLI 서버에서 복합 BPF 필터와 상세 출력 옵션으로 SYN·SYN-ACK·RST·ICMP 를 직접 잡아 송수신·드롭 여부를 증명할 때 |
 | [curl](./net/curl.md) | `curl` | HTTP·HTTPS 요청으로 DNS·TCP·TLS·HTTP 구간별 실패와 종료 코드(`6`·`7`·`28`·`35`·`52`·`56`·`60`)를 판독할 때 |
 | [mtr](./net/mtr.md) | `mtr` | 홉별 손실률과 지연을 연속 집계하고, 중간 홉 ICMP rate-limit 허위 손실을 최종 홉 기준으로 가릴 때 |
 | [ip](./net/ip.md) | `ip` | 인터페이스 주소·링크·라우팅 표(`route get`·특수 라우트)·이웃(ARP/NDP)·네임스페이스를 조회·설정할 때 |

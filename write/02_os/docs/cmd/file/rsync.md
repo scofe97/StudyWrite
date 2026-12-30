@@ -7,6 +7,7 @@ source:
   - rsync 3.5.0 `--help` 원문 (Debian 12, rsync 3.5.0+ds1-0+deb12u1)
   - xattr(7) (Linux man-pages 6.03, Debian 12)
 related:
+  - ./rsync%20%EB%8D%B0%EB%AA%AC%C2%B7%ED%95%84%ED%84%B0%EB%A7%81.md
   - ./ls.md
   - ../ssh/scp·sftp.md
   - ../README.md
@@ -38,7 +39,7 @@ macOS 에서 `rsync --version` 은 openrsync(protocol 29)를 가리키는 다른
 
 ```bash
 # 호출 형태. --help 의 Usage 줄 그대로다
-# 이 시트는 SSH 를 거치는 [USER@]HOST:DEST 꼴까지 다루고, ::·rsync:// 꼴(데몬 접속)은 다루지 않는다
+# 이 시트는 SSH 를 거치는 [USER@]HOST:DEST 꼴까지 다루고, ::·rsync:// 데몬 접속과 필터링은 「rsync 데몬·필터링」 시트에서 다룬다
 rsync [OPTION]... SRC [SRC]... DEST
   or   rsync [OPTION]... SRC [SRC]... [USER@]HOST:DEST
   or   rsync [OPTION]... SRC [SRC]... [USER@]HOST::DEST
@@ -836,6 +837,7 @@ notes.txt
 
 > 같은 폴더의 `ls` 시트와 파일 전송 시트, 배경이 되는 책 노트입니다.
 
+- [rsync 데몬·필터링](./rsync%20%EB%8D%B0%EB%AA%AC%C2%B7%ED%95%84%ED%84%B0%EB%A7%81.md) — `--exclude`·`--include` 필터링, `-L` 심볼릭 링크 역참조, `--remove-source-files`, `rsyncd` 데몬 접속
 - [ls 참조 시트](./ls.md) — 대상에서 `-l` 열로 소유자·권한·링크 수를 확인할 때
 - [scp·sftp 참조 시트](../ssh/scp%C2%B7sftp.md) — 원격에 `rsync` 가 없을 때 파일을 옮기는 방법
 - [주고받는 일은 결국 몇 개의 명령으로 줄어든다](../../../book/learning-modern-linux/07-03.%EC%A3%BC%EA%B3%A0%EB%B0%9B%EB%8A%94%20%EC%9D%BC%EC%9D%80%20%EA%B2%B0%EA%B5%AD%20%EB%AA%87%20%EA%B0%9C%EC%9D%98%20%EB%AA%85%EB%A0%B9%EC%9C%BC%EB%A1%9C%20%EC%A4%84%EC%96%B4%EB%93%A0%EB%8B%A4.md#두-번째-전송에서-갈린다) — `scp` 와 `rsync` 가 두 번째 전송에서 갈리는 이유
