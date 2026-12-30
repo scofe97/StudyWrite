@@ -13,56 +13,56 @@
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CONTAINER · 02-02 FLOWCHART</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">JVM 컨테이너 패키징 전략 선택 흐름</text>
 <text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">CI 권한 → OS·폐쇄망 통제 → Cold Start 최적화 → 플랫폼팀 운영 4단계 분기로 패키징 방식 결정</text>
-<rect x="92" y="94" width="232" height="36" rx="18" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<rect x="92" y="94" width="232" height="36" rx="18" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.2"/>
 <text x="208" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: JVM 이미지 패키징</text>
 <path d="M 208 130 L 208 168" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
-<path d="M 208 168 L 360 196 L 208 224 L 56 196 Z" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
+<path d="M 208 168 L 364 196 L 208 224 L 52 196 Z" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
 <text x="208" y="201" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">1 빌드 Pod Restricted만?</text>
-<path d="M 360 196 L 490 196" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)"/>
-<text x="426" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예</text>
-<rect x="492" y="166" width="448" height="60" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
-<text x="508" y="190" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">Jib (중앙 패치·CDS 필요면 kpack)</text>
-<text x="508" y="214" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">비특권 Pod 무데몬 빌드 · kpack 은 전담팀 운영 전제</text>
+<path d="M 364 196 L 486 196" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<text x="426" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">예</text>
+<rect x="488" y="166" width="452" height="60" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="504" y="190" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">Jib (중앙 패치·CDS 필요면 kpack)</text>
+<text x="504" y="214" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">비특권 Pod 무데몬 빌드 · kpack 은 전담팀 운영 전제</text>
 <path d="M 208 224 L 208 264" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
 <text x="224" y="249" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">아니오 (VM·전용 NS)</text>
-<path d="M 208 264 L 360 292 L 208 320 L 56 292 Z" fill="#161B22" stroke="#F08A59" stroke-width="1.3"/>
+<path d="M 208 264 L 364 292 L 208 320 L 52 292 Z" fill="#161B22" stroke="#F08A59" stroke-width="1.3"/>
 <text x="208" y="297" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">2 OS·CA·폐쇄망 통제 필수?</text>
-<path d="M 360 292 L 490 292" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M 364 292 L 486 292" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
 <text x="426" y="282" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">예</text>
-<rect x="492" y="262" width="448" height="60" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
-<text x="508" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">BuildKit + Golden Dockerfile</text>
-<text x="508" y="310" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">jarmode=tools · CDS·AOT · 사내 베이스 통제</text>
+<rect x="488" y="262" width="452" height="60" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="504" y="286" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">BuildKit + Golden Dockerfile</text>
+<text x="504" y="310" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">jarmode=tools · CDS·AOT · 사내 베이스 통제</text>
 <path d="M 208 320 L 208 360" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
 <text x="224" y="345" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">아니오</text>
-<path d="M 208 360 L 360 388 L 208 416 L 56 388 Z" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
-<text x="208" y="393" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">3 Cold Start 최적화 필수?</text>
-<path d="M 360 388 L 490 388" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
-<text x="426" y="378" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">아니오</text>
-<rect x="492" y="358" width="448" height="60" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
-<text x="508" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">Jib (Gradle · Maven 플러그인)</text>
-<text x="508" y="406" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">상시 구동 · 증분 푸시 우선 · 비root UID 지정</text>
+<path d="M 208 360 L 364 388 L 208 416 L 52 388 Z" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
+<text x="208" y="393" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">3 상시 구동 · 증분 속도 우선?</text>
+<path d="M 364 388 L 486 388" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)"/>
+<text x="426" y="378" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">예</text>
+<rect x="488" y="358" width="452" height="60" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="504" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#6A95D8">Jib (Gradle · Maven 플러그인)</text>
+<text x="504" y="406" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Cold Start보다 증분 푸시 우선 · 비root UID 지정</text>
 <path d="M 208 416 L 208 456" fill="none" stroke="#8B98A9" stroke-width="1.3" marker-end="url(#ar)"/>
-<text x="224" y="441" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예 (CDS·AOT)</text>
-<path d="M 208 456 L 360 484 L 208 512 L 56 484 Z" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
+<text x="224" y="441" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">아니오 (Cold Start 단축)</text>
+<path d="M 208 456 L 364 484 L 208 512 L 52 484 Z" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
 <text x="208" y="489" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">4 전담팀이 kpack 운영?</text>
-<path d="M 360 484 L 490 484" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)"/>
+<path d="M 364 484 L 486 484" fill="none" stroke="#3FB98C" stroke-width="1.3" marker-end="url(#ok)"/>
 <text x="426" y="474" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예</text>
-<rect x="492" y="454" width="448" height="60" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
-<text x="508" y="478" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">CNB (kpack · 중앙 Builder)</text>
-<text x="508" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">OS 자동 rebase · 빌드팩 갱신 시 재빌드 · SBOM</text>
-<path d="M 208 512 L 208 580 L 490 580" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
-<text x="224" y="536" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">아니오 (소규모)</text>
-<rect x="492" y="550" width="448" height="60" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
-<text x="508" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#E3B341">Golden Dockerfile · bootBuildImage 병행</text>
-<text x="508" y="598" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CI 는 BuildKit(CDS) · 로컬 시제품은 bootBuildImage</text>
+<rect x="488" y="454" width="452" height="60" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="504" y="478" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#3FB98C">CNB (kpack · 중앙 Builder)</text>
+<text x="504" y="502" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">OS 자동 rebase · 빌드팩 갱신 재빌드 · SBOM</text>
+<path d="M 208 512 L 208 580 L 486 580" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)"/>
+<text x="224" y="536" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#E3B341">아니오 (소규모 팀)</text>
+<rect x="488" y="550" width="452" height="60" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="504" y="574" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#E3B341">Golden Dockerfile · bootBuildImage 병행</text>
+<text x="504" y="598" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CI 는 BuildKit(CDS) · 로컬은 무Dockerfile 시제품</text>
 <line x1="12" y1="644" x2="912" y2="644" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="666" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
-<rect x="100" y="656" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="122" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Restricted · 중앙 CNB</text>
-<rect x="303" y="656" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
-<text x="325" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">표준 통제 핵심</text>
-<rect x="437" y="656" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="459" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">고속 증분 루프</text>
-<rect x="571" y="656" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
-<text x="593" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CI · 로컬 병행</text>
+<rect x="100" y="656" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Jib 우선 (무데몬·증분)</text>
+<rect x="295" y="656" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="317" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Golden DF 통제 (핵심)</text>
+<rect x="492" y="656" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="514" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CNB · kpack 중앙 운영</text>
+<rect x="689" y="656" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="711" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CI · 로컬 병행</text>
 </svg>

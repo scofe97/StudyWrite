@@ -41,16 +41,16 @@ d = D13(
 )
 
 CX = 208
-DW = 152
+DW = 156
 DH = 28
-BOX_X = 492
-BOX_W = 448
+BOX_X = 488
+BOX_W = 452
 BOX_H = 60
 LABEL_X = (CX + DW + BOX_X) // 2
 
 # Start oval
 Y0 = 112
-d.box(CX - 116, Y0 - 18, 232, 36, fill=PAPER2, stroke=INFO, sw=1.2, r=18)
+d.box(CX - 116, Y0 - 18, 232, 36, fill=PAPER2, stroke=RULE, sw=1.2, r=18)
 d.t(CX, Y0 + 5, "시작: JVM 이미지 패키징", 13, INK, KR, "middle", 600)
 
 # Start -> Q1
@@ -61,11 +61,11 @@ d.arrow([(CX, Y0 + 18), (CX, Y1 - DH)], MUTED, "ar", 1.3)
 d.o.append(f'<path d="M {CX} {Y1 - DH} L {CX + DW} {Y1} L {CX} {Y1 + DH} L {CX - DW} {Y1} Z" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1"/>')
 d.t(CX, Y1 + 5, "1 빌드 Pod Restricted만?", 13, INK, KR, "middle")
 
-# Q1 Yes -> Jib / kpack
-d.arrow([(CX + DW, Y1), (BOX_X - 2, Y1)], OK, "ok", 1.3)
-d.t(LABEL_X, Y1 - 10, "예", 13, OK, KR, "middle", 600)
-d.tone(BOX_X, Y1 - BOX_H // 2, BOX_W, BOX_H, OK, 6, "12", 1.2)
-d.t(BOX_X + 16, Y1 - 6, "Jib (중앙 패치·CDS 필요면 kpack)", 14, OK, KR, "start", 600)
+# Q1 Yes -> Jib (INFO)
+d.arrow([(CX + DW, Y1), (BOX_X - 2, Y1)], INFO, "info", 1.3)
+d.t(LABEL_X, Y1 - 10, "예", 13, INFO, KR, "middle", 600)
+d.tone(BOX_X, Y1 - BOX_H // 2, BOX_W, BOX_H, INFO, 6, "12", 1.2)
+d.t(BOX_X + 16, Y1 - 6, "Jib (중앙 패치·CDS 필요면 kpack)", 14, INFO, KR, "start", 600)
 d.t(BOX_X + 16, Y1 + 18, "비특권 Pod 무데몬 빌드 · kpack 은 전담팀 운영 전제", 13, MUTED, KR, "start")
 
 # Q1 No -> Q2
@@ -89,48 +89,48 @@ Y3 = 388
 d.arrow([(CX, Y2 + DH), (CX, Y3 - DH)], MUTED, "ar", 1.3)
 d.t(CX + 16, (Y2 + DH + Y3 - DH) // 2 + 5, "아니오", 13, MUTED, KR, "start")
 
-# Q3: Cold Start (CDS / AOT / Native) optimization required?
+# Q3: Always-on service prioritizing incremental build speed over Cold Start?
 d.o.append(f'<path d="M {CX} {Y3 - DH} L {CX + DW} {Y3} L {CX} {Y3 + DH} L {CX - DW} {Y3} Z" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1"/>')
-d.t(CX, Y3 + 5, "3 Cold Start 최적화 필수?", 13, INK, KR, "middle")
+d.t(CX, Y3 + 5, "3 상시 구동 · 증분 속도 우선?", 13, INK, KR, "middle")
 
-# Q3 No -> Jib
+# Q3 Yes -> Jib (INFO)
 d.arrow([(CX + DW, Y3), (BOX_X - 2, Y3)], INFO, "info", 1.3)
-d.t(LABEL_X, Y3 - 10, "아니오", 13, INFO, KR, "middle", 600)
+d.t(LABEL_X, Y3 - 10, "예", 13, INFO, KR, "middle", 600)
 d.tone(BOX_X, Y3 - BOX_H // 2, BOX_W, BOX_H, INFO, 6, "12", 1.2)
 d.t(BOX_X + 16, Y3 - 6, "Jib (Gradle · Maven 플러그인)", 14, INFO, KR, "start", 600)
-d.t(BOX_X + 16, Y3 + 18, "상시 구동 · 증분 푸시 우선 · 비root UID 지정", 13, MUTED, KR, "start")
+d.t(BOX_X + 16, Y3 + 18, "Cold Start보다 증분 푸시 우선 · 비root UID 지정", 13, MUTED, KR, "start")
 
-# Q3 Yes -> Q4
+# Q3 No -> Q4
 Y4 = 484
 d.arrow([(CX, Y3 + DH), (CX, Y4 - DH)], MUTED, "ar", 1.3)
-d.t(CX + 16, (Y3 + DH + Y4 - DH) // 2 + 5, "예 (CDS·AOT)", 13, MUTED, KR, "start")
+d.t(CX + 16, (Y3 + DH + Y4 - DH) // 2 + 5, "아니오 (Cold Start 단축)", 13, MUTED, KR, "start")
 
 # Q4: Platform team operates kpack + custom Builder?
 d.o.append(f'<path d="M {CX} {Y4 - DH} L {CX + DW} {Y4} L {CX} {Y4 + DH} L {CX - DW} {Y4} Z" fill="{PAPER2}" stroke="{RULE}" stroke-width="1.1"/>')
 d.t(CX, Y4 + 5, "4 전담팀이 kpack 운영?", 13, INK, KR, "middle")
 
-# Q4 Yes -> CNB (kpack)
+# Q4 Yes -> CNB (kpack, OK)
 d.arrow([(CX + DW, Y4), (BOX_X - 2, Y4)], OK, "ok", 1.3)
 d.t(LABEL_X, Y4 - 10, "예", 13, OK, KR, "middle", 600)
 d.tone(BOX_X, Y4 - BOX_H // 2, BOX_W, BOX_H, OK, 6, "12", 1.2)
 d.t(BOX_X + 16, Y4 - 6, "CNB (kpack · 중앙 Builder)", 14, OK, KR, "start", 600)
-d.t(BOX_X + 16, Y4 + 18, "OS 자동 rebase · 빌드팩 갱신 시 재빌드 · SBOM", 13, MUTED, KR, "start")
+d.t(BOX_X + 16, Y4 + 18, "OS 자동 rebase · 빌드팩 갱신 재빌드 · SBOM", 13, MUTED, KR, "start")
 
 # Q4 No -> Hybrid Golden DF (CI) / bootBuildImage (local)
 Y5 = 580
 d.arrow([(CX, Y4 + DH), (CX, Y5), (BOX_X - 2, Y5)], WARN, "warn", 1.3)
-d.t(CX + 16, Y4 + DH + 24, "아니오 (소규모)", 13, WARN, KR, "start")
+d.t(CX + 16, Y4 + DH + 24, "아니오 (소규모 팀)", 13, WARN, KR, "start")
 d.tone(BOX_X, Y5 - BOX_H // 2, BOX_W, BOX_H, WARN, 6, "12", 1.2)
 d.t(BOX_X + 16, Y5 - 6, "Golden Dockerfile · bootBuildImage 병행", 14, WARN, KR, "start", 600)
-d.t(BOX_X + 16, Y5 + 18, "CI 는 BuildKit(CDS) · 로컬 시제품은 bootBuildImage", 13, MUTED, KR, "start")
+d.t(BOX_X + 16, Y5 + 18, "CI 는 BuildKit(CDS) · 로컬은 무Dockerfile 시제품", 13, MUTED, KR, "start")
 
 LEG_Y = 644
 d.legend(
     LEG_Y,
     [
-        ("Restricted · 중앙 CNB", OK),
-        ("표준 통제 핵심", ACC),
-        ("고속 증분 루프", INFO),
+        ("Jib 우선 (무데몬·증분)", INFO),
+        ("Golden DF 통제 (핵심)", ACC),
+        ("CNB · kpack 중앙 운영", OK),
         ("CI · 로컬 병행", WARN),
     ],
 )

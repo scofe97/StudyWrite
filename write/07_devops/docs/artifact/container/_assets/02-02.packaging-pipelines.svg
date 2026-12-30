@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" role="img" aria-labelledby="dt dd">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 540" width="100%" role="img" aria-labelledby="dt dd">
 <defs>
 <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
 <marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
@@ -9,100 +9,100 @@
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
 <title id="dt">JVM 컨테이너 패키징 3갈래 파이프라인 비교</title><desc id="dd">같은 Spring Boot 소스와 의존성이 Jib, Cloud Native Buildpacks, BuildKit Golden Dockerfile 세 경로를 거치며 실행하는 단계와 생성 레이어 비교</desc>
-<rect width="960" height="540" fill="#0D1117"/>
+<rect width="992" height="540" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CONTAINER · 02-02 DATA FLOW</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">JVM 컨테이너 패키징 3갈래 파이프라인 비교</text>
 <text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">같은 Spring Boot 애플리케이션이 세 파이프라인에서 컨테이너 실행 여부와 최종 레이어 구성을 가르는 지점</text>
-<rect x="132" y="144" width="812" height="108" fill="#F5F5F306"/>
-<line x1="16" y1="144" x2="944" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<line x1="16" y1="252" x2="944" y2="252" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<rect x="132" y="360" width="812" height="108" fill="#F5F5F306"/>
-<line x1="16" y1="360" x2="944" y2="360" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<line x1="16" y1="468" x2="944" y2="468" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
-<rect x="148" y="96" width="128" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="212" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 · 입력</text>
-<rect x="308" y="96" width="128" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="372" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 · 빌드 준비</text>
-<rect x="468" y="96" width="128" height="28" rx="14" fill="#F08A5924" stroke="#F08A59" stroke-width="1.4"/>
-<text x="532" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3 · 컨테이너 실행</text>
-<rect x="628" y="96" width="128" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="692" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4 · 내보내기</text>
-<rect x="788" y="96" width="128" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="852" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">5 · OCI 산출물</text>
-<rect x="16" y="150" width="116" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="74" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Jib</text>
-<text x="74" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Gradle JVM</text>
-<rect x="16" y="258" width="116" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="74" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">CNB</text>
-<text x="74" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Builder 실행</text>
-<rect x="16" y="366" width="116" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
-<text x="74" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Golden DF</text>
-<text x="74" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">BuildKit</text>
+<rect x="120" y="144" width="856" height="108" fill="#F5F5F306"/>
+<line x1="16" y1="144" x2="976" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="252" x2="976" y2="252" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="120" y="360" width="856" height="108" fill="#F5F5F306"/>
+<line x1="16" y1="360" x2="976" y2="360" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="468" x2="976" y2="468" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="138" y="96" width="136" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="206" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 · 입력</text>
+<rect x="310" y="96" width="136" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="378" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 · 빌드 준비</text>
+<rect x="482" y="96" width="136" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="550" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3 · 컨테이너 실행</text>
+<rect x="654" y="96" width="136" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="722" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4 · 내보내기</text>
+<rect x="826" y="96" width="136" height="28" rx="14" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="894" y="115" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">5 · 이미지 산출</text>
+<rect x="16" y="150" width="104" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="68" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Jib</text>
+<text x="68" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Gradle JVM</text>
+<rect x="16" y="258" width="104" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="68" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">CNB</text>
+<text x="68" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Builder 실행</text>
+<rect x="16" y="366" width="104" height="96" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="68" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Golden DF</text>
+<text x="68" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">BuildKit</text>
 <path d="M 276 198 L 306 198" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
 <text x="292" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">A1</text>
-<path d="M 436 198 L 626 198" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
-<text x="532" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">A2 · 컨테이너 미실행</text>
-<path d="M 756 198 L 786 198" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
-<text x="772" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">A3</text>
+<path d="M 448 198 L 650 198" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 3"/>
+<text x="550" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">A2 · 컨테이너 미실행</text>
+<path d="M 792 198 L 822 198" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="808" y="186" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">A3</text>
 <path d="M 276 306 L 306 306" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
 <text x="292" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B1</text>
-<path d="M 436 306 L 466 306" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
-<text x="452" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B2</text>
-<path d="M 596 306 L 626 306" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
-<text x="612" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B3</text>
-<path d="M 756 306 L 786 306" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
-<text x="772" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B4</text>
+<path d="M 448 306 L 478 306" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="464" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B2</text>
+<path d="M 620 306 L 650 306" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="636" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B3</text>
+<path d="M 792 306 L 822 306" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="808" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">B4</text>
 <path d="M 276 414 L 306 414" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
 <text x="292" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">C1</text>
-<path d="M 436 414 L 466 414" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
-<text x="452" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">C2</text>
-<path d="M 596 414 L 626 414" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
-<text x="612" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">C3</text>
-<path d="M 756 414 L 786 414" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
-<text x="772" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">C4</text>
-<rect x="148" y="162" width="128" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="212" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">시작: 클래스·의존성</text>
-<text x="212" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">build.gradle</text>
-<rect x="308" y="162" width="128" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="372" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">JVM tar 조립</text>
-<text x="372" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">mtime epoch+1s</text>
-<rect x="628" y="162" width="128" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="692" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">HTTP API 직송</text>
-<text x="692" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">바뀐 레이어만</text>
-<rect x="788" y="162" width="128" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="852" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">OCI 앱 계층</text>
-<text x="852" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">무데몬 조립</text>
-<rect x="148" y="270" width="128" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="212" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: bootJar</text>
-<text x="212" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Builder 진입</text>
-<rect x="308" y="270" width="128" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="372" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">analyze·detect</text>
-<text x="372" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">restore 캐시</text>
-<rect x="468" y="270" width="128" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="532" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">Lifecycle build</text>
-<text x="532" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">JRE · SBOM</text>
-<rect x="628" y="270" width="128" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="692" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">export 결합</text>
-<text x="692" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Run Image 합침</text>
-<rect x="788" y="270" width="128" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
-<text x="852" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">OCI 계층 분리</text>
-<text x="852" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">rebase 가능</text>
-<rect x="148" y="378" width="128" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
-<text x="212" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">시작: bootJar</text>
-<text x="212" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Dockerfile</text>
-<rect x="308" y="378" width="128" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
-<text x="372" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">jarmode=tools</text>
-<text x="372" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">extract 4계층</text>
-<rect x="468" y="378" width="128" height="72" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
-<text x="532" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">COPY 뒤 트레이닝</text>
-<text x="532" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">jsa · aot 생성</text>
-<rect x="628" y="378" width="128" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
-<text x="692" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">이미지 push</text>
-<text x="692" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">USER 10001</text>
-<rect x="788" y="378" width="128" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
-<text x="852" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">표준 OCI 이미지</text>
-<text x="852" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">기동 캐시 동봉</text>
-<line x1="12" y1="488" x2="912" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<path d="M 448 414 L 478 414" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="464" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">C2</text>
+<path d="M 620 414 L 650 414" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="636" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">C3</text>
+<path d="M 792 414 L 822 414" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<text x="808" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">C4</text>
+<rect x="136" y="162" width="140" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="206" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">시작: 클래스·의존성</text>
+<text x="206" y="214" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">build.gradle</text>
+<rect x="308" y="162" width="140" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="378" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">JVM tar 조립</text>
+<text x="378" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">고정 시각(+1초)</text>
+<rect x="652" y="162" width="140" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="722" y="190" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">HTTP API 직송</text>
+<text x="722" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">바뀐 레이어만</text>
+<rect x="824" y="162" width="140" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="894" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Docker V2.2/OCI</text>
+<text x="894" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">무데몬 5계층</text>
+<rect x="136" y="270" width="140" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="206" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: bootJar</text>
+<text x="206" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Builder 진입</text>
+<rect x="308" y="270" width="140" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="378" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">analyze·detect</text>
+<text x="378" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">restore 캐시</text>
+<rect x="480" y="270" width="140" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="550" y="298" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">Lifecycle build</text>
+<text x="550" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">JRE · SBOM 메타</text>
+<rect x="652" y="270" width="140" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="722" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">export 결합</text>
+<text x="722" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Run Image 합침</text>
+<rect x="824" y="270" width="140" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="894" y="298" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">OCI 계층 분리</text>
+<text x="894" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">rebase 가능</text>
+<rect x="136" y="378" width="140" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="206" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">시작: bootJar</text>
+<text x="206" y="430" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Dockerfile</text>
+<rect x="308" y="378" width="140" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="378" y="406" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">jarmode=tools</text>
+<text x="378" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">extract 4계층</text>
+<rect x="480" y="378" width="140" height="72" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="550" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">COPY 뒤 트레이닝</text>
+<text x="550" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">jsa · aot 생성</text>
+<rect x="652" y="378" width="140" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="722" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">이미지 push</text>
+<text x="722" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">BuildKit 캐시</text>
+<rect x="824" y="378" width="140" height="72" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="894" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">표준 OCI 이미지</text>
+<text x="894" y="430" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">USER 10001 · 캐시</text>
+<line x1="12" y1="488" x2="944" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="510" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="100" y="500" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
 <text x="122" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Jib (무컨테이너)</text>

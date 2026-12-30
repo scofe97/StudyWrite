@@ -37,7 +37,7 @@ d = D13(
     "CONTAINER · 02-02 LAYER STACK",
     "CNB 최종 이미지 4층 스택과 pack rebase 패치 경계",
     "CNB 앱 이미지의 앱 코드, 앱 의존성 JAR, 빌드팩 JRE 계층, 바닥 Run Image 4층 구조와 취약점 유형별 교체 수단 경계",
-    lead="pack rebase --publish 는 바닥 OS Run Image(L1)만 교체하며 JRE(L2)와 앱 라이브러리(L3)는 재빌드 대상",
+    lead="pack rebase --publish 는 바닥 OS Run Image(L1)만 교체하며 L2~L4 계층은 재빌드 대상",
 )
 
 # Left vertical axis (no transform rotate — horizontal labels + vertical line)
@@ -47,7 +47,7 @@ d.arrow([(AXIS_X, 424), (AXIS_X, 136)], MUTED, "ar", 1.2)
 d.t(AXIS_X, 452, "OS 기반 ↓", 13, MUTED, KR, "middle", 600)
 
 # Stack geometry (4 bands, uniform height 76px)
-SX, SW, LH = 112, 548, 76
+SX, SW, LH = 112, 520, 76
 Y_L4 = 104
 Y_L3 = 188
 Y_L2 = 272
@@ -57,7 +57,7 @@ Y_L1 = 388
 LAYERS = [
     ("L4", Y_L4, "앱 클래스 · 리소스", "BOOT-INF/classes · application.yml", INFO, False),
     ("L3", Y_L3, "앱 의존성 JAR", "BOOT-INF/lib (log4j-core · Tomcat)", BAD, False),
-    ("L2", Y_L2, "Paketo 빌드팩 계층", "Liberica JRE · MemCalc · SBOM", WARN, False),
+    ("L2", Y_L2, "Paketo 빌드팩 계층", "Liberica JRE · MemCalc · SBOM 메타", WARN, False),
     ("L1", Y_L1, "바닥 OS Run Image", "Ubuntu · glibc · openssl", ACC, True),
 ]
 
@@ -69,50 +69,42 @@ for idx_tag, y, name, sub, tone, is_focal in LAYERS:
     # Layer name
     d.t(SX + 72, y + 32, name, 15, INK, KR, "start", 600)
     # Sublabel (actual artifacts)
-    d.t(SX + 72, y + 56, sub, 12, INK if is_focal else MUTED, MONO, "start")
+    sub_kr = any("가" <= ch <= "힣" for ch in sub)
+    d.t(SX + 72, y + 56, sub, 13 if sub_kr else 12, INK if is_focal else MUTED, KR if sub_kr else MONO, "start")
 
 # Explicit ABI rebase boundary line split around text (zero text-line overlap)
 BND_TEXT = "ABI 경계 · pack rebase 교체선"
-d.line(SX, Y_BND, SX + 148, Y_BND, ACC, 1.4, "6 4")
+d.line(SX, Y_BND, SX + 132, Y_BND, ACC, 1.4, "6 4")
 d.t(SX + SW // 2, Y_BND + 5, BND_TEXT, 13, ACC, KR, "middle", 600)
-d.line(SX + 400, Y_BND, SX + SW, Y_BND, ACC, 1.4, "6 4")
+d.line(SX + 388, Y_BND, SX + SW, Y_BND, ACC, 1.4, "6 4")
 
-# Right patch-scope cards and orthogonal brackets
-BX = SX + SW + 8      # 668
-BR_X = BX + 12        # 680
-CX = BR_X + 20        # 700
-CW = 244
+# Right patch-scope cards (1:1 per layer L4..L1, orthogonal arrows)
+BX = SX + SW + 4      # 636
+CX = 676
+CW = 268
 
-# Bracket 1: spans L4 + L3 (App code + App dependencies -> dependency update rebuild)
-d.path(f"M {BX} {Y_L4 + 20} L {BR_X} {Y_L4 + 20} L {BR_X} {Y_L3 + LH - 20} L {BX} {Y_L3 + LH - 20}", BAD, 1.3)
-d.arrow([(BR_X, (Y_L4 + Y_L3 + LH) // 2), (CX - 2, (Y_L4 + Y_L3 + LH) // 2)], BAD, "bad", 1.3)
-d.tone(CX, 136, CW, 96, BAD, 6, "12", 1.2)
-d.t(CX + 16, 164, "앱 코드 · 라이브러리 CVE", 13, BAD, KR, "start", 600)
-d.t(CX + 16, 190, "rebase 불가 (앱 계층 고정)", 13, INK, KR, "start")
-d.t(CX + 16, 214, "의존성 갱신 후 전체 재빌드", 13, MUTED, KR, "start")
+RIGHT_CARDS = [
+    (Y_L4, "앱 코드 변경 · 버그", "rebase 불가 · 소스 재빌드", INFO, "info", False),
+    (Y_L3, "앱 라이브러리 CVE", "rebase 불가 · 의존성 재빌드", BAD, "bad", False),
+    (Y_L2, "JRE · 빌드팩 CVE", "rebase 불가 · 빌더 재실행", WARN, "warn", False),
+    (Y_L1, "OS · glibc · openssl CVE", "pack rebase (재빌드 없음)", ACC, "acc", True),
+]
 
-# Bracket 2: L2 (Buildpack JRE layer -> builder rebuild / kpack auto)
-mid_l2 = Y_L2 + LH // 2
-d.arrow([(BX, mid_l2), (CX - 2, mid_l2)], WARN, "warn", 1.3)
-d.tone(CX, Y_L2, CW, LH, WARN, 6, "12", 1.2)
-d.t(CX + 16, Y_L2 + 28, "JRE · 빌드팩 CVE", 13, WARN, KR, "start", 600)
-d.t(CX + 16, Y_L2 + 54, "빌더 갱신 후 재빌드", 13, MUTED, KR, "start")
-
-# Bracket 3: L1 (Run Image -> pack rebase --publish, FOCAL)
-mid_l1 = Y_L1 + LH // 2
-d.arrow([(BX, mid_l1), (CX - 2, mid_l1)], ACC, "acc", 1.5)
-d.tone(CX, Y_L1, CW, LH, ACC, 6, "18", 1.6)
-d.t(CX + 16, Y_L1 + 28, "OS · glibc · openssl CVE", 13, ACC, KR, "start", 600)
-d.t(CX + 16, Y_L1 + 54, "pack rebase (재빌드 없음)", 13, INK, KR, "start", 600)
+for y, title, sub, tone, mk, is_focal in RIGHT_CARDS:
+    mid = y + LH // 2
+    d.arrow([(BX, mid), (CX - 2, mid)], tone, mk, 1.5 if is_focal else 1.3)
+    d.tone(CX, y, CW, LH, tone, 6, "18" if is_focal else "12", 1.6 if is_focal else 1.2)
+    d.t(CX + 16, y + 28, title, 13, tone, KR, "start", 600)
+    d.t(CX + 16, y + 54, sub, 13, INK if is_focal else MUTED, KR, "start", 600 if is_focal else 400)
 
 LEG_Y = 496
 d.legend(
     LEG_Y,
     [
-        ("앱 코드 (L4)", INFO),
-        ("rebase 불가 · 앱 재빌드 (L3)", BAD),
+        ("앱 코드 재빌드 (L4)", INFO),
+        ("의존성 재빌드 (L3)", BAD),
         ("빌더 재실행 (L2)", WARN),
-        ("rebase 교체 대상 (L1)", ACC),
+        ("rebase 교체 (L1)", ACC),
     ],
 )
 

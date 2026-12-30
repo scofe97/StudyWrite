@@ -28,7 +28,7 @@ class D13(D):
             x += int(lw) + 44
 
 
-W, H = 960, 540
+W, H = 992, 540
 assert W % 4 == 0 and H % 4 == 0
 
 d = D13(
@@ -40,17 +40,17 @@ d = D13(
     lead="같은 Spring Boot 애플리케이션이 세 파이프라인에서 컨테이너 실행 여부와 최종 레이어 구성을 가르는 지점",
 )
 
-LANE_X, LANE_W = 16, 116
-COL_X0, SLOT, CARD_W, CARD_H = 148, 160, 128, 72
+LANE_X, LANE_W = 16, 104
+COL_X0, SLOT, CARD_W, CARD_H = 136, 172, 140, 72
 STEP_Y = 96
 LANE_Y0, LANE_STRIDE = 144, 108
 
 STEPS = [
     ("1", "입력", False),
     ("2", "빌드 준비", False),
-    ("3", "컨테이너 실행", True),
+    ("3", "컨테이너 실행", False),
     ("4", "내보내기", False),
-    ("5", "OCI 산출물", False),
+    ("5", "이미지 산출", False),
 ]
 
 LANES = [
@@ -80,10 +80,10 @@ for r in range(len(LANES)):
     d.line(LANE_X, y, W - 16, y, RULE, 0.8)
 d.line(LANE_X, LANE_Y0 + len(LANES) * LANE_STRIDE, W - 16, LANE_Y0 + len(LANES) * LANE_STRIDE, RULE, 0.8)
 
-# 2. Step header pills (focal on step 2: 컨테이너 실행)
+# 2. Step header pills (uniform neutral headers; focal is single node at Lane 2 Col 2)
 for idx, (num, label, is_focal) in enumerate(STEPS):
     cx = col_cx(idx)
-    pw = 128
+    pw = 136
     fill = f"{ACC}24" if is_focal else PAPER2
     stroke = ACC if is_focal else RULE
     d.box(cx - pw // 2, STEP_Y, pw, 28, fill, stroke, 1.4 if is_focal else 0.9, 14)
@@ -130,21 +130,21 @@ for c, tag in [(0, "C1"), (1, "C2"), (2, "C3"), (3, "C4")]:
 NODES = [
     # Lane 0 — Jib
     (0, 0, "시작: 클래스·의존성", "build.gradle", OK, False),
-    (0, 1, "JVM tar 조립", "mtime epoch+1s", OK, False),
+    (0, 1, "JVM tar 조립", "고정 시각(+1초)", OK, False),
     (0, 3, "HTTP API 직송", "바뀐 레이어만", OK, False),
-    (0, 4, "OCI 앱 계층", "무데몬 조립", OK, False),
+    (0, 4, "Docker V2.2/OCI", "무데몬 5계층", OK, False),
     # Lane 1 — CNB
     (1, 0, "시작: bootJar", "Builder 진입", INFO, False),
     (1, 1, "analyze·detect", "restore 캐시", INFO, False),
-    (1, 2, "Lifecycle build", "JRE · SBOM", INFO, False),
+    (1, 2, "Lifecycle build", "JRE · SBOM 메타", INFO, False),
     (1, 3, "export 결합", "Run Image 합침", INFO, False),
     (1, 4, "OCI 계층 분리", "rebase 가능", INFO, False),
     # Lane 2 — Golden Dockerfile
     (2, 0, "시작: bootJar", "Dockerfile", WARN, False),
     (2, 1, "jarmode=tools", "extract 4계층", WARN, False),
     (2, 2, "COPY 뒤 트레이닝", "jsa · aot 생성", ACC, True),
-    (2, 3, "이미지 push", "USER 10001", WARN, False),
-    (2, 4, "표준 OCI 이미지", "기동 캐시 동봉", WARN, False),
+    (2, 3, "이미지 push", "BuildKit 캐시", WARN, False),
+    (2, 4, "표준 OCI 이미지", "USER 10001 · 캐시", WARN, False),
 ]
 
 for r, c, title, sub, tone, is_focal in NODES:

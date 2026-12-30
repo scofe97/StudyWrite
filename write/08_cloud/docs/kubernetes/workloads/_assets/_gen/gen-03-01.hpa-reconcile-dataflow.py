@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 타입 스펙: type-data-flow — Kubernetes autoscaling/v2 HPA 15초 조정 루프의 3레인(Metrics API · HPA 컨트롤러 · Deployment /scale) × 4단계(SAMPLE · FILTER · 2-PASS · POLICY) 데이터 흐름. Unready 기동 20초 Pod C(450m)가 groupPods 필터로 1차 제외된 뒤 2차 0m 보정을 거쳐 desiredReplicas=4 로 갱신되는 실제 값 변환을 보인다. focal 은 2-Pass 계산(step 2 · node 1,2 · arrow 1→2) 1곳.
+# 타입 스펙: type-data-flow — Kubernetes autoscaling/v2 HPA 15초 조정 루프의 3레인(API 서버 · HPA 컨트롤러 · Deployment) × 4단계(SAMPLE · FILTER · 2-PASS · POLICY) 데이터 흐름. Unready 기동 20초 Pod C(450m)가 파드 분류 필터로 1차 제외된 뒤 2차 0m 보정을 거쳐 미보정 과잉(7개) 대신 desiredReplicas=4 로 갱신되는 실제 값 변환을 보인다. focal 은 2-Pass 계산(step 2 · node 1,2 · arrow 1→2) 1곳.
 """HPA autoscaling/v2 조정 루프 2-Pass 보정과 behavior 정책 게이트 데이터 흐름.
 
 선언이 SSOT 다. 생성된 SVG 를 손으로 고치지 않는다.
@@ -47,17 +47,17 @@ class D2(D):
 
 
 # ── Parametric Data Flow 좌표 공식 (3 lanes × 4 steps, 모든 좌표 4의 배수) ──
-W, H = 960, 564
-LABEL_W = 112
-RIGHT_PAD = 16
+W, H = 980, 564
+LABEL_W = 104
+RIGHT_PAD = 12
 N_STEPS = 4
 N_LANES = 3
-STEP_W = (W - LABEL_W - RIGHT_PAD) // N_STEPS  # 208
+STEP_W = (W - LABEL_W - RIGHT_PAD) // N_STEPS  # 216
 Y_HEAD = 96
 HEAD_H = 48
 Y_LANES = Y_HEAD + HEAD_H  # 144
 LANE_H = 120
-NODE_W = 168
+NODE_W = 184
 NODE_H = 92
 LEGEND_Y = Y_LANES + N_LANES * LANE_H + 12  # 516 (하단 여유 564 - 540 = 24px >= 16px)
 
@@ -82,8 +82,8 @@ d = D2(
     H,
     "DATA FLOW · 03-01 §1",
     "HPA 조정 루프 2-Pass 보정과 behavior 게이트",
-    "15초 조정 루프에서 API 서버가 주는 입력(Ready Pod A 200m, B 225m, Unready 기동 20초 Pod C 450m, 요청량 250m, 목표 50%)이 groupPods 파드 분류, 2-Pass 0m 보정과 허용 오차 0.1 판정(ceil(3×1.12)=4), behavior 를 선언한 HPA 의 속도 상한(7)을 거쳐 Deployment/scale replicas를 3에서 4로 갱신하는 데이터 흐름.",
-    lead="Unready 기동 20초 Pod C(450m)를 1차 제외·2차 0m 보정해 7개가 아닌 replicas=4 를 산출합니다",
+    "15초 조정 루프에서 API 서버가 주는 입력(Ready Pod A 200m, B 225m, Unready 기동 20초 Pod C 450m, 요청량 250m, 목표 50%)이 파드 분류, 2-Pass 0m 보정과 허용 오차 0.1 판정(ceil(3×1.12)=4), behavior 를 선언한 HPA 의 속도 상한 7(3+4)을 거쳐 API /scale 경유로 Deployment replicas를 3에서 4로 갱신하는 데이터 흐름. Pod C 를 거르지 않았을 때의 미보정 과잉(7개)을 막는다.",
+    lead="Unready 기동 20초 Pod C(450m)를 1차 제외·2차 0m 보정해 미보정 과잉(7개) 대신 replicas=4 를 산출합니다",
 )
 
 # ── 1) 상단 단계 헤더 스트립 (01~04, focal 1곳: 03 2-PASS) ─────────────────
@@ -109,7 +109,7 @@ for j, (num, lab, focal) in enumerate(STEPS):
 LANES = [
     ("API", "API 서버", INFO),
     ("HPA", "HPA 컨트롤러", ACC),
-    ("TGT", "Deployment", OK),
+    ("DEP", "Deployment", OK),
 ]
 
 for k, (code, name, col) in enumerate(LANES):
@@ -134,7 +134,7 @@ x2, y2 = node_center(1, 2)
 x3, y3 = node_center(1, 3)
 x4, y4 = node_center(2, 3)
 
-# (0,0) -> (1,1): 수평 후 수직 단일 꺾임 (API 서버 → groupPods)
+# (0,0) -> (1,1): 수평 후 수직 단일 꺾임 (API 서버 → 파드 분류)
 corr_x = x1 - NODE_W // 2 - 16
 d.arrow(
     [(x0 + NODE_W // 2, y0), (corr_x, y0), (corr_x, y1), (x1 - NODE_W // 2 - 2, y1)],
@@ -159,7 +159,7 @@ NODES = [
         0,
         0,
         "API",
-        "시작: 15s 주기",
+        "시작: 15s 폴링",
         (
             "A 200m · B 225m · C 450m",
             "C: Ready=False (20s)",
@@ -172,11 +172,11 @@ NODES = [
         1,
         1,
         "HPA",
-        "1 파드 분류",
+        "1. 파드 분류",
         (
             "Ready A·B (평균 85%)",
-            "C: 1차 계산에서 제외",
-            "기동 5m 이내 · 미준비",
+            "C: 1차 계산 제외",
+            "기동 5분 이내 · 미준비",
         ),
         WARN,
         False,
@@ -185,11 +185,11 @@ NODES = [
         1,
         2,
         "HPA",
-        "2 2-Pass 계산",
+        "2. 2-Pass 계산",
         (
-            "1차 A·B: 85% → 1.70",
+            "1차 85%÷50% = 1.70",
             "2차 C=0m: 56% → 1.12",
-            ">1.10 → ceil(3×1.12)=4",
+            "오차 0.1↑ → ceil=4",
         ),
         ACC,
         True,
@@ -198,11 +198,11 @@ NODES = [
         1,
         3,
         "HPA",
-        "3 behavior 게이트",
+        "3. behavior 게이트",
         (
-            "behavior 선언 HPA 기준",
+            "behavior 선언 HPA",
             "15s당 +4 또는 100%",
-            "상한 7 ≥ 4 → 4 통과",
+            "상한 7(3+4) ≥ 4",
         ),
         OK,
         False,
@@ -210,10 +210,10 @@ NODES = [
     (
         2,
         3,
-        "TGT",
-        "4 /scale 갱신",
+        "DEP",
+        "4. /scale 갱신",
         (
-            "spec.replicas: 3 → 4",
+            "API /scale: 3 → 4",
             "ReplicaSet 확장",
             "Pod D 생성",
         ),
@@ -248,14 +248,11 @@ for k, j, role_tag, title, lines, col, focal in NODES:
     # 노드 제목 (13px KR)
     d.t(cx + 12, ny + 18, title, 13, ACC if focal else INK, KR, "middle", 700)
 
-    # 데이터 변환 3줄 (폭 단언으로 상자 이탈·text-box 원천 차단)
+    # 데이터 변환 3줄 (전부 13px KR / 10.5px MONO 유지로 kr-ratio 100% 충족)
     for li, line in enumerate(lines):
         is_kr = any("가" <= ch <= "힣" for ch in line)
-        fsize = 13 if is_kr else 10.0
+        fsize = 13 if is_kr else 10.5
         fam = KR if is_kr else MONO
-        # 한글+숫자 혼합 시 13px 폭이 NODE_W-12 넘지 않도록 검사
-        if is_kr and est_width(line, fsize) > NODE_W - 10:
-            fsize = 12
         assert est_width(line, fsize) <= NODE_W - 6, f"overflow: {line} ({est_width(line, fsize):.1f} > {NODE_W - 6})"
         ly = ny + 40 + li * 20
         fill_c = INK if (focal and li == 2) else MUTED
