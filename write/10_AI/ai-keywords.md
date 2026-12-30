@@ -9,7 +9,7 @@ related:
   - ../README.md
   - ../08_cloud/k8s-keywords.md
   - ../06_observability/observability-keywords.md
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # AI 개발 키워드 — DevOps 축
@@ -62,6 +62,7 @@ updated: 2026-12-29
 | MCP 삼자 — 호스트 · 클라이언트 · 서버 | 필수 |  | Claude Code 7장 |
 | Tools · Resources · Prompts | 필수 | [MCP: 도구 적재](docs/claude-code/03-03.MCP.md#도구가-컨텍스트에-실리는-방식) · [프롬프트](docs/claude-code/03-03.MCP.md#슬래시-명령-프롬프트) · [리소스](docs/claude-code/03-03.MCP.md#골뱅이-멘션을-통한-인라인-리소스) | Claude Code 7장 |
 | 전송 방식과 인증 | 추천 | [MCP: 전송 프로토콜](docs/claude-code/03-03.MCP.md#네-가지-전송-프로토콜) · [인증 수명주기](docs/claude-code/03-03.MCP.md#세션-작업-디렉터리와-인증-수명주기) | |
+| MCP Streamable HTTP · OAuth 2.1 인가 경계 | 추천 | [MCP: 전송 프로토콜](docs/claude-code/03-03.MCP.md#네-가지-전송-프로토콜) · [인증 수명주기](docs/claude-code/03-03.MCP.md#세션-작업-디렉터리와-인증-수명주기) |  |
 | 읽기 전용과 쓰기의 분리 | 필수 |  | Claude Code 5장 |
 | 승인 게이트와 감사 로그 | 필수 | [flats: 승인·신뢰 모델](../10_AI/project/flats/04-04.approval%C2%B7trust%20model.md) | |
 | MCP 엔드포인트 하나로 여러 작업 공간 묶기 — 작업 공간 붙이기와 떼기 · 별칭으로 경로 가르기 | 선택 | | |
@@ -93,19 +94,21 @@ updated: 2026-12-29
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
 | 에이전틱 개발이 바꾼 것 | 필수 |  | Claude Code 1장 |
-| 행동 규칙 · 스킬 · 훅 | 필수 | | Claude Code 6장 |
+| 행동 규칙 · 스킬 · 훅 — `AGENTS.md` · 공유 훅(`stop_hook_active`) · 결정적 가드레일 | 필수 | [AGENTS.md와 공유 훅·결정적 가드레일 설계](docs/agent-harness/01-01.AGENTS.md%EC%99%80%20%EA%B3%B5%EC%9C%A0%20%ED%9B%85%C2%B7%EA%B2%B0%EC%A0%95%EC%A0%81%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%84%A4%EA%B3%84.md) | Claude Code 6장 |
 | 맥락 주입 시점 — 항상 · 트리거 뒤 · 세션 시작 선택 | 선택 |  |  |
 | 권한과 신뢰 경계 | 필수 |  | Claude Code 5장 |
 | 분위기 코딩이 막히는 자리 | 추천 | | Claude Code 4장 |
 | 워크트리로 작업 공간 가르기 | 추천 |  | |
 | 여러 에이전트 동시 운전 | 추천 |  | |
 | 이슈에서 PR 까지 한 줄기 | 추천 |  | |
-| 거짓 성공과 개입 신호 | 필수 |  | |
+| 거짓 성공과 개입 신호 | 필수 | [AGENTS.md와 공유 훅·결정적 가드레일 설계](docs/agent-harness/01-01.AGENTS.md%EC%99%80%20%EA%B3%B5%EC%9C%A0%20%ED%9B%85%C2%B7%EA%B2%B0%EC%A0%95%EC%A0%81%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%84%A4%EA%B3%84.md) | |
 | 화면 밖 자동화 | 선택 |  | |
 
 
 
-## 6단계 · GitAIOps — 인프라를 AI 와 짓기
+## 6단계 · GitAIOps
+
+> 인프라를 AI 와 함께 짓는 단계입니다.
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
@@ -140,10 +143,11 @@ updated: 2026-12-29
 | 주입 3종 — 프롬프트 · 도구 · 유출 | 필수 |  | AI Agents 12장 |
 | 외부 데이터를 지시로 읽지 않기 | 필수 |  | AI Agents 12장 |
 | 샌드박스와 최소 권한 | 필수 |  | AI Agents 12장 |
+| Agent Sandbox · `agentgateway` — 에이전트 실행 격리와 MCP/LLM 게이트웨이 레이더 | 선택 |  | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) · [agentgateway](https://agentgateway.dev/) |
 | 프록시 자격증명 브로커링 · 승인 피로 · 중앙 정책 거버넌스 — 에이전트에 원시 시크릿을 주지 않고 경계 프록시에서 주입·통제 | 추천 |  |  |
 | 시크릿 가리기와 개인정보 마스킹 | 필수 |  | |
 | 자동화 수준 나누기 — 조회는 자동 · 재시작은 승인 · DB 와 권한 변경은 엄격한 승인 | 추천 | | |
-| 실행 안전장치 — allowlist · 사전 조건 검사 · dry-run · timeout · 실행 뒤 검증 · 실패 시 중단 | 추천 | | |
+| 실행 안전장치 — allowlist · 사전 조건 검사 · dry-run · timeout · 실행 뒤 검증 · 실패 시 중단 | 추천 | [AGENTS.md와 공유 훅·결정적 가드레일 설계](docs/agent-harness/01-01.AGENTS.md%EC%99%80%20%EA%B3%B5%EC%9C%A0%20%ED%9B%85%C2%B7%EA%B2%B0%EC%A0%95%EC%A0%81%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%84%A4%EA%B3%84.md) | |
 | 예산 한도와 속도 제한 | 추천 |  | |
 
 
@@ -179,11 +183,12 @@ updated: 2026-12-29
 | 추론 두 단계 — prefill 과 decode · TTFT · TPOT | 추천 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | AI Engineering 9장 |
 | KV Cache 와 PagedAttention | 추천 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | Continuous Batching — 처리량과 지연의 교환 | 추천 | | [vLLM 공식 문서](https://docs.vllm.ai/) |
-| Disaggregated Inference(Prefill/Decode 분리) · Prefix-Cache 라우팅 | 추천 |  |  |
+| Disaggregated Inference(Prefill/Decode 분리) · Prefix-Cache 라우팅 | 추천 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) |  |
 | Tensor Parallelism · Pipeline Parallelism — 모델을 여러 GPU 에 나누기 | 선택 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | CUDA · NVIDIA Driver · CUDA Runtime 의 층 | 선택 | | |
-| GPU 워크로드 확장 — 대기열과 GPU 지표로 KEDA · HPA, 노드는 Karpenter | 추천 | | [KEDA](https://keda.sh/docs/) |
-| Kubernetes 위 모델 서빙 — vLLM 배포 · 가중치 캐시 · 긴 준비 시간 | 선택 | | [vLLM 공식 문서](https://docs.vllm.ai/) |
+| GPU 워크로드 확장 — 대기열과 GPU 지표로 KEDA · HPA, 노드는 Karpenter | 추천 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [KEDA](https://keda.sh/docs/) |
+| Kubernetes 위 모델 서빙 — vLLM 배포 · 가중치 캐시 · 긴 준비 시간 | 선택 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
+| Gateway API Inference Extension(`InferencePool`·EPP) · `llm-d` · `LeaderWorkerSet`(LWS) · `ModelPack` — KV 캐시 인지 라우팅 · 멀티노드 그룹 스케줄링 · OCI 모델 적재 | 추천 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [GAIE](https://gateway-api-inference-extension.sigs.k8s.io/) · [llm-d](https://llm-d.ai/docs/architecture) · [LWS](https://lws.sigs.k8s.io/docs/overview/) · [ModelPack](https://github.com/modelpack/model-spec/blob/main/docs/spec.md) |
 | Training 과 Inference 의 갈림 — 장시간 배치와 지속 요청 처리 · training throughput 대 TTFT · token throughput(초당 처리 토큰) | 선택 |  |  |
 | Dynamic Batching — 서버가 추론 요청을 모아 batch 를 만드는 방식. Continuous Batching 과 같은 말이 아님 | 선택 |  | [Triton Batchers](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html) |
 | Quantization — 모델 정밀도를 낮춰 메모리 사용을 줄이는 교환 | 선택 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM Quantization](https://docs.vllm.ai/en/latest/features/quantization/) |

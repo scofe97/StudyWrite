@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../cmd/README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -79,11 +79,12 @@ updated: 2026-12-28
   - 경계: 이 장은 출력·조회 메커니즘 원리를 다루며, `kubectl` 명령·옵션 시트는 [클라우드 명령어 시트](../cmd/README.md#k8s--클러스터-조작) 가 맡습니다
 - 03 — API 서버 상태: [헬스 엔드포인트](api/03-01.API%20%EC%84%9C%EB%B2%84%20%ED%97%AC%EC%8A%A4%20%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8.md)
 - 04 — API 감시와 Informer: [List-Watch·Informer·resourceVersion과 410 Gone](api/04-01.List-Watch%C2%B7Informer%C2%B7resourceVersion%EA%B3%BC%20410%20Gone.md)
+- 05 — API 수명주기와 Deprecation: [API 그룹과 버전 수명주기·Deprecation 정책](api/05-01.API%20%EA%B7%B8%EB%A3%B9%EA%B3%BC%20%EB%B2%84%EC%A0%84%20%EC%88%98%EB%AA%85%EC%A3%BC%EA%B8%B0%C2%B7Deprecation%20%EC%A0%95%EC%B1%85.md)
+  - Core·Named 경로, GVK·GVR, Storage·Hub 변환, Alpha·Beta·GA 폐기 유예와 탐지·이관
 - 후보 — API 규약과 확장
-  - 후보 · 우선순위 상 · [Kubernetes API Concepts](https://kubernetes.io/docs/reference/using-api/api-concepts/)
+  - 후보 · 우선순위 상 · [Kubernetes API Concepts](https://kubernetes.io/docs/reference/using-api/api-concepts/) — 페이지네이션·패치 규약 등 미포함 세부 절
   - 후보 · 우선순위 중 · [Custom Resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)
     - 근거 [Operator — CRD로 도메인 지식을 자동화하기](../../book/kubernetes-patterns/28-01.Operator%20%E2%80%94%20CRD%EB%A1%9C%20%EB%8F%84%EB%A9%94%EC%9D%B8%20%EC%A7%80%EC%8B%9D%EC%9D%84%20%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0.md) · [Extending Kubernetes — 어드미션·커스텀 리소스](../../book/kubernetes-up-and-running/17-01.Extending%20Kubernetes%20%E2%80%94%20%EC%96%B4%EB%93%9C%EB%AF%B8%EC%85%98%C2%B7%EC%BB%A4%EC%8A%A4%ED%85%80%20%EB%A6%AC%EC%86%8C%EC%8A%A4%EC%99%80%20%EC%9D%B8%EC%A6%9D%EC%84%9C%20%EC%97%86%EB%8A%94%20%EA%B2%80%EC%A6%9D%20%EB%9E%A9.md)
-  - 후보 · 우선순위 하 · [Kubernetes Deprecation Policy](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)
   - 후보 · 우선순위 미정 · `Client Libraries`
 
 ### 워크로드 (`workloads/`)
@@ -125,8 +126,9 @@ updated: 2026-12-28
 - 02 — 파드 보안: [PodSecurity·securityContext·PSA](security/02-01.PodSecurity%C2%B7securityContext%C2%B7PSA.md)
 - 03 — 정책 강제: [Kyverno·Admission 파이프라인과 정책 강제](security/03-01.Kyverno%C2%B7Admission%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8%EA%B3%BC%20%EC%A0%95%EC%B1%85%20%EA%B0%95%EC%A0%9C.md) — `ValidatingAdmissionPolicy`(CEL)·Kyverno·Gatekeeper 정책 엔진 비교
 - 04 — 비밀·암호화 (후보): Secret 저장 암호화(`EncryptionConfiguration`·KMS), External Secrets Operator(ESO)
-- 05 — 감사·점검: [Audit Policy·감사 로그와 프록시·IAM 추적 경계](security/05-01.Audit%20Policy%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8%EC%99%80%20%ED%94%84%EB%A1%9D%EC%8B%9C%C2%B7IAM%20%EC%B6%94%EC%A0%81%20%EA%B2%BD%EA%B3%84.md)
+- 05 — 감사·포렌식·점검: [Audit Policy·감사 로그와 프록시·IAM 추적 경계](security/05-01.Audit%20Policy%C2%B7%EA%B0%90%EC%82%AC%20%EB%A1%9C%EA%B7%B8%EC%99%80%20%ED%94%84%EB%A1%9D%EC%8B%9C%C2%B7IAM%20%EC%B6%94%EC%A0%81%20%EA%B2%BD%EA%B3%84.md), [컨테이너 포렌식 체크포인팅과 Kubelet Checkpoint API](security/05-02.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%ED%8F%AC%EB%A0%8C%EC%8B%9D%20%EC%B2%B4%ED%81%AC%ED%8F%AC%EC%9D%B8%ED%8C%85%EA%B3%BC%20Kubelet%20Checkpoint%20API.md)
   - 후보: CIS Benchmark
+- 06 — 위협 모델링: [STRIDE 기반 Kubernetes 위협 모델링](security/06-01.STRIDE%20%EA%B8%B0%EB%B0%98%20Kubernetes%20%EC%9C%84%ED%98%91%20%EB%AA%A8%EB%8D%B8%EB%A7%81.md) — 5대 신뢰 경계, STRIDE 6축 공격 연쇄, 4층 보완 통제와 잔여 위험 판정
 
 
 

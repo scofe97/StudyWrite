@@ -22,13 +22,14 @@ updated: 2026-12-30
 
 ## 번호별 주제
 
-> 00 번대는 참고 편 자리, 01 번대는 프록시 공통 메커니즘, 02 번대는 쿠버네티스 환경에서 프록시가 놓이는 계층, 03 번대는 프로토콜 전환과 스트리밍, 04 번대는 포워드 프록시를 다룹니다.
+> 00 번대는 참고 편 자리, 01 번대는 프록시 공통 메커니즘, 02 번대는 쿠버네티스 환경에서 프록시가 놓이는 계층, 03 번대는 프로토콜 전환과 스트리밍, 04 번대는 포워드 프록시, 05 번대는 CDN·엣지 캐시를 다룹니다.
 
 - **00 참고**: [HAProxy 구조와 프록시 진단](./00-01.HAProxy%20구조와%20앞단%20프록시%20장애%20진단.md)에서 HAProxy 2.8의 다섯 섹션 설정 구조, 앞단 프록시 장애 분리 진단, 무중단 리로드 경계를 다룹니다.
-- **01 공통 메커니즘**: Nginx·HAProxy·Envoy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 앞 다섯 편은 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정과 드레인](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인과 갱신](./01-04.SSL%20certificate%20chains·crt.md), [L4 프록시와 TLS passthrough·SNI·PROXY protocol](./01-05.L4%20%ED%94%84%EB%A1%9D%EC%8B%9C%EC%99%80%20TLS%20passthrough%C2%B7SNI%C2%B7PROXY%20protocol.md)입니다. 뒤 다섯 편은 [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md), [업스트림 연결 풀과 유휴 기한](./01-07.upstream%20keepalive·http-reuse·idle%20timeout.md), [부하 분산 알고리즘과 L4 선택 기준](./01-08.%EB%B6%80%ED%95%98%20%EB%B6%84%EC%82%B0%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98%EA%B3%BC%20L4%20%EC%84%A0%ED%83%9D%20%EA%B8%B0%EC%A4%80.md), [인증 위임·OAuth2 Proxy·API Gateway](./01-10.%EC%9D%B8%EC%A6%9D%20%EC%9C%84%EC%9E%84%C2%B7OAuth2%20Proxy%C2%B7API%20Gateway.md), [Server 헤더 제거·동적 모듈 ABI·error_page](./01-11.Server%20%ED%97%A4%EB%8D%94%20%EC%A0%9C%EA%B1%B0%C2%B7%EB%8F%99%EC%A0%81%20%EB%AA%A8%EB%93%88%20ABI%C2%B7error_page.md)입니다.
+- **01 공통 메커니즘**: Nginx·HAProxy·Envoy 를 나란히 놓고 보는 연재이며, 번호가 읽기 순서입니다. 앞 다섯 편은 [클라이언트 정보 전달과 신뢰 경계](./01-01.proxy_set_header·option%20forwardfor.md), [502·504 와 시간·크기 제한](./01-02.proxy_read_timeout·client_max_body_size·timeout%20server.md), [백엔드 건강 판정과 드레인](./01-03.Health%20Checks·max_fails.md), [TLS 인증서 체인과 갱신](./01-04.SSL%20certificate%20chains·crt.md), [L4 프록시와 TLS passthrough·SNI·PROXY protocol](./01-05.L4%20%ED%94%84%EB%A1%9D%EC%8B%9C%EC%99%80%20TLS%20passthrough%C2%B7SNI%C2%B7PROXY%20protocol.md)입니다. 뒤 여섯 편은 [Server-First 프록시 교착](./01-06.ssl_preread·inspect-delay·tls_inspector.md), [업스트림 연결 풀과 유휴 기한](./01-07.upstream%20keepalive·http-reuse·idle%20timeout.md), [부하 분산 알고리즘과 L4 선택 기준](./01-08.%EB%B6%80%ED%95%98%20%EB%B6%84%EC%82%B0%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98%EA%B3%BC%20L4%20%EC%84%A0%ED%83%9D%20%EA%B8%B0%EC%A4%80.md), [분산 속도 제한과 429·limit_req·stick-table](./01-09.%EB%B6%84%EC%82%B0%20%EC%86%8D%EB%8F%84%20%EC%A0%9C%ED%95%9C%EA%B3%BC%20429%C2%B7limit_req%C2%B7stick-table.md), [인증 위임·OAuth2 Proxy·API Gateway](./01-10.%EC%9D%B8%EC%A6%9D%20%EC%9C%84%EC%9E%84%C2%B7OAuth2%20Proxy%C2%B7API%20Gateway.md), [Server 헤더 제거·동적 모듈 ABI·error_page](./01-11.Server%20%ED%97%A4%EB%8D%94%20%EC%A0%9C%EA%B1%B0%C2%B7%EB%8F%99%EC%A0%81%20%EB%AA%A8%EB%93%88%20ABI%C2%B7error_page.md)입니다.
 - **02 놓이는 계층**: 라이브 환경을 실측해 [세 계층의 비교](./02-00.three-layers-overview.md)를 먼저 보고, [API 서버 HA·로드밸런서](../../../08_cloud/docs/kubernetes/operations/01-05.API%20서버%20HA·로드밸런서.md)(정본은 `08_cloud`), [진입 리버스 프록시](./02-02.ingress-reverse-proxy.md), [아웃바운드 격리](./02-03.outbound-isolation.md), [Envoy 426·헬스체크 설계](./02-04.Envoy%20426·헬스체크%20설계.md)를 차례로 다룹니다.
 - **03 프로토콜 전환·스트리밍**: [WebSocket 프록시와 Upgrade·Connection 전달](./03-01.WebSocket%20프록시와%20Upgrade·Connection%20전달.md)에서 hop-by-hop 헤더 제거, HTTP/1.0·HTTP/2(RFC 8441) 제약, Nginx·HAProxy·Envoy 의 업그레이드 설정과 `1006` 유휴 끊김 진단을 다룹니다.
 - **04 포워드 프록시**: [포워드 프록시·Squid·SSL Bump](./04-01.%ED%8F%AC%EC%9B%8C%EB%93%9C%20%ED%94%84%EB%A1%9D%EC%8B%9C%C2%B7Squid%C2%B7SSL%20Bump.md)에서 Squid 구조·ACL 평가 순서·HTTP `CONNECT`·SSL Bump 와 로그 진단을, [SOCKS5 프록시·Dante](./04-02.SOCKS5%20%ED%94%84%EB%A1%9D%EC%8B%9C%C2%B7Dante.md)에서 상시 SOCKS5 데몬(`sockd`), 권한 분리·인증, 2단계 규칙과 클라이언트 설정을 다룹니다.
+- **05 CDN·엣지 캐시**: [CDN 아키텍처와 오리진 보호·캐시 무효화](./05-01.CDN%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80%20%EC%98%A4%EB%A6%AC%EC%A7%84%20%EB%B3%B4%ED%98%B8%C2%B7%EC%BA%90%EC%8B%9C%20%EB%AC%B4%ED%9A%A8%ED%99%94.md)에서 Anycast·GSLB 진입과 Origin Shield, 오리진 직접 우회 차단(mTLS·OAC·터널)·`CF-Connecting-IP` 신뢰 경계, Signed URL·Cookie 인가, `Surrogate-Key`·Soft Purge 무효화를 다룹니다.
 
 
 
@@ -43,17 +44,12 @@ updated: 2026-12-30
 - 01-01 보강: CDN 이 넘기는 `CF-Connecting-IP`·`True-Client-IP`
 - 01-04 보강: Envoy [TLS](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/security/ssl)·[SDS](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/security/secret)
 
-새 편 후보는 다음과 같습니다.
-
-- 01-09 rate limit 과 429: Nginx [`limit_req`](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html), HAProxy [`stick-table`](https://docs.haproxy.org/2.8/configuration.html), Envoy [local rate limit](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/local_rate_limit_filter)
-
 보류한 주제는 다음과 같습니다.
 
 - 재시도와 실패 분류: Nginx [`proxy_next_upstream`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html), HAProxy [`retries`·`redispatch`](https://docs.haproxy.org/2.8/configuration.html)
 - half-close·배압·버퍼링, gRPC 스트리밍 (WebSocket 은 [03-01](./03-01.WebSocket%20프록시와%20Upgrade·Connection%20전달.md)으로 승격해 작성 완료)
 - reload 와 graceful shutdown: [Controlling nginx](https://nginx.org/en/docs/control.html), HAProxy [`hard-stop-after`](https://docs.haproxy.org/2.8/configuration.html)
 - 액세스 로그의 타이밍 지표와 response flag: Envoy [access logging](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/observability/access_log/usage)
-- CDN 뒤 오리진 보호(CDN IP 허용·클라이언트 인증서 확인)
 
 HAProxy 는 2.8, Envoy 는 1.40.0 판으로 고정합니다. nginx.org 는 판을 나눠 두지 않아 최신 판을 봅니다.
 

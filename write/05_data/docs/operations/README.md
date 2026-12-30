@@ -6,7 +6,7 @@ related:
   - ../README.md
   - ../../README.md
   - ../../03_persistence/README.md
-updated: 2026-12-13
+updated: 2026-12-30
 ---
 
 # DB 운영·테스트 환경
@@ -17,7 +17,7 @@ updated: 2026-12-13
 
 ## 문서 목록
 
-> 01 덤프·로컬 이관, 02 테스트 DB 두 묶음의 완료·초안 문서를 둡니다. 03 데이터 수명과 04 성능 실습은 아래 작성 후보 표에서 관리합니다.
+> 01 덤프·로컬 이관, 02 테스트 DB, 03 데이터 수명·정합성 대사 세 묶음의 완료·초안 문서를 둡니다. 03 잔여 주제와 04 성능 실습은 아래 작성 후보 표에서 관리합니다.
 
 ### 01 덤프·로컬 이관
 
@@ -34,6 +34,13 @@ updated: 2026-12-13
 | 02-01 | [임베디드 DB 테스트](./02-01.%EC%9E%84%EB%B2%A0%EB%94%94%EB%93%9C%20DB%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) | H2·HSQLDB 임베디드 모드와 SQL 초기화 스크립트를 활용한 격리 테스트 |
 | 02-02 | [테스트 트랜잭션](./02-02.%ED%85%8C%EC%8A%A4%ED%8A%B8%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98.md) | 테스트 트랜잭션 롤백과 격리 경계, 영속성 컨텍스트 flush·clear 패턴 |
 
+### 03 데이터 수명·정합성 대사
+
+| 번호 | 문서 | 다루는 내용 |
+|---|---|---|
+| 03-01 | [데이터 정합성 배치 감사와 대사 파이프라인](./03-01.%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%A0%95%ED%95%A9%EC%84%B1%20%EB%B0%B0%EC%B9%98%20%EA%B0%90%EC%82%AC%EC%99%80%20%EB%8C%80%EC%82%AC%20%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8.md) | 보안 감사 로그 경계, 교차 불변식·`information_schema` 검증, PostgreSQL 16 읽기 복제본 가드레일, 재검증 기반 보정 |
+| 03-02 | [데이터 만료와 소프트 삭제·부분 유니크 인덱스](./03-02.%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%8C%EB%A3%8C%EC%99%80%20%EC%86%8C%ED%94%84%ED%8A%B8%20%EC%82%AD%EC%A0%9C%C2%B7%EB%B6%80%EB%B6%84%20%EC%9C%A0%EB%8B%88%ED%81%AC%20%EC%9D%B8%EB%8D%B1%EC%8A%A4.md) | 소프트 삭제 비대화 비용, PostgreSQL 17 부분 유니크·MySQL 8.4 가상 생성 컬럼, 키셋 분할 Purge·파티션 `DETACH`/`DROP`·Redis TTL |
+
 
 
 ## 작성 후보
@@ -42,7 +49,6 @@ updated: 2026-12-13
 
 | 묶음 | 예정 제목(가제) | 키워드 행 | 1차 자료 후보 |
 |---|---|---|---|
-| 03 데이터 수명 | 만료와 삭제 — TTL·소프트 삭제·하드 삭제 | 1단계 「데이터 만료 · TTL 기반 삭제 · 소프트 삭제 · 하드 삭제」 | PostgreSQL 파티션 drop, Redis·DynamoDB TTL 문서 |
 | 03 데이터 수명 | 삭제권과 보존 기간 — 백업까지 지워지는가 · crypto-shredding | 1단계 「삭제권과 보존 기간」·「crypto-shredding」 | GDPR 17조 원문, AWS KMS 문서 |
 | 03 데이터 수명 | 저장 시 암호화 — DEK·KEK·envelope | 1단계 「저장 시 암호화 · DEK · KEK · envelope encryption」 | AWS KMS envelope encryption 문서 |
 | 03 데이터 수명 | 데이터 검증과 엔드투엔드 체크섬 | 1단계 「데이터 검증 · 엔드투엔드 체크섬」 | PostgreSQL data checksums 문서 |

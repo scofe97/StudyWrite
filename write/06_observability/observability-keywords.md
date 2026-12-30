@@ -10,7 +10,7 @@ related:
   - ../02_os/os-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/network-keywords.md
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 관측 가능성 개발 키워드
@@ -69,6 +69,7 @@ updated: 2026-12-29
 | 서비스 디스커버리와 relabeling | 필수 | [SD와 relabeling](../06_observability/book/mastering_prometheus/04-01.%EC%84%9C%EB%B9%84%EC%8A%A4%20%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%99%80%20relabeling.md) | Mastering Prometheus 4장 |
 | 컨테이너와 Kubernetes 지표 | 필수 | [k8s 로드맵](../08_cloud/k8s-keywords.md) | Prometheus Up & Running 9장 |
 | Node Exporter 해부와 collector — node_exporter 가 노드 지표를 내보내고 Prometheus 가 긁어 Alertmanager 로 알림을 보내는 연결 | 추천 | [Node Exporter](../06_observability/book/mastering_prometheus/08-01.Node%20Exporter%20%E2%80%94%20exporter%20%EC%9D%98%20%ED%95%B4%EB%B6%80%EC%99%80%20collector.md) | Mastering Prometheus 8장 · [Node exporter 가이드](https://prometheus.io/docs/guides/node-exporter/) · [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) |
+| 단명 배치 메트릭 수집 — Pushgateway · textfile collector · 미실행·최초 실패 PromQL 경보 | 추천 | [Pushgateway·단명 배치 메트릭·미실행 경보](docs/exporters/02-02.Pushgateway%EC%99%80%20%EB%8B%A8%EB%AA%85%20%EB%B0%B0%EC%B9%98%20%EB%A9%94%ED%8A%B8%EB%A6%AD%C2%B7%EB%AF%B8%EC%8B%A4%ED%96%89%20%EA%B2%BD%EB%B3%B4.md) | |
 | Prometheus 배포와 Operator · `kube-prometheus-stack`(`kube-state-metrics` · admission webhook · `node-exporter` DaemonSet 권한) | 추천 | [Prometheus 배포](../06_observability/book/mastering_prometheus/02-01.Prometheus%20%EB%B0%B0%ED%8F%AC%20%E2%80%94%20%EC%8A%A4%ED%83%9D%20%EA%B5%AC%EC%84%B1%EC%9A%94%EC%86%8C%EC%99%80%20Operator.md) · [Alloy·node_exporter 최소 권한](docs/lgtm/01-01.Grafana%20Alloy.md) | Mastering Prometheus 2장 |
 
 
@@ -86,6 +87,7 @@ updated: 2026-12-29
 | 지표 수집 프로토콜과 저장 아키텍처 | 추천 | [메트릭 수집·저장](../06_observability/book/observability_with_grafana/05-01.%EB%A9%94%ED%8A%B8%EB%A6%AD%20%E2%80%94%20%EC%88%98%EC%A7%91%20%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C%C2%B7%EC%A0%80%EC%9E%A5%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7exemplar.md) | Observability with Grafana 5장 |
 | exemplar — 지표에서 트레이스로 | 추천 | [Prometheus 너머](../06_observability/book/mastering_prometheus/15-01.Prometheus%20%EB%84%88%EB%A8%B8%20%E2%80%94%20%EC%84%B8%20%EC%8B%A0%ED%98%B8%EB%A5%BC%20%EC%9E%87%EB%8A%94%20%EA%B4%80%EC%B8%A1%20%EA%B0%80%EB%8A%A5%EC%84%B1%EA%B3%BC%20exemplar.md) | Mastering Prometheus 15장 |
 | 트레이싱 배포 · 오버헤드 · 샘플링 | 필수 | [OTel Operator 자동계측·Collector 샘플링](docs/opentelemetry/01-01.OTel%20Operator%20자동계측·Collector%20샘플링.md) | Distributed Tracing 5·6장 |
+| 지속적 프로파일링 · Grafana Pyroscope — CPU·메모리·락 호출 스택 상시 수집 · Diff Flamegraph · Tempo 스팬 연동 | 선택 | [Grafana Pyroscope](docs/lgtm/02-04.Grafana%20Pyroscope.md) | |
 | 기준 성능 개선과 복구 | 추천 | | Distributed Tracing 8·9장 |
 | 로그 검색 백엔드 — 색인 · 매핑 · 애널라이저 | 선택 | [데이터 색인](../06_observability/book/dgos_opensearch/04-01.%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%83%89%EC%9D%B8%20%E2%80%94%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%C2%B7%EB%A7%A4%ED%95%91%C2%B7%EC%95%A0%EB%84%90%EB%9D%BC%EC%9D%B4%EC%A0%80.md) · [검색 핵심 API](../06_observability/book/dgos_opensearch/05-01.%EA%B2%80%EC%83%89%20%ED%95%B5%EC%8B%AC%20API%20%E2%80%94%20%EC%BF%BC%EB%A6%AC%20%EC%B2%98%EB%A6%AC%EC%99%80%20leaf%20%EC%BF%BC%EB%A6%AC.md) | OpenSearch 4·5장 |
 | 로그 분석과 시각화 · 집계 | 선택 | [분석과 시각화](../06_observability/book/dgos_opensearch/07-01.%EB%B6%84%EC%84%9D%EA%B3%BC%20%EC%8B%9C%EA%B0%81%ED%99%94%20%E2%80%94%20%EC%A7%91%EA%B3%84%C2%B7%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C%C2%B7%EA%B4%80%EC%B8%A1%EC%84%B1.md) | OpenSearch 7장 |
@@ -164,4 +166,4 @@ updated: 2026-12-29
 | JVM 프로파일과 힙 덤프 | [JVM 로드맵](../01_language/jvm-keywords.md) 6·7단계가 맡습니다 |
 | `06_observability` 의 프로젝트 노트 | LGTM 스택 구축 기록입니다. 순서를 정하는 근거가 아니라 사례입니다 |
 | OpenSearch 의 검색 애플리케이션 축 | 9·10장은 검색 제품을 만드는 쪽입니다. 4단계는 로그 백엔드로만 씁니다 |
-| Grafana Pyroscope · k6 · Locust | 소장 책에 장은 있지만 정독 노트가 없습니다. 프로파일링과 부하 시험이 필요해질 때 엽니다. Locust 는 소장본 장 없이 [공식 문서](https://docs.locust.io/)를 봅니다 |
+| k6 · Locust | 소장 책에 장은 있지만 정독 노트가 없습니다. 부하 시험이 필요해질 때 엽니다. Locust 는 소장본 장 없이 [공식 문서](https://docs.locust.io/)를 봅니다 |

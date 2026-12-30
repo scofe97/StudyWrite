@@ -1,6 +1,6 @@
 ---
 title: 06_observability/docs/lgtm — LGTM 스택
-tags: [moc, observability, lgtm, grafana, alloy, loki, tempo, mimir, beyla]
+tags: [moc, observability, lgtm, grafana, alloy, loki, tempo, mimir, pyroscope, beyla]
 status: draft
 related:
   - ../README.md
@@ -9,14 +9,14 @@ related:
   - ../foundations/README.md
   - ../opentelemetry/README.md
   - ../platform/01-01.Datadog·LGTM%20통합%20관측%20비교.md
-updated: 2026-12-25
+updated: 2026-12-30
 ---
 
 # LGTM 스택
 
 ---
 
-> Grafana Labs의 오픈소스 관측 스택(Grafana Core·Alloy·Loki·Tempo·Mimir·Beyla) 개별 컴포넌트 아키텍처와 운영 기준, Kubernetes 환경 통합 배포 절차를 다룹니다.
+> Grafana Labs의 오픈소스 관측 스택(Grafana Core·Alloy·Loki·Tempo·Mimir·Pyroscope·Beyla) 개별 컴포넌트 아키텍처와 운영 기준, Kubernetes 환경 통합 배포 절차를 다룹니다.
 
 ## 번호별 주제
 
@@ -29,6 +29,7 @@ updated: 2026-12-25
   - [02-01.Grafana Loki](02-01.Grafana%20Loki.md) — 라벨 기반 최소 인덱싱 로그 저장소, 보존 기간·Compactor 운영
   - [02-02.Grafana Tempo](02-02.Grafana%20Tempo.md) — 오브젝트 스토리지 기반 분산 트레이싱 백엔드와 TraceQL·Service Graph
   - [02-03.Grafana Mimir](02-03.Grafana%20Mimir.md) — 수평 확장 분산 메트릭 저장소와 멀티테넌트 카디널리티 관리
+  - [02-04.Grafana Pyroscope](02-04.Grafana%20Pyroscope.md) — 지속적 프로파일링 수집(Alloy eBPF·SDK·`pprof`), 블록 저장·카디널리티 제약, Diff Flamegraph·Tempo 스팬 연동
 - 03 시각화·통합 배포
   - [03-01.Grafana Core](03-01.Grafana%20Core.md) — 시각화 계층, 데이터소스 프로비저닝, Exemplar 연동
   - [03-02.LGTM K8s 통합 배포](03-02.LGTM%20K8s%20통합%20배포.md) — Kubernetes 클러스터 내 Mimir·Loki·Tempo·Alloy·Grafana 배포 순서와 신호 연결

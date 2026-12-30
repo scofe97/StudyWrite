@@ -1,6 +1,6 @@
 ---
 title: 06_observability/docs/exporters — Exporter 운영
-tags: [moc, observability, prometheus, exporter, mysqld-exporter, blackbox-exporter, synthetic-monitoring]
+tags: [moc, observability, prometheus, exporter, mysqld-exporter, blackbox-exporter, synthetic-monitoring, pushgateway]
 status: draft
 related:
   - ../README.md
@@ -8,14 +8,14 @@ related:
   - ../../observability-keywords.md
   - ../../book/mastering_prometheus/08-01.Node%20Exporter%20—%20exporter%20의%20해부와%20collector.md
   - ../foundations/01-01.관측%20기술스택.md
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Exporter 운영
 
 ---
 
-> Prometheus exporter의 멀티 타깃 수집 구조와 최소 권한 계정, 카디널리티 가드, 외부 합성 모니터링 프로브 운영을 다룹니다.
+> Prometheus exporter의 멀티 타깃 수집 구조와 최소 권한 계정, 카디널리티 가드, 외부 합성 모니터링 프로브와 단명 배치 메트릭 수집·미실행 경보 운영을 다룹니다.
 
 ## 번호별 주제
 
@@ -23,8 +23,9 @@ updated: 2026-12-19
 
 - 01 데이터베이스·미들웨어 exporter
   - [01-01.mysqld_exporter 수집 구조와 최소 권한](01-01.mysqld_exporter%20수집%20구조와%20최소%20권한.md) — 멀티 타깃 `/probe`, 최소 권한 계정·`.my.cnf`, 카디널리티 경계와 스크레이프 가드
-- 02 합성 모니터링·프로브 exporter
+- 02 합성 모니터링·프로브·배치 exporter
   - [02-01.Blackbox Exporter·합성 모니터링](02-01.Blackbox%20Exporter·합성%20모니터링.md) — `/probe` 4종 모듈, 멀티 타깃 relabeling, 단계별 지연·인증서 만료 알림과 SSRF 방어
+  - [02-02.Pushgateway와 단명 배치 메트릭·미실행 경보](02-02.Pushgateway%EC%99%80%20%EB%8B%A8%EB%AA%85%20%EB%B0%B0%EC%B9%98%20%EB%A9%94%ED%8A%B8%EB%A6%AD%C2%B7%EB%AF%B8%EC%8B%A4%ED%96%89%20%EA%B2%BD%EB%B3%B4.md) — 단명 배치 수집 경로(Pushgateway·`textfile`), `honor_labels`·`PUT`/`POST`/`DELETE` 규약, 타임스탬프 게이지·`increase()`/`absent()` 경보
 
 
 

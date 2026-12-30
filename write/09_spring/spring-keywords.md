@@ -10,7 +10,7 @@ related:
   - ../01_language/jvm-keywords.md
   - ../05_data/data-keywords.md
   - ../06_observability/observability-keywords.md
-updated: 2026-12-19
+updated: 2026-12-30
 ---
 
 # Spring 개발 키워드
@@ -168,8 +168,8 @@ updated: 2026-12-19
 | 연결 관리와 재연결 | 추천 | [재연결 전략](../09_spring/03_network/realtime/04-01.%EC%97%B0%EA%B2%B0%20%EA%B4%80%EB%A6%AC%EC%99%80%20%EC%9E%AC%EC%97%B0%EA%B2%B0%20%EC%A0%84%EB%9E%B5.md) | |
 | Web Push — 연결이 끊긴 브라우저에 푸시 서비스를 거쳐 알림을 보낸다 · VAPID · 페이로드 암호화 · Service Worker | 선택 | | [RFC 8030](https://www.rfc-editor.org/rfc/rfc8030) · [RFC 8292](https://www.rfc-editor.org/rfc/rfc8292) · [RFC 8291](https://www.rfc-editor.org/rfc/rfc8291) |
 | PWA — 설치 가능한 웹앱 · Web App Manifest · 보안 컨텍스트에서만 열리는 기능 | 선택 | | [Web App Manifest](https://www.w3.org/TR/appmanifest/) · [Secure Contexts](https://www.w3.org/TR/secure-contexts/) |
-| 배치 — 잡과 스텝 | 선택 | | Spring Batch 2~4장 |
-| 배치 — 리더 · 프로세서 · 라이터 | 선택 | | Spring Batch 7~9장 |
+| 배치 — 잡과 스텝 | 선택 | [Spring Batch 운영 아키텍처와 메타DB·중단 제어](docs/batch/01-01.Spring%20Batch%20%EC%9A%B4%EC%98%81%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80%20%EB%A9%94%ED%83%80DB%C2%B7%EC%A4%91%EB%8B%A8%20%EC%A0%9C%EC%96%B4.md) | Spring Batch 2~4장 |
+| 배치 — 리더 · 프로세서 · 라이터 | 선택 | [Spring Batch 운영 아키텍처와 메타DB·중단 제어](docs/batch/01-01.Spring%20Batch%20%EC%9A%B4%EC%98%81%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80%20%EB%A9%94%ED%83%80DB%C2%B7%EC%A4%91%EB%8B%A8%20%EC%A0%9C%EC%96%B4.md) (운영·중단 제어 중심; 구현 세부는 범위 밖) | Spring Batch 7~9장 |
 | 웹소켓 · Server-Sent Events | 선택 | [웹소켓](../03_architecture/book/system-design/12-01.%EC%B1%84%ED%8C%85%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%80%20%EC%9B%B9%EC%86%8C%EC%BC%93%20%EC%97%B0%EA%B2%B0%EC%9D%84%20%EC%83%81%ED%83%9C%20%EC%9C%A0%EC%A7%80%20%EC%84%9C%EB%B2%84%EC%97%90%20%EB%91%90%EA%B3%A0%20%ED%82%A4-%EA%B0%92%20%EC%A0%80%EC%9E%A5%EC%86%8C%EC%99%80%20%EB%A9%94%EC%8B%9C%EC%A7%80%20ID%20%EB%A1%9C%20%EB%8C%80%ED%99%94%EC%99%80%20%EC%A0%91%EC%86%8D%20%EC%83%81%ED%83%9C%EB%A5%BC%20%EB%8B%A4%EB%A3%AC%EB%8B%A4.md) · [Server-Sent Events](../03_architecture/05_edd/05-02.EDA%20%EA%B8%B0%EB%B0%98%20%EC%9A%94%EC%B2%AD%EC%9D%91%EB%8B%B5%20%ED%86%B5%ED%95%A9.md) | |
 
 
@@ -184,13 +184,13 @@ updated: 2026-12-19
 | 인가를 어디서 하는가 — 게이트웨이의 거친 인가와 도메인 인가 · PEP · PDP · RBAC · ABAC | 추천 | [인증 위임·PEP·PDP](../02_os/docs/proxy/01-10.%EC%9D%B8%EC%A6%9D%20%EC%9C%84%EC%9E%84%C2%B7OAuth2%20Proxy%C2%B7API%20Gateway.md) | |
 | CSRF 와 CORS | 추천 | [CSRF 방어](../09_spring/docs/spring-security/02-01.CsrfFilter·CookieCsrfTokenRepository·SecurityContextRepository.md) | Spring Security 9·10장 |
 | 메서드 수준 보안 | 추천 | | Spring Security 11·12장 |
-| OAuth 2 와 OIDC | 추천 | [OAuth2와 OIDC](../_archive/99_ETC/security/01_concepts/2026-05-29_OAuth2%EC%99%80%20OIDC%20%E2%80%94%20%EC%9C%84%EC%9E%84%20%EC%9D%B8%EA%B0%80%EC%99%80%20%EA%B7%B8%20%EC%9C%84%EC%9D%98%20%EC%9D%B8%EC%A6%9D.md) | Spring Security 13~16장 |
+| OAuth 2 와 OIDC | 추천 | [OAuth 2.0·OIDC 인가 흐름과 토큰 경계](../02_os/docs/identity-access/02-02.OAuth%202.0%C2%B7OIDC%20%EC%9D%B8%EA%B0%80%20%ED%9D%90%EB%A6%84%EA%B3%BC%20%ED%86%A0%ED%81%B0%20%EA%B2%BD%EA%B3%84.md) | Spring Security 13~16장 |
 | 액츄에이터 엔드포인트 | 필수 | [Actuator 엔드포인트와 보안](docs/actuator/01-01.Spring%20Boot%20Actuator%20%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8%EC%99%80%20%ED%94%84%EB%A1%9C%EB%8D%95%EC%85%98%20%EB%B3%B4%EC%95%88.md) | Spring in Action 15장 |
 | Micrometer 와 메트릭 | 필수 | [Micrometer·Prometheus 메트릭](docs/actuator/01-02.Micrometer%C2%B7Prometheus%20%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EA%B3%84%EC%B8%A1%EA%B3%BC%20%EC%B9%B4%EB%94%94%EB%84%90%EB%A6%AC%ED%8B%B0%20%EC%84%A4%EA%B3%84.md) | Spring in Action 16·17장 |
 | Prometheus 연동 | 추천 | [Micrometer·Prometheus 메트릭](docs/actuator/01-02.Micrometer%C2%B7Prometheus%20%EB%A9%94%ED%8A%B8%EB%A6%AD%20%EA%B3%84%EC%B8%A1%EA%B3%BC%20%EC%B9%B4%EB%94%94%EB%84%90%EB%A6%AC%ED%8B%B0%20%EC%84%A4%EA%B3%84.md) | Cloud Native Spring 13장 |
 | 세션 관리 · MFA | 선택 | [세션 저장소](../09_spring/docs/spring-security/01-02.HttpSession·SessionRegistry·SecurityContextHolder.md) · [세션 끊기](../09_spring/docs/spring-security/02-02.SessionInformation·ConcurrentSessionFilter·LogoutFilter.md) | |
 | 리프레시 토큰 · 토큰 로테이션 | 선택 |  | |
-| OpenID Connect · 인가 코드 그랜트 · 클라이언트 자격 증명 그랜트 · 디바이스 코드 플로우 | 선택 | [OpenID Connect](../07_devops/book/argocd-up-and-running/06-02.SSO%20%EC%97%B0%EA%B2%B0%EA%B3%BC%20RBAC%20%E2%80%94%20Dex%C2%B7%EC%A7%81%EC%A0%91%20OIDC%C2%B7%EC%97%AD%ED%95%A0%EA%B3%BC%20%EC%A0%95%EC%B1%85.md) · [인가 코드 그랜트](../_archive/99_ETC/security/01_concepts/2026-05-29_OAuth2%EC%99%80%20OIDC%20%E2%80%94%20%EC%9C%84%EC%9E%84%20%EC%9D%B8%EA%B0%80%EC%99%80%20%EA%B7%B8%20%EC%9C%84%EC%9D%98%20%EC%9D%B8%EC%A6%9D.md) | |
+| OpenID Connect · 인가 코드 그랜트 · 클라이언트 자격 증명 그랜트 · 디바이스 코드 플로우 | 선택 | [OAuth 2.0·OIDC 인가 흐름과 토큰 경계](../02_os/docs/identity-access/02-02.OAuth%202.0%C2%B7OIDC%20%EC%9D%B8%EA%B0%80%20%ED%9D%90%EB%A6%84%EA%B3%BC%20%ED%86%A0%ED%81%B0%20%EA%B2%BD%EA%B3%84.md) · [OpenID Connect (Argo CD)](../07_devops/book/argocd-up-and-running/06-02.SSO%20%EC%97%B0%EA%B2%B0%EA%B3%BC%20RBAC%20%E2%80%94%20Dex%C2%B7%EC%A7%81%EC%A0%91%20OIDC%C2%B7%EC%97%AD%ED%95%A0%EA%B3%BC%20%EC%A0%95%EC%B1%85.md) | |
 | 비밀번호 해싱 · bcrypt · scrypt · Argon2 · PBKDF2 · 비밀번호 스트레칭 · 솔트·솔팅 · 페퍼 · 레인보우 테이블 | 선택 | [비밀번호 해싱](../02_os/book/ostep_operating-systems-three-easy-pieces/45-01.%EC%9B%90%EA%B2%A9%20%EA%B8%B0%EA%B3%84%EB%8A%94%20%EB%AC%B4%EC%97%87%EC%9C%BC%EB%A1%9C%20%EB%AF%BF%EB%8A%94%EA%B0%80%20%E2%80%94%20%EC%9D%B8%EC%A6%9D%EC%84%9C%EC%9D%98%20%EC%84%9C%EB%AA%85%EA%B3%BC%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%ED%95%B4%EC%8B%9C.md) · [솔트·솔팅](../02_os/book/ostep_operating-systems-three-easy-pieces/45-01.%EC%9B%90%EA%B2%A9%20%EA%B8%B0%EA%B3%84%EB%8A%94%20%EB%AC%B4%EC%97%87%EC%9C%BC%EB%A1%9C%20%EB%AF%BF%EB%8A%94%EA%B0%80%20%E2%80%94%20%EC%9D%B8%EC%A6%9D%EC%84%9C%EC%9D%98%20%EC%84%9C%EB%AA%85%EA%B3%BC%20%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8%20%ED%95%B4%EC%8B%9C.md) | |
 | 입력 유효성 검사 · SQL 인젝션 방지 · 준비된 문장 · XSS 방지 · CSRF 방지 | 선택 | [준비된 문장](../01_language/book/jpf_java-performance/11-01.JDBC%20%EA%B8%B0%EC%B4%88%20%E2%80%94%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B2%84%C2%B7connection%20pool%C2%B7prepared%20statement.md) · [XSS 방지](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) · [CSRF 방지](../07_devops/docs/jenkins/06-02.%EB%B9%8C%EB%93%9C%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B3%B5%EA%B2%A9%20%ED%91%9C%EB%A9%B4.md#4-%EC%9B%B9-%EA%B3%84%EC%B8%B5%EC%9D%98-crumb-%ED%86%A0%ED%81%B0%EA%B3%BC-csp) · [CSRF 방지(Spring)](../09_spring/docs/spring-security/02-01.CsrfFilter·CookieCsrfTokenRepository·SecurityContextRepository.md) | |
 | API 게이트웨이 보안 · 레이트 리밋 바이패스 | 선택 | [API 게이트웨이 보안](../02_os/docs/proxy/01-10.%EC%9D%B8%EC%A6%9D%20%EC%9C%84%EC%9E%84%C2%B7OAuth2%20Proxy%C2%B7API%20Gateway.md) | |

@@ -8,6 +8,7 @@ related:
   - ../../README.md
   - ./01-01.OpenLDAP%C2%B7base%20DN%20%EC%84%A4%EA%B3%84.md
   - ./02-01.JWT%C2%B7JWS%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EC%84%9C%EB%AA%85%20%EA%B2%80%EC%A6%9D%C2%B7Replay%20%EB%B0%A9%EC%96%B4.md
+  - ./02-02.OAuth%202.0%C2%B7OIDC%20%EC%9D%B8%EA%B0%80%20%ED%9D%90%EB%A6%84%EA%B3%BC%20%ED%86%A0%ED%81%B0%20%EA%B2%BD%EA%B3%84.md
   - ./04-01.VPN%C2%B7%EC%A0%84%EC%9A%A9%EB%A7%9D%C2%B7ZTNA%20%EC%9B%90%EA%B2%A9%20%EC%A0%91%EA%B7%BC%20%ED%86%B5%EC%A0%9C.md
   - ./05-01.Bastion%C2%B7PAM%C2%B7JIT%20%EC%99%80%20VPC%20%EB%A7%9D%20%EB%B6%84%EB%A6%AC%20%ED%9A%A1%EC%A0%81%20%EC%9D%B4%EB%8F%99%20%EB%B0%A9%EC%96%B4.md
   - ../cmd/README.md
@@ -21,7 +22,7 @@ related:
   - ../../../08_cloud/book/kubernetes-up-and-running/14-01.RBAC%20%E2%80%94%20%EC%9D%B8%EA%B0%80%EB%A5%BC%20%EC%84%A4%EA%B3%84%ED%95%98%EA%B3%A0%20%EC%9A%B4%EC%98%81%ED%95%98%EB%8A%94%20%EB%B2%95.md
   - ../../../08_cloud/book/kubernetes-patterns/26-01.Access%20Control%20%E2%80%94%20RBAC%EC%9C%BC%EB%A1%9C%20%EB%88%84%EA%B0%80%20%EB%AC%B4%EC%97%87%EC%9D%84%20%ED%95%A0%20%EC%88%98%20%EC%9E%88%EB%8A%94%EC%A7%80.md
   - ../../../09_spring/docs/spring-security/README.md
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # docs/identity-access
@@ -43,8 +44,8 @@ updated: 2026-12-29
   - 리눅스 중앙 인증 — Kerberos 티켓(KDC·TGT·TGS)과 SSSD(`sssd`)·NSS/PAM 을 통한 원격 디렉터리 계정 연동
   - 중앙 디렉터리와 상위 SSO/IdP 브리지(Dex·Keycloak 등) 연동 경계
   - 1차 축: RFC 4512·4514(LDAP), OpenLDAP 2.6 Administrator's Guide, RFC 4120(Kerberos V5), SSSD Docs
-- `02` OAuth 2.0·OIDC·JWT 와 인증 서버 — 1편 작성 완료
-  - OAuth 2.0 권한 위임(Authorization Code + PKCE·`state`·`nonce`·Client Credentials·Device Code·Token Introspection)과 OIDC 로그인(IdP·Relying Party·Discovery)
+- `02` OAuth 2.0·OIDC·JWT 와 인증 서버 — 2편 작성 완료
+  - OAuth 2.0 권한 위임(Authorization Code + PKCE·`state`·`nonce`·Client Credentials·Device Code·Token Introspection)과 OIDC 로그인(IdP·Relying Party·Discovery)([OAuth 2.0·OIDC 인가 흐름과 토큰 경계](./02-02.OAuth%202.0%C2%B7OIDC%20%EC%9D%B8%EA%B0%80%20%ED%9D%90%EB%A6%84%EA%B3%BC%20%ED%86%A0%ED%81%B0%20%EA%B2%BD%EA%B3%84.md))
   - ID Token·Access Token·Refresh Token 의 역할 분리, 액세스 토큰을 로그인에 쓰는 의사 인증 안티패턴, Bearer 토큰 교체·폐기
   - JWT·JWS·JWKS 서명 검증(`iss`·`aud`·`exp`, ID Token 은 `nonce` 포함), 챌린지·Nonce/`jti` Replay 방어([JWT·JWS 구조와 서명 검증·Replay 방어](./02-01.JWT%C2%B7JWS%20%EA%B5%AC%EC%A1%B0%EC%99%80%20%EC%84%9C%EB%AA%85%20%EA%B2%80%EC%A6%9D%C2%B7Replay%20%EB%B0%A9%EC%96%B4.md)), 자체 호스팅 인증 서버(Ory Hydra·Ory Kratos·Keycloak·Dex)와 앞단 인증 대행(OAuth2 Proxy·API Gateway)
   - 로그인 공격 방어(credential stuffing·계정 잠금 DoS·IP+계정 복합 키·더미 해시)
