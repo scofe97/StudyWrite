@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 676" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">이벤트 기반 비동기 LLM 통합 파이프라인 구조</title><desc id="dd">클라이언트의 POST /products 요청이 Core Service에서 202 Accepted(PENDING_ENRICHMENT)로 즉시 응답되고 DB에 상품·보강 상태·Outbox 행이 단일 커밋(예시 15ms)된다. Outbox Relay·CDC가 ProductCreated 이벤트를 Kafka 토픽으로 발행하면 KEDA가 Consumer Lag 기반으로 Scale-to-Zero LLM 보강 워커를 maxReplicaCount 한도 안에서 확장한다. 워커는 해시 캐시 조회와 CAS 선점 뒤 LLM 게이트웨이(토큰 버킷·일일 예산·지출한도400 서킷)를 거쳐 외부·사내 LLM(예시 p95 8s)을 호출하고 응답을 돌려받아, 앱 경계에서 직접 스키마 재검증과 새니타이즈를 수행한다. 통과 결과는 상태·결과 저장소(COMPLETED)와 알림·스트림 서버(SSE·WebSocket) 또는 폴링으로 전달하며, 지출 한도 400을 제외한 컨텍스트 초과·안전 거부·스키마 파손은 DLQ 격리 큐로 분리한다.</desc>
+<rect width="1000" height="676" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · ASYNC LLM INTEGRATION PIPELINE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">이벤트 기반 비동기 LLM 통합 파이프라인 구조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">동기 HTTP 쓰기와 장시간 LLM 추론을 Outbox·Kafka·Scale-to-Zero 워커로 분리하고 앱 검증·예산·DLQ로 보호합니다</text>
+<text x="16" y="98" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: POST /products · 상품 등록</text>
+<rect x="84" y="116" width="220" height="208" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="96" y="106.25" width="120.0" height="19.5" fill="#0D1117"/>
+<text x="104" y="120.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">코어 쓰기 경계</text>
+<rect x="384" y="116" width="600" height="208" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="396" y="106.25" width="185.0" height="19.5" fill="#0D1117"/>
+<text x="404" y="120.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">이벤트 스트림·워커 경계</text>
+<rect x="540" y="440" width="444" height="160" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="552" y="430.25" width="172.0" height="19.5" fill="#0D1117"/>
+<text x="560" y="444.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">LLM 게이트웨이 경계</text>
+<rect x="84" y="496" width="384" height="104" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="96" y="486.25" width="120.0" height="19.5" fill="#0D1117"/>
+<text x="104" y="500.55" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">읽기·알림 경계</text>
+<path d="M 96 412 L 40 412 L 40 172 L 96 172" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="52" y="356" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">1 POST /products (202)</text>
+<path d="M 194 204 L 194 248" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="206" y="230" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 단일 커밋</text>
+<path d="M 292 280 L 392 280" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="344" y="266" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">3 Relay·CDC</text>
+<path d="M 450 248 L 450 172 L 564 172" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="504" y="158" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">Lag 수집</text>
+<path d="M 664 204 L 664 248" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="674" y="230" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">0↔N 제어</text>
+<path d="M 508 280 L 564 280" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<text x="536" y="266" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4 소비</text>
+<path d="M 692 312 L 692 480" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<text x="680" y="396" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">5a 요청</text>
+<path d="M 752 504 L 816 504" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 816 532 L 752 532" fill="none" stroke="#E3B341" stroke-width="1.3" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="784" y="490" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5b 추론</text>
+<path d="M 736 480 L 736 312" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="748" y="396" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5c 응답 반환</text>
+<path d="M 604 312 L 604 360 L 504 360 L 504 554 L 456 554" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="504" y="346" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">6a 검증 통과·반영</text>
+<path d="M 764 280 L 824 280" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="794" y="266" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">6b 격리</text>
+<path d="M 296 554 L 252 554" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="274" y="540" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">7 통지</text>
+<path d="M 216 524 L 216 444" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="226" y="474" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">8a SSE·WS 푸시</text>
+<path d="M 372 444 L 372 524" fill="none" stroke="#6A95D8" stroke-width="1.3" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="382" y="474" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">8b 상태 폴링</text>
+<rect x="96" y="140" width="196" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="194" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Core Service</text>
+<text x="194" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">POST /products → 202</text>
+<text x="194" y="196" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">PENDING_ENRICHMENT</text>
+<rect x="96" y="248" width="196" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="194" y="268" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">DB + Outbox</text>
+<text x="194" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 커밋 (예시 15ms)</text>
+<text x="194" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">products·상태·Outbox</text>
+<rect x="392" y="248" width="116" height="64" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="450" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Kafka 토픽</text>
+<text x="450" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">product.events</text>
+<text x="450" y="304" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Consumer Lag</text>
+<rect x="564" y="140" width="200" height="64" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="664" y="160" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">KEDA ScaledObject</text>
+<text x="664" y="178" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Lag 기반 0↔N 확장</text>
+<text x="664" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">maxReplicaCount 상한</text>
+<rect x="564" y="248" width="200" height="64" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="664" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">LLM 보강 워커</text>
+<text x="664" y="286" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">해시·CAS · 앱 재검증</text>
+<text x="664" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">새니타이즈 · 분기 제어</text>
+<rect x="824" y="248" width="148" height="64" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="898" y="268" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">DLQ 격리 큐</text>
+<text x="898" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">product.dlq</text>
+<text x="898" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">초과·거부(한도제외)</text>
+<rect x="552" y="480" width="200" height="76" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="652" y="500" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">LLM 게이트웨이</text>
+<text x="652" y="518" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">토큰 버킷 · 일일 예산</text>
+<text x="652" y="536" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예산·지출한도400 서킷</text>
+<rect x="816" y="480" width="156" height="76" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="894" y="500" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">외부·사내 LLM</text>
+<text x="894" y="518" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">예시 p95 8s · 429</text>
+<text x="894" y="536" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Structured Output</text>
+<rect x="96" y="384" width="360" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="276" y="406" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">클라이언트 (판매자 화면)</text>
+<text x="276" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">202 수신 · 완료 후 설명 갱신</text>
+<rect x="96" y="524" width="156" height="64" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="174" y="546" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">알림·스트림 서버</text>
+<text x="174" y="568" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">SSE · WebSocket</text>
+<rect x="296" y="524" width="160" height="64" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="376" y="544" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">상태·결과 저장소</text>
+<text x="376" y="562" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">DB(상태) · 해시 캐시</text>
+<text x="376" y="580" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">COMPLETED · 폴백</text>
+<line x1="12" y1="628" x2="952" y2="628" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="650" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="640" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">클라이언트·코어·Kafka</text>
+<rect x="326" y="640" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="348" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">보강 워커·앱 검증 (핵심)</text>
+<rect x="565" y="640" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="587" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">배압·게이트웨이·LLM</text>
+<rect x="765" y="640" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="787" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">저장·실시간 전달</text>
+<rect x="926" y="640" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="948" y="650" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">DLQ 격리</text>
+</svg>

@@ -6,6 +6,7 @@ source:
   - ./README.md
   - ./docs/tradeoff/README.md
   - ./docs/resilience/README.md
+  - ./docs/system-design/README.md
   - ./docs/system-design-course/README.md
   - ./book/system-design/README.md
   - ./book/bytebytego-system-design/README.md
@@ -19,7 +20,7 @@ related:
   - ../07_devops/devops-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../09_spring/spring-keywords.md
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 아키텍처 개발 키워드
@@ -139,6 +140,7 @@ updated: 2026-12-29
 | 결제 시스템과 플래시 세일 — 멱등 키 · 대사 · 복식 장부 · PSP · 비동기 재고 차감 | 필수 | [온라인 결제와 장부](./book/bytebytego-system-design/07-01.온라인%20결제는%20카드%20네트워크·SWIFT·외환%20경로로%20돈이%20움직이고%20지갑과%20장부가%20그%20흐름을%20기록한다.md) · [결제 정확성과 대사·토큰화](./book/bytebytego-system-design/07-02.결제%20정확성은%20멱등%20키로%20이중%20청구를%20막고%20대사로%20장부%20불일치를%20찾고%20토큰화로%20카드%20정보를%20지킨다.md) · [결제 시스템과 플래시 세일](./book/bytebytego-system-design/07-03.결제%20시스템은%20결제%20이벤트를%20결제%20주문으로%20나눠%20PSP%20에%20맡기고%20플래시%20세일은%20비동기%20큐와%20재고%20차감%20순서로%20과판매를%20막는다.md) | ByteByteGo System Design |
 | 협업 편집(OT) · 메일(SMTP·IMAP) · 지도 타일 · 메트릭 모니터링 시스템 | 선택 | [트위터·구글 독스·슬랙·블룸 필터](./book/bytebytego-system-design/08-01.트위터%20타임라인·구글%20독스%20동시%20편집·슬랙%20알림%20판정·크롤러%20중복%20제거는%20팬아웃·OT·흐름도·블룸%20필터로%20푼다.md) · [Gmail과 Google Maps](./book/bytebytego-system-design/08-02.Gmail%20은%20SMTP%20로%20보내고%20IMAP·POP%20으로%20받으며%20Google%20Maps%20는%20타일을%20줌%20레벨별로%20미리%20그려%20내려준다.md) · [메트릭 모니터링 시스템](./book/bytebytego-system-design/08-03.메트릭%20모니터링은%20시계열%20데이터베이스에%20쓰기를%20몰아%20담고%20수집·질의·경보·시각화로%20나뉜다.md) | ByteByteGo System Design |
 | 근접 검색(지오해시 · 쿼드트리)과 증권 거래소(호가창 · 시퀀서) | 선택 | [근접 검색](./book/bytebytego-system-design/09-01.근접%20검색은%20지오해시와%20쿼드트리로%20지도를%20격자로%20나누고%20색인이%20작으면%20샤딩%20대신%20읽기%20복제본으로%20넓힌다.md) · [증권 거래소](./book/bytebytego-system-design/09-02.증권%20거래소는%20호가창으로%20매수·매도를%20맞추고%20시퀀서로%20순서를%20고정하며%20임계%20경로를%20한%20서버의%20단일%20스레드로%20줄인다.md) | ByteByteGo System Design |
+| 비동기 LLM 통합 파이프라인 — 202 Accepted · Outbox · KEDA 배압 · CAS 멱등 · 예산 서킷 · SSE | 추천 | [이벤트 기반 비동기 LLM 통합 파이프라인 설계](./docs/system-design/01-02.이벤트%20기반%20비동기%20LLM%20통합%20파이프라인%20설계.md) | |
 
 
 

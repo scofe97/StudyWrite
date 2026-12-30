@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1044" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="open-bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="6" orient="auto"><polyline points="0 1, 7 4, 0 7" fill="none" stroke="#F0616D" stroke-width="1.3"/></marker>
+<marker id="open-info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="6" orient="auto"><polyline points="0 1, 7 4, 0 7" fill="none" stroke="#6A95D8" stroke-width="1.3"/></marker>
+</defs>
+<title id="dt">멱등 선점·토큰 예산과 정상·429·DLQ 분기</title><desc id="dd">Broker가 ProductCreated 이벤트(event_id=e91, content_hash=h7a)를 비동기 전달하면 보강 워커가 상태·결과 저장소에서 content_hash 캐시를 조회하고 PENDING_ENRICHMENT에서 GENERATING으로 CAS 선점한다. 캐시 히트·선점 실패 시 외부 호출 없이 즉시 종료하고, 캐시 미스·선점 완료 시 LLM 게이트웨이의 토큰 버킷·일일 예산 검사를 거쳐 외부·사내 LLM을 호출한다. 429 Retry-After: 4s 일시 오류는 게이트웨이를 거쳐 예산 미차감 상태로 반환돼 지터 대기 후 게이트웨이로 재호출하며, 200 OK 원시 응답은 게이트웨이 정산 뒤 워커가 직접 앱 재검증·새니타이즈를 통과한 경우만 COMPLETED·캐시에 저장하고, 지출 한도 400을 제외한 400 초과·안전 거부·스키마 파손은 무재시도로 product.dlq에 실선 발행 격리하고 FAILED_REVIEW 기본 문구로 폴백한다.</desc>
+<rect width="1000" height="1044" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · IDEMPOTENT CAS &amp; TOKEN BUDGET GUARDRAIL</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">멱등 선점·토큰 예산과 정상·429·DLQ 분기</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">중복 이벤트는 캐시·CAS로 즉시 차단하고, 429는 지터 백오프로 재시도하며 비일시 실패는 무재시도 DLQ로 격리합니다</text>
+<text x="24" y="100" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: ProductCreated · e91 · hash=h7a</text>
+<rect x="22" y="116" width="156" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="100" y="137" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">Broker</text>
+<text x="100" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Kafka · DLQ</text>
+<rect x="222" y="116" width="156" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="300" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">보강 워커</text>
+<text x="300" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Enrichment Worker</text>
+<rect x="422" y="116" width="156" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="500" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">상태·결과 저장소</text>
+<text x="500" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">DB · 해시 캐시</text>
+<rect x="622" y="116" width="156" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="700" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">LLM 게이트웨이</text>
+<text x="700" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">토큰 버킷 · 일일 예산</text>
+<rect x="822" y="116" width="156" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="900" y="137" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">외부·사내 LLM</text>
+<text x="900" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Structured Output</text>
+<line x1="100" y1="170" x2="100" y2="980" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="300" y1="170" x2="300" y2="980" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="500" y1="170" x2="500" y2="980" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="700" y1="170" x2="700" y2="980" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<line x1="900" y1="170" x2="900" y2="980" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
+<rect x="248" y="280" width="316" height="112" rx="4" fill="#F5F5F308" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="248" y="280" width="42" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="269" y="292" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="312" y="294" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[캐시 히트 · 선점 실패]</text>
+<line x1="256" y1="336" x2="556" y2="336" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="312" y="354" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">[캐시 미스 · 선점 완료]</text>
+<rect x="248" y="496" width="676" height="140" rx="4" fill="#F5F5F308" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="248" y="496" width="42" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="269" y="508" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9" font-weight="600" fill="#8B98A9">OPT</text>
+<text x="312" y="510" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">[429 / 503 · retry &lt;= 3]</text>
+<rect x="76" y="652" width="848" height="316" rx="4" fill="#F5F5F308" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="76" y="652" width="42" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="97" y="664" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="124" y="666" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">[200 OK · 앱 검증 통과]</text>
+<line x1="84" y1="824" x2="916" y2="824" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="110" y="842" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">[비일시 실패 · 한도400 제외]</text>
+<rect x="296" y="192" width="8" height="76" rx="1" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="496" y="240" width="8" height="28" rx="1" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="496" y="308" width="8" height="20" rx="1" fill="#F5F5F312" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="296" y="308" width="8" height="20" rx="1" fill="#F5F5F312" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="496" y="368" width="8" height="16" rx="1" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="296" y="368" width="8" height="16" rx="1" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="296" y="408" width="8" height="36" rx="1" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="696" y="420" width="8" height="56" rx="1" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="896" y="460" width="8" height="20" rx="1" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="896" y="532" width="8" height="16" rx="1" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="696" y="536" width="8" height="44" rx="1" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="296" y="568" width="8" height="56" rx="1" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="696" y="608" width="8" height="20" rx="1" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="896" y="684" width="8" height="16" rx="1" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="696" y="688" width="8" height="40" rx="1" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="296" y="716" width="8" height="96" rx="1" fill="#F5F5F312" stroke="#F08A59" stroke-width="0.9"/>
+<rect x="496" y="796" width="8" height="16" rx="1" fill="#F5F5F312" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="896" y="864" width="8" height="16" rx="1" fill="#F5F5F312" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="696" y="868" width="8" height="36" rx="1" fill="#F5F5F312" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="296" y="892" width="8" height="68" rx="1" fill="#F5F5F312" stroke="#F0616D" stroke-width="0.9"/>
+<rect x="496" y="948" width="8" height="16" rx="1" fill="#F5F5F312" stroke="#F0616D" stroke-width="0.9"/>
+<path d="M 106 192 L 292 192" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#open-info)"/>
+<text x="200" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1 ProductCreated</text>
+<text x="200" y="210" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">e91 · hash=h7a</text>
+<path d="M 306 240 L 492 240" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="400" y="230" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 멱등 조회·CAS 선점</text>
+<text x="400" y="258" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="9.5" font-weight="400" fill="#8B98A9">PENDING_ENRICHMENT → GENERATING</text>
+<path d="M 494 320 L 308 320" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="400" y="310" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">3a 캐시 반영 · 호출 생략</text>
+<path d="M 494 380 L 308 380" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="400" y="370" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3b 캐시 미스 · 선점 완료</text>
+<path d="M 306 424 L 692 424" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="600" y="414" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4 예산 검사 · 요청 (예시 1,200 tok)</text>
+<path d="M 706 464 L 892 464" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="800" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5 추론 호출 (JSON Schema)</text>
+<text x="800" y="482" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">timeout=15s</text>
+<path d="M 894 540 L 708 540" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="800" y="530" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">6a 429 Retry-After: 4s</text>
+<path d="M 694 576 L 308 576" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)" stroke-dasharray="4 3"/>
+<text x="600" y="566" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">6b 429 전달 (예산 미차감)</text>
+<path d="M 306 616 L 692 616" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="600" y="606" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">7 지터 대기 후 재호출</text>
+<path d="M 894 692 L 708 692" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="800" y="682" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">8a 200 OK (원시 JSON)</text>
+<path d="M 694 720 L 308 720" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="600" y="710" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">토큰 정산 · 응답 반환</text>
+<path d="M 306 746 L 352 746 L 352 766 L 309 766" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<text x="362" y="760" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">9a 앱 재검증 · 새니타이즈</text>
+<path d="M 306 804 L 492 804" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="400" y="794" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">10a COMPLETED · 캐시 저장</text>
+<path d="M 894 872 L 708 872" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="800" y="862" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">8b 400 초과 · 파손 · 거부</text>
+<path d="M 694 900 L 308 900" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="4 3"/>
+<text x="600" y="890" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">비일시 실패 반환</text>
+<path d="M 294 932 L 108 932" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#open-bad)"/>
+<text x="200" y="922" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">9b product.dlq 격리</text>
+<path d="M 306 956 L 492 956" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="400" y="946" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">10b FAILED_REVIEW · 폴백</text>
+<line x1="12" y1="996" x2="952" y2="996" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="1018" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="1008" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="1018" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">이벤트·멱등·응답</text>
+<rect x="261" y="1008" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="283" y="1018" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">예산·429 백오프</text>
+<rect x="435" y="1008" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="457" y="1018" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">앱 재검증·새니타이즈 (핵심)</text>
+<rect x="687" y="1008" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="709" y="1018" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">캐시 차단·완료 확정</text>
+<rect x="874" y="1008" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="896" y="1018" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">무재시도 DLQ·폴백</text>
+</svg>

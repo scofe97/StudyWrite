@@ -1,6 +1,6 @@
 ---
 title: "시스템 설계 패턴과 파이프라인"
-tags: [moc, architecture, system-design, image-pipeline, object-storage, cdn]
+tags: [moc, architecture, system-design, image-pipeline, object-storage, cdn, llm, event-driven]
 status: draft
 related:
   - ../../README.md
@@ -8,7 +8,7 @@ related:
   - ../tradeoff/README.md
   - ../../book/system-design/README.md
   - ../../book/bytebytego-system-design/README.md
-updated: "2026-12-25"
+updated: "2026-12-30"
 ---
 
 # 시스템 설계 패턴
@@ -19,9 +19,10 @@ updated: "2026-12-25"
 
 ## 번호별 주제
 
-> 01장 묶음에서 미디어 업로드·가공·안전 격리·서빙 파이프라인 설계를 다룹니다.
+> 01장 묶음에서 미디어 업로드·변환·서빙과 비동기 LLM 통합 파이프라인 설계를 다룹니다.
 
-- 01 미디어·데이터 파이프라인 (1편) — [이미지 업로드·변환·서빙 파이프라인 설계](./01-01.이미지%20업로드·변환·서빙%20파이프라인%20설계.md): 5단계 병목 진화, Presigned POST 정책과 S3 이벤트 연동, 사전 변환 대 엣지 온더플라이, 격리 보안 검증, 메타데이터 상태 머신과 DLQ
+- 01-01 — [이미지 업로드·변환·서빙 파이프라인 설계](./01-01.이미지%20업로드·변환·서빙%20파이프라인%20설계.md): Presigned POST·S3 이벤트·사전 변환·격리 보안·상태 머신
+- 01-02 — [이벤트 기반 비동기 LLM 통합 파이프라인 설계](./01-02.이벤트%20기반%20비동기%20LLM%20통합%20파이프라인%20설계.md): 202·Outbox·Kafka 배압·KEDA·CAS 멱등·DLQ·SSE
 
 
 
