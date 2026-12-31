@@ -60,7 +60,29 @@
 
 | 트랙 | 예상 기간 | 핵심 범위 |
 |---|---|---|
+| [`k8s-pixel-town`](tracks/k8s-pixel-town/goal.md) | 3주 | 2.5D 아이소메트릭 도트 Asset-as-Code CI(Lua 템플릿·순수 Python 파서) · Go SharedInformer 실시간 클러스터/VXLAN 투영 · 격리 Namespace 카오스 장애 훈련 |
 | [`cicd-event-backpressure`](tracks/cicd-event-backpressure/goal.md) | 3주 | Strimzi KRaft·Local PV I/O 격리 · 정원(`Quota`) `SKIP LOCKED` 큐·Consumer 배압 · Transactional Outbox·Avro·DLQ·타임아웃/커넥션 풀 복원력 |
 | [`k8s-multicluster-control`](tracks/k8s-multicluster-control/goal.md) | 4주 | `List-Watch`/Informer·Flux `HelmRelease`·Redis 리스/멱등성 · CAPI·Velero `snapshotMoveData` DR·호스트 HA · 온프레미스 HA 3계층/`stacked etcd`·이기종 차트 · `MIG`+`Time-Slicing` 중첩·DCGM 복합 라벨 |
 | [`cicd-idp-platform`](tracks/cicd-idp-platform/goal.md) | 3주 | Backstage 카탈로그·Scaffolder · Crossplane GCP(GCS·GSA)+PVC DB 복합 API · Golden Path PR(`conftest`·Argo CD `ApplicationSet`) · Escape Hatch·`IAP` 전용 PR 폴링 감지·TTL 회수 |
 | [`k8s-resilience-mesh`](tracks/k8s-resilience-mesh/goal.md) | 3주 | OpenBao·Vault Raft HA·동적 DB 시크릿·PKI→Istio CA · L7 `AuthorizationPolicy`(`dry-run`)·`Sidecar` xDS·리비전 카나리 · k6 Open-loop 포화 곡선·Chaos Mesh GameDay · Go `controller-runtime`(`envtest`) Operator·진단/복구 CLI |
+
+
+
+## 실무 시나리오 보조 트랙
+
+- **성격 (2026-12-30)**: 최근 보강된 OS·네트워크·K8s·DevOps 정본을 실무 장애 재현·진단·복구로 묶는다. 정량 성과 검증을 더해 커리어·포트폴리오 근거로 삼는 미착수 백로그다.
+- **운영 원칙**: 기존 정규 7트랙, 업무 주도 보조 트랙, 심화·포트폴리오 보조 트랙의 순서와 범위는 건드리지 않는다. 착수 시점에는 1차 우선순위 4트랙을 먼저 고른다. OS·네트워크는 `os-kernel-perf`·`network-edge-gateway` 다. K8s·공급망은 `k8s-autoscale-finops`·`cicd-supplychain-promote` 다. 나머지는 필요에 따라 선별 착수한다.
+
+| 구분 | 트랙 | 예상 기간 | 핵심 범위 |
+|---|---|---|---|
+| 1차 우선 | [`os-kernel-perf`](tracks/os-kernel-perf/goal.md) | 3주 | Open-loop 꼬리 지연·cgroup v2 CFS 스로틀링·PSI·`Exit 137` 3원인·OverlayFS·`bpftrace`·Pyroscope RCA |
+| 1차 우선 | [`network-edge-gateway`](tracks/network-edge-gateway/goal.md) | 3주 | L7 프록시 Keepalive/버퍼 `502`·Rate Limit `429`·OAuth2/OIDC·Smuggling·Gateway API 무중단 전환·관측·CDN 오리진 보호 |
+| 1차 우선 | [`k8s-autoscale-finops`](tracks/k8s-autoscale-finops/goal.md) | 3주 | HPA 플래핑·JVM 메모리 고착·Argo CD 충돌 해소·KEDA Scale-to-Zero·Karpenter Consolidation/PDB·OpenCost 적정화 |
+| 1차 우선 | [`cicd-supplychain-promote`](tracks/cicd-supplychain-promote/goal.md) | 3주 | `Dockerfile`/`Jib`/CNB `pack rebase`·불변 `digest`/Kyverno 서명 강제·Kargo 다환경 승격·PostSync/k6 회귀 게이트·Harbor GC/CRD 보호 |
+| 백로그 | [`cicd-governance-ops`](tracks/cicd-governance-ops/goal.md) | 2주 | Atlantis PR Lock·`conftest` 위험 등급 게이트·DB/SSH 공존 창 무중단 일괄 회전·3대 감사 증적·권한 정기 검토 자동화 |
+| 백로그 | [`k8s-controlplane-dr`](tracks/k8s-controlplane-dr/goal.md) | 3주 | `static pod`/웹훅 교착 복구·APF 좌석 격리·`etcd` `fdatasync` 지연 분리·CoreDNS 전면 `REFUSED`·API Deprecation 업그레이드 게이트 |
+| 백로그 | [`os-storage-incident`](tracks/os-storage-incident/goal.md) | 2주 | 가짜 여유 용량 `ENOSPC` 6경로·LVM 온라인 확장·LUKS2 키 회전·`fstab`/`crypttab`/드롭인 부팅 방어·NFSv4·`chrony` 시계 동기화 |
+| 백로그 | [`k8s-storage-migration`](tracks/k8s-storage-migration/goal.md) | 2주 | 불변 PV 제약 하 CSI 무손실 교체·롤백·`VolumeSnapshot` 크래시·앱 정합성·`VolumeAttachment` Detach 정체·Velero `iowait` 제어 |
+| 백로그 | [`os-virt-netpath`](tracks/os-virt-netpath/goal.md) | 2주 | VM 라이브 마이그레이션 `dirty rate`/노드 lease·`etcd` 경계·OVS/VXLAN `tcpdump` 사각지대·gVisor/Kata `RuntimeClass` 오버헤드 |
+| 백로그 | [`k8s-serverless-event`](tracks/k8s-serverless-event/goal.md) | 2주 | Knative Serving 불변 Revision·KPA Panic 윈도·JVM Cold Start·`KafkaBroker`/DLQ 전달 보장·(선택) GAIE 추론 라우팅 경계 |
+| 백로그 | [`network-egress-ztna`](tracks/network-egress-ztna/goal.md) | 2주 | Squid·Dante 아웃바운드 허용 목록·SSH `ProxyJump`/ZTNA 역방향 터널·내부 도메인 CT 비노출 ACME `DNS-01`·Netfilter 심화 |

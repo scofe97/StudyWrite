@@ -24,8 +24,8 @@
 | 단계 | 목표 기한 | 완료일 | 달성 기준 |
 |---|---|---|---|
 | **G1** | 1주차 (+7d) | - | GCP 1모듈 위에 LGTM(Prometheus·Loki·Grafana Alloy·Alertmanager)을 선언형으로 배포한다. 앱 NS `PodSecurity baseline` 유지·관측 NS 최소 권한 분리를 포함한 PSA 3단 NS 분리 GitOps 코드화(`sync-wave: "-1"`)와 Alloy RO rootfs `/tmp` `emptyDir` 분리를 구성하고 `emptyDir.sizeLimit` 설정·파드 재생성 시 WAL/positions 손실 대 영구 경로 트레이드오프를 확인한다. `ServiceMonitor` 라벨 셀렉터 불일치로 인한 조용한 미수집을 재현해 해소한다. 수집기 0개 침묵 중단을 감지하는 3계층 메타 경보(`KubeDaemonSetNotScheduled`·`up == 0`·`absent()`)와 `Watchdog`(`vector(1)`) 외부 하트비트(Dead Man's Switch), Alertmanager HA gossip(9094) 중복 억제를 깨뜨리기 실험으로 검증하고 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
-| **G2** | 2주차 전반 (+11d) | - | OpenTelemetry Collector 와 Tempo 분산 추적 파이프라인을 연동한다. 애플리케이션 코드 무수정으로 `InitContainer` + `emptyDir` + `JAVA_TOOL_OPTIONS` 기반 OpenTelemetry Java 에이전트 바이트코드 자동 주입을 검증한다. Deprecated Promtail 을 `memory_limiter` 배압 보호가 포함된 Grafana Alloy River 파이프라인으로 전환한다. Thanos(`Sidecar`·`StoreGateway`·`Querier` + 오브젝트 스토리지) 장기 메트릭 아키텍처를 구성하고 읽기/쓰기 버킷 불일치 시 과거 지표가 침묵 누락되는 장애를 진단한다. 샘플 앱 요청의 span p95 지연 분해와 Grafana Loki 로그↔Tempo `trace_id` 상관관계 대시보드를 JSON/Provisioning 코드로 완성한다. 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
-| **G3** | 2주차 후반~3주차 전반 (+16d) | - | SLI/SLO Multi-Window Multi-Burn-Rate `PrometheusRule` 과 `promtool test rules` CI 단위 테스트 게이트(음성 1·양성 2 픽스처)를 작성한다. Alertmanager `inhibit_rules`·라우팅을 검증하고 `limits` 부재·사이드카 혼입에 따른 메모리 분모 왜곡 오탐을 `cAdvisor` 컨테이너 필터(`container!=""`·`container!="POD"`)와 앱 경보에서 분리한 사이드카(`istio-proxy`) `85%` 전용 메모리 경보로 재현·해소해 실측한다. 공유 NFS 백엔드 위 `kubelet_volume_stats_*` 전체 용량 중복 왜곡·다중 PVC 동시 알림 착시와 호스트 NFS 클라이언트 부재를 다룬다. 이를 CSI 정적 `ReadOnlyMany` 볼륨 마운트 계측과 Kubelet Summary API(`nodes/stats` 최소 권한, `nodes/proxy` 배제)로 해소한다. 개별 디렉터리 실사용 대조와 `predict_linear` 디스크 고갈 예측 규칙도 함께 검증한다. 주기적 메트릭 스크랩이 유발하는 DB 조회·진단 로그 오탐을 `ss` 소켓 수와 DB 활성 세션 수 대조로 커넥션 풀 누수 가설과 가르는 증상 반증형 RCA 를 실습한다. 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
+| **G2** | 2주차 전반 (+11d) | - | OpenTelemetry Collector 와 Tempo 분산 추적 파이프라인을 연동한다. 애플리케이션 코드 무수정으로 `InitContainer` + `emptyDir` + `JAVA_TOOL_OPTIONS` 기반 OpenTelemetry Java 에이전트 바이트코드 자동 주입을 검증한다. Deprecated Promtail 을 `memory_limiter` 배압 보호가 포함된 Grafana Alloy River 파이프라인으로 전환한다. Thanos(`Sidecar`·`StoreGateway`·`Querier` + 오브젝트 스토리지) 장기 메트릭 아키텍처를 구성하고 읽기/쓰기 버킷 불일치 시 과거 지표가 침묵 누락되는 장애를 진단한다. 샘플 앱 요청의 span p95 지연 분해와 Grafana Loki 로그↔Tempo `trace_id` 상관관계 대시보드를 JSON/Provisioning 코드로 완성한다. Envoy L7 메트릭과 Spring Boot Actuator 통합 관측에서 `reporter` 이중 집계 방지, `enablePrometheusMerge`(`:15020`)와 `STRICT` mTLS 수집 충돌 우회, `Telemetry` 카디널리티 억제를 검증한다. 앱 W3C `traceparent`·`x-request-id`·비동기 경계 헤더 전파 누락으로 끊긴 분산 추적을 복구하고 Kiali `KIAxxxx` 설정 검증을 `istioctl analyze` 와 대조한다. 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
+| **G3** | 2주차 후반~3주차 전반 (+16d) | - | SLI/SLO Multi-Window Multi-Burn-Rate `PrometheusRule` 과 `promtool test rules` CI 단위 테스트 게이트(음성 1·양성 2 픽스처)를 작성한다. Alertmanager `inhibit_rules`·라우팅을 검증하고 `limits` 부재·사이드카 혼입에 따른 메모리 분모 왜곡 오탐을 `cAdvisor` 컨테이너 필터(`container!=""`·`container!="POD"`)와 앱 경보에서 분리한 사이드카(`istio-proxy`) `85%` 전용 메모리 경보로 재현·해소해 실측한다. 공유 NFS 백엔드 위 `kubelet_volume_stats_*` 전체 용량 중복 왜곡·다중 PVC 동시 알림 착시와 호스트 NFS 클라이언트 부재를 다룬다. 이를 CSI 정적 `ReadOnlyMany` 볼륨 마운트 계측과 Kubelet Summary API(`nodes/stats` 최소 권한, `nodes/proxy` 배제)로 해소한다. 개별 디렉터리 실사용 대조와 `predict_linear` 디스크 고갈 예측 규칙도 함께 검증한다. 주기적 메트릭 스크랩이 유발하는 DB 조회·진단 로그 오탐을 `ss` 소켓 수와 DB 활성 세션 수 대조로 커넥션 풀 누수 가설과 가르는 증상 반증형 RCA 를 실습한다. 단명 배치(`CronJob`)의 조용한 미실행(Silent Failure)을 Pushgateway(`honor_labels: true`) 타임스탬프 게이지(`time() - batch_job_last_success_unixtime`) 경과·`absent()`·최초 실패(`unless`) 경보로 탐지하는 시나리오를 검증한다. 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
 | **G4** | 3주차 후반 (+21d) | - | `BestEffort` 방치 워크로드를 피크 부하 실측(p95/p99)과 메모리 특성에 맞춰 4등급 QoS(`Guaranteed`·`Burstable` 티어)로 재설계해 `requests/limits` 를 전환한다. 부하를 걸어 HPA 확장과 `oom_score_adj` 커널 축출 우선순위, CFS CPU Throttling 경계를 함께 실측한다. 레지스트리 인증 실패·계정 잠금 급증을 선제 탐지하는 Loki 로그 경보(감사 로그 5대 시나리오 외 직접 작성·검증할 실습 산출물)를 구축한다. CI 빌드 큐 적체·빌드 실패율·빌드 파드 OOM 경보를 추가하고 튜닝 전후 오탐 알림 감소율을 정량 계측한다. 검증 직후 GCP 모듈을 즉시 `terraform destroy` 하고 3분 구두 방어와 이력서 시나리오 발전 메모를 마친다. |
 
 
@@ -52,6 +52,9 @@
   - [observability_with_grafana/10-01](../../../06_observability/book/observability_with_grafana/10-01.코드형%20인프라%20—%20네%20층%20분할·Helm%20우선순위·Terraform%20관리.md) — 관측 수집·저장·시각화 프로비저닝·Helm 값 우선순위·대시보드/알림 코드화
   - [mastering_prometheus/10-01](../../../06_observability/book/mastering_prometheus/10-01.Thanos%20저장%20경로%20—%20Sidecar·Compactor·Store.md) — Thanos `Sidecar`·`StoreGateway`·오브젝트 스토리지 저장 경로
   - [mastering_prometheus/10-02](../../../06_observability/book/mastering_prometheus/10-02.Thanos%20쿼리%20경로%20—%20Query·Query%20Frontend·Ruler·Receiver.md) — Thanos `Querier`·StoreAPI 쿼리 경로와 버킷 불일치 진단
+  - [istio/06-01](../../../08_cloud/docs/istio/06-01.Envoy%20L7%20메트릭·Spring%20Boot%20Actuator%20통합%20관측.md) — Envoy L7·Actuator 통합 관측, `reporter` 분리, `:15020` 병합·카디널리티 억제
+  - [istio/06-02](../../../08_cloud/docs/istio/06-02.분산%20추적·Telemetry%20API와%20헤더%20전파%20경계.md) — `Telemetry` API·W3C `traceparent`·비동기 헤더 전파 경계
+  - [istio/06-03](../../../08_cloud/docs/istio/06-03.Kiali%20토폴로지·설정%20검증.md) — Kiali 토폴로지 합성·`KIAxxxx` 설정 검증과 `istioctl analyze` 분업
 - **3단계 · Multi-Window Burn-Rate SLO·`promtool` CI·오탐 해소 (G3)**
   - [docs/foundations/01-03](../../../06_observability/docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) — SLI/SLO·Error Budget·Multi-Window Burn Rate
   - [mastering_prometheus/13-01](../../../06_observability/book/mastering_prometheus/13-01.SLO%20를%20Prometheus%20로%20정의하고%20알림하기%20—%20요청·윈도우%20기반과%20Sloth·Pyrra.md) — Prometheus SLO `PrometheusRule` 구현
@@ -59,6 +62,7 @@
   - [mastering_prometheus/05-02](../../../06_observability/book/mastering_prometheus/05-02.견고한%20알림과%20룰%20단위%20테스트.md) — 논리 연산자·`for` 기간·`_over_time`·`promtool test rules` 단위 테스트
   - [mastering_prometheus/12-01](../../../06_observability/book/mastering_prometheus/12-01.CI%20파이프라인으로%20Prometheus%20검증%20—%20promtool·amtool·Pint.md) — `promtool test rules`·`amtool` CI 검증 게이트
   - [operations/03-02](../../../08_cloud/docs/kubernetes/operations/03-02.자원%20모니터링%20파이프라인.md) — cAdvisor·kubelet 메트릭 엔드포인트·`workingSetBytes` 계측 경계
+  - [exporters/02-02](../../../06_observability/docs/exporters/02-02.Pushgateway와%20단명%20배치%20메트릭·미실행%20경보.md) — Pushgateway 단명 배치 타임스탬프 게이지·미실행 경보
 - **4단계 · 피크 기반 Pod QoS 전환·Loki 선제 경보·정량 검증 (G4)**
   - [observability_with_grafana/04-01](../../../06_observability/book/observability_with_grafana/04-01.Loki%20와%20LogQL%20—%20파이프라인·메트릭%20쿼리·아키텍처.md) — LogQL 파이프라인·로그 범위 집계·메트릭 쿼리
   - [audit/01-01](../../../06_observability/docs/audit/01-01.감사%20로그%20수집·불변%20보존·이상%20탐지%20경보%20파이프라인.md) — 감사 로그 이상 탐지 경보 파이프라인
@@ -88,6 +92,8 @@
 - **제외 범위**
   - 상용 APM(Datadog·New Relic) 유료 플랜 구축
   - Thanos/Mimir 멀티 리전 대규모 상용 운영
+  - 커널 `cgroup v2`·PSI·`bpftrace`·Pyroscope 심화 꼬리 지연 RCA 는 `os-kernel-perf` 소관이다.
+  - Gateway API·프록시 exporter 전환은 `network-edge-gateway` 소관이다.
 
 
 
