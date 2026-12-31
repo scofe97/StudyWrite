@@ -8,7 +8,7 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">GitLab 복원 6단계 실행 순서와 핵심 확인 값</title><desc id="dd">동일 버전·에디션 준비와 tar 소유자 git:git 지정, puma·sidekiq 선별 중지(PostgreSQL·Gitaly 유지), config tar 해제·키 배치·reconfigure, gitlab-backup restore(기존 DB 덮어쓰기·백업에 없는 Git 저장소 삭제) 및 객체 저장소 버킷 복원 병행, dbconsole ANALYZE 통계 갱신 뒤 reconfigure·start, gitlab:check·doctor:secrets·fsck 검증 순서</desc>
+<title id="dt">GitLab 복원 6단계 실행 순서와 핵심 확인 값</title><desc id="dd">동일 버전·에디션 준비와 tar 소유자 git:git 지정, puma·sidekiq 선별 중지(PostgreSQL·Gitaly 유지), 동일 서버 config tar 해제 또는 타 환경 키만 설치 뒤 reconfigure, gitlab-backup restore(기존 DB 덮어쓰기·백업에 없는 Git 저장소 삭제) 및 기동 전 객체 저장소 백업 버킷 복원(병행 가능), dbconsole ANALYZE 통계 갱신 뒤 reconfigure·start, gitlab:check·doctor:secrets·fsck 검증 순서</desc>
 <rect width="992" height="488" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">GITLAB · RESTORE EXECUTION SEQUENCE</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">GitLab 복원 6단계 실행 순서와 핵심 확인 값</text>
@@ -56,9 +56,9 @@
 <circle cx="416" cy="200" r="24" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.4"/>
 <text x="416" y="205" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="15" font-weight="600" fill="#6A95D8">3</text>
 <text x="416" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">키·설정 배치</text>
-<text x="416" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">config tar 해제</text>
-<text x="416" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">gitlab-ctl reconfigure</text>
-<text x="416" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">설정·키 반영</text>
+<text x="416" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">동일 서버: tar 해제</text>
+<text x="416" y="308" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">타 환경: 키만 설치</text>
+<text x="416" y="336" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">gitlab-ctl reconfigure</text>
 <text x="576" y="136" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">04</text>
 <line x1="576" y1="148" x2="576" y2="172" stroke="#F08A59" stroke-width="1.2"/>
 <circle cx="576" cy="200" r="24" fill="#0D1117"/>
@@ -88,7 +88,7 @@
 <text x="896" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10.5" font-weight="400" fill="#8B98A9">doctor:secrets · fsck</text>
 <text x="896" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">복호화 실패 0건</text>
 <rect x="504" y="384" width="304" height="32" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
-<text x="656" y="405" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">객체 저장소 병행: 기동 전 백업 버킷 동기화</text>
+<text x="656" y="405" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">객체 저장소 병행: 기동 전 백업 버킷에서 복원</text>
 <line x1="12" y1="440" x2="976" y2="440" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="462" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="84" y="451" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>

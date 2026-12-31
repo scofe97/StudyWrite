@@ -74,7 +74,7 @@ H = LEG_Y + 48  # 488
 STEPS = [
     ("01", "1", "동일 버전 준비", ("CE/EE 동일 버전", True), ("tar 소유자 git:git", True), ("tar 크기 3배 확보", True), None, False),
     ("02", "2", "DB 연결 중지", ("stop puma · sidekiq", False), ("PostgreSQL · Gitaly", False), ("데이터 서비스 유지", True), None, False),
-    ("03", "3", "키·설정 배치", ("config tar 해제", True), ("gitlab-ctl reconfigure", False), ("설정·키 반영", True), None, False),
+    ("03", "3", "키·설정 배치", ("동일 서버: tar 해제", True), ("타 환경: 키만 설치", True), ("gitlab-ctl reconfigure", False), None, False),
     ("04", "4", "아카이브 복원", ("gitlab-backup restore", False), ("BACKUP=<backup-id>", False), ("기존 DB 덮어쓰기", True), ("백업에 없는 Git 삭제", True), True),
     ("05", "5", "통계·재기동", ("dbconsole ANALYZE", False), ("통계 갱신 후 재구성", True), ("reconfigure · start", False), None, False),
     ("06", "6", "무결성 검증", ("gitlab:check", False), ("doctor:secrets · fsck", False), ("복호화 실패 0건", True), None, False),
@@ -85,7 +85,7 @@ d = D13(
     H,
     "GITLAB · RESTORE EXECUTION SEQUENCE",
     "GitLab 복원 6단계 실행 순서와 핵심 확인 값",
-    "동일 버전·에디션 준비와 tar 소유자 git:git 지정, puma·sidekiq 선별 중지(PostgreSQL·Gitaly 유지), config tar 해제·키 배치·reconfigure, gitlab-backup restore(기존 DB 덮어쓰기·백업에 없는 Git 저장소 삭제) 및 객체 저장소 버킷 복원 병행, dbconsole ANALYZE 통계 갱신 뒤 reconfigure·start, gitlab:check·doctor:secrets·fsck 검증 순서",
+    "동일 버전·에디션 준비와 tar 소유자 git:git 지정, puma·sidekiq 선별 중지(PostgreSQL·Gitaly 유지), 동일 서버 config tar 해제 또는 타 환경 키만 설치 뒤 reconfigure, gitlab-backup restore(기존 DB 덮어쓰기·백업에 없는 Git 저장소 삭제) 및 기동 전 객체 저장소 백업 버킷 복원(병행 가능), dbconsole ANALYZE 통계 갱신 뒤 reconfigure·start, gitlab:check·doctor:secrets·fsck 검증 순서",
     lead="동일 버전 준비 뒤 DB 연결 프로세스만 멈추고 키 배치·복원·통계 갱신·기동·검증 순으로 진행합니다",
 )
 
@@ -139,7 +139,7 @@ for i, (num2, num1, title, (l1, kr1), (l2, kr2), (l3, kr3), l4_item, focal) in e
 obj_x = OUTER_X + 3 * STAGE_W + 8  # 504
 obj_w = 2 * STAGE_W - 16  # 304
 d.tone(obj_x, OBJ_Y, obj_w, OBJ_H, OK, 6, "14", 1.1)
-d.t(obj_x + obj_w // 2, OBJ_Y + 21, "객체 저장소 병행: 기동 전 백업 버킷 동기화", 13, OK, KR, "middle", 600)
+d.t(obj_x + obj_w // 2, OBJ_Y + 21, "객체 저장소 병행: 기동 전 백업 버킷에서 복원", 13, OK, KR, "middle", 600)
 
 # 4. 범례
 d.legend(
