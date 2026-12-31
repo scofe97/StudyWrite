@@ -41,7 +41,7 @@ class LegibleD(D):
             self.t(x + 22, y + 22, lab, 13, MUTED, KR, "start")
             x += 22 + int(text_w(lab, 13)) + 24
         if note:
-            self.t(84, y + 44, note, 11, MUTED, MONO, "start")
+            self.t(84, y + 46, note, 13 if has_kr(note) else 11, MUTED, KR if has_kr(note) else MONO, "start")
 
 
 # §2 결정론적 공식 (한글 13px 가독성 확보: row_h=40, stride=44)
@@ -56,21 +56,21 @@ row_h = 40
 row_stride = 44
 
 roles = [
-    ("Role + RB", "단일 NS"),
-    ("ClusterRole + RB", "NS별 재사용"),
-    ("ClusterRole + CRB", "전역 범위"),
+    ("Role+RB", "단일 NS"),
+    ("ClusterRole+RB", "NS별 재사용"),
+    ("ClusterRole+CRB", "전역 범위"),
     ("핵심 기준·파급", "제약·영향"),
 ]
 
 components = [
     ("유효 범위", "스코프"),
-    ("Node · CRD", "전역 리소스"),
+    ("Node·CRD", "전역 리소스"),
     ("secrets", "get·list·watch"),
     ("pods", "create"),
     ("pods/exec", "create"),
     ("nodes/proxy", "get"),
-    ("impersonate", "신원 위장"),
-    ("escalate · bind", "가드 우회"),
+    ("impersonate", "신원 가장"),
+    ("escalate·bind", "가드 우회"),
     ("serviceaccounts/token", "create"),
     ("* 와일드카드", "전체 허용"),
 ]
@@ -82,7 +82,7 @@ grid = [
         ("지정 NS만", "ok", None),
         ("RB 위치 NS만", "focal", "재사용·격리 권장"),
         ("전 NS·신규 포함", "warn", None),
-        ("Role+CRB 불가", "info", None),
+        ("허용 합집합만", "info", None),
     ],
     [
         ("효력 없음", "none", None),
@@ -94,7 +94,7 @@ grid = [
         ("NS 시크릿 노출", "warn", None),
         ("NS 시크릿 노출", "warn", None),
         ("전 NS 탈취", "bad", None),
-        ("list도 평문", "bad", None),
+        ("list도 데이터 노출", "bad", None),
     ],
     [
         ("NS 고권한 파드", "warn", None),
@@ -105,7 +105,7 @@ grid = [
     [
         ("NS 셸 진입", "warn", None),
         ("NS 셸 진입", "warn", None),
-        ("전 노드 셸", "bad", None),
+        ("전 NS 파드 셸", "bad", None),
         ("토큰 빼냄", "bad", None),
     ],
     [
@@ -115,9 +115,9 @@ grid = [
         ("감사·어드미션 우회", "bad", None),
     ],
     [
-        ("NS SA 로 위장", "warn", None),
-        ("NS SA 로 위장", "warn", None),
-        ("임의 주체 위장", "bad", None),
+        ("NS SA 가장", "warn", None),
+        ("NS SA 가장", "warn", None),
+        ("임의 주체 가장", "bad", None),
         ("관리자 사칭", "bad", None),
     ],
     [
@@ -198,10 +198,10 @@ for i, (cname, hint) in enumerate(components):
         assert text_w(val, sz_v) <= role_col_w - 12, val
 
         if st == "focal":
-            d.tone(cx_box, ry, role_col_w, row_h, ACC, r=4, op="16", sw=1.4)
-            d.t(cx_mid, ry + 16, val, 13, ACC, fam, weight=600)
+            d.tone(cx_box, ry, role_col_w, row_h, OK, r=4, op="22", sw=1.8)
+            d.t(cx_mid, ry + 16, val, 13, OK, fam, weight=600)
             assert text_w(sub, 13) <= role_col_w - 12, sub
-            d.t(cx_mid, ry + 34, sub, 13, ACC, KR)
+            d.t(cx_mid, ry + 34, sub, 13, OK, KR)
         elif st == "ok":
             d.tone(cx_box, ry, role_col_w, row_h, OK, r=4, op="12", sw=0.9)
             d.t(cx_mid, ry + 25, val, sz_v, OK, fam, weight=600)
@@ -221,13 +221,12 @@ for i, (cname, hint) in enumerate(components):
 d.legend(
     legend_y,
     [
-        ("권장 격리(핵심)", ACC),
-        ("최소 범위·통제", OK),
-        ("제약·전역 규칙", INFO),
+        ("권장 격리·최소 범위", OK),
+        ("규칙·전역 허용", INFO),
         ("NS 단위 위험", WARN),
         ("전역 권한 상승", BAD),
     ],
-    note="RB=RoleBinding · CRB=ClusterRoleBinding",
+    note="RB=RoleBinding·CRB=ClusterRoleBinding·Role+CRB 불가",
 )
 
 out = ASSETS / "01-02.rbac-binding-matrix.svg"

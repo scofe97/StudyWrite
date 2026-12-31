@@ -81,8 +81,8 @@ d = KrSeq(
     H,
     "SEQUENCE · BOUND PROJECTED TOKEN LIFECYCLE",
     "투사 토큰 발급·80% 선제 갱신과 외부 신원 검증 흐름",
-    "kubelet 이 TokenRequest API 로 전용 aud 와 exp=3600s 를 지정한 JWT 를 받아 전용 projected 경로에 마운트하고, "
-    "TTL 80% 또는 24시간 중 빠른 시점에 선제 재발급하며, Istio CA 는 TokenReview 로, AWS STS 는 발급자 OIDC JWKS 로 검증하는 시간순 교환이다.",
+    "kubelet 이 TokenRequest API 로 전용 aud 와 exp=3600s(예시) 를 지정한 JWT 를 받아 전용 projected 경로에 마운트하고, "
+    "TTL 80% 또는 24시간 중 빠른 시점에 파일만 선제 교체하며(앱 직접 재로딩 필요), Istio CA 는 TokenReview 로, AWS STS 는 발급자(EKS 관리 등) OIDC JWKS 로 검증하는 시간순 교환이다.",
     lead="kubelet 이 전용 aud JWT 를 투사·갱신하고, Istio CA 는 TokenReview, AWS STS 는 OIDC JWKS 로 검증합니다",
 )
 
@@ -91,12 +91,12 @@ d.box(364 - 84, 92, 168, 24, PAPER2, INFO, sw=1.1, r=12)
 d.t(364, 109, "시작: Pod 기동", 13, INFO, KR, "middle", 600)
 
 lanes = [
-    ("Pod 앱", "ns=app · sa=api"),
+    ("Pod 앱", "ns=app · sa=order-sa"),
     ("kubelet", "projected 볼륨"),
-    ("API 서버 · OIDC", "TokenRequest · JWKS"),
+    ("API 서버·OIDC 발급자", "EKS는 관리 OIDC 별도"),
     ("외부 서비스·STS", "Istio CA · AWS STS"),
 ]
-d.lanes(lanes, y0=132, lane_w=184)
+d.lanes(lanes, y0=132, lane_w=196)
 d.rails(824)
 
 # Combined fragment ALT (TokenReview vs OIDC JWKS) — API 서버·OIDC ↔ 외부 서비스·STS
@@ -119,38 +119,38 @@ d.t(620, DIV_Y + 20, "[AWS STS · 오프라인 OIDC JWKS]", 13, OK, KR, "start",
 
 # Activation bars (ALT 프레임 경계와 겹치지 않게 구간별 분리)
 d.act("kubelet", 204, 324, INFO)
-d.act("API 서버 · OIDC", 208, 272, INFO)
+d.act("API 서버·OIDC 발급자", 208, 272, INFO)
 d.act("kubelet", 356, 472, WARN)
-d.act("API 서버 · OIDC", 360, 424, WARN)
+d.act("API 서버·OIDC 발급자", 360, 424, WARN)
 d.act("외부 서비스·STS", 504, 532, ACC)
 d.act("외부 서비스·STS", 588, 656, INFO)
-d.act("API 서버 · OIDC", 588, 656, INFO)
+d.act("API 서버·OIDC 발급자", 588, 656, INFO)
 d.act("외부 서비스·STS", 720, 752, INFO)
-d.act("API 서버 · OIDC", 720, 752, INFO)
+d.act("API 서버·OIDC 발급자", 720, 752, INFO)
 d.act("외부 서비스·STS", 784, 812, OK)
 
 # 1~3. 초기 투사 토큰 발급 및 전용 경로 마운트
-d.msg("kubelet", "API 서버 · OIDC", "1 TokenRequest", 216, INFO, "info", sub="전용 aud · exp=3600s")
-d.msg("API 서버 · OIDC", "kubelet", "2 Signed JWT", 264, INFO, "info", dash="4 3", sub="pod UID 바인딩")
+d.msg("kubelet", "API 서버·OIDC 발급자", "1 TokenRequest", 216, INFO, "info", sub="전용 aud · exp=3600s(예시)")
+d.msg("API 서버·OIDC 발급자", "kubelet", "2 Signed JWT", 264, INFO, "info", dash="4 3", sub="pod UID 바인딩")
 d.msg("kubelet", "Pod 앱", "3 전용 경로 마운트", 312, OK, "ok", sub="/var/run/secrets/tokens/...")
 
 # 4a~4b~5. TTL 80%(48m) 또는 24h 중 빠른 시점 선제 갱신
-d.msg("kubelet", "API 서버 · OIDC", "4a 선제 재발급 요청", 368, WARN, "warn", sub="TTL 80%(48m) · 24h 중 먼저")
-d.msg("API 서버 · OIDC", "kubelet", "4b 새 Signed JWT", 416, WARN, "warn", dash="4 3", sub="갱신 토큰 반환")
-d.msg("kubelet", "Pod 앱", "5 원자적 파일 교체", 464, WARN, "warn", sub="심볼릭 링크 · 앱 재로딩")
+d.msg("kubelet", "API 서버·OIDC 발급자", "4a 선제 재발급 요청", 368, WARN, "warn", sub="TTL 80%(48m) · 24h 중 먼저")
+d.msg("API 서버·OIDC 발급자", "kubelet", "4b 새 Signed JWT", 416, WARN, "warn", dash="4 3", sub="갱신 토큰 반환")
+d.msg("kubelet", "Pod 앱", "5 파일만 원자 교체", 464, WARN, "warn", sub="심볼릭 링크 · 앱 직접 재로딩")
 
 # 6. 핵심 호출 (Focal 1곳: ACC)
 d.msg("Pod 앱", "외부 서비스·STS", "6 전용 aud JWT 제시", 512, ACC, "acc", sub="istio-ca | sts.amazonaws.com")
 
 # 7a~8a. ALT 영역 1: 온라인 TokenReview (Istio CA 등)
-d.msg("외부 서비스·STS", "API 서버 · OIDC", "7a POST TokenReview", 596, INFO, "info", sub="aud · Pod 생존 확인")
-d.msg("API 서버 · OIDC", "외부 서비스·STS", "8a authenticated: true", 648, OK, "ok", dash="4 3", sub="sub · pod-uid 반환")
+d.msg("외부 서비스·STS", "API 서버·OIDC 발급자", "7a POST TokenReview", 596, INFO, "info", sub="aud · Pod 생존 확인")
+d.msg("API 서버·OIDC 발급자", "외부 서비스·STS", "8a authenticated: true", 648, OK, "ok", dash="4 3", sub="sub · pod-uid 반환")
 
 # 7b. ALT 영역 2: 오프라인 OIDC JWKS (AWS STS 등)
-d.msg("외부 서비스·STS", "API 서버 · OIDC", "7b GET OIDC /jwks", 732, INFO, "info", sub="발급자 공개키 캐시 · 로컬 검증")
+d.msg("외부 서비스·STS", "API 서버·OIDC 발급자", "7b GET OIDC /jwks", 732, INFO, "info", sub="발급자(EKS 등) 공개키 로컬 검증")
 
 # 9. 최종 자격 발급 응답
-d.msg("외부 서비스·STS", "Pod 앱", "9 임시 자격 · SVID 발급", 796, OK, "ok", dash="4 3", sub="STS 키 · X.509 인증서")
+d.msg("외부 서비스·STS", "Pod 앱", "9 임시 자격·신원인증서(SVID)", 796, OK, "ok", dash="4 3", sub="STS 단기 키 · Istio X.509 SVID")
 
 LEG_Y = 844
 assert H - LEG_Y == 48

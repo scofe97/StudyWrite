@@ -8,23 +8,23 @@
 <marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
 <marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
 </defs>
-<title id="dt">투사 토큰 발급·80% 선제 갱신과 외부 신원 검증 흐름</title><desc id="dd">kubelet 이 TokenRequest API 로 전용 aud 와 exp=3600s 를 지정한 JWT 를 받아 전용 projected 경로에 마운트하고, TTL 80% 또는 24시간 중 빠른 시점에 선제 재발급하며, Istio CA 는 TokenReview 로, AWS STS 는 발급자 OIDC JWKS 로 검증하는 시간순 교환이다.</desc>
+<title id="dt">투사 토큰 발급·80% 선제 갱신과 외부 신원 검증 흐름</title><desc id="dd">kubelet 이 TokenRequest API 로 전용 aud 와 exp=3600s(예시) 를 지정한 JWT 를 받아 전용 projected 경로에 마운트하고, TTL 80% 또는 24시간 중 빠른 시점에 파일만 선제 교체하며(앱 직접 재로딩 필요), Istio CA 는 TokenReview 로, AWS STS 는 발급자(EKS 관리 등) OIDC JWKS 로 검증하는 시간순 교환이다.</desc>
 <rect width="976" height="892" fill="#0D1117"/>
 <text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">SEQUENCE · BOUND PROJECTED TOKEN LIFECYCLE</text>
 <text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">투사 토큰 발급·80% 선제 갱신과 외부 신원 검증 흐름</text>
 <text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">kubelet 이 전용 aud JWT 를 투사·갱신하고, Istio CA 는 TokenReview, AWS STS 는 OIDC JWKS 로 검증합니다</text>
 <rect x="280" y="92" width="168" height="24" rx="12" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
 <text x="364" y="109" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: Pod 기동</text>
-<rect x="28" y="132" width="184" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="22" y="132" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="120" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Pod 앱</text>
-<text x="120" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ns=app · sa=api</text>
-<rect x="272" y="132" width="184" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="120" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">ns=app · sa=order-sa</text>
+<rect x="266" y="132" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="364" y="152" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kubelet</text>
 <text x="364" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">projected 볼륨</text>
-<rect x="516" y="132" width="184" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
-<text x="608" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API 서버 · OIDC</text>
-<text x="608" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">TokenRequest · JWKS</text>
-<rect x="760" y="132" width="184" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="510" y="132" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="608" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API 서버·OIDC 발급자</text>
+<text x="608" y="171" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">EKS는 관리 OIDC 별도</text>
+<rect x="754" y="132" width="196" height="48" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
 <text x="852" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">외부 서비스·STS</text>
 <text x="852" y="171" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Istio CA · AWS STS</text>
 <line x1="120" y1="186" x2="120" y2="824" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 6"/>
@@ -49,7 +49,7 @@
 <rect x="848" y="784" width="8" height="28" rx="2" fill="#F5F5F30F" stroke="#3FB98C" stroke-width="0.9"/>
 <path d="M 370 216 L 602 216" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
 <text x="486" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1 TokenRequest</text>
-<text x="486" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전용 aud · exp=3600s</text>
+<text x="486" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전용 aud · exp=3600s(예시)</text>
 <path d="M 602 264 L 370 264" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="4 3"/>
 <text x="486" y="256" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2 Signed JWT</text>
 <text x="486" y="282" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">pod UID 바인딩</text>
@@ -63,8 +63,8 @@
 <text x="486" y="408" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4b 새 Signed JWT</text>
 <text x="486" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">갱신 토큰 반환</text>
 <path d="M 358 464 L 126 464" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
-<text x="242" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5 원자적 파일 교체</text>
-<text x="242" y="482" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">심볼릭 링크 · 앱 재로딩</text>
+<text x="242" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5 파일만 원자 교체</text>
+<text x="242" y="482" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">심볼릭 링크 · 앱 직접 재로딩</text>
 <path d="M 126 512 L 846 512" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
 <text x="486" y="504" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">6 전용 aud JWT 제시</text>
 <text x="486" y="530" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">istio-ca | sts.amazonaws.com</text>
@@ -76,10 +76,10 @@
 <text x="730" y="666" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">sub · pod-uid 반환</text>
 <path d="M 846 732 L 614 732" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
 <text x="730" y="724" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">7b GET OIDC /jwks</text>
-<text x="730" y="750" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">발급자 공개키 캐시 · 로컬 검증</text>
+<text x="730" y="750" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">발급자(EKS 등) 공개키 로컬 검증</text>
 <path d="M 846 796 L 126 796" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="4 3"/>
-<text x="486" y="788" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">9 임시 자격 · SVID 발급</text>
-<text x="486" y="814" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">STS 키 · X.509 인증서</text>
+<text x="486" y="788" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">9 임시 자격·신원인증서(SVID)</text>
+<text x="486" y="814" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">STS 단기 키 · Istio X.509 SVID</text>
 <line x1="12" y1="844" x2="928" y2="844" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="866" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="88" y="856" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>

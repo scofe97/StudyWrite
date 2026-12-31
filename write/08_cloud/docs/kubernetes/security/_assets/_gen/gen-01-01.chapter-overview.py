@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 타입 스펙: type-layers
-"""컨트롤 플레인 TLS·API 접근 보안 4계층 지도 — PKI(§1) → kubeconfig(§2) → 만료·로테이션(§3) → 외부 재등록(§4).
+"""컨트롤 플레인 TLS·API 접근 보안 4계층 지도 — PKI(§1) → kubeconfig(§2) → 만료·로테이션·파드 mTLS(§3) → 외부 재등록(§4).
 
 선언이 SSOT다. 생성된 SVG 를 손으로 고치지 않는다.
 """
@@ -45,7 +45,7 @@ d = LayerDoc(
     H,
     "LAYERS · KUBERNETES PKI & API SECURITY",
     "컨트롤 플레인 TLS·API 보안 4계층 지도",
-    "PKI 신뢰 경계(§1), kubeconfig 신뢰 경계(§2), 인증서 점검·갱신·kubelet 로테이션(§3), "
+    "PKI 신뢰 경계(§1), kubeconfig 신뢰 경계(§2), 인증서 점검·갱신·kubelet 로테이션·워크로드 파드 mTLS(§3), "
     "외부 소비자·Argo CD 재등록(§4)의 네 계층과 층별로 남는 문제를 보여 준다.",
     lead="각 층에서 남는 문제를 다음 층이 메우며 PKI(§1)에서 외부 재등록(§4)까지 빈틈을 좁힙니다",
 )
@@ -69,7 +69,7 @@ layers = [
         "L1 · §1",
         "PKI 신뢰 경계",
         "ca.crt · etcd/ca.crt · apiserver.crt · SAN",
-        "접속 설정 분리 필요",
+        "접속 파일·exec 위험 남음",
         INFO,
         False,
     ),
@@ -77,14 +77,14 @@ layers = [
         "L2 · §2",
         "kubeconfig 신뢰 경계",
         "cluster CA · user cert · context · exec 위험",
-        "인증서 1년 만료",
+        "리프 인증서 1년 만료",
         INFO,
         False,
     ),
     (
         "L3 · §3",
-        "만료 점검·갱신·로테이션",
-        "certs renew · 정적 파드 재시작 · kubelet CSR",
+        "만료 점검·갱신·로테이션·파드 mTLS",
+        "certs renew · 정적 파드 · kubelet CSR · PodCertificateRequest",
         "외부 사본 미교체",
         ACC,
         True,
@@ -93,7 +93,7 @@ layers = [
         "L4 · §4",
         "외부 소비자·Argo CD 재등록",
         "admin.conf 사본 · --upsert · cluster Secret",
-        "ServiceAccount 토큰 별도",
+        "유출 폐기 불가 · RBAC 별도",
         OK,
         False,
     ),

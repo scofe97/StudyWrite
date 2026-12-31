@@ -36,7 +36,7 @@
 <text x="174" y="304" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">imagePullSecrets</text>
 <rect x="96" y="332" width="156" height="64" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
 <text x="174" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">NS 단위 SA 계정</text>
-<text x="174" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">app:api 신원</text>
+<text x="174" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">app:api-sa 신원</text>
 <rect x="272" y="104" width="156" height="56" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.4"/>
 <rect x="280" y="112" width="24" height="18" rx="4" fill="#F08A5924" stroke="#F08A59" stroke-width="0.9"/>
 <text x="292" y="124" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">02</text>
@@ -50,7 +50,7 @@
 <text x="350" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">80%·24h 중 먼저</text>
 <rect x="272" y="332" width="156" height="64" rx="6" fill="#F08A5910" stroke="#F08A59" stroke-width="1.1"/>
 <text x="350" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">projected 토큰</text>
-<text x="350" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">API 검증 기준 폐기</text>
+<text x="350" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">삭제 시 API 거부</text>
 <rect x="448" y="104" width="156" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
 <rect x="456" y="112" width="24" height="18" rx="4" fill="#6A95D824" stroke="#6A95D8" stroke-width="0.9"/>
 <text x="468" y="124" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">03</text>
@@ -61,7 +61,7 @@
 <text x="526" y="228" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">대상(aud) · 서명</text>
 <rect x="448" y="256" width="156" height="64" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
 <text x="526" y="282" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">TokenReview · JWKS</text>
-<text x="526" y="304" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">IRSA · Pod ID · GKE</text>
+<text x="526" y="304" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">IRSA·Pod Identity·GKE</text>
 <rect x="448" y="332" width="156" height="64" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
 <text x="526" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API 인증 · 임시 자격</text>
 <text x="526" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">클라우드 키 교환</text>
@@ -92,7 +92,7 @@
 <text x="878" y="304" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">--bound-object</text>
 <rect x="800" y="332" width="156" height="64" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
 <text x="878" y="358" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">토큰 볼륨 미생성</text>
-<text x="878" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">객체 삭제(API 폐기)</text>
+<text x="878" y="380" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">객체 삭제 시 거부</text>
 <line x1="12" y1="416" x2="924" y2="416" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="438" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="88" y="428" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>

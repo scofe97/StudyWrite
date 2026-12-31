@@ -75,7 +75,7 @@ STAGES = [
         [
             ("serviceAccountName", "미지정 시 default"),
             ("어드미션 · SA 주입", "imagePullSecrets"),
-            ("NS 단위 SA 계정", "app:api 신원"),
+            ("NS 단위 SA 계정", "app:api-sa 신원"),
         ],
     ),
     (
@@ -83,14 +83,14 @@ STAGES = [
         [
             ("TokenRequest API", "대상 aud · 3600s"),
             ("kubelet 투사", "80%·24h 중 먼저"),
-            ("projected 토큰", "API 검증 기준 폐기"),
+            ("projected 토큰", "삭제 시 API 거부"),
         ],
     ),
     (
         "03", "신원 검증", "§3", INFO, False,
         [
             ("Bearer JWT", "대상(aud) · 서명"),
-            ("TokenReview · JWKS", "IRSA · Pod ID · GKE"),
+            ("TokenReview · JWKS", "IRSA·Pod Identity·GKE"),
             ("API 인증 · 임시 자격", "클라우드 키 교환"),
         ],
     ),
@@ -107,7 +107,7 @@ STAGES = [
         [
             ("automount: false", "--duration 15m"),
             ("Pod 설정 우선", "--bound-object"),
-            ("토큰 볼륨 미생성", "객체 삭제(API 폐기)"),
+            ("토큰 볼륨 미생성", "객체 삭제 시 거부"),
         ],
     ),
 ]

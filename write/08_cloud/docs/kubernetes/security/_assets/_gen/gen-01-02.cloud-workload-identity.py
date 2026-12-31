@@ -55,9 +55,9 @@ d = LegibleD(
     H,
     "DATA FLOW · CLOUD WORKLOAD IDENTITY COMPARISON",
     "클라우드 워크로드 신원 3종 경로·경유지 비교",
-    "AWS IRSA(파드 SDK→Projected JWT→AWS STS AssumeRoleWithWebIdentity→임시 자격), "
+    "AWS IRSA(파드 SDK→SDK가 읽는 토큰 파일→AWS STS AssumeRoleWithWebIdentity→임시 자격), "
     "EKS Pod Identity(파드 SDK→노드 DaemonSet 169.254.170.23·JWT→EKS Auth API→임시 자격), "
-    "GKE Workload Identity(파드→노드 메타데이터 서버 KSA JWT→Security Token Service→연합 액세스 토큰, 선택적 SA 가장) 세 트랙의 경유지·신원 증거·접근 제한 위치·예외를 대조한다.",
+    "GKE Workload Identity(파드→노드 메타데이터 서버 KSA JWT→Security Token Service→연합 액세스 토큰, 선택적 GSA 가장) 세 트랙의 경유지·신원 증거·접근 제한 위치·예외를 대조한다.",
     lead="IRSA 는 파드가 STS 를 직접 부르고, EKS Pod Identity 와 GKE 는 노드 경유지를 통해 임시 자격을 받습니다",
 )
 
@@ -90,13 +90,13 @@ TRACKS = [
         "A",
         [
             ("파드 AWS SDK", "AWS_ROLE_ARN", "info"),
-            ("Projected JWT", "aud: sts.amazonaws.com", "info"),
+            ("SDK가 읽는 토큰 파일", "JWT · sts.amazonaws.com", "info"),
             ("AWS STS", "AssumeRoleWithWebIdentity", "warn"),
             ("AWS 임시 자격", "STS 단기 키", "ok"),
         ],
         [("info", INFO), ("warn", WARN), ("ok", OK)],
-        "제한: IAM 정책(sub·aud)",
-        "정책당 신뢰 관계 4~8개",
+        "제한: IAM 신뢰 정책(sub·aud)",
+        "신뢰 정책당 기본 4·상향 8",
     ),
     (
         "B · EKS Pod",
@@ -119,8 +119,8 @@ TRACKS = [
         [
             ("파드 SDK", "메타데이터 요청", "info"),
             ("GKE 메타데이터", "KSA JWT · 169.254.169.254", "info"),
-            ("Security Token Service", "연합 토큰(선택: SA 가장)", "info"),
-            ("GCP 액세스 토큰", "연합·IAM SA 토큰", "ok"),
+            ("Security Token Service", "연합 토큰(선택 GSA 가장)", "info"),
+            ("GCP 액세스 토큰", "연합·GSA 단기 토큰", "ok"),
         ],
         [("info", INFO), ("info", INFO), ("ok", OK)],
         "제한: IAM 주체 URI(풀 공유)",
@@ -224,7 +224,7 @@ d.legend(
     [
         ("노드 에이전트(핵심)", ACC),
         ("요청·교환 경로", INFO),
-        ("OIDC 정책 제약", WARN),
+        ("STS 교환", WARN),
         ("임시 자격 획득", OK),
     ],
 )

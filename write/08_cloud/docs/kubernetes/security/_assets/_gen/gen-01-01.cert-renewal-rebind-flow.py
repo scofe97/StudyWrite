@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 타입 스펙: type-sequence
-"""kubeadm certs renew 이후 만료 전 선제 재등록·Secret 만료일 검증 권장 경로(1~7)와 누락 시 401 장애 분기(8a~8b).
+"""kubeadm certs renew 이후 갱신 직후 착시(4a~4b), 만료 전 선제 재등록·검증 권장 경로(5~7b), 누락 시 401 장애 분기(8a~8b).
 
 선언이 SSOT다. 생성된 SVG 를 손으로 고치지 않는다.
 """
@@ -12,7 +12,7 @@ ASSETS = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ASSETS))
 from dd import Seq, esc, PAPER, PAPER2, INK, MUTED, SOFT, RULE, ACC, OK, WARN, BAD, INFO, KR, MONO
 
-W, H = 960, 888
+W, H = 960, 992
 assert W % 4 == 0 and H % 4 == 0
 
 
@@ -90,9 +90,9 @@ d = KrSeq(
     H,
     "SEQUENCE · CERT RENEWAL & EXTERNAL REBIND",
     "인증서 갱신 뒤 만료 전 재등록과 누락 시 지연 장애",
-    "운영자가 kubeadm certs renew 와 정적 파드 재시작을 마친 뒤 이전 notAfter 이전에 선제 재등록하고 "
-    "cluster Secret 만료일(notAfter) 확인과 실통신 검증으로 완료하는 권장 경로(1~7)와, "
-    "재등록을 누락해 notAfter 이후 401 장애가 발생하는 분기(8a~8b)를 대조한다.",
+    "운영자가 kubeadm certs renew 와 정적 파드 재시작을 마친 뒤(1~3) 구 인증서가 미폐기 상태로 통과하는 "
+    "갱신 직후 착시(4a~4b), 이전 notAfter 전 선제 재등록·Secret 만료일 확인·운영자 refresh 실통신 검증의 "
+    "권장 경로(5~7b), 재등록 누락 시 notAfter 이후 401 장애 분기(8a~8b)를 대조한다.",
     lead="이전 notAfter 전에는 구 인증서도 통과하므로 만료 전에 재등록하고 저장된 만료일부터 확인합니다",
 )
 
@@ -107,27 +107,36 @@ lanes = [
     ("kube-apiserver", "TCP 6443 · X.509"),
 ]
 d.lanes(lanes, y0=132, lane_w=184)
-d.rails(824)
+d.rails(932)
 
-# 시간 구간 박스 1: 만료 전 권장 경로 (4a~7 포함, fill=none 으로 mask 배경과 완벽 일체화)
-BX1, BY1, BW1, BH1 = 64, 360, 832, 296
+# 시간 구간 박스 0: 갱신 직후의 착시 (4a~4b, 권장 경로와 분리)
+BX0, BY0, BW0, BH0 = 540, 360, 356, 136
+d.o.append(
+    f'<rect x="{BX0}" y="{BY0}" width="{BW0}" height="{BH0}" rx="4" '
+    f'fill="none" stroke="{WARN}88" stroke-width="1.1"/>'
+)
+d.o.append(
+    f'<rect x="610" y="{BY0 + 4}" width="220" height="22" rx="3" fill="{PAPER}" stroke="{WARN}" stroke-width="0.9"/>'
+)
+d.t(720, BY0 + 20, "갱신 직후의 착시 (미폐기)", 13, WARN, KR, "middle", 600)
+
+# 시간 구간 박스 1: 만료 전 권장 경로 (5~7b 만 포함)
+BX1, BY1, BW1, BH1 = 64, 512, 832, 252
 d.o.append(
     f'<rect x="{BX1}" y="{BY1}" width="{BW1}" height="{BH1}" rx="4" '
     f'fill="none" stroke="{OK}88" stroke-width="1.1"/>'
 )
-# 레인 선(x=120, x=360) 사이에 안착하는 헤더 배지
 d.o.append(
     f'<rect x="136" y="{BY1 + 4}" width="212" height="22" rx="3" fill="{PAPER}" stroke="{OK}" stroke-width="0.9"/>'
 )
 d.t(242, BY1 + 20, "만료 전 권장 경로 (notAfter 전)", 13, OK, KR, "middle", 600)
 
 # 시간 구간 박스 2: 재등록 누락 시 지연 장애 분기 (8a~8b)
-BX2, BY2, BW2, BH2 = 540, 672, 356, 140
+BX2, BY2, BW2, BH2 = 540, 780, 356, 140
 d.o.append(
     f'<rect x="{BX2}" y="{BY2}" width="{BW2}" height="{BH2}" rx="4" '
     f'fill="none" stroke="{BAD}88" stroke-width="1.1"/>'
 )
-# 레인 선(x=600, x=840) 사이에 안착하는 헤더 배지
 d.o.append(
     f'<rect x="612" y="{BY2 + 4}" width="216" height="22" rx="3" fill="{PAPER}" stroke="{BAD}" stroke-width="0.9"/>'
 )
@@ -137,13 +146,13 @@ d.t(720, BY2 + 20, "재등록 누락 시 (notAfter 경과)", 13, BAD, KR, "middl
 d.act("운영자", 200, 276, INFO)
 d.act("컨트롤 플레인", 204, 336, INFO)
 d.act("kube-apiserver", 312, 340, INFO)
-d.act("외부 소비자", 408, 472, WARN)
-d.act("kube-apiserver", 408, 472, WARN)
-d.act("운영자", 508, 584, ACC)
-d.act("외부 소비자", 512, 644, OK)
-d.act("kube-apiserver", 616, 644, OK)
-d.act("외부 소비자", 720, 796, BAD)
-d.act("kube-apiserver", 720, 796, BAD)
+d.act("외부 소비자", 412, 480, WARN)
+d.act("kube-apiserver", 412, 480, WARN)
+d.act("운영자", 556, 688, ACC)
+d.act("외부 소비자", 560, 740, OK)
+d.act("kube-apiserver", 716, 740, OK)
+d.act("외부 소비자", 828, 904, BAD)
+d.act("kube-apiserver", 828, 904, BAD)
 
 # 1~3. 컨트롤 플레인 갱신 및 재시작
 d.msg("운영자", "컨트롤 플레인", "1 certs renew all", 212, INFO, "info", sub="admin.conf 갱신")
@@ -151,19 +160,20 @@ d.msg("운영자", "컨트롤 플레인", "2 정적 파드 재시작", 268, INFO
 d.msg("컨트롤 플레인", "kube-apiserver", "3 새 인증서 로드", 324, INFO, "info", sub="외부 사본 미변경", mask=True)
 
 # 4a~4b. 갱신 직후 착시 (만료 전에도 구 인증서가 통과함)
-d.msg("외부 소비자", "kube-apiserver", "4a 구 인증서 호출", 416, WARN, "warn", sub="X.509 폐기 미지원")
-d.msg("kube-apiserver", "외부 소비자", "4b 200 OK (정상 착시)", 464, WARN, "warn", dash="4 3")
+d.msg("외부 소비자", "kube-apiserver", "4a 구 인증서 호출", 420, WARN, "warn", sub="X.509 폐기 미지원")
+d.msg("kube-apiserver", "외부 소비자", "4b 200 OK (정상 착시)", 472, WARN, "warn", dash="4 3")
 
-# 5~7. 만료 전 선제 재등록(Focal ACC) -> 저장 만료일 확인 -> 실통신 검증
-d.msg("운영자", "외부 소비자", "5 만료 전 자격 재등록", 520, ACC, "acc", sub="--upsert · Secret 교체", mask=True)
-d.msg("운영자", "외부 소비자", "6 Secret 만료일 확인", 576, OK, "ok", sub="certData notAfter 검증", mask=True)
-d.msg("외부 소비자", "kube-apiserver", "7 새 인증서 실통신", 632, OK, "ok", sub="app get --refresh · OK")
+# 5~7b. 만료 전 선제 재등록(Focal ACC) -> 저장 만료일 확인 -> 운영자 트리거·실통신 검증
+d.msg("운영자", "외부 소비자", "5 만료 전 자격 재등록", 568, ACC, "acc", sub="--upsert · Secret 교체", mask=True)
+d.msg("운영자", "외부 소비자", "6 Secret 만료일 확인", 624, OK, "ok", sub="certData notAfter 검증", mask=True)
+d.msg("운영자", "외부 소비자", "7a app get --refresh 실행", 680, OK, "ok", sub="운영자 검증 요청", mask=True)
+d.msg("외부 소비자", "kube-apiserver", "7b 새 인증서 실통신", 728, OK, "ok", sub="컨트롤러 API 재연결")
 
 # 8a~8b. 재등록 누락 시 지연 장애 분기
-d.msg("외부 소비자", "kube-apiserver", "8a 만료 인증서 호출", 732, BAD, "bad", sub="재등록 누락")
-d.msg("kube-apiserver", "외부 소비자", "8b 401 Unauthorized", 784, BAD, "bad", dash="4 3", sub="지연 장애 발생")
+d.msg("외부 소비자", "kube-apiserver", "8a 만료 인증서 호출", 840, BAD, "bad", sub="재등록 누락")
+d.msg("kube-apiserver", "외부 소비자", "8b 401 Unauthorized", 892, BAD, "bad", dash="4 3", sub="지연 장애 발생")
 
-LEG_Y = 840
+LEG_Y = 944
 assert H - LEG_Y == 48
 d.legend(
     LEG_Y,
