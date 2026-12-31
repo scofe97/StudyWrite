@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 748" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">소유권 충돌과 발급 장애 진단 순서도</title><desc id="dd">TLS 인증서 초기화 반복이나 Certificate Ready=False 증상에서 Secret 소유권 충돌, Issuer 준비 상태, CertificateRequest 승인, 서명·갱신 오류를 순서대로 분기해 진단하고 조치하는 흐름.</desc>
+<rect width="960" height="748" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CERT-MANAGER · CONFLICT &amp; DIAGNOSTIC FLOWCHART</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">소유권 충돌과 발급 장애 진단 순서도</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">Secret 소유권 충돌을 가장 먼저 가른 뒤 Issuer → CertificateRequest 승인 → 서명·Order 순으로 원인을 좁힌다</text>
+<path d="M 232 144 L 232 178" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 232 260 L 232 294" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="244" y="282" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">아니오</text>
+<path d="M 232 376 L 232 410" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="244" y="398" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예</text>
+<path d="M 232 492 L 232 526" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="244" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">예</text>
+<path d="M 232 608 L 232 642" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="244" y="630" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">정상</text>
+<path d="M 392 220 L 502 220" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="448" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">예</text>
+<path d="M 392 336 L 502 336" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="448" y="326" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">아니오</text>
+<path d="M 392 452 L 502 452" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="448" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">아니오</text>
+<path d="M 392 568 L 502 568" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="448" y="558" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">실패</text>
+<rect x="74" y="104" width="316" height="40" rx="20" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="232" y="129" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: TLS 초기화 · Ready=False</text>
+<polygon points="232,180 392,220 232,260 72,220" fill="#0D1117" stroke="none"/>
+<polygon points="232,180 392,220 232,260 72,220" fill="#F08A591C" stroke="#F08A59" stroke-width="1.6"/>
+<text x="232" y="217" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">1 Secret 소유 충돌?</text>
+<text x="232" y="236" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">GitOps · Helm · shim</text>
+<polygon points="232,296 392,336 232,376 72,336" fill="#0D1117" stroke="none"/>
+<polygon points="232,296 392,336 232,376 72,336" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="232" y="333" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2 Issuer Ready=True?</text>
+<text x="232" y="352" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">describe issuer</text>
+<polygon points="232,412 392,452 232,492 72,452" fill="#0D1117" stroke="none"/>
+<polygon points="232,412 392,452 232,492 72,452" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="232" y="449" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3 CR Approved=True?</text>
+<text x="232" y="468" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">describe cr</text>
+<polygon points="232,528 392,568 232,608 72,568" fill="#0D1117" stroke="none"/>
+<polygon points="232,528 392,568 232,608 72,568" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="232" y="565" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">4 서명 · 갱신 정상?</text>
+<text x="232" y="584" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">cmctl status</text>
+<rect x="504" y="186" width="436" height="68" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="722" y="211" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">소유권 단일화 (Git은 Certificate만 선언)</text>
+<text x="722" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">selfHeal Secret 제거 · 중복 shim 어노테이션 삭제</text>
+<rect x="504" y="302" width="436" height="68" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="722" y="327" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">CA Secret · Webhook · cainjector 점검</text>
+<text x="722" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">IsCA · Secret 존재 · cluster-resource-ns · cmctl check api</text>
+<rect x="504" y="418" width="436" height="68" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="722" y="443" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">Approver 정책 확인 또는 수동 승인</text>
+<text x="722" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">approver-policy 조건 점검 · cmctl approve 실행</text>
+<rect x="504" y="534" width="436" height="68" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.2"/>
+<text x="722" y="559" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">CR · Order · Challenge 원인 수정 후 재발급</text>
+<text x="722" y="582" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">SigningError(CA 키 짝) · CA 만료 · ACME 실패 해소 뒤 cmctl renew</text>
+<rect x="68" y="644" width="328" height="40" rx="20" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="232" y="669" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">정상: Secret 반영 · 3중 메트릭 감시</text>
+<line x1="12" y1="696" x2="936" y2="696" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="718" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="707" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">핵심 분기</text>
+<rect x="198" y="707" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="220" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">진단 단계</text>
+<rect x="300" y="707" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="322" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">설정 · 승인 점검</text>
+<rect x="452" y="707" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="474" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">충돌 · 실패 조치</text>
+<rect x="604" y="707" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="626" y="718" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 통과</text>
+</svg>

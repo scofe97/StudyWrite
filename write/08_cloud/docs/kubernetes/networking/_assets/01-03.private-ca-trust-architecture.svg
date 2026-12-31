@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 568" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">폐쇄망 Private CA 서명과 trust-manager 신뢰 전파</title><desc id="dd">오프라인 Root CA 로 서명한 중간 CA Secret 을 cert-manager 네임스페이스에 격리하고, ClusterIssuer 가 워크로드 TLS Secret 을 발급하며 trust-manager Bundle 이 공개 ca.crt 만 워크로드 ConfigMap 으로 전파하는 신뢰 경계 분리 구조.</desc>
+<rect width="960" height="568" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">CERT-MANAGER · PRIVATE CA &amp; TRUST-MANAGER ARCHITECTURE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">폐쇄망 Private CA 서명과 trust-manager 신뢰 전파</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서명용 중간 CA 개인키는 cert-manager 네임스페이스에 격리하고, 워크로드에는 공개 ca.crt 만 Bundle 로 전파한다</text>
+<rect x="20" y="112" width="224" height="384" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="102.64" width="147.3" height="18.7" fill="#0D1117"/>
+<text x="40" y="116.7" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">오프라인 · 외부 PKI</text>
+<rect x="336" y="112" width="252" height="384" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="348" y="102.64" width="227.1" height="18.7" fill="#0D1117"/>
+<text x="356" y="116.7" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">ns: cert-manager (신뢰 원천)</text>
+<rect x="692" y="112" width="248" height="384" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="704" y="102.64" width="146.5" height="18.7" fill="#0D1117"/>
+<text x="712" y="116.7" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">ns: app (워크로드)</text>
+<text x="132" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">시작: 사설 CA 부트스트랩</text>
+<path d="M 228 196 L 350 196" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="290" y="184" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">1 중간 CA</text>
+<path d="M 462 236 L 462 274" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="472" y="260" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">2 키·체인 참조</text>
+<path d="M 816 236 L 816 274" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="826" y="260" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3a 발급 선언</text>
+<path d="M 572 316 L 706 316" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="640" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">3b 리프 서명</text>
+<path d="M 228 436 L 350 436" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="290" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4a 공개 CA</text>
+<path d="M 572 436 L 706 436" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="640" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4b CA 전파</text>
+<rect x="36" y="156" width="192" height="80" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="36" y="156" width="192" height="80" rx="8" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="132" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">오프라인 Root CA</text>
+<text x="132" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">root-ca.key 외부 격리</text>
+<text x="132" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">pathlen:0 중간 CA 서명</text>
+<rect x="36" y="396" width="192" height="80" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="36" y="396" width="192" height="80" rx="8" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="132" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Root 공개 ca.crt</text>
+<text x="132" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">개인키 미포함 PEM</text>
+<text x="132" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">전사 신뢰 앵커 원천</text>
+<rect x="352" y="156" width="220" height="80" rx="8" fill="#0D1117" stroke="#F08A59" stroke-width="0.8"/>
+<rect x="352" y="156" width="220" height="80" rx="8" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="462" y="180" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">Secret: corp-int-ca</text>
+<text x="462" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">tls.crt 체인 · tls.key</text>
+<text x="462" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">IsCA: true · 서명 키 격리</text>
+<rect x="352" y="276" width="220" height="80" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="352" y="276" width="220" height="80" rx="8" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="462" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">ClusterIssuer: corp-ca</text>
+<text x="462" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#F5F5F3">spec.ca.secretName</text>
+<text x="462" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">클러스터 범위 · 키는 이 ns</text>
+<rect x="352" y="396" width="220" height="80" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="352" y="396" width="220" height="80" rx="8" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="462" y="420" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">trust-manager Bundle</text>
+<text x="462" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#F5F5F3">sources: ca.crt 만 참조</text>
+<text x="462" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">클러스터 범위 · ns 선택</text>
+<rect x="708" y="156" width="216" height="80" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="708" y="156" width="216" height="80" rx="8" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="816" y="180" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#6A95D8">Certificate: app-tls</text>
+<text x="816" y="202" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#F5F5F3">issuerRef: corp-ca</text>
+<text x="816" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#8B98A9">duration · renewBefore</text>
+<rect x="708" y="276" width="216" height="80" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="708" y="276" width="216" height="80" rx="8" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="816" y="300" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">Secret: app-tls</text>
+<text x="816" y="322" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#F5F5F3">tls.crt · tls.key · ca.crt</text>
+<text x="816" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">개인키 포함 · 프록시용</text>
+<rect x="708" y="396" width="216" height="80" rx="8" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="708" y="396" width="216" height="80" rx="8" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="816" y="420" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">ConfigMap: corp-ca-bundle</text>
+<text x="816" y="442" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11.5" font-weight="400" fill="#F5F5F3">ca-certificates.crt</text>
+<text x="816" y="462" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">공개 ca.crt 만 마운트</text>
+<line x1="12" y1="516" x2="936" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="538" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="527" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="118" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">중간 CA 키 격리 (핵심)</text>
+<rect x="295" y="527" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="317" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">개인키 보유 영역</text>
+<rect x="446" y="527" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="468" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CRD 서명 · 발급</text>
+<rect x="598" y="527" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="620" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">공개 ca.crt 전파</text>
+</svg>

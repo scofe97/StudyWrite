@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 816" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">openssl verify 체인·CRL 폐기 판정 분기</title><desc id="dd">openssl verify 실행 시 먼저 인증 경로를 만들고 pathlen·purpose를 검사해 위반이면 error 25·26으로 거부한다(1). 서명과 유효 기간 검사는 폐기 검사 뒤에 수행한다. -crl_check 또는 -crl_check_all 옵션이 없으면 폐기된 인증서도 OK로 통과한다(2). -crl_check 지정 시 CRL의 존재와 nextUpdate 만료를 검사하며 누락·만료면 error 3·12로 실패한다(3). 유효한 CRL에서 리프 일련번호(1001)가 Revoked면 error 23으로 차단하고(4), Valid(1003)이면 -crl_check_all 여부에 따라 리프만 통과시키거나(5) 상위 root.crl까지 대조해 최종 통과한다(6).</desc>
+<rect width="944" height="816" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">OPENSSL VERIFY · CRL REVOCATION DECISION TREE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">openssl verify 체인·CRL 폐기 판정 분기</text>
+<text x="12" y="74" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">폐기 검사 옵션이 없으면 폐기 검증이 생략되며, 지정 후에는 CRL nextUpdate 만료와 상위 CA CRL 누락이 실패 분기를 가릅니다</text>
+<path d="M 248 132 L 248 176" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<path d="M 396 200 L 532 200" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="464" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">위반</text>
+<path d="M 248 224 L 248 268" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="264" y="250" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">통과</text>
+<path d="M 372 300 L 532 300" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="452" y="288" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">미지정</text>
+<path d="M 248 332 L 248 376" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="264" y="358" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">지정</text>
+<path d="M 384 412 L 532 412" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="458" y="400" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">만료 · 누락</text>
+<path d="M 248 448 L 248 492" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<text x="264" y="474" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">유효</text>
+<path d="M 380 528 L 532 528" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="456" y="516" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F0616D">Revoked (1001)</text>
+<path d="M 248 564 L 248 608" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<text x="264" y="590" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Valid (1003)</text>
+<path d="M 372 640 L 452 640" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="412" y="628" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">지정</text>
+<path d="M 684 640 L 748 640" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="716" y="628" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">통과</text>
+<path d="M 248 672 L 248 712" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="264" y="696" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">미지정</text>
+<rect x="112" y="96" width="272" height="36" rx="18" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="248" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: openssl verify 실행</text>
+<text x="532" y="119" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">서명 · 유효 기간 검사는 폐기 검사 뒤에 수행</text>
+<rect x="100" y="176" width="296" height="48" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="248" y="196" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 경로 · pathlen · purpose 검사</text>
+<text x="248" y="216" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">-CAfile · -untrusted · -purpose</text>
+<rect x="532" y="180" width="380" height="40" rx="20" fill="#F0616D16" stroke="#F0616D" stroke-width="1.3"/>
+<text x="722" y="205" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">거부 (error 25 · error 26)</text>
+<polygon points="248,268 372,300 248,332 124,300" fill="#161B22" stroke="#E3B341" stroke-width="1.3"/>
+<text x="248" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">2 -crl_check(_all)?</text>
+<rect x="532" y="280" width="380" height="40" rx="20" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="722" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">폐기 미검사 (OK 반환 주의)</text>
+<polygon points="248,376 384,412 248,448 112,412" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<text x="248" y="410" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">3 CRL 존재 ·</text>
+<text x="248" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">nextUpdate 유효?</text>
+<rect x="532" y="392" width="380" height="40" rx="20" fill="#F0616D16" stroke="#F0616D" stroke-width="1.3"/>
+<text x="722" y="417" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">실패 (error 12 만료 · error 3 누락)</text>
+<polygon points="248,492 380,528 248,564 116,528" fill="#161B22" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="248" y="526" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">4 리프 serial이</text>
+<text x="248" y="544" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">CRL 목록에 있음?</text>
+<rect x="532" y="508" width="380" height="40" rx="20" fill="#F0616D16" stroke="#F0616D" stroke-width="1.3"/>
+<text x="722" y="533" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">차단 (error 23 certificate revoked)</text>
+<polygon points="248,608 372,640 248,672 124,640" fill="#161B22" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="248" y="645" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">5 -crl_check_all?</text>
+<rect x="452" y="614" width="232" height="52" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="568" y="636" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">6 상위 CA CRL 대조</text>
+<text x="568" y="656" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">root.crl 누락 시 error 3</text>
+<rect x="748" y="620" width="164" height="40" rx="20" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="830" y="645" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">전체 체인 OK</text>
+<rect x="128" y="712" width="240" height="36" rx="18" fill="#3FB98C16" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="248" y="735" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">리프 검증 통과 (OK)</text>
+<line x1="12" y1="768" x2="896" y2="768" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="790" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="780" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="118" y="790" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">체인 · CRL 조회</text>
+<rect x="240" y="780" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="262" y="790" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">CRL 유효 판정 (초점)</text>
+<rect x="418" y="780" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="440" y="790" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">검증 통과 (OK)</text>
+<rect x="554" y="780" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="576" y="790" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">폐기 미검사 주의</text>
+<rect x="697" y="780" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="719" y="790" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">폐기 · 만료 · 누락 거부</text>
+</svg>

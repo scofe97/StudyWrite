@@ -97,7 +97,7 @@ updated: 2026-12-30
 
 ### 네트워킹 (`networking/`)
 
-- 01 — Service·Ingress 운영과 진단: [Ingress TLS 와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md), [Service·Ingress 접속 불가 진단](networking/01-02.Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md)
+- 01 — Service·Ingress 운영과 진단: [Ingress TLS 와 Secret 갱신](networking/01-01.Ingress%20TLS%C2%B7Secret%20%EA%B0%B1%EC%8B%A0.md), [Service·Ingress 접속 불가 진단](networking/01-02.Service%C2%B7Ingress%20%EC%A0%91%EC%86%8D%20%EB%B6%88%EA%B0%80%20%EC%A7%84%EB%8B%A8.md), [cert-manager·Private CA·갱신·충돌](networking/01-03.cert-manager%C2%B7Private%20CA%C2%B7%EA%B0%B1%EC%8B%A0%C2%B7%EC%B6%A9%EB%8F%8C.md), [앱·Ingress·Mesh mTLS 비교](networking/01-04.%EC%95%B1%C2%B7Ingress%C2%B7Mesh%20mTLS%20%EB%B9%84%EA%B5%90.md)
 - 02 — CNI 와 가상화 네트워크: [포트 보안·CNI 오버레이 선택](networking/02-01.%ED%8F%AC%ED%8A%B8%20%EB%B3%B4%EC%95%88%C2%B7CNI%20%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4%20%EC%84%A0%ED%83%9D.md) — 포트 보안 차단 원리, 해결 세 갈래, Calico 오버레이·BGP 와 MTU 계산, [클러스터 망 분리와 API 서버 주소 변경](networking/02-02.%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EB%A7%9D%20%EB%B6%84%EB%A6%AC%EC%99%80%20API%20%EC%84%9C%EB%B2%84%20%EC%A3%BC%EC%86%8C%20%EB%B3%80%EA%B2%BD.md) — 관리·서비스·스토리지 NIC 분리, Octavia API LB, 운영 중 API 주소 변경
 - 03 — Ingress 이전과 외부 연결: [Ingress·Istio·Gateway API 전환](networking/03-01.Ingress%C2%B7Istio%C2%B7Gateway%20API%20%EC%A0%84%ED%99%98.md) — NGINX 어노테이션 1:1 매핑, 라우트·인증 정책 이관, 병행 LB 무중단 전환, [Gateway API 데이터플레인 관측·메트릭](networking/03-02.Gateway%20API%20%EB%8D%B0%EC%9D%B4%ED%84%B0%ED%94%8C%EB%A0%88%EC%9D%B8%20%EA%B4%80%EC%B8%A1%C2%B7%EB%A9%94%ED%8A%B8%EB%A6%AD.md) — 5대 구현체 메트릭 엔드포인트, 설정 거부·인증서 만료 감지, 카디널리티 억제
   - 후보 · 우선순위 중 · selector 없는 Service 와 EndpointSlice 로 클러스터 밖 VM 을 Ingress 뒤에 두기

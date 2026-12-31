@@ -53,7 +53,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 본문 85편입니다(README·STATE 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+> 제품별 현재 본문 95편입니다(README·STATE·`cmd/` 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
 
 - `istio/` 13편 — 01 데이터 플레인 · 02 컨트롤 플레인 · 03 트래픽 관리 · 04 확장 · 05 보안 · 06 관측성
 - `knative/` 4편 — 01 Serving · 02 Eventing
@@ -69,7 +69,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 - API — 01 접속과 인증 · 02 조회와 출력 · 03 API 서버 상태 · 04 List-Watch·Informer·resourceVersion·410 Gone
 - 워크로드 — 01 파드 수명과 갱신(파드 템플릿 변경·재기동) · 02 자원 한도와 장애 사례
 - 네트워킹
-  - 01 Service·Ingress 운영·진단 · 02 CNI·가상화 네트워크(포트 보안·오버레이·망 분리·API 주소 변경)
+  - 01 Service·Ingress·cert-manager·mTLS 운영·진단 · 02 CNI·가상화 네트워크(포트 보안·오버레이·망 분리·API 주소 변경)
   - 03 Ingress 이전·외부 연결(Istio·Gateway API) · 04 트래픽 분할·NetworkPolicy
 - 스토리지 — 01 PVC 수명과 장애(CSI 교체·PV 이전)
 - 보안

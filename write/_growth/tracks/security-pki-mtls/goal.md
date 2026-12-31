@@ -40,7 +40,7 @@
   - [network/01-01](../../../02_os/docs/network/01-01.TLS%201.2·1.3%20비교.md) — TLS 1.2·1.3 핸드셰이크·서명 비교
   - [proxy/01-04](../../../02_os/docs/proxy/01-04.SSL%20certificate%20chains·crt.md) — 인증서 사슬 순서·OpenSSL 검증 (§1·§4)
   - [network/01-05](../../../02_os/docs/network/01-05.사설%20Root%20CA·신뢰%20저장소%20배포.md) — 사설 Root CA 와 OS·JVM·브라우저 신뢰 배포
-  - `02_os/docs/network/01-06` (작성 예정) — OpenSSL X.509 확장·사설 2계층 CA(`pathlen:0`)·CRL
+  - [network/01-09](../../../02_os/docs/network/01-09.OpenSSL%20X.509·사설%202계층%20CA·CRL.md) — OpenSSL X.509 확장·사설 2계층 CA(`pathlen:0`)·CRL
 - **2단계 · 폐쇄망 Air-gap·Harbor·CVE 실측·수동 mTLS (G2)**
   - [network/02-01](../../../02_os/docs/network/02-01.bind9·Split%20DNS.md) — `bind9` 권한 영역과 Split DNS
   - [architecture/02-03](../../../08_cloud/docs/kubernetes/architecture/02-03.이미지%20pull·폐쇄망%20반입.md) — 사설 CA·미러·폐쇄망 이미지 반입 (§3·§5~§7)
@@ -59,7 +59,7 @@
   - [openshift/01-01](../../../08_cloud/docs/openshift/01-01.Ingress·Route%20TLS%20인증서%20전파.md) — OpenShift Ingress·Route TLS 인증서 전파
   - [openshift/03-01](../../../08_cloud/docs/openshift/03-01.이미지%20레지스트리·insecureRegistries·additionalTrustedCA.md) — OpenShift 레지스트리·`additionalTrustedCA`
 - **4단계 · `cert-manager` Private CA·시크릿 외부화 (G3 후반)**
-  - `08_cloud/docs/kubernetes/networking/01-03` (작성 예정) — `cert-manager`·Private CA·갱신·충돌
+  - [networking/01-03](../../../08_cloud/docs/kubernetes/networking/01-03.cert-manager·Private%20CA·갱신·충돌.md) — `cert-manager`·Private CA·갱신·충돌
   - [networking/01-01 §2](../../../08_cloud/docs/kubernetes/networking/01-01.Ingress%20TLS·Secret%20갱신.md#2-무중단-갱신과-gitops-경계) — 무중단 갱신·리프 vs CA 경계 (§2·§3 재확인)
   - [secrets/01-01](../../../07_devops/docs/secrets/01-01.CI-CD·GitOps%20자격증명%20통합.md) — CI/CD·GitOps 자격증명과 `robot$` 최소 권한 분리
   - [secrets/01-02](../../../07_devops/docs/secrets/01-02.GitOps%20시크릿%20관리%20패턴%20비교.md) — ESO·Sealed Secrets `strict` 외부 시크릿 전환
@@ -71,7 +71,7 @@
   - [istio/03-02](../../../08_cloud/docs/istio/03-02.Gateway·TLS%20종료·ext-authz.md) — Gateway TLS 종료와 mTLS 포트 예외 (§1·§3)
   - [istio-in-action/10-01](../../../08_cloud/book/istio-in-action/10-01.프록시는%20다%20알고%20있고%20사람은%20못%20읽는다.md) — Envoy 디버깅·로그 판독 (§2~§6)
   - [istio-in-action/13-01](../../../08_cloud/book/istio-in-action/13-01.자동으로%20되던%20일이%20목록이%20되어%20나타난다.md) — 외부 VM 메시 편입·`WorkloadGroup`/`WorkloadEntry`·DNS 프록시
-  - `08_cloud/docs/kubernetes/networking/01-04` (작성 예정) — 앱·Ingress·Mesh(SPIFFE) mTLS 비교
+  - [networking/01-04](../../../08_cloud/docs/kubernetes/networking/01-04.앱·Ingress·Mesh%20mTLS%20비교.md) — 앱·Ingress·Mesh(SPIFFE) mTLS 비교
 
 ### 선택 문서 (막힐 때·심화 시 참조)
 
