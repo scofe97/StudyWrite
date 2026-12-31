@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 612" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">5초 리셋 버그(c9399f21)와 고정 마감(151d95a1) 대조</title><desc id="dd">0~30초 시간축 위에서 상단 버그 커널(c9399f21, 운영 실측)은 타 요청 9건이 깨울 때마다 5*HZ 대기창이 리셋돼 9초 앱 타임아웃을 넘어 28.63초까지 정지하는 반면, 하단 수정 커널(151d95a1, 계산상·실측 아님)은 타 요청이 깨워도 최초 jiffies+5*HZ 고정 마감에 5초 대기 포기로 돌아가는 차이를 대조하는 간트 타임라인 도식.</desc>
+<rect width="960" height="612" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">GANTT · 02-02 §3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">5초 리셋 버그(c9399f21)와 고정 마감(151d95a1) 대조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">커널 대기 5초 · 앱 타임아웃 9초 (시작: 닫힘 상태에서 seqid=2를 받은 요청 B)</text>
+<text x="200" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">0s</text>
+<line x1="200" y1="120" x2="200" y2="544" stroke="#F5F5F314" stroke-width="0.9"/>
+<text x="320" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">5s</text>
+<line x1="320" y1="120" x2="320" y2="544" stroke="#F5F5F314" stroke-width="0.9"/>
+<text x="440" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">10s</text>
+<line x1="440" y1="120" x2="440" y2="544" stroke="#F5F5F314" stroke-width="0.9"/>
+<text x="560" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">15s</text>
+<line x1="560" y1="120" x2="560" y2="544" stroke="#F5F5F314" stroke-width="0.9"/>
+<text x="680" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">20s</text>
+<line x1="680" y1="120" x2="680" y2="544" stroke="#F5F5F314" stroke-width="0.9"/>
+<text x="800" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">25s</text>
+<line x1="800" y1="120" x2="800" y2="544" stroke="#F5F5F314" stroke-width="0.9"/>
+<text x="920" y="112" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">30s</text>
+<line x1="920" y1="120" x2="920" y2="544" stroke="#F5F5F314" stroke-width="0.9"/>
+<line x1="16" y1="120" x2="940" y2="120" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<rect x="16" y="132" width="928" height="192" rx="6" fill="#F5F5F305" stroke="#F5F5F324" stroke-width="1"/>
+<text x="32" y="156" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">A · c9399f21 실측</text>
+<rect x="16" y="344" width="928" height="200" rx="6" fill="#F5F5F305" stroke="#F5F5F324" stroke-width="1"/>
+<text x="32" y="368" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">B · 151d95a1 계산</text>
+<line x1="416" y1="140" x2="416" y2="324" stroke="#F0616D" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="424" y="156" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">9s 앱 500</text>
+<line x1="887" y1="140" x2="887" y2="324" stroke="#E3B341" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="879" y="156" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">28.6s 해제</text>
+<line x1="320" y1="352" x2="320" y2="544" stroke="#F08A59" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="330" y="368" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">5s 고정 마감</text>
+<text x="188" y="192" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">요청 B open()</text>
+<rect x="200" y="174" width="687" height="28" rx="4" fill="#F0616D18" stroke="#F0616D" stroke-width="1.1"/>
+<text x="543" y="193" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">28.6s 정지</text>
+<text x="188" y="244" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">5*HZ 리셋창</text>
+<rect x="202" y="226" width="37" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="243" y="226" width="8" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="255" y="226" width="65" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="324" y="226" width="73" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="401" y="226" width="83" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="488" y="226" width="70" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="562" y="226" width="85" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="651" y="226" width="111" height="28" rx="4" fill="#E3B34118" stroke="#E3B341" stroke-width="1.1"/>
+<text x="706" y="245" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">4.78s</text>
+<rect x="766" y="226" width="119" height="28" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="825" y="245" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">5.1s 무요청</text>
+<text x="188" y="296" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">타 요청 (9건)</text>
+<rect x="239" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="251" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="320" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="397" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="484" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="558" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="563" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="647" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="762" y="280" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="783" y="296" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#6A95D8">간격 &lt;5s 깨움</text>
+<text x="188" y="404" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">요청 B open()</text>
+<rect x="200" y="386" width="120" height="28" rx="4" fill="#F08A5924" stroke="#F08A59" stroke-width="1.6"/>
+<text x="260" y="405" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">5s 대기 포기</text>
+<text x="334" y="404" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">계산상(실측 아님)</text>
+<text x="188" y="456" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">남은 시간 대기</text>
+<rect x="202" y="438" width="37" height="28" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="243" y="438" width="8" height="28" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<rect x="255" y="438" width="63" height="28" rx="4" fill="#3FB98C18" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="334" y="456" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">리셋 없이 종료</text>
+<text x="188" y="508" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">타 요청 깨움</text>
+<rect x="239" y="492" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<rect x="251" y="492" width="4" height="24" rx="2" fill="#6A95D844" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="334" y="508" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#6A95D8">깨워도 마감 고정</text>
+<line x1="12" y1="564" x2="940" y2="564" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="586" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="575" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">타 요청 깨움</text>
+<rect x="199" y="575" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="219" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">5*HZ 리셋 구간</text>
+<rect x="333" y="575" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="353" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">장시간 정지 · 500</text>
+<rect x="488" y="575" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="508" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">5s 대기 포기 (강조)</text>
+<rect x="656" y="575" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="676" y="586" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">정상 만료 구간</text>
+</svg>

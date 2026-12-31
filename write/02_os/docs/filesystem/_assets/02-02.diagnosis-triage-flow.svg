@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 828" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">NFSv4.1 open(2) 정지 원인 판별 흐름</title><desc id="dd">같은 노드에서 open(2)이 수십 초 정지했을 때 tracepoint와 패킷으로 (1) 서버 seqid=2 상태의 낡은 CLOSE(seqid=1) 응답이 OLD_STATEID인지 OK인지, (2) 같은 other의 seqid=2 대기인지, (3) 5초 초과 대기 후 마지막 타 요청 약 5초 뒤 해제되는지를 순서대로 판별해 비표준 NAS 결함과 커널 5초 리셋 버그를 확정하는 분기 흐름도.</desc>
+<rect width="960" height="828" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · 02-02 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">NFSv4.1 open(2) 정지 원인 판별 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 같은 노드 open(2) 수십 초 정지 시 tracepoint·패킷 확보 후 3단계 판별</text>
+<path d="M 288 136 L 288 174" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 476 232 L 610 232" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="544" y="218" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">OLD_STATEID</text>
+<path d="M 288 288 L 288 326" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="304" y="312" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">OK 수락</text>
+<path d="M 288 376 L 288 414" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 476 460 L 610 460" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="544" y="446" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#6A95D8">아니오</text>
+<path d="M 288 504 L 288 542" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="304" y="528" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">예</text>
+<path d="M 476 600 L 610 600" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="544" y="586" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">아니오</text>
+<path d="M 288 656 L 288 694" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)"/>
+<text x="304" y="680" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">예</text>
+<rect x="148" y="96" width="280" height="40" rx="20" fill="#0D1117"/>
+<rect x="148" y="96" width="280" height="40" rx="20" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="288" y="121" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">open(2) 수십 초 정지</text>
+<polygon points="288,176 476,232 288,288 100,232" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="288" y="218" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">1. 서버 seqid=2 상태</text>
+<text x="288" y="237" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">낡은 CLOSE(seqid=1)</text>
+<text x="288" y="256" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">서버 응답?</text>
+<rect x="612" y="208" width="248" height="48" rx="20" fill="#0D1117"/>
+<rect x="612" y="208" width="248" height="48" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="736" y="228" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">표준 검증 정상</text>
+<text x="736" y="248" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">다른 병목 점검</text>
+<rect x="160" y="328" width="256" height="48" rx="6" fill="#0D1117"/>
+<rect x="160" y="328" width="256" height="48" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="288" y="348" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">비표준 NAS 결함</text>
+<text x="288" y="368" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">낡은 CLOSE 수락</text>
+<polygon points="288,416 476,460 288,504 100,460" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="288" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">2. 같은 other</text>
+<text x="288" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">seqid=2 대기?</text>
+<rect x="612" y="436" width="248" height="48" rx="20" fill="#0D1117"/>
+<rect x="612" y="436" width="248" height="48" rx="20" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="736" y="456" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#6A95D8">다른 원인 점검</text>
+<text x="736" y="476" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">경합 패턴 불일치</text>
+<polygon points="288,544 476,600 288,656 100,600" fill="#0D1117"/>
+<polygon points="288,544 476,600 288,656 100,600" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="288" y="586" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">3. 5초 초과 대기 후</text>
+<text x="288" y="605" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">마지막 타 요청</text>
+<text x="288" y="624" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">약 5초 뒤 해제?</text>
+<rect x="612" y="576" width="248" height="48" rx="20" fill="#0D1117"/>
+<rect x="612" y="576" width="248" height="48" rx="20" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="736" y="596" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">다른 지연 점검</text>
+<text x="736" y="616" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">리셋 패턴 불일치</text>
+<rect x="144" y="696" width="288" height="52" rx="20" fill="#0D1117"/>
+<rect x="144" y="696" width="288" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="288" y="718" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">커널 리셋 버그 확정</text>
+<text x="288" y="738" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">NAS·커널·락 대응</text>
+<line x1="12" y1="780" x2="940" y2="780" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="802" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="791" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="802" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">판별 단계 · 분기</text>
+<rect x="228" y="791" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="248" y="802" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">표준 서버 정상</text>
+<rect x="356" y="791" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="376" y="802" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">조건 확인 · 타 지연</text>
+<rect x="521" y="791" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="541" y="802" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">리셋 판정 (강조)</text>
+<rect x="665" y="791" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="685" y="802" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">NAS 결함 · 버그 확정</text>
+</svg>

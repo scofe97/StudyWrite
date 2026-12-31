@@ -26,6 +26,7 @@ updated: "2026-12-31"
   - [01-03.드롭인 설정 계층·사전순 병합](./01-03.%EB%93%9C%EB%A1%AD%EC%9D%B8%20%EC%84%A4%EC%A0%95%20%EA%B3%84%EC%B8%B5%C2%B7%EC%82%AC%EC%A0%84%EC%88%9C%20%EB%B3%91%ED%95%A9.md) — 3계층 동명 마스킹·C 로케일 ASCII 사전순·4가지 병합 의미론·도구별 확장자 필터와 백업 격리
 - `02` 네트워크 파일시스템 (`NFS`)
   - [02-01.NFSv4·exports·마운트](./02-01.NFSv4%C2%B7exports%C2%B7%EB%A7%88%EC%9A%B4%ED%8A%B8.md) — NFSv4 단일 포트·`exports` 공백 함정·`root_squash`·`idmap`·`mount.nfs` 위임·`hard`/`ESTALE`/`statfs` 진단
+  - [02-02.NFSv4.1 stateid·OPEN-CLOSE 경합](./02-02.NFSv4.1%20stateid%C2%B7OPEN-CLOSE%20%EA%B2%BD%ED%95%A9.md) — `seqid` 경합·`5*HZ` 버그·tracepoint 진단·락 한계
   - 확장 후보: `autofs` · `x-systemd.automount` 지연 마운트와 `SMB/CIFS` 비교
 - `03` 로컬 파일시스템·파티셔닝·LVM·ZFS
   - [03-01.로컬 파일시스템·파티셔닝·LVM](./03-01.%EB%A1%9C%EC%BB%AC%20%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%C2%B7%ED%8C%8C%ED%8B%B0%EC%85%94%EB%8B%9D%C2%B7LVM.md) — `ext4`·`XFS`·`btrfs`·`ZFS` 선택 기준, MBR/GPT·`fstab`, LVM 계층 확장·축소 순서와 스냅샷
