@@ -9,22 +9,22 @@ related:
   - ../../../02_os/network-keywords.md
   - ../karpenter/README.md
   - ../../book/networking-and-kubernetes/06-01.AWS%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%82%B9%EA%B3%BC%20EKS%20%E2%80%94%20VPC%20%EB%B6%80%ED%92%88%EC%9C%BC%EB%A1%9C%20%EC%A1%B0%EB%A6%BD%ED%95%98%EB%8A%94%20%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0.md
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 # 클라우드 공급자 운영
 
 ---
 
-> AWS·GCP·Azure 의 신원, 네트워크, 데이터·재해 복구, 비용, 관측·자동화를 공급자 공식 문서 기준으로 정리하는 자리입니다. 현재 01~04장 6편이 작성되어 있으며, 공급자별 폴더를 나누지 않고 공통 개념 축으로 관리합니다.
+> AWS·GCP·Azure 의 신원, 네트워크, 데이터·재해 복구, 비용, 관측·자동화를 공급자 공식 문서 기준으로 정리하는 자리입니다. 현재 01~04장 7편이 작성되어 있으며, 공급자별 폴더를 나누지 않고 공통 개념 축으로 관리합니다.
 
 ## 번호별 주제
 
-> 문서 번호는 신원 기반에서 네트워크, 데이터·복구, 비용, 관측·자동화로 이어지는 읽기 순서입니다. 01~04장은 정본 6편과 후속 후보를 함께 묶고, 05장은 예정 자리입니다.
+> 문서 번호는 신원 기반에서 네트워크, 데이터·복구, 비용, 관측·자동화로 이어지는 읽기 순서입니다. 01~04장은 정본 7편과 후속 후보를 함께 묶고, 05장은 예정 자리입니다.
 
 - **01 신원·권한·보안**: IAM 6단계 판정(RCP·SCP·Permission Boundary)과 역할·STS 를 [01-01](01-01.AWS%20IAM%20정책·역할·STS.md)에서 다룹니다. 후속 후보는 `AWS CloudTrail`, `AWS KMS·Secrets Manager`, `AWS GuardDuty·Security Hub·Inspector·Config` 입니다.
 - **02 네트워크·보안 접속**: 멀티 VPC·TGW·PrivateLink·Direct Connect 는 [02-01](02-01.AWS%20VPC·Transit%20Gateway·PrivateLink.md)에서 다룹니다. GCP IAP·AWS SSM 터널과 폐쇄망 경유·비운영 비용 방어는 [02-02](02-02.GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md)에 둡니다. ALB/NLB/GWLB·NAT 포트 고갈·Route 53 은 `02-03` 이후 후속 후보입니다.
-- **03 데이터·저장소·재해 복구**: 4대 DR 등급과 RDS Multi-AZ·PITR·페일오버는 [03-01](03-01.AWS%20DR·Multi-Region·RDS%20PITR.md)에서 다룹니다. 후속 후보는 `AWS S3·EBS`, `AWS ElastiCache`, `GCP BigQuery·Cloud Composer` 입니다.
+- **03 데이터·저장소·재해 복구**: 4대 DR 등급과 RDS Multi-AZ·PITR·페일오버는 [03-01](03-01.AWS%20DR·Multi-Region·RDS%20PITR.md)에서 다룹니다. EBS 볼륨 유형·`st1` 버스트 크레딧·`EBS-optimized` 이중 병목·스트라이핑 내구성은 [03-02](03-02.AWS%20EBS%20볼륨%20유형·버스트·성능.md)에서 다룹니다. 후속 후보는 `AWS S3`, `AWS ElastiCache`, `GCP BigQuery·Cloud Composer` 입니다.
 - **04 비용·FinOps**: AWS 태그·약정(SP/RI)·이그레스·스토리지 절감은 [04-01](04-01.AWS%20비용%20최적화·태깅.md)에서 다룹니다. OpenCost 배분과 파드 `requests` 적정화는 [04-02](04-02.K8s%20FinOps·OpenCost·Right-sizing.md)에서 이어 갑니다.
 - **05 관측·운영 자동화 (예정)**: `AWS CloudWatch` 지표·로그·경보와 `AWS boto3 운영 자동화` 안전성을 다룰 예정 자리입니다.
 
@@ -49,7 +49,7 @@ updated: 2026-12-28
 
 | 키워드 행 (출처·단계) | 판정 | 근거 |
 |---|---|---|
-| EBS 볼륨 유형 — gp2·gp3·io2·Provisioned IOPS·Instance Store (`k8s` 4단계 L97 · 선택) | 후보 | 03장 `AWS S3·EBS` 후보; `gp2`→`gp3` 단가 비교는 `04-01` §4 수록 |
+| EBS 볼륨 유형 — gp2·gp3·io2·Provisioned IOPS·Instance Store (`k8s` 4단계 L97 · 선택) | 이미 있음 | `03-02` (`gp2`→`gp3` 단가 비교는 `04-01` §4 보조) |
 | 노드 오토스케일링 두 방식 — Cluster Autoscaler 와 Karpenter (`k8s` 4단계 L113 · 선택) | 다른 곳 정본 | `karpenter/01-01` |
 | CA 가 AZ 를 고르지 못하는 이유 (`k8s` 4단계 L114 · 추천) | 다른 곳 정본 | `karpenter/01-01` |
 | Karpenter NodePool·EC2NodeClass·weight·consolidation (`k8s` 4단계 L115 · 선택) | 다른 곳 정본 | `karpenter/01-01`·`01-02`; 노드 통합 절감 맥락은 `04-02` §4 보조 |
@@ -99,7 +99,7 @@ updated: 2026-12-28
 | 클라우드 책임 경계·IaaS·PaaS·SaaS·서버리스 (`architecture` 5단계 L119 · 추천) | 다른 곳 정본 | `03_architecture/book/bytebytego-system-design/06-01`; 점진 배포는 `07_devops/docs/gitops/01-01` |
 | 클라우드와 셀프 호스팅 (`data` 1단계 L29 · 추천) | 다른 곳 정본 | `05_data/book/designing-data-intensive-applications/01-03` |
 | 관리형 인메모리 캐시 — ElastiCache (`data` 1단계 L48 · 선택) | 후보 | 03장 `AWS ElastiCache` 후보 |
-| 분산 FS 와 오브젝트 스토어·S3 호환 (`data` 9단계 L223 · 필수) | 후보 | 03장 `AWS S3·EBS` 후보; S3 클래스는 `04-01` §4 |
+| 분산 FS 와 오브젝트 스토어·S3 호환 (`data` 9단계 L223 · 필수) | 후보 | 03장 `AWS S3` 후보; S3 클래스는 `04-01` §4 |
 | MapReduce·Airflow(GCP Cloud Composer) (`data` 9단계 L224 · 추천) | 후보 | 03장 `GCP BigQuery·Cloud Composer` 후보 |
 | 데이터 웨어하우스·데이터 레이크·BigQuery (`data` 9단계 L240 · 선택) | 후보 | 03장 `GCP BigQuery·Cloud Composer` 후보 |
 | Loki 와 LogQL·오브젝트 스토리지 백엔드(S3/MinIO) (`observability` 4단계 L80 · 필수) | 다른 곳 정본 | `06_observability/docs/lgtm/02-01` |

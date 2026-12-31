@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 588" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">LVM 배치와 OpenZFS 다중 vdev 비교</title><desc id="dd">동일 2 TiB × 4 블록 장치 위에서 LVM linear(기본 순차 채움 예시, D3·D4 미사용 회색, 1볼륨 집중 병목), LVM striped(-i 4 -I 64K 고정 순환, 1개 장애 시 LV 손실), OpenZFS 다중 vdev 분산 풀(강조, vdev 4개 동적 분산과 체크섬 탐지, 1개 장애 시 풀 손실) 세 구성을 3개 실행 계층으로 대칭 비교한 아키텍처 도식.</desc>
+<rect width="960" height="588" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 03-04 §4</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">LVM 배치와 OpenZFS 다중 vdev 비교</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">동일 2 TiB × 4 장치 위에서 블록 분산 방식과 무이중화 장애 반경을 비교합니다</text>
+<rect x="16" y="96" width="928" height="108" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="118" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">논리 계층 · 파일시스템</text>
+<rect x="16" y="224" width="928" height="108" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="246" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">볼륨 · 풀 배치 규칙</text>
+<rect x="16" y="352" width="928" height="152" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="32" y="374" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">블록 장치 (2 TiB×4)</text>
+<path d="M 172 188 L 172 258" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 172 316 L 172 386" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 480 188 L 480 258" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 480 316 L 480 386" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 788 188 L 788 258" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 788 316 L 788 386" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="36" y="132" width="272" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="132" width="272" height="56" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="172" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">LVM linear (기본)</text>
+<text x="172" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">순차 채움 (예시)</text>
+<rect x="344" y="132" width="272" height="56" rx="6" fill="#0D1117"/>
+<rect x="344" y="132" width="272" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="480" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">LVM striped</text>
+<text x="480" y="176" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">-i 4 -I 64K</text>
+<rect x="652" y="132" width="272" height="56" rx="6" fill="#0D1117"/>
+<rect x="652" y="132" width="272" height="56" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="788" y="156" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">OpenZFS 다중 vdev</text>
+<text x="788" y="176" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">vdev 4개·체크섬</text>
+<rect x="36" y="260" width="272" height="56" rx="6" fill="#0D1117"/>
+<rect x="36" y="260" width="272" height="56" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.1"/>
+<text x="172" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">1번 볼륨 우선</text>
+<text x="172" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">할당기·초기 병목</text>
+<rect x="344" y="260" width="272" height="56" rx="6" fill="#0D1117"/>
+<rect x="344" y="260" width="272" height="56" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="480" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">고정 64K 순환</text>
+<text x="480" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">증설·재배치 제약</text>
+<rect x="652" y="260" width="272" height="56" rx="6" fill="#0D1117"/>
+<rect x="652" y="260" width="272" height="56" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="788" y="284" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">동적 분산·증설</text>
+<text x="788" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">파일 치유 불가</text>
+<rect x="36" y="388" width="272" height="96" rx="6" fill="#0D1117"/>
+<rect x="36" y="388" width="272" height="96" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<rect x="48" y="400" width="56" height="48" rx="5" fill="#E3B34124" stroke="#E3B341" stroke-width="1.1"/>
+<text x="76" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">D1</text>
+<text x="76" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">100%</text>
+<rect x="112" y="400" width="56" height="48" rx="5" fill="#E3B34124" stroke="#E3B341" stroke-width="1.1"/>
+<text x="140" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">D2</text>
+<text x="140" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">60%</text>
+<rect x="176" y="400" width="56" height="48" rx="5" fill="#8B98A90A" stroke="#8B98A9" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="204" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#8B98A9">D3</text>
+<text x="204" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">미사용</text>
+<rect x="240" y="400" width="56" height="48" rx="5" fill="#8B98A90A" stroke="#8B98A9" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="268" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#8B98A9">D4</text>
+<text x="268" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">미사용</text>
+<text x="172" y="470" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">1볼륨 집중 (예시)</text>
+<rect x="344" y="388" width="272" height="96" rx="6" fill="#0D1117"/>
+<rect x="344" y="388" width="272" height="96" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<rect x="356" y="400" width="56" height="48" rx="5" fill="#6A95D824" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="384" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">D1</text>
+<text x="384" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">S1</text>
+<rect x="420" y="400" width="56" height="48" rx="5" fill="#6A95D824" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="448" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">D2</text>
+<text x="448" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">S2</text>
+<rect x="484" y="400" width="56" height="48" rx="5" fill="#6A95D824" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="512" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">D3</text>
+<text x="512" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">S3</text>
+<rect x="548" y="400" width="56" height="48" rx="5" fill="#F0616D24" stroke="#F0616D" stroke-width="1.1"/>
+<text x="576" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">D4</text>
+<text x="576" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">장애</text>
+<text x="480" y="470" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">1개 장애 → LV 손실</text>
+<rect x="652" y="388" width="272" height="96" rx="6" fill="#0D1117"/>
+<rect x="652" y="388" width="272" height="96" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<rect x="664" y="400" width="56" height="48" rx="5" fill="#3FB98C24" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="692" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">D1</text>
+<text x="692" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">B1</text>
+<rect x="728" y="400" width="56" height="48" rx="5" fill="#3FB98C24" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="756" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">D2</text>
+<text x="756" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">B2</text>
+<rect x="792" y="400" width="56" height="48" rx="5" fill="#3FB98C24" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="820" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">D3</text>
+<text x="820" y="438" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">B3</text>
+<rect x="856" y="400" width="56" height="48" rx="5" fill="#F0616D24" stroke="#F0616D" stroke-width="1.1"/>
+<text x="884" y="419" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F0616D">D4</text>
+<text x="884" y="438" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">장애</text>
+<text x="788" y="470" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">1개 장애 → 풀 손실</text>
+<line x1="12" y1="536" x2="940" y2="536" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="558" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="547" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="104" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">순차 병목</text>
+<rect x="178" y="547" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="198" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">고정 스트라이프</text>
+<rect x="311" y="547" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="331" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">OpenZFS (강조)</text>
+<rect x="451" y="547" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="471" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">동적 병렬 분산</text>
+<rect x="579" y="547" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="599" y="558" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">무이중화 손실</text>
+</svg>

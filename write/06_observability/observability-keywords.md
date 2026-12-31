@@ -10,7 +10,7 @@ related:
   - ../02_os/os-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/network-keywords.md
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # 관측 가능성 개발 키워드
@@ -92,7 +92,7 @@ updated: 2026-12-30
 | 기준 성능 개선과 복구 | 추천 | | Distributed Tracing 8·9장 |
 | 로그 검색 백엔드 — 색인 · 매핑 · 애널라이저 | 선택 | [데이터 색인](../06_observability/book/dgos_opensearch/04-01.%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%83%89%EC%9D%B8%20%E2%80%94%20%EC%9D%B8%EB%8D%B1%EC%8A%A4%C2%B7%EB%A7%A4%ED%95%91%C2%B7%EC%95%A0%EB%84%90%EB%9D%BC%EC%9D%B4%EC%A0%80.md) · [검색 핵심 API](../06_observability/book/dgos_opensearch/05-01.%EA%B2%80%EC%83%89%20%ED%95%B5%EC%8B%AC%20API%20%E2%80%94%20%EC%BF%BC%EB%A6%AC%20%EC%B2%98%EB%A6%AC%EC%99%80%20leaf%20%EC%BF%BC%EB%A6%AC.md) | OpenSearch 4·5장 |
 | 로그 분석과 시각화 · 집계 | 선택 | [분석과 시각화](../06_observability/book/dgos_opensearch/07-01.%EB%B6%84%EC%84%9D%EA%B3%BC%20%EC%8B%9C%EA%B0%81%ED%99%94%20%E2%80%94%20%EC%A7%91%EA%B3%84%C2%B7%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C%C2%B7%EA%B4%80%EC%B8%A1%EC%84%B1.md) | OpenSearch 7장 |
-| 검색 백엔드 운영 — 지표 · 백업 · DR · Elasticsearch·OpenSearch 샤드·레플리카 · 인덱스 수명주기(ILM · ISM) | 선택 | [모니터링·백업·복구](../06_observability/book/dgos_opensearch/13-01.%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%C2%B7%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC%20%E2%80%94%20%EC%A7%80%ED%91%9C%C2%B7admission%20control%C2%B7DR.md) | OpenSearch 13장 |
+| 검색 백엔드 운영 — 지표 · 백업 · DR · Elasticsearch·OpenSearch 샤드·레플리카 · 인덱스 수명주기(ILM · ISM) | 선택 | [모니터링·백업·복구](../06_observability/book/dgos_opensearch/13-01.%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%C2%B7%EB%B0%B1%EC%97%85%C2%B7%EB%B3%B5%EA%B5%AC%20%E2%80%94%20%EC%A7%80%ED%91%9C%C2%B7admission%20control%C2%B7DR.md) · [OpenZFS recordsize·압축·Direct IO](../02_os/docs/filesystem/03-04.OpenZFS%20recordsize%C2%B7%EC%95%95%EC%B6%95%C2%B7Direct%20IO.md) · [AWS EBS 볼륨 유형·버스트·성능](../08_cloud/docs/public-cloud/03-02.AWS%20EBS%20%EB%B3%BC%EB%A5%A8%20%EC%9C%A0%ED%98%95%C2%B7%EB%B2%84%EC%8A%A4%ED%8A%B8%C2%B7%EC%84%B1%EB%8A%A5.md) | OpenSearch 13장 |
 
 
 

@@ -3,8 +3,8 @@ title: lvm 참조 시트
 tags: [linux, cheatsheet, lvm, lvm2, storage, xfs, ext4, snapshot, cli, reference]
 status: draft
 source:
-  - Ubuntu 26.04 VM 로컬 `man` 원문 — lvm(8), pvcreate(8), vgcreate(8), vgextend(8), lvcreate(8), lvextend(8), lvreduce(8), lvconvert(8), pvs(8), vgs(8), lvs(8), lvremove(8), vgremove(8), pvremove(8) (lvm2 2.03.31-2ubuntu3)
-  - Ubuntu 26.04 VM 로컬 `man` 원문 — xfs_growfs(8), xfs(5) (xfsprogs 6.18.0-3), resize2fs(8) (e2fsprogs 1.47.2-3ubuntu4)
+  - Ubuntu 26.04 VM 로컬 `man` 원문 — lvm(8), pvcreate(8), vgcreate(8), vgextend(8), lvcreate(8), lvextend(8), lvreduce(8), lvconvert(8), pvs(8), vgs(8), lvs(8), lvremove(8), vgremove(8), pvremove(8), lvmraid(7), vgreduce(8) (lvm2 2.03.31-2ubuntu3)
+  - Ubuntu 26.04 VM 로컬 `man` 원문 — mkfs.xfs(8), xfs_growfs(8), xfs(5) (xfsprogs 6.18.0-3), resize2fs(8) (e2fsprogs 1.47.2-3ubuntu4)
   - Linux Kernel Documentation — Device-mapper snapshot support
 related:
   - ../README.md
@@ -12,7 +12,7 @@ related:
   - ./dd.md
   - ../../filesystem/03-01.%EB%A1%9C%EC%BB%AC%20%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%C2%B7%ED%8C%8C%ED%8B%B0%EC%85%94%EB%8B%9D%C2%B7LVM.md
   - ../../../book/learning-modern-linux/05-02.%ED%82%A4%EC%9A%B8%20%EB%95%8C%EB%8A%94%20%EC%95%84%EB%9E%98%20%EC%B8%B5%EB%B6%80%ED%84%B0%20%EC%A4%84%EC%9D%BC%20%EB%95%8C%EB%8A%94%20%EC%9C%84%20%EC%B8%B5%EB%B6%80%ED%84%B0.md
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # lvm 참조 시트
@@ -25,7 +25,7 @@ updated: "2026-12-30"
 
 > LVM 명령 묶음은 블록 장치와 파일시스템 사이에 논리 볼륨 계층을 두어 공간을 묶고 늘리거나 줄입니다.
 
-이 시트는 Ubuntu 26.04.1 LTS VM(OrbStack, aarch64)에서 실측했습니다. 커널은 `7.3.7-orbstack` 입니다. 패키지는 `lvm2` 2.03.31-2ubuntu3, `xfsprogs` 6.18.0-3, `e2fsprogs` 1.47.2-3ubuntu4, `util-linux` 2.41.3-3ubuntu2.2 입니다. PV·VG·LV 생성과 확장, ext4 축소, 역순 해제는 직접 실행했습니다.
+이 시트는 Ubuntu 26.04.1 LTS VM(OrbStack, aarch64)에서 실측했습니다. 커널은 `7.3.7-orbstack` 입니다. 패키지는 `lvm2` 2.03.31-2ubuntu3, `xfsprogs` 6.18.0-3, `e2fsprogs` 1.47.2-3ubuntu4, `util-linux` 2.41.3-3ubuntu2.2 입니다. PV·VG·LV 생성과 확장, ext4 축소, striped 생성, 역순 해제는 직접 실행했습니다.
 
 다만 이 VM 커널은 `dm-snapshot` 타깃을 지원하지 않습니다. 그래서 `lvcreate -s` 실패(`rc=3`)만 실측했습니다. 스냅샷 마운트(`mount -o ro,nouuid`)와 `Data%` 조회, `lvconvert --merge` 는 미실행입니다. 이 셋은 `man` 원문 근거로 적었습니다.[^orb-env] PV·VG·LV 개념과 CoW 내부 구조는 [로컬 파일시스템·파티셔닝·LVM](../../filesystem/03-01.%EB%A1%9C%EC%BB%AC%20%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%C2%B7%ED%8C%8C%ED%8B%B0%EC%85%94%EB%8B%9D%C2%B7LVM.md)에서 다룹니다. CoW 는 Copy-on-Write 로, 변경 시 원본을 덮어쓰기 전에 기존 블록을 스냅샷 영역에 복사해 두는 방식입니다.
 
@@ -40,6 +40,7 @@ updated: "2026-12-30"
 pvcreate 장치...
 vgcreate VG PV...
 lvcreate -L 크기 -n LV VG
+lvcreate --type striped -i N -I KiB -L 크기 -n LV VG
 pvs | vgs | lvs
 vgextend VG PV...
 lvextend [-r] -L +크기 /dev/VG/LV
@@ -131,7 +132,7 @@ lvs: unrecognized option '--badopt'
 
 ## 유스케이스
 
-> 실제 디스크(`/dev/vd*`, `/dev/sd*`)와 시스템 기존 VG 는 건드리지 않고 루프백 이미지와 전용 `vg_cmdlab` 만 씁니다.
+> 실제 디스크(`/dev/vd*`, `/dev/sd*`)와 시스템 기존 VG 는 건드리지 않고 루프백 이미지와 전용 `vg_cmdlab`·`vg_strlab` 만 씁니다.
 
 ### 실습 준비
 
@@ -424,6 +425,131 @@ rm -rf /tmp/cmdlab-lvm
 
 실제 서버의 영구 마운트 볼륨이라면 `lvremove` 전에 `/etc/fstab` 항목도 함께 지워 부팅 실패를 막습니다.
 
+### striped LV 생성 (-i · -I)
+
+> 기본 `linear` 와 달리 여러 PV 에 블록을 병렬 분산하려면 `-i`(필요하면 `-I`)를 지정해 `striped` LV 를 만듭니다.
+
+`lvcreate` 에서 `--type` 과 `-i` 를 모두 생략하면 `linear` 가 됩니다. 반대로 `-i 2` 이상을 주면 `--type striped` 를 생략해도 `striped` 세그먼트가 생성됩니다.[^striped-man]
+
+`linear` 는 첫 PV 부터 차례로 채웁니다. 그래서 LV 가 첫 PV 안에 머무는 동안만 그 PV 의 성능 한도에 묶입니다. 병렬 분산이 필요하면 RAID0 상당 구성인 `striped` 를 씁니다. RAID0 은 패리티 없이 여러 디스크에 데이터를 번갈아 기록하는 방식입니다. 커널이 `striped` 타깃을 지원해야 합니다.
+
+- 실행 전 확인: `sudo vgs vg_strlab` 이 이미 조회되면 실행하지 마십시오(끝의 정리 명령이 해당 VG 의 LV 를 모두 삭제합니다).
+- 무이중화 위험: 패리티가 없어 구성 PV 1개만 잃어도 `striped` LV 전체가 유실됩니다.[^lvmraid-man]
+- 포맷 주의: `mkfs.xfs -f` 는 기존 데이터를 지우므로 빈 실습 LV 에서만 실행합니다.
+
+```bash
+# 독립 임시 VG 로 linear 대 striped 생성·XFS 자동 정렬·불균형 확장 실패를 재현한다
+mkdir -p /tmp/cmdlab-lvm-stripe
+truncate -s 700M /tmp/cmdlab-lvm-stripe/pv1.img
+truncate -s 700M /tmp/cmdlab-lvm-stripe/pv2.img
+SPV1=$(sudo losetup --find --show /tmp/cmdlab-lvm-stripe/pv1.img)
+SPV2=$(sudo losetup --find --show /tmp/cmdlab-lvm-stripe/pv2.img)
+sudo pvcreate -q "$SPV1" "$SPV2"
+sudo vgcreate -q vg_strlab "$SPV1" "$SPV2"
+
+# 기본 linear LV(128MiB)와 2-PV striped LV(1GiB)를 같은 VG 에 만든다
+#   --type striped   여러 PV 에 블록을 번갈아 분산한다 (-i 2 이상이면 생략 가능)
+#   -i N             스트라이프에 참여할 PV 개수(stripes)를 정한다
+#   -I KiB           한 PV 에 연속 기록할 청크 크기다 (기본 64KiB, 2의 거듭제곱, PE 이하)
+sudo lvcreate -L 128M -n lv_lin vg_strlab
+sudo lvcreate \
+  --type striped \
+  -i 2 \
+  -I 64 \
+  -L 1G \
+  -n lv_stripe \
+  vg_strlab
+
+# Type(세그먼트 유형)·#Str(참여 PV 수)·Stripe(청크 크기)·Devices(PV 내 시작 PE 번호) 조회
+sudo lvs -o lv_name,vg_name,segtype,stripes,stripe_size,devices vg_strlab
+
+# 1GiB striped LV 에서 mkfs.xfs 자동 정렬 확인 (-f 는 빈 실습 LV 에서만 실행)
+sudo mkfs.xfs -f /dev/vg_strlab/lv_stripe
+
+# PV 별 여유를 확인하고 총여유(240MiB) 이내인 +128M 확장을 시도한다
+sudo pvs -o pv_name,pv_size,pv_free
+sudo lvextend -L +128M /dev/vg_strlab/lv_stripe; echo "rc=$?"
+
+# 2의 거듭제곱이 아닌 크기(-I 48)와 PE(4MiB) 초과 크기(-I 8192)를 대조한다
+sudo lvcreate \
+  --type striped \
+  -i 2 \
+  -I 48 \
+  -L 16M \
+  -n lv_bad1 \
+  vg_strlab; echo "rc=$?"
+sudo lvcreate \
+  --type striped \
+  -i 2 \
+  -I 8192 \
+  -L 16M \
+  -n lv_bad2 \
+  vg_strlab; echo "rc=$?"
+
+# 임시 LV·VG·PV·루프 장치·폴더를 역순으로 지운다
+sudo lvremove -q -y vg_strlab
+sudo vgremove -q -y vg_strlab
+sudo pvremove -q -y "$SPV1" "$SPV2"
+sudo losetup -d "$SPV1" "$SPV2"
+rm -rf /tmp/cmdlab-lvm-stripe
+```
+
+```bash
+# 결과
+  Physical volume "/dev/loop0" successfully created.
+  Physical volume "/dev/loop1" successfully created.
+  Volume group "vg_strlab" successfully created
+  Logical volume "lv_lin" created.
+  Logical volume "lv_stripe" created.
+  LV        VG        Type    #Str Stripe Devices                     
+  lv_lin    vg_strlab linear     1     0  /dev/loop0(0)               
+  lv_stripe vg_strlab striped    2 64.00k /dev/loop0(32),/dev/loop1(0)
+meta-data=/dev/vg_strlab/lv_stripe isize=512    agcount=8, agsize=32752 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=1
+         =                       reflink=1    bigtime=1 inobtcount=1 nrext64=1
+         =                       exchange=0   metadir=0
+data     =                       bsize=4096   blocks=262016, imaxpct=25
+         =                       sunit=16     swidth=32 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1, parent=0
+log      =internal log           bsize=4096   blocks=16384, version=2
+         =                       sectsz=512   sunit=16 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+         =                       rgcount=0    rgsize=0 extents
+         =                       zoned=0      start=0 reserved=0
+Discarding blocks...Done.
+  PV         PSize   PFree  
+  /dev/loop0 696.00m  56.00m
+  /dev/loop1 696.00m 184.00m
+  Using stripesize of last segment 64.00 KiB
+  Insufficient suitable allocatable extents for logical volume lv_stripe: 4 more required
+rc=5
+  Invalid stripe size 48.00 KiB.
+  Run `lvcreate --help' for more information.
+rc=3
+  Reducing requested stripe size 8.00 MiB to maximum, physical extent size 4.00 MiB.
+  Logical volume "lv_bad2" created.
+rc=0
+  Logical volume "lv_lin" successfully removed.
+  Logical volume "lv_stripe" successfully removed.
+  Logical volume "lv_bad2" successfully removed.
+  Volume group "vg_strlab" successfully removed
+  Labels on physical volume "/dev/loop0" successfully wiped.
+  Labels on physical volume "/dev/loop1" successfully wiped.
+```
+
+`lvs` 출력에서 `Type` 은 세그먼트 유형, `#Str` 은 참여 PV 수, `Stripe` 은 PV 당 연속 기록 청크 크기입니다. `Devices` 뒤 괄호 숫자는 해당 PV 안의 시작 PE 번호입니다.[^lvs-fields] `lv_lin` 이 `128 MiB`(32PE)를 먼저 써서 `lv_stripe` 는 `/dev/loop0(32)` 부터 시작합니다.
+
+별도 실행 확인에서 `-I` 를 생략하면 `Using default stripesize 64.00 KiB.` 와 함께 `64.00k` 가 적용됐습니다. 스트라이프 크기가 PE(`4.00 MiB`)를 넘으면 오류 대신 PE 크기로 자동 축소됩니다.
+
+운영 전 확인 사항:
+
+- 확장 여유 PV 균형: 기본 `normal` 할당 정책은 병렬 스트라이프를 같은 PV 에 두지 않습니다.[^alloc-man] 기존 폭(`-i N`)을 이어받아 `lvextend` 하려면 `N`개 PV 모두에 여유 PE 가 있어야 합니다. 예를 들어 `-i 2` 로 `+128M` 를 늘리려면 PV 당 `64 MiB`(16PE)가 필요합니다. 위 실측은 총여유가 `240.00m` 이지만 `loop0` 에 `56.00m` 만 남아 실패(`rc=5`)했습니다. 부족하면 `N`개 단위로 `vgextend` 합니다.
+- `linear` 장애 범위: 여러 PV 에 걸친 `linear` 는 한 PV 가 손상되면 그 PV 에 매핑된 익스텐트만 잃습니다. 다만 파일시스템 메타데이터나 슈퍼블록이 거기 있으면 마운트에 실패합니다. `partial` 활성화로 남은 PV 데이터를 살릴 여지가 있습니다. 하지만 `vgreduce --removemissing --force` 는 부분 LV 전체를 지웁니다.[^linear-loss]
+- `striped` 장애 범위: 패리티가 없어 구성 PV 1개만 손상돼도 LV 전체 오프셋이 깨져 파일시스템 전체가 유실됩니다.[^lvmraid-man] 무이중화 VG 에서는 `linear` 와 `striped` 모두 상위 복제나 정기 백업이 필요합니다.
+- XFS 자동 정렬: `mkfs.xfs(8)` 는 기준을 `larger than 1GB` 로 적습니다. 실제 `xfsprogs 6.18.0` 소스는 `1 GiB` 미만이면 자동 적용을 건너뜁니다.[^xfs-stripe-man] `384MiB` 별도 실행 확인에서도 `small data volume` 메시지와 함께 `sunit=0 swidth=0 blks` 로 포맷됐습니다.
+- XFS 정렬 수동 지정: `su`(바이트)와 `sunit`(512B 섹터)은 PV 당 연속 기록 단위입니다. `sw` 는 참여 PV 수(배수)이고 `swidth` 는 단위 × `sw` 의 전체 폭(512B 섹터)입니다. 위 `64 KiB` 단위·`128 KiB` 폭(`sw=2`)은 4KiB 블록 기준 출력 `sunit=16 / swidth=32` 입니다. 512B 섹터 기준 옵션으로는 `sunit=128 / swidth=256` 과 같습니다. `-d su=64k,sw=2` 와 `-d sunit=128,swidth=256` 은 포맷 시점 옵션입니다. `-d noalign` 이나 자동 감지 누락 때만 쓰며 데이터가 있는 LV 에 `mkfs.xfs -f` 를 다시 치면 기존 데이터가 사라집니다.
+
 
 
 ## 주의사항과 동작 원리
@@ -553,8 +679,8 @@ rc=5
 - 검증 환경: Ubuntu 26.04.1 LTS VM(OrbStack, aarch64, 커널 `7.3.7-orbstack`) — 2026-12-30 실측
 - 패키지 버전: `lvm2 2.03.31-2ubuntu3`, `xfsprogs 6.18.0-3`, `e2fsprogs 1.47.2-3ubuntu4`, `util-linux 2.41.3-3ubuntu2.2`
 - 스냅샷 범위: `dm-snapshot` 미지원으로 스냅샷 마운트·`Data%`·병합은 미실행이며 `man` 원문을 근거로 적음
-- [lvm(8)](https://manpages.debian.org/testing/lvm2/lvm.8.en.html) · [pvcreate(8)](https://manpages.debian.org/testing/lvm2/pvcreate.8.en.html) · [vgcreate(8)](https://manpages.debian.org/testing/lvm2/vgcreate.8.en.html) · [lvcreate(8)](https://manpages.debian.org/testing/lvm2/lvcreate.8.en.html) · [lvextend(8)](https://manpages.debian.org/testing/lvm2/lvextend.8.en.html) · [lvreduce(8)](https://manpages.debian.org/testing/lvm2/lvreduce.8.en.html) · [lvconvert(8)](https://man7.org/linux/man-pages/man8/lvconvert.8.html) · [lvs(8)](https://manpages.debian.org/testing/lvm2/lvs.8.en.html)
-- [xfs_growfs(8)](https://man7.org/linux/man-pages/man8/xfs_growfs.8.html) · [xfs(5)](https://manpages.debian.org/testing/xfsprogs/xfs.5.en.html) · [resize2fs(8)](https://manpages.debian.org/testing/e2fsprogs/resize2fs.8.en.html)
+- [lvm(8)](https://manpages.debian.org/testing/lvm2/lvm.8.en.html) · [pvcreate(8)](https://manpages.debian.org/testing/lvm2/pvcreate.8.en.html) · [vgcreate(8)](https://manpages.debian.org/testing/lvm2/vgcreate.8.en.html) · [lvcreate(8)](https://manpages.debian.org/testing/lvm2/lvcreate.8.en.html) · [lvextend(8)](https://manpages.debian.org/testing/lvm2/lvextend.8.en.html) · [lvreduce(8)](https://manpages.debian.org/testing/lvm2/lvreduce.8.en.html) · [lvconvert(8)](https://man7.org/linux/man-pages/man8/lvconvert.8.html) · [lvs(8)](https://manpages.debian.org/testing/lvm2/lvs.8.en.html) · [lvmraid(7)](https://manpages.debian.org/testing/lvm2/lvmraid.7.en.html) · [vgreduce(8)](https://manpages.debian.org/testing/lvm2/vgreduce.8.en.html)
+- [mkfs.xfs(8)](https://manpages.debian.org/testing/xfsprogs/mkfs.xfs.8.en.html) · [xfs_growfs(8)](https://man7.org/linux/man-pages/man8/xfs_growfs.8.html) · [xfs(5)](https://manpages.debian.org/testing/xfsprogs/xfs.5.en.html) · [resize2fs(8)](https://manpages.debian.org/testing/e2fsprogs/resize2fs.8.en.html)
 - [Linux Kernel Documentation — Device-mapper snapshot support](https://docs.kernel.org/admin-guide/device-mapper/snapshot.html)
 
 [^orb-env]: OrbStack `7.3.7-orbstack` 커널의 `/lib/modules/7.3.7-orbstack/kernel/drivers/md/` 에는 `dm-snapshot.ko` 가 없고 `sudo modprobe dm-snapshot` 은 `rc=1`, `sudo dmsetup targets` 는 `striped`·`linear`·`error` 만 반환했습니다(2026-12-30 실측). 로컬 `dmsetup(8)` — "targets Displays the names and versions of the currently-loaded targets."
@@ -569,3 +695,9 @@ rc=5
 [^resize2fs-man]: 로컬 `resize2fs(8)` (`e2fsprogs 1.47.2`) — "If you wish to shrink an ext2 partition, first use resize2fs to shrink the size of file system. Then you may use fdisk(8) to shrink the size of the partition." <https://manpages.debian.org/testing/e2fsprogs/resize2fs.8.en.html>
 [^lvreduce-man]: 로컬 `lvreduce(8)` (`lvm2 2.03.31`) — "ignore: Resize the LV without checking for or handling a file system. Warning: using ignore when reducing the LV size may destroy the file system." <https://manpages.debian.org/testing/lvm2/lvreduce.8.en.html>
 [^cow-full]: Linux Kernel Documentation — Device-mapper snapshot support (`snapshot.html`) — CoW 영역이 가득 차면 스냅샷이 무효화·비활성화되어 오류를 반환함(2026-12-30, [03-01](../../filesystem/03-01.%EB%A1%9C%EC%BB%AC%20%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%C2%B7%ED%8C%8C%ED%8B%B0%EC%85%94%EB%8B%9D%C2%B7LVM.md) 각주 대조). <https://docs.kernel.org/admin-guide/device-mapper/snapshot.html>
+[^striped-man]: 로컬 `lvcreate(8)` (`lvm2 2.03.31`) — "lvcreate -L | --size Size [m|UNIT] VG [ --type linear ] (implied)" / "lvcreate -i | --stripes Number -L | --size Size [m|UNIT] VG [ --type striped ] (implied)" / "-i|--stripes Number ... Specifies the number of stripes in a striped LV. ... -I|--stripesize Size[k|UNIT] The amount of data that is written to one device before moving to the next in a striped LV." <https://manpages.debian.org/testing/lvm2/lvcreate.8.en.html>
+[^lvs-fields]: 로컬 `lvs -o help` (`lvm2 2.03.31-2ubuntu3`) — "segtype - Type of LV segment." / "stripes - Number of stripes or mirror/raid1 legs." / "stripe_size - For stripes, amount of data placed on one device before switching to the next." / "devices - Underlying devices used with starting extent numbers."
+[^alloc-man]: 로컬 `lvextend(8)` (`lvm2 2.03.31`) — "normal applies common sense rules such as not placing parallel stripes on the same PV." <https://manpages.debian.org/testing/lvm2/lvextend.8.en.html>
+[^linear-loss]: 로컬 `vgreduce(8)` (`lvm2 2.03.31`) — "If LVs spanned several disks, including ones that are lost, salvaging some data first may be possible by activating LVs in partial mode." / "remove any partial LVs. In this case, any LVs and dependent snapshots that were partly on the missing disks are removed completely" <https://manpages.debian.org/testing/lvm2/vgreduce.8.en.html>
+[^lvmraid-man]: 로컬 `lvmraid(7)` (`lvm2 2.03.31`) — "RAID0 (striped) LVs cannot tolerate losing any devices. LV data will be lost if any devices fail." <https://manpages.debian.org/testing/lvm2/lvmraid.7.en.html>
+[^xfs-stripe-man]: 로컬 `mkfs.xfs(8)` (`xfsprogs 6.18.0`) — "mkfs.xfs will automatically query the block device for appropriate sunit and swidth values if the block device and the filesystem size would be larger than 1GB." <https://manpages.debian.org/testing/xfsprogs/mkfs.xfs.8.en.html> / `xfsprogs v6.18.0` `mkfs/xfs_mkfs.c:3582` (`cfg->dblocks < GIGABYTES(1, cfg->blocklog)`, 같은 파일 22행에서 `1 << 30`). <https://git.kernel.org/pub/scm/fs/xfs/xfsprogs-dev.git/plain/mkfs/xfs_mkfs.c?h=v6.18.0>

@@ -5,7 +5,7 @@ status: draft
 related:
   - ../../README.md
   - ../../book/learning-modern-linux/README.md
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # 리눅스 명령어 시트
@@ -227,9 +227,9 @@ nerdctl 은 [클라우드 명령어 시트](../../../08_cloud/docs/cmd/README.md
 |------|------------|----------------|
 | [df·du](./storage/df%C2%B7du.md) | `df` · `du` | 파일시스템 사용량과 inode 고갈을 보고, 큰 디렉터리를 찾고, `df` 와 `du` 가 어긋나는 까닭을 찾을 때 |
 | [dd](./storage/dd.md) | `dd` | 블록 단위로 복사하고, `USR1` 로 진행 통계를 받고, partial read 와 `iflag=fullblock`·쓰기 처리량을 볼 때 |
-| [fio](./storage/fio.md) | `fio` | 8KB 랜덤 I/O·`--fsync` WAL 동기 쓰기와 `clat p99` 기준선을 재거나, JSON·terse 출력과 `io_submit_mode=offload` 로 지연 왜곡을 점검할 때 |
+| [fio](./storage/fio.md) | `fio` | 8KB 랜덤 I/O·`--fsync`·`clat p99` 기준선, `direct=1`(OpenZFS 2.2 이하 무시)·비압축 버퍼·버스트·`gtod_reduce` 함정, JSON·terse 출력과 `io_submit_mode=offload` 를 점검할 때 |
 | [parted·fstab](./storage/parted%C2%B7fstab.md) | `parted` · `lsblk` · `blkid` · `findmnt` · `mount` · `umount` · `mkfs` · `xfs_growfs` · `resize2fs` | GPT 파티션 생성·정렬 확인부터 포맷·마운트, `/etc/fstab` 검증, 파티션·파일시스템 확장까지 다룰 때 |
-| [lvm](./storage/lvm.md) | `pvs` · `vgs` · `lvs` · `pvcreate` · `vgcreate` · `lvcreate` · `lvextend` · `lvreduce` · `lvconvert` | PV·VG·LV 생성·조회·무중단 확장·ext4 축소·스냅샷 구문·역순 해제를 다룰 때 |
+| [lvm](./storage/lvm.md) | `pvs` · `vgs` · `lvs` · `pvcreate` · `vgcreate` · `lvcreate` · `lvextend` · `lvreduce` · `lvconvert` | PV·VG·LV 생성(`linear`·`striped -i·-I`)·조회·무중단 확장·ext4 축소·스냅샷 구문·역순 해제를 다룰 때 |
 
 
 

@@ -8,7 +8,7 @@ related:
   - ../kernel/README.md
   - ../../book/learning-modern-linux/05-01.%EB%AA%A8%EB%93%A0%20%EA%B2%83%EC%9D%B4%20%ED%8C%8C%EC%9D%BC%EC%9D%B4%EB%9D%BC%EB%8A%94%20%EB%A7%90%EC%9D%80%20%EC%86%90%EC%9E%A1%EC%9D%B4%EA%B0%80%20%ED%95%98%EB%82%98%EB%9D%BC%EB%8A%94%20%EB%9C%BB%EC%9D%B4%EB%8B%A4.md
   - ../../../08_cloud/docs/kubernetes/storage/01-01.NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md
-updated: "2026-12-30"
+updated: "2026-12-31"
 ---
 
 # docs/filesystem
@@ -31,6 +31,7 @@ updated: "2026-12-30"
   - [03-01.로컬 파일시스템·파티셔닝·LVM](./03-01.%EB%A1%9C%EC%BB%AC%20%ED%8C%8C%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%85%9C%C2%B7%ED%8C%8C%ED%8B%B0%EC%85%94%EB%8B%9D%C2%B7LVM.md) — `ext4`·`XFS`·`btrfs`·`ZFS` 선택 기준, MBR/GPT·`fstab`, LVM 계층 확장·축소 순서와 스냅샷
   - [03-02.ZFS 풀·RAIDZ·스냅샷·암호화](./03-02.ZFS%20%ED%92%80%C2%B7RAIDZ%C2%B7%EC%8A%A4%EB%83%85%EC%83%B7%C2%B7%EC%95%94%ED%98%B8%ED%99%94.md) — vdev·RAIDZ 풀 구성, CoW 스냅샷·롤백 제약, 중복 제거·압축 트레이드오프, 네이티브 암호화·마이그레이션
   - [03-03.inode·예약 블록·ENOSPC 원인 모델](./03-03.inode%C2%B7%EC%98%88%EC%95%BD%20%EB%B8%94%EB%A1%9D%C2%B7ENOSPC%20%EC%9B%90%EC%9D%B8%20%EB%AA%A8%EB%8D%B8.md) — `ENOSPC` 여섯 갈래 커널 경로, `ext4`·`XFS`·`tmpfs` `inode` 상한, `df`/`du` 괴리·예약 블록·`ARG_MAX`·비디스크 한도
+  - [03-04.OpenZFS recordsize·압축·Direct IO](./03-04.OpenZFS%20recordsize%C2%B7%EC%95%95%EC%B6%95%C2%B7Direct%20IO.md) — `recordsize`·`LZ4`/`ZSTD`·`O_DIRECT`·다중 vdev 분산
 - `04` 블록 계층 암호화 (`dm-crypt`·`LUKS`)
   - [04-01.dm-crypt·LUKS·crypttab](./04-01.dm-crypt%C2%B7LUKS%C2%B7crypttab.md) — `dm-crypt`·`LUKS2` 2계층 구조, `cryptsetup` 볼륨 수명주기, 다중 키 슬롯·헤더 백업, `crypttab` 부팅 복호화
 - 후보 — VFS·마운트 체인과 로컬 파일시스템 구현

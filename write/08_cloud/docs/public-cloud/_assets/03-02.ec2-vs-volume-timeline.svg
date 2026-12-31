@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">r7g.2xlarge + st1 2 TiB×4 시간축 min() 병목</title><desc id="dd">0~180분 연속 부하에서 st1 2 TiB×4의 버스트 한도(2,000 MiB/s)와 합산 기준선(320 MiB/s), r7g.2xlarge의 EBS 대역폭(0~30분 1,192 MiB/s, 30분 이후 298 MiB/s), 그리고 두 한도의 최솟값인 실제 도달 처리량 min()을 한 축에 겹쳐 30분 단일 꺾임과 버킷 미고갈을 보입니다.</desc>
+<rect width="1000" height="540" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">LINE · EC2 VS VOLUME TIMELINE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">r7g.2xlarge + st1 2 TiB×4 시간축 min() 병목</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">0~180분 연속 부하 · 30분 뒤 EC2 기준선(298)이 볼륨 기준선(320)보다 낮아 두 번째 꺾임이 없습니다</text>
+<line x1="88" y1="432" x2="808" y2="432" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="76" y="436" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">0</text>
+<line x1="88" y1="352" x2="808" y2="352" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="76" y="356" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">500</text>
+<line x1="88" y1="272" x2="808" y2="272" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="76" y="276" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">1,000</text>
+<line x1="88" y1="192" x2="808" y2="192" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="76" y="196" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">1,500</text>
+<line x1="88" y1="112" x2="808" y2="112" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="76" y="116" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">2,000</text>
+<line x1="88" y1="112" x2="88" y2="432" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="88" y="98" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">MiB/s</text>
+<text x="88" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">0분</text>
+<line x1="208" y1="112" x2="208" y2="432" stroke="#F08A59" stroke-width="1.0" stroke-dasharray="3 4"/>
+<text x="208" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">30분</text>
+<line x1="328" y1="432" x2="328" y2="438" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="328" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">60분</text>
+<line x1="448" y1="432" x2="448" y2="438" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="448" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">90분</text>
+<line x1="568" y1="432" x2="568" y2="438" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="568" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">120분</text>
+<line x1="688" y1="432" x2="688" y2="438" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="688" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">150분</text>
+<line x1="808" y1="432" x2="808" y2="438" stroke="#8B98A9" stroke-width="1.0"/>
+<text x="808" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">180분</text>
+<text x="448" y="478" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">연속 부하 시간 (분)</text>
+<polygon points="88,241 208,241 208,384 808,384 808,432 88,432" fill="#F08A59" opacity="0.08"/>
+<polyline points="88,112 808,112" fill="none" stroke="#6A95D8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polyline points="88,381 808,381" fill="none" stroke="#3FB98C" stroke-width="1.5" stroke-dasharray="4 4"/>
+<polyline points="88,241 208,241 208,384 808,384" fill="none" stroke="#E3B341" stroke-width="6.0" opacity="0.48" stroke-linejoin="round"/>
+<polyline points="88,241 208,241 208,384 808,384" fill="none" stroke="#F08A59" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="88" cy="241" r="4" fill="#F08A59"/>
+<circle cx="208" cy="241" r="4" fill="#F08A59"/>
+<circle cx="208" cy="384" r="4" fill="#F08A59"/>
+<circle cx="808" cy="384" r="4" fill="#F08A59"/>
+<text x="820" y="117" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">볼륨 캡 2,000</text>
+<text x="820" y="367" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">볼륨 기준 320</text>
+<text x="820" y="398" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">실제 min 298</text>
+<text x="820" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">EC2 기준 298</text>
+<text x="148" y="225" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">1,192 MiB/s</text>
+<rect x="240" y="132" width="168" height="48" rx="4" fill="#0D1117"/>
+<rect x="240" y="132" width="168" height="48" rx="4" fill="#F08A5914" stroke="#F08A59" stroke-width="1.1"/>
+<text x="324" y="152" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">30분 단일 꺾임</text>
+<text x="324" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F5F5F3">1,192→298 MiB/s</text>
+<path d="M 240 156 L 214 156" fill="none" stroke="#F08A59" stroke-width="1.2" marker-end="url(#acc)"/>
+<rect x="448" y="284" width="196" height="48" rx="4" fill="#0D1117"/>
+<rect x="448" y="284" width="196" height="48" rx="4" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="546" y="304" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">298 &lt; 320 · 미고갈</text>
+<text x="546" y="322" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">버킷 +22 MiB/s 충전</text>
+<path d="M 546 332 L 546 373" fill="none" stroke="#3FB98C" stroke-width="1.2" marker-end="url(#ok)"/>
+<line x1="12" y1="492" x2="952" y2="492" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="514" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="504" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">볼륨 캡 2,000</text>
+<rect x="274" y="504" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="296" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">볼륨 기준 320</text>
+<rect x="435" y="504" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="457" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">EC2 한도</text>
+<rect x="557" y="504" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="579" y="514" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">실제 min()</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 784" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">OpenZFS 버전·정렬별 O_DIRECT 경로</title><desc id="dd">O_DIRECT 요청이 OpenZFS 버전(2.2.x 이하: 플래그 무시·읽기 ARC·쓰기 ARC+TXG), 페이지 정렬(버퍼·오프셋·크기; 2.3 EINVAL 대 2.4 ARC 즉시 축출), direct=disabled·mmap 여부, 쓰기 recordsize 정렬(강조, 읽기는 통과) 관문을 거쳐 vdev 직행(zfs_dio), 2.3 일반 ARC, 2.4 ARC(uncached 즉시 축출)로 갈라지는 흐름도.</desc>
+<rect width="940" height="784" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">FLOWCHART · 03-04 §3</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">OpenZFS 버전·정렬별 O_DIRECT 경로</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: O_DIRECT 요청 — 2.3+ 정렬 통과 시 vdev 직행, 2.4 미충족 시 ARC(uncached) 즉시 축출</text>
+<path d="M 240 144 L 240 186" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="256" y="168" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">1 버전 확인</text>
+<path d="M 400 224 L 558 224" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="480" y="212" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">1a 2.2.x 이하</text>
+<path d="M 240 260 L 240 302" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="256" y="284" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#6A95D8">1b 2.3+</text>
+<path d="M 400 340 L 558 340" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="480" y="328" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">2a 미정렬</text>
+<path d="M 240 376 L 240 418" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="256" y="400" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">2b 정렬</text>
+<path d="M 400 456 L 504 456 L 504 512" fill="none" stroke="#E3B341" stroke-width="1.5"/>
+<text x="452" y="444" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">3a 예</text>
+<path d="M 240 492 L 240 538" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="256" y="518" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">3b 아니오</text>
+<path d="M 400 576 L 504 576 L 504 520" fill="none" stroke="#E3B341" stroke-width="1.5"/>
+<text x="452" y="564" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">4a 미정렬</text>
+<path d="M 508 516 L 558 516" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 240 612 L 240 654" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="256" y="636" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">4b 통과</text>
+<rect x="100" y="96" width="280" height="48" rx="20" fill="#0D1117"/>
+<rect x="100" y="96" width="280" height="48" rx="20" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="240" y="116" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">시작: O_DIRECT</text>
+<text x="240" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">fio --direct=1</text>
+<polygon points="240,188 400,224 240,260 80,224" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="240" y="221" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F5F5F3">OpenZFS 2.3+?</text>
+<text x="240" y="239" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">버전 경계</text>
+<polygon points="240,304 400,340 240,376 80,340" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="240" y="337" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">페이지 정렬?</text>
+<text x="240" y="355" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">버퍼·오프셋·크기</text>
+<polygon points="240,420 400,456 240,492 80,456" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="240" y="453" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F5F5F3">disabled·mmap?</text>
+<text x="240" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#8B98A9">속성·매핑 제외</text>
+<polygon points="240,540 400,576 240,612 80,576" fill="#0D1117"/>
+<polygon points="240,540 400,576 240,612 80,576" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="240" y="573" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">쓰기 블록 정렬?</text>
+<text x="240" y="591" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="500" fill="#F5F5F3">recordsize·읽기 통과</text>
+<circle cx="504" cy="516" r="4" fill="#E3B341"/>
+<rect x="560" y="198" width="340" height="52" rx="20" fill="#0D1117"/>
+<rect x="560" y="198" width="340" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="730" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">읽기 ARC (무시)</text>
+<text x="730" y="239" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">쓰기는 ARC+TXG</text>
+<rect x="560" y="314" width="340" height="52" rx="20" fill="#0D1117"/>
+<rect x="560" y="314" width="340" height="52" rx="20" fill="#F0616D14" stroke="#F0616D" stroke-width="1.2"/>
+<text x="730" y="336" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F0616D">2.3: EINVAL 오류</text>
+<text x="730" y="355" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">2.4: ARC 즉시축출</text>
+<rect x="560" y="490" width="340" height="52" rx="20" fill="#0D1117"/>
+<rect x="560" y="490" width="340" height="52" rx="20" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2"/>
+<text x="730" y="512" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#E3B341">2.3: 일반 ARC</text>
+<text x="730" y="531" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">2.4: ARC 즉시축출</text>
+<rect x="92" y="656" width="296" height="52" rx="20" fill="#0D1117"/>
+<rect x="92" y="656" width="296" height="52" rx="20" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="240" y="678" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#3FB98C">vdev 직행</text>
+<text x="240" y="697" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ARC 우회 · zfs_dio</text>
+<line x1="12" y1="732" x2="920" y2="732" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="754" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="743" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">요청·판별</text>
+<rect x="178" y="743" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="198" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">무시·EINVAL</text>
+<rect x="294" y="743" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="314" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">쓰기 정렬 (강조)</text>
+<rect x="438" y="743" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="458" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">ARC fallback</text>
+<rect x="568" y="743" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="588" y="754" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">vdev 직행</text>
+</svg>

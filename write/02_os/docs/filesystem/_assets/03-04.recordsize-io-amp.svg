@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 448" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">recordsize 불일치의 쓰기 증폭</title><desc id="dd">큰 파일 내부에 32 KiB 무작위 수정(혼합 읽기 75%, 4볼륨 사례 그래프 근삿값)이 들어올 때 recordsize=128K 경로(A1~A3)는 기존 128 KiB 블록을 읽어 체크섬 검증·병합 후 새 128 KiB를 CoW 기록해 최악 4배 증폭(쓰기 ~11 MB/s, 읽기 ~34 MB/s)이 발생하고, recordsize=32K 경로(B1~B2)는 오프셋 경계 정렬 시 선행 읽기 없이 32 KiB 단일 블록만 기록해 쓰기 ~23 MB/s, 읽기 ~70 MB/s를 유지하는 흐름을 대조한다.</desc>
+<rect width="968" height="448" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">DATA FLOW · 03-04 §1</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">recordsize 불일치의 쓰기 증폭</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">시작: 큰 파일 내 32 KiB 무작위 수정 — 혼합(읽기 75%) 4볼륨 사례 그래프 근삿값 기준</text>
+<rect x="16" y="148" width="936" height="112" fill="#F5F5F305"/>
+<line x1="16" y1="148" x2="952" y2="148" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="260" x2="952" y2="260" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="16" y1="372" x2="952" y2="372" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="156" y1="148" x2="156" y2="372" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="234" y="96" width="40" height="20" rx="10" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="254" y="110" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">01</text>
+<text x="254" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">쓰기 요청</text>
+<rect x="430" y="96" width="40" height="20" rx="10" fill="#F08A5924" stroke="#F08A59" stroke-width="1.1"/>
+<text x="450" y="110" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">02</text>
+<text x="450" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">읽기·병합</text>
+<rect x="626" y="96" width="40" height="20" rx="10" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="646" y="110" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">03</text>
+<text x="646" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">CoW 기록</text>
+<rect x="822" y="96" width="40" height="20" rx="10" fill="#6A95D816" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="842" y="110" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">04</text>
+<text x="842" y="134" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F5F5F3">사례 근삿값</text>
+<text x="86" y="200" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">recordsize=128K</text>
+<text x="86" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">불일치 경로</text>
+<text x="86" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">recordsize=32K</text>
+<text x="86" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">일치 경로</text>
+<path d="M 318 204 L 384 204" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 514 204 L 580 204" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<path d="M 710 204 L 776 204" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)"/>
+<text x="352" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F08A59">A1</text>
+<text x="548" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">A2</text>
+<text x="744" y="190" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#F0616D">A3</text>
+<path d="M 318 316 L 580 316" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<path d="M 710 316 L 776 316" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="450" y="302" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">B1 경계 정렬 생략</text>
+<text x="744" y="302" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="700" fill="#3FB98C">B2</text>
+<rect x="190" y="170" width="128" height="68" rx="6" fill="#0D1117"/>
+<rect x="190" y="170" width="128" height="68" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="254" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">32 KiB 쓰기</text>
+<text x="254" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">부분 갱신</text>
+<rect x="386" y="170" width="128" height="68" rx="6" fill="#0D1117"/>
+<rect x="386" y="170" width="128" height="68" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<text x="450" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">128 KiB 읽기</text>
+<text x="450" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">체크섬·병합</text>
+<rect x="582" y="170" width="128" height="68" rx="6" fill="#0D1117"/>
+<rect x="582" y="170" width="128" height="68" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="646" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">128 KiB 기록</text>
+<text x="646" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">최악 4배 증폭</text>
+<rect x="778" y="170" width="128" height="68" rx="6" fill="#0D1117"/>
+<rect x="778" y="170" width="128" height="68" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="842" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">쓰기 ~11 MB/s</text>
+<text x="842" y="220" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">읽기 ~34 MB/s</text>
+<rect x="190" y="282" width="128" height="68" rx="6" fill="#0D1117"/>
+<rect x="190" y="282" width="128" height="68" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="254" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">32 KiB 쓰기</text>
+<text x="254" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">경계 정렬</text>
+<rect x="582" y="282" width="128" height="68" rx="6" fill="#0D1117"/>
+<rect x="582" y="282" width="128" height="68" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="646" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">32 KiB 기록</text>
+<text x="646" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">단일 블록</text>
+<rect x="778" y="282" width="128" height="68" rx="6" fill="#0D1117"/>
+<rect x="778" y="282" width="128" height="68" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="842" y="312" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">쓰기 ~23 MB/s</text>
+<text x="842" y="332" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">읽기 ~70 MB/s</text>
+<line x1="12" y1="396" x2="948" y2="396" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="418" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="407" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">입력 요청</text>
+<rect x="178" y="407" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="198" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">읽기·병합 증폭 (강조)</text>
+<rect x="356" y="407" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="376" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">최악 4배 증폭</text>
+<rect x="479" y="407" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="499" y="418" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">일치 경로 (증폭 없음)</text>
+</svg>

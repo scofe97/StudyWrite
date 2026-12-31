@@ -4,7 +4,10 @@ tags: [linux, cheatsheet, storage, fio, cli, reference]
 status: draft
 source:
   - fio 3.41 `fio --help`·`man fio` 원문 (Ubuntu 26.04.1 LTS VM, aarch64)
+  - fio 3.36 `fio.1`·`options.c` (Ubuntu 24.04 컨테이너, aarch64)
   - https://fio.readthedocs.io/en/latest/fio_doc.html
+  - https://openzfs.github.io/openzfs-docs/man/v2.3/7/zfsprops.7.html
+  - https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html
 related:
   - ../README.md
   - ./dd.md
@@ -13,7 +16,7 @@ related:
   - ../../../book/systems-performance/09-03.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EB%B0%A9%EB%B2%95%EB%A1%A0%C2%B7%EC%8B%9C%EA%B0%81%ED%99%94%C2%B7%EC%8B%A4%ED%97%98%C2%B7%ED%8A%9C%EB%8B%9D.md
   - ../../../book/systems-performance/09-04.%EB%94%94%EC%8A%A4%ED%81%AC%20%E2%80%94%20%EA%B4%80%EC%B8%A1%20%EB%8F%84%EA%B5%AC.md
   - ../../../book/systems-performance/12-02.%EB%B2%A4%EC%B9%98%EB%A7%88%ED%82%B9%20%E2%80%94%20%EB%B2%A4%EC%B9%98%EB%A7%88%ED%82%B9%20%EC%9C%A0%ED%98%95.md
-updated: 2026-12-19
+updated: 2026-12-31
 ---
 
 # fio 참조 시트
@@ -642,6 +645,13 @@ done
 
 `/tmp`(`tmpfs`) 위에 `--direct=1` 쓰기를 시험한 별도 실행도 `EINVAL` 로 실패하지 않았습니다. 커널 `7.2.12` 에서 `rc=0` 과 `BW=1000MiB/s` 와 `clat avg=733.44 nsec` 로 끝났습니다. `tmpfs` 는 메모리이므로 측정 전 `df -T` 로 대상 파일시스템을 먼저 확인합니다.
 
+OpenZFS `2.2` 계열과 그 이전 릴리스는 `O_DIRECT` 를 오류 없이 무시합니다.[^zfs-direct] 읽기는 ARC(메모리 읽기 캐시), 쓰기는 ARC 와 TXG(쓰기 묶음)를 거칩니다. `2.2` 이하에서는 `--direct=1` 결과를 순수 디스크 성능으로 해석하지 않습니다. `2.3.0+` `direct` 는 페이지 정렬 버퍼와 페이지 배수 크기가 필수입니다. 읽기에는 `recordsize` 제약이 없고 쓰기는 미정렬 부분만 ARC 를 거칩니다.
+
+```bash
+# <풀/데이터셋> 교체(미실측: 풀이 없는 환경). 2.2 이하이면 --direct=1 결과를 디스크 성능으로 해석하지 않음
+zfs --version; zfs get direct <풀/데이터셋>    # 2.3.0+: standard(기본)·always(강제)·disabled(무시)
+```
+
 ### 동기 엔진과 iodepth
 
 > 동기 I/O 엔진(`sync`, `psync`)은 `--iodepth=32` 를 줘도 큐 깊이 1 로만 동작합니다.[^iodepth]
@@ -690,11 +700,18 @@ done
 
 ### 짧은 실행과 버스트 크레딧
 
-> 짧은 `--runtime` 과 작은 `--size` 는 클라우드 볼륨 버스트 크레딧이나 SSD SLC 캐시만 재는 오류를 만듭니다.
+> 짧은 `--runtime` 과 작은 `--size` 는 SSD SLC 캐시나 가득 찬 버킷의 버스트 구간(`2 TiB` 이하 `st1` 약 83분)만 잽니다.[^ebs-st1]
 
 AWS EBS `gp2` 는 버스트 크레딧이 있을 때 상한 성능(1TiB 미만 3,000 IOPS)을 냅니다. 크레딧이 바닥나면 기준 성능으로 떨어집니다. SSD 의 SLC(Single-Level Cell) 쓰기 캐시도 차기 전에는 정상 상태보다 훨씬 빠른 수치를 보입니다.
 
 정상 상태 기준선을 잡을 때는 파일 크기를 캐시보다 키우고 `--runtime` 을 길게 줍니다. 짧은 2~3초 실행은 명령 검증과 상대 비교에만 씁니다.
+
+AWS EBS `st1` 은 `TiB` 당 `1 TiB` 크레딧 버킷이 `40 MiB/s` 로 차고 최대 `250 MiB/s` 로 소비됩니다. 볼륨 상한 `500 MiB/s` 는 버스트 `2 TiB`, 기준 `12.5 TiB` 에서 도달합니다. 버킷이 가득 찬 `2 TiB` 이하 볼륨은 최대 버스트가 약 83분 이어집니다. 이 조건에서 `--runtime=600`(10분)은 버스트 구간만 재므로 기준 처리량은 버킷 소진 뒤 구간으로 잽니다.
+
+```bash
+# AWS st1 기준 처리량 확인 예시(미실측). <파일> 교체. 1 TiB 만충 버킷은 1,048,576/(250−40)≈83분이라 90분 중 83분 이후 값 사용
+fio --name=st1-base --filename=<파일> --rw=read --bs=1m --size=16g --direct=1 --ioengine=libaio --iodepth=16 --runtime=5400 --time_based --eta=never
+```
 
 ### Coordinated Omission
 
@@ -746,6 +763,37 @@ done
 
 두 실행 모두 `IOPS=1965` 였습니다. `inline` 에서는 `clat` 평균(`20.09 usec`)과 `lat` 평균(`20.13 usec`)이 거의 같았습니다. `offload` 에서는 `lat` 평균(`41.40 usec`)과 최댓값(`2415 usec`)이 크게 벌어졌습니다. `man fio` 는 비동기 엔진과 `offload` 조합을 권장하지 않으므로 `psync` 로 비교했습니다.
 
+### 비압축 버퍼와 refill_buffers
+
+> 기본 쓰기 버퍼는 압축되지 않는 의사난수라 압축 파일시스템의 실제 이득이나 CPU 비용을 재지 못합니다.[^fio-compress]
+
+`--refill_buffers` 가 꺼진 기본 상태에서는 초기화 때 채운 버퍼를 재사용합니다. `--randrepeat=1`(기본)은 난수 시드를 고정하는 옵션이라 1회 채움의 원인과는 별개입니다. 압축 환경을 모사할 때는 `--buffer_compress_percentage=<목표 압축률>` 과 `--refill_buffers=1` 을 붙입니다. 이 예시는 압축 I/O 절감량과 압축 CPU 부하를 보여 주지 않습니다. 아래 `fio-3.36` 컨테이너 출력은 `--direct=1` 없는 페이지 캐시 기준 문법·동작 확인 값입니다.
+
+```bash
+# docker run --rm -it ubuntu:24.04 → apt update && apt install -y fio (페이지 캐시 값, 디스크 IOPS 아님)
+#   --buffer_compress_percentage 목표 압축률(%) · --refill_buffers=1 매 제출 버퍼 재생성
+fio --name=comp --filename=/tmp/fio-comp/c.bin --rw=write --bs=128k --size=4m --buffer_compress_percentage=50 --refill_buffers=1 --ioengine=psync --eta=never | grep -E "comp:|write:|err=|WRITE:"
+# (발췌) comp: (groupid=0, jobs=1): err= 0: pid=2176: Thu Dec 31 00:53:00 2026
+#   write: IOPS=8000, BW=1000MiB/s (1049MB/s)(4096KiB/4msec); 0 zone resets
+```
+
+### gtod_reduce와 지연 계측
+
+> `--gtod_reduce=1` 은 시각 조회 호출을 줄이는 대신 지연과 백분위 출력을 꺼서 지연 SLA 측정에서는 뺍니다.[^fio-gtod]
+
+`--gtod_reduce=1` 은 `gettimeofday(2)` 호출을 기본의 약 0.4% 로 줄입니다. 대신 `disable_lat`·`disable_clat`·`disable_slat`·`disable_bw_measurement` 와 백분위 수집을 함께 끕니다. 순수 최대 IOPS 와 처리량 비교에만 씁니다. 아래 `fio-3.36` 컨테이너 출력은 `--direct=1` 없는 페이지 캐시 값이며 디스크 IOPS 가 아닙니다.
+
+```bash
+# --gtod_reduce=1  시각 조회 호출을 줄이는 대신 지연·백분위 계측을 끔 (결과 발췌)
+fio --name=gtod0 --filename=/tmp/fio-comp/t.bin --rw=randread --bs=8k --size=16m --ioengine=psync --runtime=1 --time_based --eta=never | grep -E "read:|slat|clat|99\.00th|bw \(|iops"
+#   read: IOPS=216k, BW=1690MiB/s (1772MB/s)(1692MiB/1001msec)
+#     clat percentiles (usec):
+#      | 99.00th=[   16], 99.50th=[   34], 99.90th=[  167], 99.95th=[  223],
+fio --name=gtod1 --filename=/tmp/fio-comp/t.bin --rw=randread --bs=8k --size=16m --ioengine=psync --gtod_reduce=1 --runtime=1 --time_based --eta=never | grep -E "read:|slat|clat|lat \(|99\.00th|bw \(|iops|cpu"
+#   read: IOPS=261k, BW=2035MiB/s (2134MB/s)(2037MiB/1001msec)  (clat·99.00th 미출력)
+rm -rf /tmp/fio-comp
+```
+
 
 
 ## 관련 문서
@@ -767,6 +815,7 @@ done
 > 검증 환경과 공식 문서 각주 정의입니다.
 
 - 검증 환경: Ubuntu 26.04.1 LTS VM(OrbStack, aarch64), `fio-3.41`, `jq-1.8.1` — 2026-12-19 실측
+- 추가 실측 환경: Ubuntu 24.04 컨테이너(aarch64), `fio-3.36` — 2026-12-31, 「비압축 버퍼와 refill_buffers」·「gtod_reduce와 지연 계측」
 - 커널·경로: `7.2.12-orbstack-00394-gbecdd6130068`, `/tmp/fio-lab`(`ext4` 루프백 `/dev/loop0`)
 - [fio 공식 문서 — Read the Docs](https://fio.readthedocs.io/en/latest/fio_doc.html)
 - `fio(1)`·`fio --help`·`fio --cmdhelp=<옵션>` 원문 — 같은 VM 에서 2026-12-19 확인
@@ -781,3 +830,7 @@ done
 [^direct]: `man fio` (`fio-3.41`) `direct=bool` — "If value is true, use non-buffered I/O. This is usually O_DIRECT. ... Default: false." <https://fio.readthedocs.io/en/latest/fio_doc.html>
 [^iodepth]: `man fio` (`fio-3.41`) `iodepth=int` — "Note that increasing iodepth beyond 1 will not affect synchronous ioengines (except for small degrees when verify_async is in use). Even async engines may impose OS restrictions causing the desired depth not to be achieved. This may happen on Linux when using libaio and not setting `direct=1', since buffered I/O is not async on that OS." <https://fio.readthedocs.io/en/latest/fio_doc.html>
 [^co]: `man fio` (`fio-3.41`) `io_submit_mode=str` — "The benefit is that fio can manage submission rates independently of the device completion rates. This avoids skewed latency reporting if I/O gets backed up on the device side (the coordinated omission problem). Note that this option cannot reliably be used with async IO engines." <https://fio.readthedocs.io/en/latest/fio_doc.html>
+[^zfs-direct]: OpenZFS `2.3` 매뉴얼(`zfsprops.7`) `direct=disabled|standard|always` — "The standard behavior for Direct I/O requests is to bypass the ARC when possible.", "disabled causes the O_DIRECT flag to be silently ignored and all direct requests will be handled by the ARC. This is the default behavior for OpenZFS 2.2 and prior releases.", "For write requests the starting offset and size of the request must be recordsize-aligned, if not then the unaligned portion of the request will be silently redirected through the ARC.", "For read requests there is no recordsize alignment restriction on either the starting offset or size.", "All direct requests must use a page-aligned memory buffer and the request size must be a multiple of the page size or an error is returned." <https://openzfs.github.io/openzfs-docs/man/v2.3/7/zfsprops.7.html>
+[^fio-compress]: `fio-3.36` 공식 매뉴얼(`fio.1`) `randrepeat`·`refill_buffers`·`buffer_compress_percentage` — "Seed all random number generators in a predictable way so the pattern is repeatable across runs. Default: true.", "The default is to only fill it at init time and reuse that data.", "to a value other than 100 will also" enable `refill_buffers`. <https://raw.githubusercontent.com/axboe/fio/fio-3.36/fio.1>
+[^fio-gtod]: `fio-3.36` `fio.1` `gtod_reduce=bool` — "about 0.4% of the" `gettimeofday(2)` calls; `options.c` `str_gtod_reduce_cb` 에서 `td->o.disable_lat = 1;`, `td->o.disable_clat = 1;`, `td->o.disable_slat = 1;`, `td->o.disable_bw = 1;`, `td->o.clat_percentiles = 0;` 함께 설정 확인(`fio-3.41` `options.c` 동일). <https://raw.githubusercontent.com/axboe/fio/fio-3.36/fio.1> · <https://raw.githubusercontent.com/axboe/fio/fio-3.36/options.c>
+[^ebs-st1]: AWS EBS 공식 문서(`hdd-vols.html`) `st1` — "For a 1-TiB st1 volume, burst throughput is limited to 250 MiB/s, the bucket fills with credits at 40 MiB/s, and it can hold up to 1 TiB-worth of credits. Larger volumes scale these limits linearly, with throughput capped at a maximum of 500 MiB/s. After the bucket is depleted, throughput is limited to the baseline rate of 40 MiB/s per TiB.", "Burst throughput varies from 31 MiB/s to a cap of 500 MiB/s, which is reached at 2 TiB" <https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html>
