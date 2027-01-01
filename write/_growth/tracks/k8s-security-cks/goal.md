@@ -4,8 +4,8 @@
 
 ## 일정
 
-- **예상 기간**: 28~35d (4~5주)
-- **실제 진행**: 착수 대기 (-)
+- **계획 기간**: 2026-12-30 ~ 2027-02-03 (35d)
+- **실제 진행**: 2026-12-30 ~ 진행 중 (-)
 - **보관 위치**: 완료 후 `write/_growth/tracks/completed/k8s-security-cks/` 으로 이동
 
 
@@ -23,10 +23,10 @@
 
 | 단계 | 목표 기한 | 완료일 | 달성 기준 |
 |---|---|---|---|
-| **G1** | 1주차 (+7d) | - | **클러스터 설정·하드닝**(Cluster Setup 15% + Cluster Hardening 15%): `cks-study-guide/01-01~03-02` 와 NetworkPolicy·Ingress TLS·API 보안·SA·RBAC 정본을 소화한다. 기본 거부 `NetworkPolicy`(DNS 53 예외)·`kube-bench` CIS 조치·Ingress TLS·노드 메타데이터 차단·바이너리 SHA512 체크섬·CSR 사용자 발급·최소 권한 RBAC·`automountServiceAccountToken: false`·`kubeadm` 업그레이드 절차를 구현하고 깨뜨려 원인을 짚는다. `AuthenticationConfiguration`(`anonymous.conditions` 엔드포인트 제한)과 Cilium `ipBlock`·`namespaceSelector` 별도 원소 분리 및 `kube-apiserver` entity 격리를 설명하고 검증한다. |
-| **G2** | 2~3주차 전반 (+16d) | - | **시스템 하드닝·마이크로서비스 취약점 최소화**(System Hardening 10% + Minimize Microservice Vulnerabilities 20%): `cks-study-guide/04-01~05-02` 와 PSA·Admission·`container-security`(격리·탈출)·Kata·gVisor·Gatekeeper 정본을 소화한다. GCP 3VM(Ubuntu) 또는 자체 커널 VM 에서 AppArmor 프로파일 로드를, 로컬 OrbStack VM 에서 호스트 서비스·포트 축소와 `seccomp` `RuntimeDefault`·커스텀 프로파일 차단을 관측한다. 클러스터에서 `PodSecurity restricted` 강제(3단계 `warn` → `audit` → `enforce` 무중단 전환)·노드/네임스페이스 자원 보호(`evictionHard`·`ResourceQuota`·`LimitRange`) 확인·`etcd` 저장 암호화(`EncryptionConfiguration` 과 `etcdctl` 저장 암호문 확인)·`RuntimeClass` 샌드박스·Pod 간 mTLS 경계를 검증한다. User Namespaces(`hostUsers: false`)와 CEL 표현식 기반 `ValidatingAdmissionPolicy` 정책 강제도 함께 검증한다. |
-| **G3** | 3주차 후반~4주차 전반 (+25d) | - | **공급망·런타임 보안·감사 로그**(Supply Chain Security 20% + Monitoring, Logging and Runtime Security 20%): `cks-study-guide/06-01~07-01` 과 이미지 공급망·런타임 보호·Audit Policy·Trivy·Cosign 정본을 소화한다. 멀티 스테이지·최소 베이스 이미지 경량화, Hadolint·Kubesec·Trivy·SBOM 정적 분석, digest 고정·`ImagePolicyWebhook` 차단 재현을 마친다. `KubeLinter` 매니페스트 정적 검사와 `bom`(`kubernetes-sigs/bom`) SPDX SBOM 생성도 검증한다. 정적 스캐너 버전 매칭과 실제 발동 조건을 가르기 위해 실행 컨테이너 클래스·라이브러리(shaded JAR 포함) 바이트코드 호출 경로 스캔, 클러스터 전체 Pod/initContainer 인벤토리 조회, DB 메타데이터 읽기 전용 집계 쿼리로 CVE Reachability 를 판정한다. EOL 프레임워크 환경에서 내장 웹서버(Tomcat) 보안 버전 핀을 고정할 때 멀티파트 상한(`maxPartCount`) 변경으로 생기는 `HTTP 200` 에러 마스킹과 경계값·WebSocket/SSE 호환성 회귀를 검증한다. `readOnlyRootFilesystem` 불변 컨테이너·Falco 커스텀 룰 탐지·`kube-apiserver` `AuditPolicy` 설정과 침해 행적 추적을 실습한다. |
-| **G4** | 4주차 후반~5주차 (+35d) | - | **실전 모의고사·블라인드 드릴·구두 방어**: Killer.sh(2회차)·Killercoda 시나리오를 2시간 실전 조건(공식 문서 참조만 허용, 합격선 67% 이상)으로 완주한다. 오답·시간 초과 항목을 도메인별 증상 역색인으로 묶고 사흘 뒤 블라인드 드릴과 6개 도메인 핵심 질문 3분 구두 방어로 검증한다. |
+| **G1** | 2027-01-06 | - | **클러스터 설정·하드닝**(Cluster Setup 15% + Cluster Hardening 15%): `cks-study-guide/01-01~03-02` 와 NetworkPolicy·Ingress TLS·API 보안·SA·RBAC 정본을 소화한다. 기본 거부 `NetworkPolicy`(DNS 53 예외)·`kube-bench` CIS 조치·Ingress TLS·노드 메타데이터 차단·바이너리 SHA512 체크섬·CSR 사용자 발급·최소 권한 RBAC·`automountServiceAccountToken: false`·`kubeadm` 업그레이드 절차를 구현하고 깨뜨려 원인을 짚는다. `AuthenticationConfiguration`(`anonymous.conditions` 엔드포인트 제한)과 Cilium `ipBlock`·`namespaceSelector` 별도 원소 분리 및 `kube-apiserver` entity 격리를 설명하고 검증한다. |
+| **G2** | 2027-01-15 | - | **시스템 하드닝·마이크로서비스 취약점 최소화**(System Hardening 10% + Minimize Microservice Vulnerabilities 20%): `cks-study-guide/04-01~05-02` 와 PSA·Admission·`container-security`(격리·탈출)·Kata·gVisor·Gatekeeper 정본을 소화한다. GCP 3VM(Ubuntu) 또는 자체 커널 VM 에서 AppArmor 프로파일 로드를, 로컬 OrbStack VM 에서 호스트 서비스·포트 축소와 `seccomp` `RuntimeDefault`·커스텀 프로파일 차단을 관측한다. 클러스터에서 `PodSecurity restricted` 강제(3단계 `warn` → `audit` → `enforce` 무중단 전환)·노드/네임스페이스 자원 보호(`evictionHard`·`ResourceQuota`·`LimitRange`) 확인·`etcd` 저장 암호화(`EncryptionConfiguration` 과 `etcdctl` 저장 암호문 확인)·`RuntimeClass` 샌드박스·Pod 간 mTLS 경계를 검증한다. User Namespaces(`hostUsers: false`)와 CEL 표현식 기반 `ValidatingAdmissionPolicy` 정책 강제도 함께 검증한다. |
+| **G3** | 2027-01-24 | - | **공급망·런타임 보안·감사 로그**(Supply Chain Security 20% + Monitoring, Logging and Runtime Security 20%): `cks-study-guide/06-01~07-01` 과 이미지 공급망·런타임 보호·Audit Policy·Trivy·Cosign 정본을 소화한다. 멀티 스테이지·최소 베이스 이미지 경량화, Hadolint·Kubesec·Trivy·SBOM 정적 분석, digest 고정·`ImagePolicyWebhook` 차단 재현을 마친다. `KubeLinter` 매니페스트 정적 검사와 `bom`(`kubernetes-sigs/bom`) SPDX SBOM 생성도 검증한다. 정적 스캐너 버전 매칭과 실제 발동 조건을 가르기 위해 실행 컨테이너 클래스·라이브러리(shaded JAR 포함) 바이트코드 호출 경로 스캔, 클러스터 전체 Pod/initContainer 인벤토리 조회, DB 메타데이터 읽기 전용 집계 쿼리로 CVE Reachability 를 판정한다. EOL 프레임워크 환경에서 내장 웹서버(Tomcat) 보안 버전 핀을 고정할 때 멀티파트 상한(`maxPartCount`) 변경으로 생기는 `HTTP 200` 에러 마스킹과 경계값·WebSocket/SSE 호환성 회귀를 검증한다. `readOnlyRootFilesystem` 불변 컨테이너·Falco 커스텀 룰 탐지·`kube-apiserver` `AuditPolicy` 설정과 침해 행적 추적을 실습한다. |
+| **G4** | 2027-02-03 | - | **실전 모의고사·블라인드 드릴·구두 방어**: Killer.sh(2회차)·Killercoda 시나리오를 2시간 실전 조건(공식 문서 참조만 허용, 합격선 67% 이상)으로 완주한다. 오답·시간 초과 항목을 도메인별 증상 역색인으로 묶고 사흘 뒤 블라인드 드릴과 6개 도메인 핵심 질문 3분 구두 방어로 검증한다. |
 
 
 
@@ -117,7 +117,7 @@
 
 ## 진행 상태 정본
 
-- `write/_growth/tracks/k8s-security-cks/STATE.md`
+- [STATE.md](STATE.md) (`write/_growth/tracks/k8s-security-cks/STATE.md`)
 
 
 
