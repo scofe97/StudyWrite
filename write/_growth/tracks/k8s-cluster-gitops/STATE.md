@@ -1,17 +1,17 @@
 ---
 topic: k8s-cluster-gitops
 scope: durable
-level: 기본
-last_verified: 2026-12-28
-blocked_count: 0
-next_lesson: "G2 Phase 3 — 3VM 기동·worker-2 합류·앱 배포·롤링 502·RWO 교착·StatefulSet·RWX 실측"
-updated: 2026-12-28
+level: 입문
+last_verified: 2027-01-01
+blocked_count: 3
+next_lesson: "G3 Phase 1 — Istio 카나리·ext-authz·Gateway API·426 이론·예측 진입 (첫머리 지연 검증: NFS·CSI 고도화 축)"
+updated: 2027-01-01
 ---
 
 # k8s-cluster-gitops 학습 상태
 
 ## 미션 — 왜 이걸 배우는가
-3VM(`bastion`·`master`·`worker`) 위 `kubeadm` 클러스터·트래픽 3경로(NodePort·Istio·DNS)·GitOps 파이프라인·장애 복구를 직접 검증한다. API 이름 고정·Calico VXLAN·GitOps 권한 분리·HTTP/1.0 `426`·롤링 `502`·RWO Multi-Attach 질문에 실측 근거로 3분 안에 답한다.
+4VM(`bastion`·`master`·`worker-1`·`worker-2`, G1 3VM 구축 뒤 확장) 위 `kubeadm` 클러스터·트래픽 3경로(NodePort·Istio·DNS)·GitOps 파이프라인·장애 복구를 직접 검증한다. API 이름 고정·Calico VXLAN·GitOps 권한 분리·HTTP/1.0 `426`·롤링 `502`·RWO Multi-Attach 질문에 실측 근거로 3분 안에 답한다.
 
 - **G1**: GCP 3VM `kubeadm`·`containerd`·Calico VXLAN·HAProxy(`:80`/`:8404`)·`bind9` Split DNS 구축·경로 검증.
 - **G2**: 2-Repo 이관·`Secret` 선주입·무중단 교체(롤링 `502`)·RWO Multi-Attach·`StatefulSet` 깨뜨리기 검증.
@@ -34,24 +34,20 @@ updated: 2026-12-28
 
 공통 공부 흐름: 예측 먼저 → 구축·관측 → 깨뜨리기 실험 → 증상 역색인 → 사흘 뒤 블라인드 드릴 → 3분 구두 방어·시나리오 메모.
 
-- GCP `k8s-cluster` 3VM(`pd-standard`, `enable_airgap=false`) 위 1모듈 직렬로 구축한다. 월 ₩50,000 상한 내 미생성·정지를 유지하고 완료 뒤 `security-pki-mtls`(`enable_airgap=true`)로 이어 쓴다.
+- GCP `k8s-cluster` 4VM(`worker_count=2`, `pd-standard`, `enable_airgap=false`) 위 1모듈 직렬 구축한다. 월 ₩50,000 상한 내 정지를 유지하고 완료 뒤 `security-pki-mtls`(`enable_airgap=true`)로 이어 쓴다.
 - 실전 코드는 `k8s-practice-app`(앱·CI)과 `k8s-practice-manifest`(플랫폼·GitOps·인프라·Helm) 2-Repo 로 나눈다(`runners-lab` 은 보조 참조).
 
 
 
 ## 현재 난이도 레벨
-2026-12-28 G1 축 3 지연 검증 2문항 중 0막힘으로 ZPD 를 `입문 → 기본` 상향했다. 고확신 오답은 없다. G2 신규 개념은 다음 지연 검증과 Phase 3 실측으로 정착을 확인한다. 용어 선풀이·수치·Spring 대비는 유지한다.
+2027-01-01 지연 검증 4문항 중 3막힘으로 `입문` 하향(문항 2 통과, 문항 1·3·4 막힘, 고확신 오답 없음). G2 3분 방어 3주제는 꼬리질문 포함 모두 완료했다. 용어 선풀이·도식·1단계 보폭을 유지한다.
 
 
 
 ## 막힌 지점
-- 오늘 막힌 축(2026-12-28): G2 축 1·2 출제 입력(고확신 오답 없음).
-  1. `03-03` §3~§4: `VolumeAttachment`·`rollout` 대조(`잘못 알던 인과`). `--force` 스플릿 브레인도 추적한다.
-  2. `01-02` §6 · `15-02` §4: RWO 구 RS 재생성(`잘못 알던 인과`). `scale rs 0` 복구를 점검한다.
-  3. `01-01` §1~§3: `Bound` PVC `accessModes` 불변 `SyncError` (`도움받음`). 공유 `RWX` 보호·권한도 검증한다.
-  4. `11-03`: 공유 외부 의존 `readinessProbe` 동시 탈락(`잘못 알던 인과`·교정).
-- 해소·상세 이력: G1 지연 검증 2/2 통과는 [STATE-history.md](STATE-history.md), G2 상세는 [STATE-history-g2.md](STATE-history-g2.md) 에 남겼다.
-- 이월 항목: `01-01` 9절(`security-pki-mtls`), Cilium(`k8s-ops-advanced`), Istio(G3).
+- 지연 검증(2027-01-01, 2일 경과, 4문항 중 3막힘, `입문` 하향): 문항 2(`delete pod`→`scale rs 0`) 독립 통과다. 문항 1(`VolumeAttachment`·`rollout history`)과 문항 4(`Prune=false`·`readOnly: true` 분리, 방어 3 회복)는 막힘이다. 문항 3(`Bound` PVC 불변 통과·`Retain` 전환 되묻기 2회)은 부분 막힘이며 고확신 오답은 없다.
+- 오늘 막힌 축(2027-01-01): `03-03`·`01-02`·`01-01` — NFS·CSI 고도화(`VolumeAttachment` 대조·`Bound` PVC 불변·`Retain` 전환·공유 `RWX` 보호, 학습자 지정 취약 축).
+- 이력: G1 [STATE-history.md](STATE-history.md), G2 [STATE-history-g2.md](STATE-history-g2.md). 이월: `01-01` 9절(`security-pki-mtls`), Cilium, Istio(G3).
 
 
 
@@ -74,11 +70,11 @@ updated: 2026-12-28
 
 
 ## 다음 레슨 후보 + 고른 이유
-VM 고정비를 줄이려 이론·예측을 먼저 끝내고 3VM 구축·깨뜨리기로 넘어간다.
+VM 고정비를 줄이려 이론·예측을 먼저 끝내고 VM(G1 3VM→G2 4VM 확장) 구축·깨뜨리기로 넘어간다.
 
 1. **G1 완료 (2026-12-28)**: 정본 8편 이론·지연 검증 2/2, 3VM 실측·3분 방어를 마쳤다([STATE-history.md](STATE-history.md)).
-2. **G2 이론·예측 완료 (2026-12-28)**: 정본 8편·보조 2편 Phase 1~2 를 마쳤다([STATE-history-g2.md](STATE-history-g2.md)). 정본 열람 뒤 Phase 3 으로 간다.
-3. **다음 · G2 Phase 3**: `worker-2` 합류 뒤 앱 배포·`502`·RWO 교착·`StatefulSet`·`RWX` 를 실측한다.
+2. **G2 완료 (2027-01-01)**: 정본 8편 이론·Step 1~5 실측·지연 검증·3분 방어·시나리오 메모를 마쳤다([STATE-history-g2.md](STATE-history-g2.md)).
+3. **다음 · G3 Phase 1**: 미커밋 산출물 검증·커밋 승인 후, 첫머리 지연 검증으로 선행 축(NFS·CSI 고도화)을 확인하고 Istio 카나리·`ext-authz`·Gateway API·`426` 이론·예측에 진입한다.
 
 
 
@@ -92,8 +88,8 @@ VM 고정비를 줄이려 이론·예측을 먼저 끝내고 3VM 구축·깨뜨�
 
 ## 볼 자료 (셋 이내)
 1. Kubernetes 공식 문서(`kubeadm`·`PodSecurity`·`StatefulSet`·Gateway API)·Calico·Istio·Argo CD 공식 문서 — 1차 · 지금: 원전 대조
-2. G2 필수 정본 8편(`06-03`·`11-03`·`15-02`·`16-01`·`02-02`·`01-02`·`03-03`·`2026-09-12`) — 2차 · 지금 열람
-3. `k8s-practice-app` · `k8s-practice-manifest` (묶음 A/B 완료) — 1차 코드 · G2 Phase 3 실측
+2. G3 필수 정본 10편(Istio 5편·Gateway API 2편·프록시 2편·PSA 1편, 세부 링크는 [goal.md](goal.md)) — 2차 · 다음 열람
+3. `k8s-practice-app` · `k8s-practice-manifest` (묶음 A/B 완료) — 1차 코드 · G2 실측 완료(미커밋, G3 계속)
 
 
 
@@ -104,10 +100,8 @@ VM 고정비를 줄이려 이론·예측을 먼저 끝내고 3VM 구축·깨뜨�
 
 ## 코칭 기록 (선택)
 - 2026-12-22 · 조언 · gate_overdue · 20d(lml ch06) · 학습자 답(그대로 감)
-- 2026-12-23 · 조언 · oversized_state · 15118B(limit 8192B) · 학습자 답(답 없음)
 - 2026-12-23 · 해소 · oversized_state · 축 1 상세 로그 STATE-history.md 분리
 - 2026-12-24 · 같은 범위 · G1 축 2 Phase 1
-- 2026-12-24 · 조언 · unverified_states · 24개 · 학습자 답(답 없음)
-- 2026-12-27 · 조언 · gate_overdue · 22d(lml ch06) · 학습자 답(답 없음)
-- 2026-12-28 · 조언 · gate_overdue · 2건(lml ch06 25d·cks ch02 2d) · 학습자 답(답 없음)
-- 2026-12-28 · 조언 · unverified_states · 26개 · 학습자 답(답 없음)
+- 2026-12-29 · 같은 범위 · G2 Phase 3 실측
+- 2027-01-01 · 조언 · gate_overdue · 3건(lml ch06 30d·cks ch02 1d·cks ch03 1d) · 학습자 답(답 없음)
+- 2027-01-01 · 조언 · unverified_states · 28개 · 학습자 답(답 없음)
