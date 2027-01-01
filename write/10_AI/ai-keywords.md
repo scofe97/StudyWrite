@@ -9,7 +9,7 @@ related:
   - ../README.md
   - ../08_cloud/k8s-keywords.md
   - ../06_observability/observability-keywords.md
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # AI 개발 키워드 — DevOps 축
@@ -142,9 +142,9 @@ updated: 2026-12-30
 | CI 게이트로 굳히기 | 필수 |  | |
 | 주입 3종 — 프롬프트 · 도구 · 유출 | 필수 |  | AI Agents 12장 |
 | 외부 데이터를 지시로 읽지 않기 | 필수 |  | AI Agents 12장 |
-| 샌드박스와 최소 권한 | 필수 |  | AI Agents 12장 |
-| Agent Sandbox · `agentgateway` — 에이전트 실행 격리와 MCP/LLM 게이트웨이 레이더 | 선택 |  | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) · [agentgateway](https://agentgateway.dev/) |
-| 프록시 자격증명 브로커링 · 승인 피로 · 중앙 정책 거버넌스 — 에이전트에 원시 시크릿을 주지 않고 경계 프록시에서 주입·통제 | 추천 |  |  |
+| 샌드박스와 최소 권한 | 필수 | [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) | AI Agents 12장 |
+| Agent Sandbox · `agentgateway` — 에이전트 실행 격리와 MCP/LLM 게이트웨이 레이더 | 선택 | [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) · [agentgateway](https://agentgateway.dev/) |
+| 프록시 자격증명 브로커링 · 승인 피로 · 중앙 정책 거버넌스 — 에이전트에 원시 시크릿을 주지 않고 경계 프록시에서 주입·통제 | 추천 | [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) |  |
 | 시크릿 가리기와 개인정보 마스킹 | 필수 |  | |
 | 자동화 수준 나누기 — 조회는 자동 · 재시작은 승인 · DB 와 권한 변경은 엄격한 승인 | 추천 | | |
 | 실행 안전장치 — allowlist · 사전 조건 검사 · dry-run · timeout · 실행 뒤 검증 · 실패 시 중단 | 추천 | [AGENTS.md와 공유 훅·결정적 가드레일 설계](docs/agent-harness/01-01.AGENTS.md%EC%99%80%20%EA%B3%B5%EC%9C%A0%20%ED%9B%85%C2%B7%EA%B2%B0%EC%A0%95%EC%A0%81%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%84%A4%EA%B3%84.md) | |

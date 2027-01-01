@@ -7,7 +7,7 @@ related:
   - ../../README.md
   - ../cmd/README.md
   - ../../../_archive/08_cloud/kubernetes/README.md
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # 쿠버네티스 공식문서 정독
@@ -26,7 +26,7 @@ updated: 2026-12-30
 
 - 01 — 노드: [kubelet](architecture/01-01.kubelet%20%EA%B8%B0%EC%B4%88.md) 이 읽고 말을 거는 곳, 노드의 [클러스터 소속](architecture/01-02.%EB%85%B8%EB%93%9C%C2%B7%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%20%EC%86%8C%EC%86%8D.md)
   - 후보 · 우선순위 하 · [Leases](https://kubernetes.io/docs/concepts/architecture/leases/)
-- 02 — 파드 실행 바닥: [런타임 인터페이스와 crictl](architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md), [파드 샌드박스](architecture/02-02.pause%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7Pod%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4.md), [이미지 pull 과 폐쇄망 반입](architecture/02-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md)
+- 02 — 파드 실행 바닥: [런타임 인터페이스와 crictl](architecture/02-01.%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EB%9F%B0%ED%83%80%EC%9E%84%20%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%C2%B7crictl.md), [파드 샌드박스](architecture/02-02.pause%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%C2%B7Pod%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4.md), [이미지 pull 과 폐쇄망 반입](architecture/02-03.%EC%9D%B4%EB%AF%B8%EC%A7%80%20pull%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EB%B0%98%EC%9E%85.md), [Wasm 워크로드 런타임](architecture/02-04.RuntimeClass%C2%B7runwasi%C2%B7SpinKube%20Wasm%20%EB%9F%B0%ED%83%80%EC%9E%84.md)
   - 후보 · 우선순위 미정 · `About cgroup v2`
 - 03 — 컨트롤 루프와 확장: [컨트롤 루프·SSA·Kubebuilder Operator 패턴](architecture/03-01.%EC%BB%A8%ED%8A%B8%EB%A1%A4%20%EB%A3%A8%ED%94%84%C2%B7SSA%C2%B7Kubebuilder%20Operator%20%ED%8C%A8%ED%84%B4.md) — 선언형 조정 루프, Server-Side Apply, Kubebuilder·controller-runtime·Finalizer
   - 경계: 확장 인터페이스는 도메인별로 나눕니다(CRI 이 폴더 · CNI `networking/` · CSI `storage/` · CRD `api/`)

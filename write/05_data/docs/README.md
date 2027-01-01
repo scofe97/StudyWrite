@@ -9,9 +9,10 @@ related:
   - datastores/README.md
   - distributed/README.md
   - operations/README.md
+  - probabilistic/README.md
   - rdbms/README.md
   - ../../08_cloud/docs/README.md
-updated: 2026-12-19
+updated: 2027-01-01
 ---
 
 # 공식 문서·제품 사이트 정독
@@ -33,6 +34,7 @@ updated: 2026-12-19
 | [galera/](galera/README.md) | Galera Cluster 공식 문서(복제·쿼럼·상태 전송·상태 변수)와 MariaDB Galera 문서 | 제품 |
 | [mariadb-operator/](mariadb-operator/README.md) | MariaDB Operator 공식 문서(Logical·Physical Backup, PITR, API Reference)와 MariaDB Galera 백업 문서 | 제품 |
 | [operations/](operations/README.md) | MariaDB·PostgreSQL·Docker·H2 공식 문서와 로컬 운영·테스트·데이터 수명 가이드 | 주제 |
+| [probabilistic/](probabilistic/README.md) | Cormode·Muthukrishnan·HeavyKeeper 논문과 Redis CMS·Top-K·Bloom 공식 문서 | 주제 |
 | [rdbms/](rdbms/README.md) | PostgreSQL·MySQL·MariaDB 등 관계형 DB 제품군 공식 문서와 분산 패턴 구현 노트 | 제품 |
 
 제품 폴더를 기본으로 두는 까닭은 공식 문서를 다시 폈을 때 그 제품의 노트가 어디 있는지 고민하지 않게 하려는 것입니다. 이 규약은 [08_cloud/docs](../../08_cloud/docs/README.md)와 같습니다. 그런데 커넥션 풀처럼 같은 문제를 여러 제품이 다르게 푸는 주제는, 제품마다 쪼개면 비교가 흩어집니다. 그런 주제만 주제 폴더로 두고, 위 표의 「묶는 기준」 열에 `주제` 라고 적어 예외임을 밝힙니다.
@@ -51,7 +53,8 @@ updated: 2026-12-19
 | [distributed/](distributed/README.md) | 초안 | 1편 (01-01 합의 알고리즘 — Raft·Paxos·리더 선출과 쿼럼) |
 | [galera/](galera/README.md) | 초안 | 3편 (01-01~01-03) |
 | [mariadb-operator/](mariadb-operator/README.md) | 초안 | 1편 ([Backup·Restore](mariadb-operator/Backup·Restore.md)) |
-| [operations/](operations/README.md) | 완료 | 5편 (01-01~01-03 덤프·로컬 운영, 02-01~02-02 테스트 DB) + 후보 5편 (03 데이터 수명 4편·04-01 pgbench) |
+| [operations/](operations/README.md) | 완료 | 7편 (01-01~01-03 덤프·로컬 운영, 02-01~02-02 테스트 DB, 03-01~03-02 정합성 배치 대사·만료·소프트 삭제) + 후보 4편 |
+| [probabilistic/](probabilistic/README.md) | 초안 | 1편 (01-01 Count-Min Sketch·Top-K 스트림 빈도 추정) + 후보 2편 |
 | [rdbms/](rdbms/README.md) | 완료 | 5편 (01-01~01-02 동시성·02-01~02-02 인덱스·실행 계획·03-01 WAL) + 후보 5편 (03-02 체크포인트 외 4편) |
 
 
@@ -71,7 +74,6 @@ updated: 2026-12-19
 | [caching](caching/README.md) | 03 관리형 캐시 | ElastiCache 운영 — 복제·페일오버·샤딩·메모리 한도 | 1단계 「관리형 인메모리 캐시 운영 …」 | AWS ElastiCache 문서 |
 | [datastores](datastores/README.md) | 02 | 벡터 DB 와 ANN 인덱스 — HNSW·IVF | 2단계 「벡터 데이터베이스」, 3단계 「벡터 유사도 … HNSW · IVF」 | pgvector README, FAISS 문서 |
 | [datastores](datastores/README.md) | 03 | 시계열 데이터 모델 — 보존·다운샘플링 | 2단계 「시계열 데이터 모델 · 보존 정책 · 다운샘플링 · 쓰기 증폭」 | TimescaleDB·Prometheus 저장 문서 |
-| [operations](operations/README.md) | 03 데이터 수명 | 만료와 삭제 — TTL·소프트 삭제·하드 삭제 | 1단계 「데이터 만료 · TTL 기반 삭제 · 소프트 삭제 · 하드 삭제」 | PostgreSQL 파티션 drop, Redis·DynamoDB TTL 문서 |
 | [operations](operations/README.md) | 03 데이터 수명 | 삭제권과 보존 기간 — 백업까지 지워지는가 · crypto-shredding | 1단계 「삭제권과 보존 기간」·「crypto-shredding」 | GDPR 17조 원문, AWS KMS 문서 |
 | [operations](operations/README.md) | 03 데이터 수명 | 저장 시 암호화 — DEK·KEK·envelope | 1단계 「저장 시 암호화 · DEK · KEK · envelope encryption」 | AWS KMS envelope encryption 문서 |
 | [operations](operations/README.md) | 03 데이터 수명 | 데이터 검증과 엔드투엔드 체크섬 | 1단계 「데이터 검증 · 엔드투엔드 체크섬」 | PostgreSQL data checksums 문서 |

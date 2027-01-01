@@ -34,7 +34,7 @@ related:
   - ../08_cloud/book/container-security/README.md
   - ../08_cloud/book/networking-and-kubernetes/README.md
   - ../08_cloud/book/learning-coredns/README.md
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # 02_os
@@ -91,19 +91,19 @@ updated: 2026-12-30
 
 키워드 파일: [network-keywords.md](network-keywords.md)
 
-`roadmap-coverage.mjs --roadmap network` 는 노트 키워드 표(`| 키워드 |`) 기준으로 낱말 830개를 집계했습니다(덮임 72 · 후보 198 · 없음 560).
+`roadmap-coverage.mjs --roadmap network` 는 노트 키워드 표(`| 키워드 |`) 기준으로 낱말 872개를 집계했습니다(덮임 61 · 후보 207 · 없음 604).
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 연결 | 79편 | 4-tuple · 듣는 소켓과 연결 소켓의 구분 |
-| 2단계 · Linux 경로 | 46편 | — |
+| 1단계 · 연결 | 81편 | 4-tuple · 듣는 소켓과 연결 소켓의 구분 |
+| 2단계 · Linux 경로 | 47편 | — |
 | 3단계 · 관측 | 33편 | — |
-| 4단계 · Kubernetes | 38편 | — |
-| 5단계 · 클라우드 네트워크 | 20편 | — |
-| 6단계 · 데이터패스와 정책 | 33편 | — |
-| 7단계 · 운영 경계 | 36편 | identity 와 trust 의 차이 · 인증과 인가의 차이 |
-| 8단계 · 오버레이와 신뢰 | 11편 | traffic correlation · metadata · timing side-channel · 암호화가 숨기는 것과 숨기지 않는 것 |
-| 9단계 · 터널과 경로 | 4편 | 피어 발견 대 터널 구성 — 찾았다고 연결된 것은 아니다 · 멀티홉 — 홉 수가 지연 · 성공률 · 프라이버시에 미치는 값 · path selection · latency · 가용성 · 다양성 · 비용 함수 · 종단 성공 확률 — 단계별 실패가 곱으로 쌓인다 |
+| 4단계 · Kubernetes | 43편 | — |
+| 5단계 · 클라우드 네트워크 | 21편 | — |
+| 6단계 · 데이터패스와 정책 | 34편 | — |
+| 7단계 · 운영 경계 | 40편 | identity 와 trust 의 차이 · 인증과 인가의 차이 |
+| 8단계 · 오버레이와 신뢰 | 7편 | traffic correlation · metadata · timing side-channel · 암호화가 숨기는 것과 숨기지 않는 것 |
+| 9단계 · 터널과 경로 | 5편 | 종단 성공 확률 — 단계별 실패가 곱으로 쌓인다 |
 
 
 
@@ -133,7 +133,7 @@ updated: 2026-12-30
 |------|------|
 | [네트워크 로드맵](./network-keywords.md) | 연결·리눅스 경로·관측·프록시·오버레이까지 네트워크 문제를 해석하는 학습 순서 |
 | [docs/network/](./docs/network/README.md) | 책 한 권에 묶이지 않는 네트워크 주제를 번호 묶음으로 — `01` TLS·PKI(8편), `02` DNS(1편), `03` 진단·관측(4편), `04` HTTP 파싱 경계·전송(2편), `05` L2 스위칭·루프(1편), `06` 호스트 경로·라우팅·시계 동기화(3편 — NTP·chrony 포함), `07` 터널링·오버레이(3편), `08` Netfilter 심화(1편) 총 23편. TLS·프로토콜·운영 진단 이론은 이 폴더가 정본 (RFC·공식 문서 기반) |
-| [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·포워드 프록시·L4/L7·TLS·Envoy 18편 — `00` HAProxy 구조·앞단 진단(1편), `01` Nginx·HAProxy·Envoy 공통 메커니즘(10편), `02` 쿠버네티스 프록시 계층·Envoy 426 설계(4편), `03` WebSocket 프로토콜 전환·스트리밍(1편), `04` 포워드 프록시(Squid·SSL Bump, SOCKS5·Dante, 2편) (공식 문서·RFC 기반) |
+| [docs/proxy/](./docs/proxy/README.md) | 리버스 프록시·포워드 프록시·L4/L7·TLS·Envoy 22편 — `00` HAProxy 구조·앞단 진단·5xx 플래그 시트(2편), `01` Nginx·HAProxy·Envoy 공통 메커니즘(12편), `02` 쿠버네티스 프록시 계층·Envoy 426 설계(4편), `03` WebSocket 프로토콜 전환·스트리밍(1편), `04` 포워드 프록시(Squid·SSL Bump, SOCKS5·Dante, 2편), `05` CDN·오리진 보호·무효화(1편) (공식 문서·RFC 기반) |
 | [docs/mail/](./docs/mail/README.md) | 인터넷 메일이 지금 모양이 된 이유를 RFC 로 따라가는 9편(역사·역할·배달·메일함·전송 보안·발신자 인증·대형 서비스·MTA·앱 발송) |
 | [networking-and-kubernetes/](../08_cloud/book/networking-and-kubernetes/README.md) | 커널 네트워크 메커니즘의 정본 — netns·veth·bridge·netfilter·conntrack·TC·eBPF·kube-proxy·CNI (책 기반, `08_cloud` 소재) |
 | [learning-coredns/](../08_cloud/book/learning-coredns/README.md) | 이름 해석의 *서버* 편 — Corefile·플러그인 체인·존 데이터·쿠버네티스 연동. resolver 클라이언트 측(네트워크 개발 키워드 3단계 · 관측 · N&K 04-03 §5)과 편을 나눠 가진다 (책 기반, `08_cloud` 소재) |
@@ -151,7 +151,7 @@ updated: 2026-12-30
 | 경로 | 범위 |
 |------|------|
 | [docs/pacemaker/](./docs/pacemaker/README.md) | 클러스터 HA·Pacemaker·Corosync 2편 — 멤버십·2노드 쿼럼·STONITH 펜싱·VIP 이동과 CIB 리소스 제약·장애 복구 (Pacemaker 2.1 공식 문서 기반) |
-| [docs/identity-access/](./docs/identity-access/README.md) | 계정·신원과 접근 제어 4편(`00~05` 구성) — `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(1편), `02` OAuth 2.0·OIDC·JWT·인증 서버(1편), `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA(1편), `05` PAM·JIT·DB 접근 제어(1편) |
+| [docs/identity-access/](./docs/identity-access/README.md) | 계정·신원과 접근 제어 5편(`00~05` 구성) — `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(1편), `02` OAuth 2.0·OIDC·JWT·인증 서버(2편), `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA(1편), `05` PAM·JIT·DB 접근 제어(1편) |
 | [lampson-lab/](./project/lampson-lab/README.md) | SSH 고정 키 없이 워크로드 신원(SPIRE)으로 5분짜리 SSH 인증서를 받아 호스트의 역할 계정에 들어가는 참조 구현 정독 6편 — 신원 발급·step-ca 매핑·sshd 호스트·거부 테스트·만료와 열린 연결 (외부 저장소 기반) |
 
 
@@ -164,7 +164,7 @@ updated: 2026-12-30
 
 | 자리 | 범위 | 작성·후보 편 |
 |---|---|---|
-| [docs/identity-access/](./docs/identity-access/README.md) | `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(OpenLDAP·Kerberos·SSSD), `02` OAuth 2.0·OIDC·JWT·인증 서버, `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA, `05` PAM·JIT·DB 접근 제어 | `01-01`·`02-01`·`04-01`·`05-01` 작성 완료(4편), 나머지 `00`·`01`·`02`·`03`·`04`·`05` 장 번호 묶음 순차 확장 |
+| [docs/identity-access/](./docs/identity-access/README.md) | `00` 신원·신뢰·접근 통제 모델, `01` 디렉터리·중앙 인증(OpenLDAP·Kerberos·SSSD), `02` OAuth 2.0·OIDC·JWT·인증 서버, `03` 기업 SSO·SAML·SCIM, `04` VPN·ZTNA, `05` PAM·JIT·DB 접근 제어 | `01-01`·`02-01`·`02-02`·`04-01`·`05-01` 작성 완료(5편), 나머지 `00`·`01`·`02`·`03`·`04`·`05` 장 번호 묶음 순차 확장 |
 
 경계는 이렇습니다.
 

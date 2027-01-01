@@ -16,7 +16,7 @@ related:
   - chaos-mesh/README.md
   - docker/README.md
   - cmd/README.md
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # 08_cloud/docs
@@ -53,7 +53,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 ## 문서 목록
 
-> 제품별 현재 본문 95편입니다(README·STATE·`cmd/` 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
+> 제품별 현재 본문 96편입니다(README·STATE·`cmd/` 제외). 각 제품 README 에 읽기 순서와 경계가 있습니다.
 
 - `istio/` 13편 — 01 데이터 플레인 · 02 컨트롤 플레인 · 03 트래픽 관리 · 04 확장 · 05 보안 · 06 관측성
 - `knative/` 4편 — 01 Serving · 02 Eventing
@@ -63,18 +63,19 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 
 묶음마다 장 번호와 다루는 주제만 적습니다. 편 이름과 아직 쓰지 않은 후보는 [kubernetes/README.md](kubernetes/README.md) 에 있습니다.
 
-- 아키텍처 — 01 노드(kubelet·클러스터 소속) · 02 파드 실행 바닥(CRI·crictl·샌드박스·이미지 pull) · 03 컨트롤 루프·SSA·Operator 패턴
+- 아키텍처 — 01 노드(kubelet·클러스터 소속) · 02 파드 실행 바닥(CRI·crictl·샌드박스·이미지 pull·Wasm 런타임) · 03 컨트롤 루프·SSA·Operator 패턴
 - 스케줄링·축출 — 01 노드 압박 축출과 디스크 관리 · 02 GPU 노드(Device Plugin·Container Toolkit·DRA·GPU 공유)
-- 클러스터 운영 — 01 설치와 노드 수명 · 02 etcd 와 업그레이드 · 03 관측과 진단(지표·debug·attach·static pod) · 04 멀티 클러스터(Rancher·K9s·프록시·GitOps)
-- API — 01 접속과 인증 · 02 조회와 출력 · 03 API 서버 상태 · 04 List-Watch·Informer·resourceVersion·410 Gone
-- 워크로드 — 01 파드 수명과 갱신(파드 템플릿 변경·재기동) · 02 자원 한도와 장애 사례
+- 클러스터 운영 — 01 설치와 노드 수명 · 02 etcd 와 업그레이드 · 03 관측과 진단(지표·debug·attach·static pod) · 04 멀티 클러스터(Rancher·K9s·프록시·GitOps) · 05 배포 모델 선택
+- API — 01 접속과 인증 · 02 조회와 출력 · 03 API 서버 상태 · 04 List-Watch·Informer·resourceVersion·410 Gone · 05 API 그룹·버전 수명주기·Deprecation
+- 워크로드 — 01 파드 수명과 갱신(파드 템플릿 변경·재기동) · 02 자원 한도와 장애 사례 · 03 수평 확장(HPA·VPA 경계)
 - 네트워킹
   - 01 Service·Ingress·cert-manager·mTLS 운영·진단 · 02 CNI·가상화 네트워크(포트 보안·오버레이·망 분리·API 주소 변경)
-  - 03 Ingress 이전·외부 연결(Istio·Gateway API) · 04 트래픽 분할·NetworkPolicy
-- 스토리지 — 01 PVC 수명과 장애(CSI 교체·PV 이전)
+  - 03 Ingress 이전·외부 연결(Istio·Gateway API) · 04 트래픽 분할·NetworkPolicy · 05 CoreDNS·DNS 디버깅
+- 스토리지 — 01 PVC 수명과 장애(CSI 교체·PV 이전) · 02 CSI 아키텍처·CSIDriver·VolumeAttachment
 - 보안
   - 01 신원·인가(TLS·API·SA·RBAC·관리형 IAM) · 02 파드 보안(PodSecurity·securityContext·PSA)
-  - 03 정책 강제(Kyverno·Admission) · 05 감사·점검(Audit Policy·감사 로그)
+  - 03 정책 강제(Kyverno·Admission) · 04 비밀·암호화(etcd 접근 통제·EncryptionConfiguration·키 회전)
+  - 05 감사·포렌식·점검(Audit Policy·체크포인팅·침해 헌팅·전수 감사) · 06 위협 모델링(STRIDE)
 
 ### 그 밖 제품
 
@@ -102,6 +103,7 @@ Helm·Kustomize 와 Argo Rollouts 는 쿠버네티스 위에서 쓰지만 플랫
 | public-cloud | (바로 아래) | 02-01 | [AWS VPC·Transit Gateway·PrivateLink](public-cloud/02-01.AWS%20VPC·Transit%20Gateway·PrivateLink.md) |
 | public-cloud | (바로 아래) | 02-02 | [GCP IAP·AWS SSM 프록시 터널 접속](public-cloud/02-02.GCP%20IAP·AWS%20SSM%20프록시%20터널%20접속.md) |
 | public-cloud | (바로 아래) | 03-01 | [AWS DR·Multi-Region·RDS PITR](public-cloud/03-01.AWS%20DR·Multi-Region·RDS%20PITR.md) |
+| public-cloud | (바로 아래) | 03-02 | [AWS EBS 볼륨 유형·버스트·성능](public-cloud/03-02.AWS%20EBS%20볼륨%20유형·버스트·성능.md) |
 | public-cloud | (바로 아래) | 04-01 | [AWS 비용 최적화·태깅](public-cloud/04-01.AWS%20비용%20최적화·태깅.md) |
 | public-cloud | (바로 아래) | 04-02 | [K8s FinOps·OpenCost·Right-sizing](public-cloud/04-02.K8s%20FinOps·OpenCost·Right-sizing.md) |
 | karpenter | (바로 아래) | 01-01 | [Karpenter 아키텍처·NodePool·EC2NodeClass](karpenter/01-01.Karpenter%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%C2%B7NodePool%C2%B7EC2NodeClass.md) |

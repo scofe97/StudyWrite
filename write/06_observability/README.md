@@ -5,7 +5,7 @@ status: published
 related:
   - observability-keywords.md
   - docs/README.md
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # 06_observability
@@ -30,13 +30,13 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
-| 1단계 · 관측 가능성의 자리 | 5편 | 구조화 이벤트가 기본 단위 |
-| 2단계 · 계측 | 8편 | — |
-| 3단계 · 지표와 PromQL | 8편 | 집계 연산자 · 이항 연산자 · 함수 |
-| 4단계 · 로그와 트레이스 | 12편 | — |
-| 5단계 · 알림과 SLO | 10편 | — |
+| 1단계 · 관측 가능성의 자리 | 7편 | 구조화 이벤트가 기본 단위 |
+| 2단계 · 계측 | 12편 | — |
+| 3단계 · 지표와 PromQL | 13편 | 집계 연산자 · 이항 연산자 · 함수 |
+| 4단계 · 로그와 트레이스 | 17편 | — |
+| 5단계 · 알림과 SLO | 16편 | — |
 | 6단계 · 확장과 운영 | 8편 | — |
-| 7단계 · 플랫폼 | 12편 | — |
+| 7단계 · 플랫폼 | 14편 | — |
 
 
 
@@ -44,13 +44,15 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 
 ### docs — 개념 노트
 
-공식 문서·1차 자료 기반 관측 운영 노트 전체 지도는 [docs/README.md](docs/README.md)(7개 폴더 총 21편)에서 확인합니다.
+공식 문서·1차 자료 기반 관측 운영 노트 전체 지도는 [docs/README.md](docs/README.md)(7개 폴더 총 24편)에서 확인합니다.
 
 - [docs/audit/](docs/audit/README.md) — 감사 로그 수집·불변 보존·이상 탐지 경보 파이프라인 1편을 다룹니다.
   - [01-01.감사 로그 수집·불변 보존·이상 탐지 경보 파이프라인.md](docs/audit/01-01.감사%20로그%20수집·불변%20보존·이상%20탐지%20경보%20파이프라인.md) — 4대 소스 정규화·WORM 적재·이상 경보
-- [docs/exporters/](docs/exporters/README.md) — 데이터베이스·미들웨어 exporter와 합성 모니터링 프로브 운영 총 2편을 다룹니다.
+- [docs/exporters/](docs/exporters/README.md) — 데이터베이스·미들웨어 exporter, 합성 모니터링 프로브·단명 배치 수집, 프록시 exporter 총 4편을 다룹니다.
   - [01-01.mysqld_exporter 수집 구조와 최소 권한.md](docs/exporters/01-01.mysqld_exporter%20수집%20구조와%20최소%20권한.md) — 멀티 타깃 `/probe` 연동, 최소 권한 계정·`.my.cnf`, 기본·선택 수집기 카디널리티 경계, 스크레이프 운영 가드
   - [02-01.Blackbox Exporter·합성 모니터링.md](docs/exporters/02-01.Blackbox%20Exporter·합성%20모니터링.md) — `/probe` 4종 모듈, 멀티 타깃 relabeling, 단계 지연·인증서 만료 알림
+  - [02-02.Pushgateway와 단명 배치 메트릭·미실행 경보.md](docs/exporters/02-02.Pushgateway와%20단명%20배치%20메트릭·미실행%20경보.md) — 단명 배치 수집 경로(Pushgateway·`textfile`), `honor_labels`·타임스탬프 게이지·미실행 경보
+  - [03-01.프록시 메트릭·Nginx·Envoy·HAProxy exporter.md](docs/exporters/03-01.프록시%20메트릭·Nginx·Envoy·HAProxy%20exporter.md) — Nginx `stub_status`, Envoy `/stats/prometheus`, HAProxy `PROMEX`와 경보식
 - [docs/foundations/](docs/foundations/README.md) — 관측 4단계 계층, 시그널 모델, SLO·Burn Rate 알림과 Logback 기초 총 4편을 다룹니다.
   - [01-01.관측 기술스택.md](docs/foundations/01-01.관측%20기술스택.md) — 신호 생산·수집·저장·시각화 4단계 모델
   - [01-02.시그널 모델 — Golden Signals, RED, USE.md](docs/foundations/01-02.시그널%20모델%20—%20Golden%20Signals,%20RED,%20USE.md) — 서비스·자원별 핵심 지표 선정과 카디널리티 경계
@@ -61,12 +63,13 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
   - [01-02.런북.md](docs/incident-management/01-02.런북.md) — 알림별 실행 절차 작성과 점검 기준
   - [01-03.포스트모템.md](docs/incident-management/01-03.포스트모템.md) — 사고 회고와 후속 조치 마감
   - [02-01.메트릭·로그 상관 분석과 AI 보조 RCA.md](docs/incident-management/02-01.메트릭·로그%20상관%20분석과%20AI%20보조%20RCA.md) — `node_exporter`·Loki 라벨 조인, 시간축 교차 조사, MCP 읽기 전용 AI 보조 RCA
-- [docs/lgtm/](docs/lgtm/README.md) — Grafana LGTM 스택 수집·계측 2편, 저장 백엔드 3편, 시각화·K8s 통합 배포 2편, 총 7편을 다룹니다.
+- [docs/lgtm/](docs/lgtm/README.md) — Grafana LGTM 스택 수집·계측 2편, 저장 백엔드 4편, 시각화·K8s 통합 배포 2편, 총 8편을 다룹니다.
   - [01-01.Grafana Alloy.md](docs/lgtm/01-01.Grafana%20Alloy.md) — OTel Collector 기반 통합 수집기. 2026-03-02 지원이 끝난 Promtail 과의 차이도 다룹니다
   - [01-02.Grafana Beyla.md](docs/lgtm/01-02.Grafana%20Beyla.md) — eBPF 기반 자동 계측
   - [02-01.Grafana Loki.md](docs/lgtm/02-01.Grafana%20Loki.md) — 라벨 기반 로그 저장소
   - [02-02.Grafana Tempo.md](docs/lgtm/02-02.Grafana%20Tempo.md) — 분산 trace 백엔드
   - [02-03.Grafana Mimir.md](docs/lgtm/02-03.Grafana%20Mimir.md) — 분산 메트릭 스토리지
+  - [02-04.Grafana Pyroscope.md](docs/lgtm/02-04.Grafana%20Pyroscope.md) — 지속적 프로파일링 수집, 블록 저장·카디널리티 제약, Diff Flamegraph·Tempo 스팬 연동
   - [03-01.Grafana Core.md](docs/lgtm/03-01.Grafana%20Core.md) — 시각화 계층, datasource 모델
   - [03-02.LGTM K8s 통합 배포.md](docs/lgtm/03-02.LGTM%20K8s%20통합%20배포.md) — Kubernetes 환경 LGTM 통합 배포 순서와 신호 연결
 - [docs/opentelemetry/](docs/opentelemetry/README.md) — Kubernetes OTel 자동계측과 Collector 샘플링·운영 가드 1편을 다룹니다.

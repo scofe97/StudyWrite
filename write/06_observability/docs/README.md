@@ -12,14 +12,14 @@ related:
   - lgtm/README.md
   - opentelemetry/README.md
   - platform/README.md
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # 관측 공식 문서 노트
 
 ---
 
-> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 21편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
+> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 24편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
 
 ## 폴더별 주제
 
@@ -27,13 +27,13 @@ updated: 2026-12-25
 
 - [audit/](audit/README.md) 1편. 4대 감사 로그 소스의 수집·정규화, WORM 불변 보존, 이상 탐지 경보를 다룹니다.
   - 01 감사 로그 수집·불변 보존·이상 탐지 경보
-- [exporters/](exporters/README.md) 2편. 데이터베이스·미들웨어 exporter 운영과 합성 모니터링 프로브를 다룹니다.
-  - 01 데이터베이스·미들웨어 exporter / 02 합성 모니터링·프로브 exporter
+- [exporters/](exporters/README.md) 4편. 데이터베이스·미들웨어 exporter 운영, 합성 모니터링 프로브·단명 배치 수집, 프록시 exporter를 다룹니다.
+  - 01 데이터베이스·미들웨어 exporter / 02 합성 모니터링·프로브·배치 exporter / 03 프록시·로드밸런서 exporter
 - [foundations/](foundations/README.md) 4편. 관측 4단계 계층과 시그널 모델, SLO·Burn Rate 알림 설계, Logback 로그 생산 기초를 다룹니다.
   - 01 관측 아키텍처·시그널·SLO / 02 애플리케이션 로깅
 - [incident-management/](incident-management/README.md) 4편. 장애 대응 절차와 메트릭·로그 상관 분석, AI 보조 RCA를 다룹니다.
   - 01 장애 대응 절차·양식 / 02 장애 조사·상관 분석과 AI RCA
-- [lgtm/](lgtm/README.md) 7편. Grafana Alloy·Beyla·Loki·Tempo·Mimir·Core 컴포넌트 아키텍처와 Kubernetes 통합 배포를 다룹니다.
+- [lgtm/](lgtm/README.md) 8편. Grafana Alloy·Beyla·Loki·Tempo·Mimir·Pyroscope·Core 컴포넌트 아키텍처와 Kubernetes 통합 배포를 다룹니다.
   - 01 수집·계측 / 02 저장 백엔드 / 03 시각화·통합 배포
 - [opentelemetry/](opentelemetry/README.md) 1편. Kubernetes 환경의 OTel 자동계측과 Collector 샘플링·보호 가드를 다룹니다.
   - 01 자동계측과 Collector 운영

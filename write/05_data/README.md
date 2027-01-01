@@ -8,7 +8,7 @@ related:
   - ./data-keywords.md
   - ../04_messaging/README.md
   - ../09_spring/README.md
-updated: 2026-12-19
+updated: 2027-01-01
 ---
 
 # 05_data
@@ -35,7 +35,7 @@ updated: 2026-12-19
 
 키워드 파일: [data-keywords.md](data-keywords.md)
 
-아래 표의 `다룬 문서` 는 `data-keywords.md` 의 `노트` 열에 연결된 `05_data/` 고유 문서 수이며, `빈 필수 키워드` 는 `노트` 열이 비어 있는 필수 행입니다. `roadmap-coverage.mjs --roadmap data` 는 노트 키워드 표(`| 키워드 |`) 기준으로 낱말 506개를 집계했습니다(덮임 2 · 후보 88 · 없음 416).
+아래 표의 `다룬 문서` 는 `data-keywords.md` 의 `노트` 열에 연결된 `05_data/` 고유 문서 수이며, `빈 필수 키워드` 는 `노트` 열이 비어 있는 필수 행입니다. `roadmap-coverage.mjs --roadmap data` 는 노트 키워드 표(`| 키워드 |`) 기준으로 낱말 509개를 집계했습니다(덮임 3 · 후보 85 · 없음 421).
 
 | 묶음 | 다룬 문서 | 빈 필수 키워드 |
 |---|---|---|
@@ -47,7 +47,7 @@ updated: 2026-12-19
 | 6단계 · 트랜잭션과 격리 | 6편 | — |
 | 7단계 · 분산의 문제 | 5편 | 장애 감지 |
 | 8단계 · 일관성과 합의 | 11편 | — |
-| 9단계 · 배치와 스트림 | 12편 | — |
+| 9단계 · 배치와 스트림 | 14편 | — |
 
 
 
@@ -59,7 +59,7 @@ updated: 2026-12-19
 |---|---|---|
 | [03_persistence/](./03_persistence/README.md) | JDBC·JPA·Spring Data JPA·MyBatis·QueryDSL의 애플리케이션 영속성 계층 | [README](./03_persistence/README.md) |
 | [book/](./book/designing-data-intensive-applications/README.md) | 책 한 권을 장 단위로 정독한 노트 묶음 | [DDIA 2판](./book/designing-data-intensive-applications/README.md) |
-| [docs/](./docs/README.md) | 공식 문서·제품·주제 노트 20편(caching 1·connection-pool 3·datastores 1·distributed 1·galera 3·mariadb-operator 1·operations 5·rdbms 5) | [README](./docs/README.md) |
+| [docs/](./docs/README.md) | 공식 문서·제품·주제 노트 23편(caching 1·connection-pool 3·datastores 1·distributed 1·galera 3·mariadb-operator 1·operations 7·probabilistic 1·rdbms 5) | [README](./docs/README.md) |
 
 
 

@@ -7,14 +7,14 @@ related:
   - ../../ai-keywords.md
   - ../claude-code/04-01.Hooks.md
   - ../claude-code/02-02.Memory.md
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # 결정적 에이전트 하네스
 
 ---
 
-> 여러 AI 코딩 에이전트가 공존하는 저장소에서 자연어 규칙 탈락을 막는 계층형 지침과 결정적 가드레일 설계를 정리합니다.
+> 여러 AI 코딩 에이전트가 공존하는 저장소에서 자연어 규칙 탈락을 막는 계층형 지침과 결정적 가드레일 설계를 정리합니다. 아울러 에이전트 실행 샌드박스 격리와 MCP·LLM 이그레스 게이트웨이 경계도 함께 다룹니다.
 
 ## 번호별 주제
 
@@ -23,6 +23,9 @@ updated: 2026-12-30
 - 01 — 결정적 에이전트 하네스·`AGENTS.md`·공유 훅
   - [AGENTS.md와 공유 훅·결정적 가드레일 설계](01-01.AGENTS.md%EC%99%80%20%EA%B3%B5%EC%9C%A0%20%ED%9B%85%C2%B7%EA%B2%B0%EC%A0%95%EC%A0%81%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%84%A4%EA%B3%84.md)
   - 강제 4단계 위계, 근접 우선 `AGENTS.md` 병합, `stop_hook_active` 가드, 불변 계약 지시서
+- 02 — 에이전트 실행 샌드박스 격리와 MCP·LLM 이그레스 게이트웨이
+  - [Agent Sandbox·agentgateway 격리·게이트웨이 경계](02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md)
+  - 샌드박스 수명주기, MCP 도구 통제·자격증명 브로커링, 이그레스 봉쇄
 
 
 
