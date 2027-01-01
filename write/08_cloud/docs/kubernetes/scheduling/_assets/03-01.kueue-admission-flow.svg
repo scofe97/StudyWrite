@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">Kueue 작업 큐 입실과 kube-scheduler 경계</title><desc id="dd">네임스페이스 Job 제출 후 LocalQueue, ClusterQueue, Cohort, ResourceFlavor를 거쳐 suspend 해제와 kube-scheduler 노드 바인딩으로 이어지는 흐름입니다.</desc>
+<rect width="920" height="560" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · KUEUE ADMISSION &amp; SCHEDULING BOUNDARY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">Kueue 작업 큐 입실과 kube-scheduler 경계</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">1~4는 Kueue 작업 큐 입실, 5는 kube-controller-manager와 kube-scheduler의 파드 배치입니다</text>
+<rect x="24" y="104" width="216" height="384" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="36" y="95.0" width="149.92" height="18.0" fill="#0D1117"/>
+<text x="44" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">NAMESPACE · team-a</text>
+<rect x="280" y="104" width="296" height="384" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="292" y="95.0" width="172.23999999999998" height="18.0" fill="#0D1117"/>
+<text x="300" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">KUEUE · CLUSTER SCOPE</text>
+<rect x="636" y="104" width="260" height="384" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="648" y="95.0" width="202.0" height="18.0" fill="#0D1117"/>
+<text x="656" y="108.2" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#8B98A9">ADMITTED · K8S SCHEDULING</text>
+<path d="M 132 224 L 132 278" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<path d="M 224 328 L 294 328" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 428 208 L 428 278" fill="none" stroke="#6A95D8" stroke-width="1.2" marker-end="url(#info)" stroke-dasharray="4,3"/>
+<path d="M 428 412 L 428 378" fill="none" stroke="#6A95D8" stroke-width="1.2" marker-end="url(#info)" stroke-dasharray="4,3"/>
+<path d="M 560 328 H 596 Q 604 328 604 320 V 184 Q 604 176 612 176 H 650" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<path d="M 766 220 L 766 278" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 766 360 L 766 402" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="40" y="136" width="184" height="88" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="132" y="164" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">시작: Job 제출 (6 GPU)</text>
+<text x="132" y="184" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">queue-name: team-a-lq</text>
+<text x="132" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#E3B341">suspend: true</text>
+<rect x="40" y="280" width="184" height="96" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="132" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">LocalQueue</text>
+<text x="132" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">team-a-lq → team-a-cq</text>
+<text x="132" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Workload 생성·대기</text>
+<rect x="296" y="136" width="264" height="72" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="428" y="166" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Cohort (ai-research)</text>
+<text x="428" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#6A95D8">team-b 유휴 +2 GPU 대여</text>
+<rect x="296" y="280" width="264" height="96" rx="6" fill="#F08A5916" stroke="#F08A59" stroke-width="1.4"/>
+<text x="428" y="312" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">ClusterQueue (team-a-cq)</text>
+<text x="428" y="332" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">nominal: 4 + borrow: 2</text>
+<text x="428" y="352" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">Admission 승인 (6 / 8 GPU)</text>
+<rect x="296" y="412" width="264" height="60" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="428" y="436" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">ResourceFlavor (gpu-h100)</text>
+<text x="428" y="456" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">accelerator: nvidia-h100</text>
+<rect x="652" y="136" width="228" height="84" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="766" y="162" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">Workload Admitted</text>
+<text x="766" y="182" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">Job suspend: false</text>
+<text x="766" y="202" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">nodeSelector 자동 주입</text>
+<rect x="652" y="280" width="228" height="80" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="766" y="314" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F5F5F3">kube-scheduler</text>
+<text x="766" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Pod 6개 생성 후 바인딩</text>
+<rect x="652" y="404" width="228" height="68" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="766" y="432" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">GPU 노드 2대 (H100)</text>
+<text x="766" y="452" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#3FB98C">6 / 8 GPU 실행</text>
+<circle cx="156" cy="252" r="10" fill="#0D1117" stroke="#E3B341" stroke-width="1.2"/>
+<text x="156" y="256" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">1</text>
+<circle cx="260" cy="304" r="10" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="260" y="308" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">2</text>
+<circle cx="452" cy="244" r="10" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="452" y="248" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">3</text>
+<circle cx="452" cy="396" r="10" fill="#0D1117" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="452" y="400" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">3</text>
+<circle cx="622" cy="252" r="10" fill="#0D1117" stroke="#F08A59" stroke-width="1.2"/>
+<text x="622" y="256" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">4</text>
+<circle cx="790" cy="248" r="10" fill="#0D1117" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="790" y="252" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">5</text>
+<line x1="12" y1="516" x2="872" y2="516" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="538" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="528" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="122" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">웹훅 대기</text>
+<rect x="209" y="528" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="231" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">큐 · 대여 · Flavor</text>
+<rect x="448" y="528" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="470" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Admission 승인</text>
+<rect x="648" y="528" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="670" y="538" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">해제 · 바인딩</text>
+</svg>

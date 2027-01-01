@@ -152,6 +152,8 @@
 <text x="832.0" y="527" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">적재 완료</text>
 <rect x="777.0" y="531" width="22" height="10" rx="3" fill="#9c6b50"/>
 <text x="788.0" y="539" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="7" font-weight="700" fill="#F5F5F3">FL</text>
+<rect x="638.0" y="453" width="84" height="18" rx="9" fill="#F5F5F31E" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="680.0" y="466" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">CRI-O 전제</text>
 <line x1="12" y1="564" x2="896" y2="564" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
 <text x="12" y="586" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
 <rect x="100" y="576" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>

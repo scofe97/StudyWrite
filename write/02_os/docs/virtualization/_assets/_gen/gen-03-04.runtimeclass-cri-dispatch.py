@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 타입 스펙: type-architecture
-"""03-02 RuntimeClass와 CRI 3분기 디스패치 아키텍처."""
+"""03-04 RuntimeClass와 CRI 3분기 디스패치 아키텍처."""
 import os
 import sys
 
@@ -11,7 +11,7 @@ W, H = 996, 580
 d = D(
     W,
     H,
-    "VIRTUALIZATION · 03-02 · ARCHITECTURE",
+    "VIRTUALIZATION · 03-04 · ARCHITECTURE",
     "RuntimeClass와 CRI 3분기 디스패치",
     "Pod 생성 요청의 runtimeClassName(지정 또는 생략)을 kubelet이 RuntimeClass.handler로 조회해 CRI RunPodSandbox의 runtime_handler로 전달하고, containerd가 config.toml의 runtime_type에 매핑해 기본 runc, gVisor(runsc), Kata(kata) 세 shim과 실행 격리 경계로 분기하는 아키텍처.",
     "kubelet이 RuntimeClass.handler를 조회해 CRI로 넘기면 containerd가 config.toml로 shim과 격리 경계를 세 갈래로 분기합니다.",
@@ -135,7 +135,7 @@ d.t(868, 336, "유저공간 syscall 가로채기", 13, MUTED, KR, "middle")
 d.tone(768, 404, 200, 80, OK, 6, "12", 1.3)
 d.t(868, 428, "Kata 경량 VM", 13, INK, KR, "middle", 600)
 d.t(868, 450, "전용 게스트 커널", 13, OK, KR, "middle", 600)
-d.t(868, 472, "내부 상세: §3 배치도", 13, MUTED, KR, "middle")
+d.t(868, 472, "내부 상세: 03-02 §3", 13, MUTED, KR, "middle")
 
 # 6) 범례 (y=528, H=580 -> 아래 여유 28px >= 16px)
 d.legend(
@@ -148,5 +148,5 @@ d.legend(
     ],
 )
 
-out = d.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "03-02.runtimeclass-cri-dispatch.svg"))
+out = d.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "03-04.runtimeclass-cri-dispatch.svg"))
 print("wrote:", out)

@@ -1,6 +1,6 @@
 ---
 title: 06_observability/docs — 관측 공식 문서 노트
-tags: [moc, observability, official-docs, audit, exporters, foundations, incident-management, lgtm, opentelemetry, platform]
+tags: [moc, observability, official-docs, audit, exporters, foundations, gpu-telemetry, incident-management, lgtm, opentelemetry, platform]
 status: draft
 related:
   - ../README.md
@@ -8,6 +8,7 @@ related:
   - audit/README.md
   - exporters/README.md
   - foundations/README.md
+  - gpu-telemetry/README.md
   - incident-management/README.md
   - lgtm/README.md
   - opentelemetry/README.md
@@ -19,7 +20,7 @@ updated: 2027-01-01
 
 ---
 
-> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 24편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
+> 단행본 정독과 분리해 공식 문서와 1차 자료로 정리한 관측 운영 노트 25편의 지도입니다. 각 폴더의 읽기 순서와 상세 주제는 하위 README에서 확인합니다.
 
 ## 폴더별 주제
 
@@ -31,6 +32,8 @@ updated: 2027-01-01
   - 01 데이터베이스·미들웨어 exporter / 02 합성 모니터링·프로브·배치 exporter / 03 프록시·로드밸런서 exporter
 - [foundations/](foundations/README.md) 4편. 관측 4단계 계층과 시그널 모델, SLO·Burn Rate 알림 설계, Logback 로그 생산 기초를 다룹니다.
   - 01 관측 아키텍처·시그널·SLO / 02 애플리케이션 로깅
+- [gpu-telemetry/](gpu-telemetry/README.md) 1편. GPU 노드 `DCGM Exporter` 지표 수집과 `OTel GenAI`·`OpenInference`·`Langfuse` v4 기반 LLM·에이전트 관측을 다룹니다.
+  - 01 GPU 메트릭과 LLM·에이전트 관측
 - [incident-management/](incident-management/README.md) 4편. 장애 대응 절차와 메트릭·로그 상관 분석, AI 보조 RCA를 다룹니다.
   - 01 장애 대응 절차·양식 / 02 장애 조사·상관 분석과 AI RCA
 - [lgtm/](lgtm/README.md) 8편. Grafana Alloy·Beyla·Loki·Tempo·Mimir·Pyroscope·Core 컴포넌트 아키텍처와 Kubernetes 통합 배포를 다룹니다.

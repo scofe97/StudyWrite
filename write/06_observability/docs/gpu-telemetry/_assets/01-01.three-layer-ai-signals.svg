@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 536" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">3층 AI 관측 신호 카탈로그와 교차 진단 축</title><desc id="dd">상단 L3 에이전트 실행 층(gen_ai.invoke_agent, gen_ai.execute_tool, gen_ai.usage.*, 평가 점수), 중단 L2 추론 서빙 층(vllm:num_requests_waiting, vllm:kv_cache_usage_perc, TTFT·TPOT, num_preemptions), 하단 L1 GPU 하드웨어 층(DCGM_FI_DEV_FB_USED, DCGM_FI_DEV_XID_ERRORS, DCGM_FI_DEV_GPU_UTIL, PROF_DRAM_ACTIVE)과 하단 교차 진단 축(trace_id·pod·GPU_I_ID 시간축 정렬)을 계층으로 구분한다.</desc>
+<rect width="920" height="536" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">AI OBSERVABILITY · THREE-LAYER SIGNAL CATALOG</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">3층 AI 관측 신호 카탈로그와 교차 진단 축</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">장애 증상은 L3에서 드러나고 원인은 L2·L1으로 내려가며, 하단 공통 키로 세 층을 교차 확인합니다</text>
+<text x="44" y="122" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">증상</text>
+<text x="44" y="138" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">진입</text>
+<path d="M 44 152 L 44 352" fill="none" stroke="#8B98A9" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="44" y="370" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#8B98A9">HW</text>
+<text x="44" y="386" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">원점</text>
+<rect x="88" y="104" width="784" height="84" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="116" y="151" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">L3</text>
+<line x1="144" y1="116" x2="144" y2="176" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="160" y="138" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">에이전트 실행 층</text>
+<text x="160" y="162" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">도구 호출 실패 · 토큰 비용 · 평가 점수</text>
+<text x="854" y="138" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">gen_ai.invoke_agent · gen_ai.execute_tool</text>
+<text x="854" y="162" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">gen_ai.usage.* · Score · Langfuse · Tempo</text>
+<rect x="88" y="204" width="784" height="84" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="116" y="251" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">L2</text>
+<line x1="144" y1="216" x2="144" y2="276" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="160" y="238" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F08A59">추론 서빙 층 (핵심 브리지)</text>
+<text x="160" y="262" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">대기열 적체 · KV 캐시 선점 · TTFT·TPOT</text>
+<text x="854" y="238" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#F08A59">vllm:num_requests_waiting · kv_cache_usage_perc</text>
+<text x="854" y="262" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">TTFT · TPOT · vllm:num_preemptions</text>
+<rect x="88" y="304" width="784" height="84" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="116" y="351" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">L1</text>
+<line x1="144" y1="316" x2="144" y2="376" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="160" y="338" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" font-weight="600" fill="#F5F5F3">GPU 하드웨어 층</text>
+<text x="160" y="362" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">VRAM 누수 · XID 오류 · HBM 대역폭</text>
+<text x="854" y="338" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">DCGM_FI_DEV_FB_USED · DCGM_FI_DEV_XID_ERRORS</text>
+<text x="854" y="362" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">DCGM_FI_DEV_GPU_UTIL · PROF_DRAM_ACTIVE · MIG</text>
+<rect x="88" y="404" width="784" height="60" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="116" y="439" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">상관</text>
+<line x1="144" y1="414" x2="144" y2="454" stroke="#E3B341" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="160" y="429" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">교차 진단 축 · 공통 조인 키</text>
+<text x="160" y="450" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">동일 시간창 정렬로 원인 층 특정</text>
+<text x="854" y="429" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">trace_id ↔ pod · namespace · GPU_I_ID</text>
+<text x="854" y="450" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Prometheus · Tempo · Langfuse → Grafana</text>
+<line x1="12" y1="488" x2="872" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="510" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="96" y="500" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="118" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">L3 에이전트</text>
+<rect x="221" y="500" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="243" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">L2 추론 서빙(Focal)</text>
+<rect x="404" y="500" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="426" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">L1 GPU HW</text>
+<rect x="522" y="500" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="544" y="510" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">교차 진단 축</text>
+</svg>

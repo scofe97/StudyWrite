@@ -10,7 +10,7 @@ related:
   - ../02_os/os-keywords.md
   - ../08_cloud/k8s-keywords.md
   - ../02_os/network-keywords.md
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # 관측 가능성 개발 키워드
@@ -147,7 +147,8 @@ updated: 2026-12-31
 | 상용 통합 관측 플랫폼과 오픈소스 스택의 비교 — Datadog 과 LGTM · APM·로그·지표 연결 · 과금 축과 카디널리티 · 직접 운영하는 부담 · 벤더 종속 | 선택 | [Datadog·LGTM 통합 관측 비교](docs/platform/01-01.Datadog·LGTM%20통합%20관측%20비교.md) | |
 | 인프라 관측 — K8s 수집기와 클라우드 3사 | 추천 | [인프라 관측](../06_observability/book/observability_with_grafana/07-01.%EC%9D%B8%ED%94%84%EB%9D%BC%20%EA%B4%80%EC%B8%A1%20%E2%80%94%20%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EC%88%98%EC%A7%91%EA%B8%B0%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%203%EC%82%AC%20%EC%97%B0%EA%B2%B0.md) | Observability with Grafana 7장 |
 | 클라우드 기본 모니터링 — AWS CloudWatch 지표 · 로그 · 대시보드 | 선택 | [AWS CloudWatch](../07_devops/book/fdsd_fundamentals-devops/10-01.How%20to%20Monitor%20Your%20Systems.md) |  |
-| GPU 지표 — DCGM Exporter DaemonSet · GPU 사용률 · 메모리 | 선택 | | [dcgm-exporter](https://github.com/NVIDIA/dcgm-exporter) |
+| GPU 지표 — DCGM Exporter DaemonSet · GPU 사용률 · 메모리 | 선택 | [DCGM Exporter·GPU 메트릭과 LLM·에이전트 관측](docs/gpu-telemetry/01-01.DCGM%20Exporter%C2%B7GPU%20%EB%A9%94%ED%8A%B8%EB%A6%AD%EA%B3%BC%20LLM%C2%B7%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B4%80%EC%B8%A1.md) | [dcgm-exporter](https://github.com/NVIDIA/dcgm-exporter) |
+| LLM·에이전트 관측 — `OTel GenAI semconv` · `OpenInference` · `Langfuse` v4 · `MLflow` 3.x | 선택 | [DCGM Exporter·GPU 메트릭과 LLM·에이전트 관측](docs/gpu-telemetry/01-01.DCGM%20Exporter%C2%B7GPU%20%EB%A9%94%ED%8A%B8%EB%A6%AD%EA%B3%BC%20LLM%C2%B7%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B4%80%EC%B8%A1.md) | [OTel GenAI](https://github.com/open-telemetry/semantic-conventions-genai) · [Langfuse](https://langfuse.com/self-hosting/architecture) |
 | RUM — Faro SDK · Web Vitals | 선택 | [RUM](../06_observability/book/observability_with_grafana/12-01.RUM%20%E2%80%94%20Faro%20SDK%C2%B7Web%20Vitals%C2%B7%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%90%EC%84%9C%20%EB%B0%B1%EC%97%94%EB%93%9C%EB%A1%9C.md) | Observability with Grafana 12장 |
 | 관측 가능성 주도 개발 | 선택 | | Observability Engineering 9장 |
 | AI 에이전트의 자리 | 선택 | [메트릭·로그 상관 분석과 AI 보조 RCA](docs/incident-management/02-01.메트릭·로그%20상관%20분석과%20AI%20보조%20RCA.md#4-mcp-기반-ai-보조-rca) | Observability Engineering 10장 |

@@ -163,6 +163,12 @@ for k, j, key, title, sub, col, cin, cout in nodes:
         d.o.append(f'<rect x="{x+node_w-28}" y="{y+node_h-11}" width="22" height="10" rx="3" fill="{CHIP_C[cout]}"/>')
         d.t(x + node_w - 17, y + node_h - 3, cout, 7, INK, MONO, "middle", 700)
 
+# D경로 ImageVolume 노드 상단 전제 칩 (containerd 미지원 · CRI-O 전제)
+iv_cx = step_cx(3)
+iv_cy = lane_y_top(3) + 5
+d.o.append(f'<rect x="{iv_cx-42}" y="{iv_cy}" width="84" height="18" rx="9" fill="{INK}1E" stroke="{RULE}" stroke-width="0.8"/>')
+d.t(iv_cx, iv_cy + 13, "CRI-O 전제", 12, INK, KR, "middle", 600)
+
 # 6. 범례 (바닥 여유 확보)
 d.legend(legend_y_top + 12, [
     ("디스크 병목", BAD),

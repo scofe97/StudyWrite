@@ -30,14 +30,14 @@ updated: 2027-01-01
 | 1단계 · 모델을 도구로 쓰기 | 0편 | 모델 종류와 선택 기준 · 추론 노력과 사고 깊이 조절 · 구조화 출력과 JSON Schema · 토큰 넷 · 비용과 지연의 셈법 |
 | 2단계 · 프롬프트와 컨텍스트 | 0편 | 지시 3계층 · 출력 형식과 예시 설계 · 컨텍스트 윈도우 구성 · 압축 · 우선순위 · 축출 · 프롬프트 캐싱과 접두 일치 |
 | 3단계 · 도구 연결과 MCP | 3편 | 도구 호출과 도구 스키마 · 도구 표면 설계 · 결과 압축과 오류 · 재시도 · MCP 삼자 · 읽기 전용과 쓰기의 분리 |
-| 4단계 · 하네스와 에이전트 | 1편 | 에이전트 루프의 뼈대 · 워크플로우로 고정할 자리 · 상태 · 메모리 · 중단과 재개 · 오케스트레이션 패턴 · 사람이 끼는 지점 · 완료 검증과 루브릭 |
+| 4단계 · 하네스와 에이전트 | 1편 | 워크플로우로 고정할 자리 · 상태 · 메모리 · 중단과 재개 · 오케스트레이션 패턴 |
 | 5단계 · AI 개발 환경 | 1편 | 에이전틱 개발이 바꾼 것 · 권한과 신뢰 경계 |
 | 6단계 · GitAIOps | 17편 | — |
-| 7단계 · 평가와 가드레일 | 2편 | 골든 데이터셋과 회귀 시험 · 무엇을 잴 것인가 · CI 게이트로 굳히기 · 주입 3종 · 외부 데이터를 지시로 읽지 않기 · 시크릿 가리기와 개인정보 마스킹 |
+| 7단계 · 평가와 가드레일 | 4편 | 골든 데이터셋과 회귀 시험 · 무엇을 잴 것인가 · CI 게이트로 굳히기 · 주입 3종 · 외부 데이터를 지시로 읽지 않기 · 시크릿 가리기와 개인정보 마스킹 |
 | 8단계 · 운영 | 1편 | 에이전트 지표와 감사 로그 · 과업당 비용과 병목 |
 | 9단계 · 모델 서빙 인프라 | 2편 | — |
 
-개념편을 `docs/` 에 다시 쓰는 중이라 1~8단계 노트 칸이 대부분 비어 있습니다. 새 문서를 쓰면 그 행의 노트 칸에 겁니다.
+위 `다룬 문서` 는 `git ls-files` 추적 파일과 `agent-harness/02-01` 기준 고유 문서 수입니다. 개념편을 `docs/` 에 다시 쓰는 중이라 1~8단계 필수 키워드 다수가 비어 있으며, 새 문서를 쓰면 그 행의 노트 칸에 겁니다.
 
 
 
@@ -50,7 +50,9 @@ updated: 2027-01-01
 | [`docs/claude-code/`](docs/claude-code/) | 13편 | Claude Code 기능 노트 — CLI 옵션 실측과 슬래시 명령·메모리·스킬·서브에이전트·MCP·훅·플러그인·체크포인트·권한·세션·설정 |
 | [`docs/herdr/`](docs/herdr/) | 5편 | herdr CLI·단축키·reviewr 플러그인 사용법과 내 설정·세션 운영 규칙 |
 | [`docs/agent-skills/`](docs/agent-skills/) | 1편 | gosuda/dalcom-skills 로 본 스킬 저장소 설계 — 저작물·생성물 분리, 검사 규칙 자체 시험, 공개 저장소 여섯 곳 비교 |
-| [`docs/agent-harness/`](docs/agent-harness/) | 2편 | 결정적 에이전트 하네스 — `AGENTS.md`·공유 훅·결정적 가드레일(01-01)과 `Agent Sandbox`·`agentgateway` 격리·게이트웨이 경계(02-01) |
+| [`docs/agent-harness/`](docs/agent-harness/) | 3편 | 결정적 에이전트 하네스 — `AGENTS.md`·공유 훅·결정적 가드레일(01-01), AI Native 인프라 탐색·자기 교정 루프(01-02), `Agent Sandbox`·`agentgateway` 격리·게이트웨이 경계(02-01) |
+| [`docs/agent-platform/`](docs/agent-platform/) | 2편 | K8s 에이전트 실행 플랫폼 — 실행 환경·샌드박스(01-01), AI 에이전트 게이트웨이·신원·인가(02-01) |
+| [`docs/browser-agent/`](docs/browser-agent/) | 4편 | 브라우저 에이전트 제어 — Chrome 멀티프로세스·CDP·Target 세션, 전용 프로필·원격 디버깅 정책, 접근성 트리·Observe-Act 루프, 신뢰 이벤트·한글 IME 입력 |
 | [`docs/llm-serving/`](docs/llm-serving/) | 2편 | 온프레미스 LLM 서빙 기초(01-01: VRAM 3요소·추론 두 단계·폐쇄망 교체)와 K8s 추론 라우팅·멀티노드 서빙·모델 적재(01-02: GAIE·`llm-d`·LWS·`ModelPack`·Dragonfly) |
 | [`project/flats/`](project/flats/) | 23편 + 인덱스 | gosuda/flats(v0.11.0) 학습 시리즈. 불변 artifact·content hash·SQLite WAL, WebAssembly/QuickJS 샌드박스, 오버레이 네트워크 노출, MCP 승인 모델, serve 조립·백업, 코드 리뷰까지 설치본 기준으로 따라갑니다. [portal-tunnel 시리즈](../02_os/project/portal-tunnel/README.md)와 상호 링크 |
 

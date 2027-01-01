@@ -68,6 +68,8 @@ updated: 2027-01-01
 | MCP 엔드포인트 하나로 여러 작업 공간 묶기 — 작업 공간 붙이기와 떼기 · 별칭으로 경로 가르기 | 선택 | | |
 | 웹 AI 클라이언트의 원격 MCP 커넥터 — 공개 HTTPS 엔드포인트 등록 · 인증 방식 고르기 | 추천 | | |
 | 에이전트 편집 도구의 낡은 수정 막기 — 읽은 시점의 내용 태그 대조 · 여러 파일 원자적 패치 | 추천 | | |
+| A2A(Agent2Agent) — 에이전트 간 규약(AgentCard · 태스크 위임 · 1.0) | 선택 | [AI 에이전트 게이트웨이·신원·인가](docs/agent-platform/02-01.AI%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%C2%B7%EC%8B%A0%EC%9B%90%C2%B7%EC%9D%B8%EA%B0%80.md) | [A2A Specification](https://a2a-protocol.org/latest/specification/) |
+| MCP 서버 운영 — ToolHive · MCP Lifecycle Operator(`MCPServer` CRD 충돌 주의) | 선택 | [AI 에이전트 게이트웨이·신원·인가](docs/agent-platform/02-01.AI%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%C2%B7%EC%8B%A0%EC%9B%90%C2%B7%EC%9D%B8%EA%B0%80.md) | [ToolHive](https://docs.stacklok.com/toolhive/concepts/kubernetes-operator) · [MCP Lifecycle Operator](https://mcp-lifecycle-operator.sigs.k8s.io/introduction/) |
 
 
 
@@ -75,13 +77,13 @@ updated: 2027-01-01
 
 | 개념 | 우선순위 | 노트 | 책 |
 |---|:---:|---|---|
-| 에이전트 루프의 뼈대 | 필수 |  | AI Agents 2장 |
+| 에이전트 루프의 뼈대 | 필수 | [AI Native 인프라 탐색·자기 교정 루프 — 루프 뼈대](docs/agent-harness/01-02.AI%20Native%20인프라%20탐색·자기%20교정%20루프.md#2-루프-뼈대와-완료-검증-루브릭) | AI Agents 2장 · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Claude Code /goal](https://code.claude.com/docs/en/goal) |
 | 워크플로우로 고정할 자리 | 필수 |  | AI Agents 2장 |
 | 상태 · 메모리 · 중단과 재개 | 필수 |  | AI Agents 6장 |
 | 오케스트레이션 패턴 | 필수 |  | AI Agents 5장 |
 | 하나에서 여럿으로 — 서브에이전트 | 추천 |  | AI Agents 8장 |
-| 사람이 끼는 지점 | 필수 |  | AI Agents 13장 |
-| 완료 검증과 루브릭 | 필수 |  | AI Agents 9장 |
+| 사람이 끼는 지점 | 필수 | [AI Native 인프라 탐색·자기 교정 루프 — 사람 승인 관문](docs/agent-harness/01-02.AI%20Native%20인프라%20탐색·자기%20교정%20루프.md#사람-승인-관문과-차단-경계) | AI Agents 13장 · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) |
+| 완료 검증과 루브릭 | 필수 | [AI Native 인프라 탐색·자기 교정 루프 — 완료 검증 루브릭](docs/agent-harness/01-02.AI%20Native%20인프라%20탐색·자기%20교정%20루프.md#완료-검증-루브릭-계약과-코드) | AI Agents 9장 · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) |
 | 하네스 사례 하나 뜯어보기 | 선택 | 자료 미연결 | |
 | ReAct — 추론과 도구 호출을 번갈아 반복 | 추천 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | [ReAct 논문](https://arxiv.org/abs/2210.03629) |
 | 에이전트 런타임(Agent Runtime) — 에이전트의 실행 환경과 생명주기 관리 | 선택 |  |  |
@@ -99,10 +101,10 @@ updated: 2027-01-01
 | 권한과 신뢰 경계 | 필수 |  | Claude Code 5장 |
 | 분위기 코딩이 막히는 자리 | 추천 | | Claude Code 4장 |
 | 워크트리로 작업 공간 가르기 | 추천 |  | |
-| 여러 에이전트 동시 운전 | 추천 |  | |
+| 여러 에이전트 동시 운전 | 추천 | [AI Native 인프라 탐색·자기 교정 루프 — 배타 소유권·워크트리](docs/agent-harness/01-02.AI%20Native%20인프라%20탐색·자기%20교정%20루프.md#배타-소유권과-워크트리-격리) | [Claude Code Worktrees](https://code.claude.com/docs/en/worktrees) |
 | 이슈에서 PR 까지 한 줄기 | 추천 |  | |
 | 거짓 성공과 개입 신호 | 필수 | [AGENTS.md와 공유 훅·결정적 가드레일 설계](docs/agent-harness/01-01.AGENTS.md%EC%99%80%20%EA%B3%B5%EC%9C%A0%20%ED%9B%85%C2%B7%EA%B2%B0%EC%A0%95%EC%A0%81%20%EA%B0%80%EB%93%9C%EB%A0%88%EC%9D%BC%20%EC%84%A4%EA%B3%84.md) | |
-| 화면 밖 자동화 | 선택 |  | |
+| 화면 밖 자동화 | 선택 | [AI Native 인프라 탐색·자기 교정 루프 — 화면 밖 무인 자동화](docs/agent-harness/01-02.AI%20Native%20인프라%20탐색·자기%20교정%20루프.md#화면-밖-무인-자동화와-실행-제약) | [Claude Code Headless](https://code.claude.com/docs/en/headless) · [Codex Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode) |
 
 
 
@@ -143,7 +145,9 @@ updated: 2027-01-01
 | 주입 3종 — 프롬프트 · 도구 · 유출 | 필수 |  | AI Agents 12장 |
 | 외부 데이터를 지시로 읽지 않기 | 필수 |  | AI Agents 12장 |
 | 샌드박스와 최소 권한 | 필수 | [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) | AI Agents 12장 |
-| Agent Sandbox · `agentgateway` — 에이전트 실행 격리와 MCP/LLM 게이트웨이 레이더 | 선택 | [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) · [agentgateway](https://agentgateway.dev/) |
+| 에이전트 실행 환경·샌드박스 — Agent Sandbox · Agent Substrate · OpenSandbox · OpenShell | 추천 | [K8s 에이전트 실행 환경·샌드박스](docs/agent-platform/01-01.K8s%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EC%8B%A4%ED%96%89%20%ED%99%98%EA%B2%BD%C2%B7%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4.md) · [Kata Containers·gVisor와 컨테이너 샌드박싱](../02_os/docs/virtualization/03-02.Kata%20Containers%C2%B7gVisor%EC%99%80%20%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8B%B1.md) · [RuntimeClass·Pod Overhead와 샌드박스 운영 선택](../02_os/docs/virtualization/03-04.RuntimeClass%C2%B7Pod%20Overhead%EC%99%80%20%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4%20%EC%9A%B4%EC%98%81%20%EC%84%A0%ED%83%9D.md) · [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) | [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) · [Agent Substrate](https://github.com/agent-substrate/substrate) · [OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) · [OpenShell](https://github.com/ai-openshell/openshell) |
+| AI 에이전트 게이트웨이·가드레일 — agentgateway · Agent Router · LiteLLM · NeMo Guardrails | 추천 | [AI 에이전트 게이트웨이·신원·인가](docs/agent-platform/02-01.AI%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%C2%B7%EC%8B%A0%EC%9B%90%C2%B7%EC%9D%B8%EA%B0%80.md) · [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) | [agentgateway](https://agentgateway.dev/) · [Agent Router](https://theagentrouter.ai/docs/) · [LiteLLM](https://docs.litellm.ai/) · [NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/latest/about-nemo-guardrails-library/overview) |
+| 에이전트 워크로드 신원·MCP 인가 — SPIFFE/SPIRE · Keycloak OAuth 2.1 | 추천 | [AI 에이전트 게이트웨이·신원·인가](docs/agent-platform/02-01.AI%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%C2%B7%EC%8B%A0%EC%9B%90%C2%B7%EC%9D%B8%EA%B0%80.md) · [신원 문서를 만드는 네 규격](../08_cloud/book/istio-in-action/00-03.%EB%B6%80%EB%A1%9D%20%E2%80%94%20%EC%8B%A0%EC%9B%90%20%EB%AC%B8%EC%84%9C%EB%A5%BC%20%EB%A7%8C%EB%93%9C%EB%8A%94%20%EB%84%A4%20%EA%B7%9C%EA%B2%A9.md) | [SPIFFE](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/) · [Keycloak MCP](https://www.keycloak.org/securing-apps/mcp-authz-server) |
 | 프록시 자격증명 브로커링 · 승인 피로 · 중앙 정책 거버넌스 — 에이전트에 원시 시크릿을 주지 않고 경계 프록시에서 주입·통제 | 추천 | [Agent Sandbox·agentgateway 격리·게이트웨이 경계](docs/agent-harness/02-01.Agent%20Sandbox%C2%B7agentgateway%20%EA%B2%A9%EB%A6%AC%C2%B7%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4%20%EA%B2%BD%EA%B3%84.md) |  |
 | 시크릿 가리기와 개인정보 마스킹 | 필수 |  | |
 | 자동화 수준 나누기 — 조회는 자동 · 재시작은 승인 · DB 와 권한 변경은 엄격한 승인 | 추천 | | |
@@ -159,7 +163,7 @@ updated: 2027-01-01
 | 에이전트 지표와 감사 로그 | 필수 |  | AI Agents 10장 |
 | 과업당 비용과 병목 | 필수 |  | AI Agents 10장 |
 | 모델 공급자 실패 구분 — 401 · 403 · 429 · 쿼터 · BYOK 키 만료와 교체 | 선택 | | |
-| 개선 루프 | 추천 | | AI Agents 11장 |
+| 개선 루프 | 추천 | [AI Native 인프라 탐색·자기 교정 루프 — 하네스 개선 루프](docs/agent-harness/01-02.AI%20Native%20인프라%20탐색·자기%20교정%20루프.md#4-실패를-흡수하는-하네스-개선-루프) | AI Agents 11장 · [Claude Code Best Practices](https://code.claude.com/docs/en/best-practices) · [Claude Code Hooks](https://code.claude.com/docs/en/hooks) |
 | 사람과 에이전트의 협업 | 추천 | | AI Agents 13장 |
 | 프로덕션 준비와 배포 | 추천 | | Introducing MLOps 5·6장 |
 | 모니터링과 되먹임 | 추천 | | Introducing MLOps 7장 |
@@ -168,9 +172,9 @@ updated: 2027-01-01
 | 아키텍처와 사용자 피드백 | 선택 | | AI Engineering 10장 |
 | ChatOps — Slack 봇이 Prometheus · Loki · Tempo API 를 도구로 부르기 | 선택 | | |
 | Runbook 자동화 — 반복 장애 대응을 절차로 굳히기 · 잘못 고른 Runbook 의 피해 | 선택 | | |
-| AIOps — 이상 탐지 · 사건 상관 분석 | 선택 | | |
+| AIOps — 이상 탐지 · 사건 상관 분석 (참고: `K8sGPT` · `HolmesGPT`) | 선택 | | |
 | 운영 에이전트 협업 — 경보 분석에서 수정 PR 까지 | 선택 | [당근 발표 정리](../_digest/devops/2026-10-10_당근_빌더_밋업_2026_인프라_발표_5편.md) | |
-| LLM 관측(LLM Observability) — 모델 호출 층의 신호: 입력·출력 토큰 · TTFT · token throughput | 선택 |  | [GPU 지표 행](../06_observability/observability-keywords.md) |
+| LLM 관측(LLM Observability) — `OTel GenAI semantic conventions` · `Langfuse` · `DCGM Exporter` · 입력·출력 토큰 · TTFT · token throughput | 선택 | [DCGM Exporter·GPU 메트릭과 LLM·에이전트 관측](../06_observability/docs/gpu-telemetry/01-01.DCGM%20Exporter%C2%B7GPU%20%EB%A9%94%ED%8A%B8%EB%A6%AD%EA%B3%BC%20LLM%C2%B7%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B4%80%EC%B8%A1.md) | [GPU 지표 행](../06_observability/observability-keywords.md) |
 | MLOps 의 모델 수명주기(Model Lifecycle) — Model Registry · Model Versioning 으로 서빙할 모델 판을 등록·구분 | 선택 |  |  |
 
 
@@ -189,14 +193,15 @@ updated: 2027-01-01
 | GPU 워크로드 확장 — 대기열과 GPU 지표로 KEDA · HPA, 노드는 Karpenter | 추천 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [KEDA](https://keda.sh/docs/) |
 | Kubernetes 위 모델 서빙 — vLLM 배포 · 가중치 캐시 · 긴 준비 시간 | 선택 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [vLLM 공식 문서](https://docs.vllm.ai/) |
 | Gateway API Inference Extension(`InferencePool`·EPP) · `llm-d` · `LeaderWorkerSet`(LWS) · `ModelPack` — KV 캐시 인지 라우팅 · 멀티노드 그룹 스케줄링 · OCI 모델 적재 | 추천 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [GAIE](https://gateway-api-inference-extension.sigs.k8s.io/) · [llm-d](https://llm-d.ai/docs/architecture) · [LWS](https://lws.sigs.k8s.io/docs/overview/) · [ModelPack](https://github.com/modelpack/model-spec/blob/main/docs/spec.md) |
+| `SGLang` · `vLLM Semantic Router` · `Model Streamer`(`dsx-ai-factory/model-streamer`) — 대안 추론 엔진 · 요청 내용 기반 모델 풀 선택 · 객체 스토리지→VRAM 직결 로더 | 선택 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [SGLang](https://github.com/sgl-project/sglang) · [vLLM Semantic Router](https://vllm-sr.ai/docs/installation/k8s/gateway-api-inference-extension/) · [Model Streamer](https://github.com/dsx-ai-factory/model-streamer) |
 | Training 과 Inference 의 갈림 — 장시간 배치와 지속 요청 처리 · training throughput 대 TTFT · token throughput(초당 처리 토큰) | 선택 |  |  |
 | Dynamic Batching — 서버가 추론 요청을 모아 batch 를 만드는 방식. Continuous Batching 과 같은 말이 아님 | 선택 |  | [Triton Batchers](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html) |
 | Quantization — 모델 정밀도를 낮춰 메모리 사용을 줄이는 교환 | 선택 | [LLM 서빙 01-01](docs/llm-serving/01-01.LLM%20%EC%84%9C%EB%B9%99%C2%B7VRAM%C2%B7%ED%8F%90%EC%87%84%EB%A7%9D%20%EA%B5%90%EC%B2%B4.md) | [vLLM Quantization](https://docs.vllm.ai/en/latest/features/quantization/) |
 | CUDA 프로그래밍 용어 — kernel(GPU 에서 실행하는 함수) · host memory 와 device memory · stream(비동기 작업의 순서 단위). 모델을 만드는 쪽에 가까워 용어까지만 | 선택 |  | [Programming Model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html) · [CUDA Streams](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html) |
 | 추론 서비스 분리(원격 gRPC vs 임베디드 JNI) · 큐잉 · 섀도 카나리 · 원자 제어플레인 | 추천 |  |  |
-| KServe — Kubernetes 위 표준 모델 추론 서빙 계층(CNCF incubating, 확인 2026-11-30 · 2026-12-27). 원래 Kubeflow 서빙 서브프로젝트(KFServing)에서 시작해 독립했고 서버리스 배포 모드에서는 하부 Knative Serving 으로 유휴 모델 파드 `scale-to-zero` 와 리비전 기반 카나리 트래픽 분할을 처리(공식 문서는 주로 예측형 추론에 권장하고 GPU·장시간 생성형 추론은 표준 Kubernetes 배포 방식을 권장). 이 표의 서빙 정독 기준은 vLLM 이라 비교·참조 자리 | 선택 |  | [KServe](https://kserve.github.io/website/docs/intro) · [CNCF](https://www.cncf.io/projects/kserve/) · [Knative 모드](https://kserve.github.io/website/docs/admin-guide/serverless) · [KFServing 전환](https://kserve.github.io/website/blog/kfserving-transition) |
+| KServe — Kubernetes 위 표준 모델 추론 서빙 계층(CNCF incubating, 확인 2026-11-30 · 2026-12-27). 생성형 추론용 `LLMInferenceService`(내부 `llm-d` · `LWS` · `KEDA` 조합)를 제공하며 기존 서버리스 배포 모드에서는 하부 Knative Serving 으로 유휴 모델 파드 `scale-to-zero` 와 리비전 기반 카나리 트래픽 분할을 처리. 이 표의 서빙 정독 기준은 vLLM 이라 비교·참조 자리 | 선택 | [K8s 추론 라우팅과 멀티노드 서빙·모델 적재](docs/llm-serving/01-02.K8s%20%EC%B6%94%EB%A1%A0%20%EB%9D%BC%EC%9A%B0%ED%8C%85%EA%B3%BC%20%EB%A9%80%ED%8B%B0%EB%85%B8%EB%93%9C%20%EC%84%9C%EB%B9%99%C2%B7%EB%AA%A8%EB%8D%B8%20%EC%A0%81%EC%9E%AC.md) | [KServe](https://kserve.github.io/website/docs/intro) · [LLMInferenceService](https://kserve.github.io/website/docs/model-serving/generative-inference/llmisvc/llmisvc-overview) · [CNCF](https://www.cncf.io/projects/kserve/) · [Knative 모드](https://kserve.github.io/website/docs/admin-guide/serverless) |
 | TensorRT-LLM · Triton Inference Server — NVIDIA 추론 도구. NVIDIA 는 Dynamo 를 Triton 의 후속으로 소개(확인 2026-11-30). 이 표의 서빙 정독 기준은 vLLM 이라 이름과 자리까지만 | 선택 |  | [TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/) · [Dynamo](https://developer.nvidia.com/dynamo) |
-| ML Pipeline 과 Kubeflow — Kubernetes 위 컨테이너 기반 ML workflow(Kubeflow Pipelines) · Continuous Training · Continuous Inference(뜻은 미확인). Kubeflow(CNCF graduated, 확인 2026-12-27)는 `Pipelines`(컨테이너 워크플로 그래프) · `Notebooks` · `Training Operator`(후속 `Trainer`) 분산 학습 · `Katib` 하이퍼파라미터 튜닝을 묶으며 추론 서빙은 `KServe` 로 분화. CI 파이프라인과 다름. 모델을 만드는 쪽에 가까워 이름과 자리까지만 | 선택 |  | [Kubeflow 공식 문서](https://www.kubeflow.org/docs/) · [Kubeflow Pipelines](https://www.kubeflow.org/docs/components/pipelines/overview/) |
+| ML Pipeline 과 Kubeflow — Kubernetes 위 컨테이너 기반 ML workflow(Kubeflow Pipelines) · Continuous Training · Continuous Inference(뜻은 미확인). Kubeflow(CNCF graduated, 확인 2026-12-27)는 `Pipelines`(컨테이너 워크플로 그래프) · `Notebooks` · `Kubeflow Trainer`(분산 학습, `OptimizationJob` 알파)를 묶으며 `Katib` 은 deprecated(2026-11), 기본 실험 관리는 `MLflow`(KEP-897)를 채택하고 추론 서빙은 `KServe` 로 분화. CI 파이프라인과 다름. 모델을 만드는 쪽에 가까워 이름과 자리까지만 | 선택 |  | [Kubeflow 공식 문서](https://www.kubeflow.org/docs/) · [Kubeflow Pipelines](https://www.kubeflow.org/docs/components/pipelines/overview/) |
 | Ray — 분산 컴퓨팅. Ray Cluster(head·worker node) · task(비동기로 실행하는 함수) · actor(상태를 가진 worker). 모델 서빙 로드맵에서는 용어까지만 | 선택 |  | [Ray Core](https://docs.ray.io/en/latest/ray-core/key-concepts.html) · [Ray Cluster](https://docs.ray.io/en/latest/cluster/key-concepts.html) |
 
 

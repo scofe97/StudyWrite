@@ -44,7 +44,7 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 
 ### docs — 개념 노트
 
-공식 문서·1차 자료 기반 관측 운영 노트 전체 지도는 [docs/README.md](docs/README.md)(7개 폴더 총 24편)에서 확인합니다.
+공식 문서·1차 자료 기반 관측 운영 노트 전체 지도는 [docs/README.md](docs/README.md)(8개 폴더 총 25편)에서 확인합니다.
 
 - [docs/audit/](docs/audit/README.md) — 감사 로그 수집·불변 보존·이상 탐지 경보 파이프라인 1편을 다룹니다.
   - [01-01.감사 로그 수집·불변 보존·이상 탐지 경보 파이프라인.md](docs/audit/01-01.감사%20로그%20수집·불변%20보존·이상%20탐지%20경보%20파이프라인.md) — 4대 소스 정규화·WORM 적재·이상 경보
@@ -58,6 +58,8 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
   - [01-02.시그널 모델 — Golden Signals, RED, USE.md](docs/foundations/01-02.시그널%20모델%20—%20Golden%20Signals,%20RED,%20USE.md) — 서비스·자원별 핵심 지표 선정과 카디널리티 경계
   - [01-03.SLO와 알림 — Error Budget, Burn Rate.md](docs/foundations/01-03.SLO와%20알림%20—%20Error%20Budget,%20Burn%20Rate.md) — burn rate 이론과 알림 룰 SSOT를 정리합니다. 요청·윈도우 기반 SLO와 Sloth·Pyrra 자동 생성은 정독 노트 [13-01](book/mastering_prometheus/13-01.SLO%20를%20Prometheus%20로%20정의하고%20알림하기%20—%20요청·윈도우%20기반과%20Sloth·Pyrra.md)에서 다룹니다.
   - [02-01.Logback 기초.md](docs/foundations/02-01.Logback%20기초.md) — SLF4J 관계·4대 구성요소·패턴·root=OFF·EvaluatorFilter·MDC (로그 신호 생산 계층)
+- [docs/gpu-telemetry/](docs/gpu-telemetry/README.md) — GPU 노드 `DCGM Exporter` 수집과 `OTel GenAI`·`OpenInference`·`Langfuse` v4 기반 LLM·에이전트 관측 1편을 다룹니다.
+  - [01-01.DCGM Exporter·GPU 메트릭과 LLM·에이전트 관측.md](docs/gpu-telemetry/01-01.DCGM%20Exporter·GPU%20메트릭과%20LLM·에이전트%20관측.md) — DaemonSet·MIG 라벨, `OTel GenAI`·`OpenInference` 분기, `Langfuse` v4와 `MLflow` 경계
 - [docs/incident-management/](docs/incident-management/README.md) — 장애 대응 SOP·런북·포스트모템과 메트릭·로그 상관 분석·AI 보조 RCA 총 4편을 다룹니다.
   - [01-01.장애 대응 SOP.md](docs/incident-management/01-01.장애%20대응%20SOP.md) — 탐지·분류·원인 분석·복구·보고 표준 절차
   - [01-02.런북.md](docs/incident-management/01-02.런북.md) — 알림별 실행 절차 작성과 점검 기준
@@ -106,7 +108,7 @@ Alert 룰 설계와 SLO는 본 디렉토리에 속합니다. 같은 룰을 CI/CD
 RED·USE 는 [01-02.시그널 모델](docs/foundations/01-02.시그널%20모델%20—%20Golden%20Signals,%20RED,%20USE.md) 이 이미 다룹니다.
 
 - `book/{슬러그}/` — 《Site Reliability Engineering》을 정독하면 여기에 둡니다. Toil·SLO·포스트모템 행의 책 열이 이 책을 가리킵니다.
-- `docs/gpu-telemetry/` — DCGM Exporter 로 GPU 사용률과 메모리를 Prometheus 에 모으는 노트입니다. Exporter 는 GPU 노드마다 DaemonSet 으로 뜹니다. 모델 서빙의 확장 판단은 [`10_AI/`](../10_AI/README.md) 9단계가 맡고, 여기는 신호를 모으는 데까지입니다.
+- `docs/gpu-telemetry/` — ✅ *작성됨.* [01-01.DCGM Exporter·GPU 메트릭과 LLM·에이전트 관측](docs/gpu-telemetry/01-01.DCGM%20Exporter·GPU%20메트릭과%20LLM·에이전트%20관측.md)에서 GPU 노드 DaemonSet 수집과 `OTel GenAI`·`OpenInference`·`Langfuse` v4 관측 파이프라인을 다룹니다. 모델 서빙의 확장 판단은 [`10_AI/`](../10_AI/README.md) 9단계가 맡고, 여기는 신호를 모으는 데까지입니다.
 
 
 
