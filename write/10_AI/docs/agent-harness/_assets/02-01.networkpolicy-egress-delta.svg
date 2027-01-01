@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+</defs>
+<title id="dt">SandboxTemplate 기본 정책과 게이트웨이 봉쇄 정책 변화</title><desc id="dd">기본 관리형 NetworkPolicy는 공용 인터넷 0.0.0.0/0과 공용 DNS 8.8.8.8/1.1.1.1을 열고 내부 agentgateway와 CoreDNS를 막아 게이트웨이 우회가 일어난다. spec.networkPolicy를 덮어쓰면 공용 인터넷과 사설 대역을 막고 agentgateway:8080과 CoreDNS:53만 허용하며 projected JWT와 Recreate 템플릿 교체로 봉쇄를 완성한다.</desc>
+<rect width="920" height="660" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE DELTA · AGENT SANDBOX NETWORKPOLICY</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">SandboxTemplate 기본 정책과 게이트웨이 봉쇄 정책 변화</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">기본 정책은 공용 인터넷을 열고 내부 게이트웨이를 막으므로, spec.networkPolicy 덮어쓰기로 출구를 뒤집어야 합니다</text>
+<rect x="16" y="96" width="304" height="36" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="168" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">BEFORE · 기본 관리형 정책</text>
+<rect x="16" y="140" width="304" height="444" rx="8" fill="#F5F5F304" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="336" y="96" width="248" height="36" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="460" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">CHANGES · 변화 원장</text>
+<rect x="336" y="140" width="248" height="444" rx="8" fill="#F5F5F304" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<rect x="600" y="96" width="304" height="36" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="752" y="119" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">AFTER · 봉쇄 정책</text>
+<rect x="600" y="140" width="304" height="444" rx="8" fill="#F5F5F304" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<path d="M 40 236 L 40 308 L 80 308" fill="none" stroke="#F0616D" stroke-width="1.6" marker-end="url(#bad)" stroke-dasharray="5 4"/>
+<path d="M 40 308 L 40 524" fill="none" stroke="#5E6B7E" stroke-width="1.2" stroke-dasharray="3 4"/>
+<path d="M 40 416 L 64 416" fill="none" stroke="#5E6B7E" stroke-width="1.2" stroke-dasharray="3 4"/>
+<line x1="65" y1="411" x2="75" y2="421" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="75" y1="411" x2="65" y2="421" stroke="#F0616D" stroke-width="2.0"/>
+<path d="M 40 524 L 64 524" fill="none" stroke="#5E6B7E" stroke-width="1.2" stroke-dasharray="3 4"/>
+<line x1="65" y1="519" x2="75" y2="529" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="75" y1="519" x2="65" y2="529" stroke="#F0616D" stroke-width="2.0"/>
+<path d="M 624 236 L 624 308" fill="none" stroke="#3FB98C" stroke-width="1.5"/>
+<path d="M 624 308 L 648 308" fill="none" stroke="#F0616D" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="649" y1="303" x2="659" y2="313" stroke="#F0616D" stroke-width="2.0"/>
+<line x1="659" y1="303" x2="649" y2="313" stroke="#F0616D" stroke-width="2.0"/>
+<path d="M 624 308 L 624 416 L 664 416" fill="none" stroke="#F08A59" stroke-width="1.8" marker-end="url(#acc)"/>
+<path d="M 624 416 L 624 524 L 664 524" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<rect x="28" y="156" width="280" height="80" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.1"/>
+<text x="168" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Sandbox Pod (기본값)</text>
+<text x="168" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F0616D">dnsPolicy: None · 8.8.8.8</text>
+<text x="168" y="222" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">API 토큰 미마운트 · 키 노출 주의</text>
+<rect x="80" y="268" width="228" height="80" rx="6" fill="#F0616D14" stroke="#F0616D" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="194" y="294" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">− 공용 인터넷 (허용됨)</text>
+<text x="194" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">0.0.0.0/0 · ::/0 전체 열림</text>
+<text x="194" y="334" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F0616D">게이트웨이 우회 유출 위험</text>
+<rect x="80" y="376" width="228" height="80" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="194" y="404" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#8B98A9">agentgateway:8080</text>
+<text x="194" y="428" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">차단 (RFC1918 제외 규칙)</text>
+<rect x="80" y="484" width="228" height="80" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="194" y="512" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">CoreDNS:53 · 사설 대역</text>
+<text x="194" y="536" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">차단 (내부 DNS 불가)</text>
+<rect x="612" y="156" width="280" height="80" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="752" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">Sandbox Pod (봉쇄 적용)</text>
+<text x="752" y="204" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#6A95D8">ClusterFirst · projected JWT</text>
+<text x="752" y="222" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">gVisor · aud=agentgateway</text>
+<rect x="664" y="268" width="228" height="80" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="778" y="296" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#8B98A9">공용 인터넷 (차단)</text>
+<text x="778" y="320" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">직접 외부 연결 드롭</text>
+<rect x="664" y="376" width="228" height="80" rx="6" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<text x="778" y="402" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">+ agentgateway:8080</text>
+<text x="778" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">허용 (유일 외부 출구)</text>
+<text x="778" y="442" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">MCP · LLM 인가·키 치환</text>
+<rect x="664" y="484" width="228" height="80" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="778" y="510" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">Δ CoreDNS:53 허용</text>
+<text x="778" y="532" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#F5F5F3">내부 서비스 이름만 해석</text>
+<text x="778" y="550" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">기타 사설 대역 차단 유지</text>
+<rect x="348" y="156" width="224" height="72" rx="6" fill="#F0616D12" stroke="#F0616D" stroke-width="1.1"/>
+<text x="460" y="182" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">REMOVED · 공용 인터넷</text>
+<text x="460" y="206" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">0.0.0.0/0 · ::/0 차단</text>
+<rect x="348" y="240" width="224" height="72" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="460" y="266" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">CHANGED · DNS 리졸버</text>
+<text x="460" y="290" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">8.8.8.8 → CoreDNS 53</text>
+<rect x="348" y="324" width="224" height="72" rx="6" fill="#F08A5912" stroke="#F08A59" stroke-width="1.1"/>
+<text x="460" y="350" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">ADDED · 게이트웨이 출구</text>
+<text x="460" y="374" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">agentgateway:8080 허용</text>
+<rect x="348" y="408" width="224" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="460" y="434" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">ADDED · 단명 JWT 마운트</text>
+<text x="460" y="458" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">aud=agentgateway 10분</text>
+<rect x="348" y="492" width="224" height="72" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="460" y="518" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">REWIRED · 풀 템플릿 교체</text>
+<text x="460" y="542" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">locked-agent-tpl·Recreate</text>
+<line x1="12" y1="604" x2="896" y2="604" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="626" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="615" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="110" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">위험 허용 · 제거</text>
+<rect x="234" y="615" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="256" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">DNS · 신원 변경</text>
+<rect x="378" y="615" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="400" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">유일 출구 (핵심)</text>
+<rect x="524" y="615" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="546" y="626" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">봉쇄 후 허용 경로</text>
+</svg>

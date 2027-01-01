@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 656" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">runwasi OCI 분기와 AOT 캐시 흐름</title><desc id="dd">한 Pod 안에서 /pause는 Linux 컨테이너로, .wasm 레이어는 AOT 캐시 조회와 사전 컴파일을 거쳐 Wasmtime으로 실행되며 같은 Pod 네임스페이스와 cgroup을 공유하는 흐름</desc>
+<rect width="920" height="656" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">RUNWASI · OCI LAYER DISPATCH · AOT CACHE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">runwasi OCI 분기와 AOT 캐시 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">runwasi Executor가 OCI 레이어로 Linux와 Wasm 실행을 가르고 AOT 캐시를 재사용</text>
+<rect x="32" y="464" width="856" height="124" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="396" y="484" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">POD SANDBOX (공유 NS · cgroup)</text>
+<path d="M 460 136 V 170" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="422.0" y="143" width="24" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="434" y="156" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">1</text>
+<text x="474" y="156" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">OCI 레이어 검사</text>
+<path d="M 332 216 H 176 Q 168 216 168 224 V 294" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<rect x="233.0" y="189" width="30" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.1"/>
+<text x="248" y="202" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">2a</text>
+<text x="248" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">없음 (/pause)</text>
+<path d="M 168 356 V 502" fill="none" stroke="#E3B341" stroke-width="1.4" marker-end="url(#warn)"/>
+<rect x="125.0" y="403" width="30" height="18" rx="9" fill="#0D1117" stroke="#E3B341" stroke-width="1.1"/>
+<text x="140" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#E3B341">3a</text>
+<text x="182" y="416" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">일반 Linux 실행</text>
+<path d="M 588 216 H 716 Q 724 216 724 224 V 258" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<rect x="641.0" y="189" width="30" height="18" rx="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="656" y="202" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">2b</text>
+<text x="656" y="236" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">있음 (.wasm)</text>
+<path d="M 592 308 H 432 Q 424 308 424 316 V 346" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="493.0" y="281" width="30" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="508" y="294" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">3b</text>
+<text x="508" y="328" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">캐시 미스</text>
+<path d="M 424 408 V 428 Q 424 436 432 436 H 596 Q 604 436 604 444 V 502" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)"/>
+<rect x="500.0" y="411" width="24" height="18" rx="9" fill="#0D1117" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="512" y="424" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#6A95D8">4</text>
+<text x="512" y="454" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">캐시 저장·적재</text>
+<path d="M 724 356 V 502" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)"/>
+<rect x="739.0" y="403" width="30" height="18" rx="9" fill="#0D1117" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="754" y="416" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">3c</text>
+<text x="778" y="416" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">캐시 히트</text>
+<line x1="292" y1="536" x2="532" y2="536" stroke="#8B98A9" stroke-width="1.1" stroke-dasharray="4 4"/>
+<text x="412" y="524" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#8B98A9">같은 Pod IP · NS · cgroup 공유</text>
+<rect x="224" y="96" width="472" height="40" rx="20" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="460.0" y="121.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">시작: 컨테이너 기동 (containerd-shim-spin-v2)</text>
+<polygon points="460,172 588,216 460,260 332,216" fill="#F08A5918" stroke="#F08A59" stroke-width="1.5"/>
+<text x="460" y="213" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">OCI 이미지에</text>
+<text x="460" y="231" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F08A59">.wasm 레이어?</text>
+<polygon points="724,260 856,308 724,356 592,308" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="724" y="305" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">AOT 캐시 히트?</text>
+<text x="724" y="323" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#8B98A9">precompiled 라벨</text>
+<rect x="48" y="296" width="240" height="60" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="168.0" y="322.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">ExecutorType::Linux</text>
+<text x="168.0" y="341.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">youki libcontainer 실행</text>
+<rect x="316" y="348" width="216" height="60" rx="6" fill="#6A95D812" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="424.0" y="374.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#6A95D8">SpinCompiler AOT</text>
+<text x="424.0" y="393.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">기계어 컴파일 · 콘텐츠 저장</text>
+<rect x="48" y="504" width="244" height="64" rx="6" fill="#E3B34112" stroke="#E3B341" stroke-width="1.2"/>
+<text x="170.0" y="532.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#E3B341">/pause 컨테이너</text>
+<text x="170.0" y="551.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Pod IP · net/ipc/uts 유지</text>
+<rect x="532" y="504" width="336" height="64" rx="6" fill="#3FB98C12" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="700.0" y="532.0" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">ExecutorType::Wasm</text>
+<text x="700.0" y="551.0" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Wasmtime · run_wasi 앱 실행</text>
+<line x1="12" y1="612" x2="872" y2="612" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="634" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="624" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="122" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">공통·캐시 생성</text>
+<rect x="248" y="624" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="270" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">OCI 레이어 판별</text>
+<rect x="422" y="624" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="444" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Linux 분기 (/pause)</text>
+<rect x="687" y="624" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="709" y="634" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">Wasm·캐시 히트</text>
+</svg>

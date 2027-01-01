@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 884" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+</defs>
+<title id="dt">MCP 도구 인가와 경계 자격증명 치환 흐름</title><desc id="dd">컨트롤러가 JWKS와 Secret을 xDS로 사전 동기화한 뒤, Sandbox Pod가 단명 JWT로 tools/call을 보내면 agentgateway가 로컬 JWKS로 토큰을 검증하고 preserveToken: true로 교환용 원 토큰을 유지한 채 3단 필터를 평가한다. 허용 시에만 IdP와 RFC 8693 토큰을 교환해 원 토큰을 치환하고 외부 MCP를 호출하며, 거부 시 업스트림 호출 없이 authz -32602, Guardrails 200 isError, 유상태 condition 변경 404를 반환한다.</desc>
+<rect width="920" height="884" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">AGENTGATEWAY · MCP AUTHZ &amp; CREDENTIAL BROKERING SEQUENCE</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">MCP 도구 인가와 경계 자격증명 치환 흐름</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">컨트롤러가 JWKS·Secret을 미리 동기화하고, 프록시는 preserveToken 유지·3단 평가 뒤 허용 요청만 토큰 교환합니다</text>
+<line x1="104" y1="160" x2="104" y2="808" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="376" y1="160" x2="376" y2="808" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="628" y1="160" x2="628" y2="808" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<line x1="824" y1="160" x2="824" y2="808" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="3 5"/>
+<rect x="44" y="432" width="828" height="360" rx="4" fill="#F5F5F308" stroke="#F5F5F338" stroke-width="1"/>
+<rect x="44" y="432" width="44" height="18" rx="2" fill="#0D1117" stroke="#F5F5F338" stroke-width="1"/>
+<text x="66" y="445" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="600" fill="#8B98A9">ALT</text>
+<text x="124" y="447" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">[인가 허용 · Guardrails 통과]</text>
+<line x1="52" y1="664" x2="864" y2="664" stroke="#F5F5F333" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="124" y="684" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">[조건 불일치 · 거부 · 차단]</text>
+<rect x="624" y="184" width="8" height="36" rx="2" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="100" y="256" width="8" height="528" rx="2" fill="#F5F5F312" stroke="#E3B341" stroke-width="0.9"/>
+<rect x="372" y="260" width="8" height="520" rx="2" fill="#F5F5F312" stroke="#F08A59" stroke-width="0.9"/>
+<rect x="624" y="476" width="8" height="56" rx="2" fill="#F5F5F312" stroke="#6A95D8" stroke-width="0.9"/>
+<rect x="820" y="560" width="8" height="52" rx="2" fill="#F5F5F312" stroke="#3FB98C" stroke-width="0.9"/>
+<rect x="16" y="104" width="176" height="52" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.3"/>
+<text x="104" y="125" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">Sandbox Pod</text>
+<text x="104" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">단명 JWT 보유</text>
+<rect x="280" y="104" width="192" height="52" rx="6" fill="#F08A591A" stroke="#F08A59" stroke-width="1.6"/>
+<text x="376" y="125" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#F08A59">agentgateway</text>
+<text x="376" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정책 · 브로커</text>
+<rect x="530" y="104" width="196" height="52" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="628" y="125" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">컨트롤러 · IdP</text>
+<text x="628" y="144" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">xDS · 토큰 교환</text>
+<rect x="742" y="104" width="164" height="52" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="824" y="125" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">외부 MCP 서버</text>
+<text x="824" y="144" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Streamable HTTP</text>
+<path d="M 620 196 L 386 196" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="502" y="186" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">0 사전 동기화: JWKS · Secret</text>
+<text x="502" y="214" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">xDS (요청 전 완료)</text>
+<line x1="44" y1="236" x2="872" y2="236" stroke="rgba(191,192,192,0.22)" stroke-width="1.0" stroke-dasharray="6 4"/>
+<path d="M 112 268 L 366 268" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="240" y="258" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">1 시작: tools/call</text>
+<text x="240" y="286" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="400" fill="#8B98A9">Bearer projected JWT</text>
+<path d="M 382 318 L 420 318 L 420 338 L 386 338" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<text x="430" y="326" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">2 JWT 검증 · preserveToken</text>
+<text x="430" y="344" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">jwt.* 추출 · 교환용 유지</text>
+<path d="M 382 374 L 420 374 L 420 394 L 386 394" fill="none" stroke="#F08A59" stroke-width="1.4" marker-end="url(#acc)"/>
+<text x="430" y="382" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">3 3단 필터 평가</text>
+<text x="430" y="400" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">condition · Guardrails · authz</text>
+<path d="M 384 484 L 618 484" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="502" y="474" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">4a 토큰 교환 (RFC 8693)</text>
+<text x="502" y="502" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">원 토큰 제거 · 대상 토큰 요청</text>
+<path d="M 620 532 L 386 532" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)" stroke-dasharray="5 4"/>
+<text x="502" y="522" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">5a 업스트림 토큰 반환</text>
+<path d="M 384 572 L 814 572" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<text x="502" y="562" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">6a 치환 토큰 주입 · 호출</text>
+<path d="M 816 608 L 386 608" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)" stroke-dasharray="5 4"/>
+<text x="726" y="598" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">7a JSON-RPC 결과 반환</text>
+<path d="M 368 644 L 114 644" fill="none" stroke="#F08A59" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="240" y="634" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F08A59">8a 응답 마스킹 후 반환</text>
+<path d="M 368 712 L 114 712" fill="none" stroke="#F0616D" stroke-width="1.5" marker-end="url(#bad)" stroke-dasharray="5 4"/>
+<text x="240" y="702" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F0616D">4b 업스트림 미호출 · 차단</text>
+<text x="240" y="736" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">authz: -32602 · 조건변경: 404</text>
+<text x="240" y="756" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">Guardrails: 200 (isError: true)</text>
+<line x1="12" y1="828" x2="896" y2="828" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="850" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="88" y="839" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="110" y="850" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">비신뢰 호출</text>
+<rect x="199" y="839" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="221" y="850" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">사전 동기화 · 교환</text>
+<rect x="357" y="839" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="379" y="850" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">검증 · 핵심 반환</text>
+<rect x="503" y="839" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="525" y="850" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">허용 · 업스트림</text>
+<rect x="641" y="839" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="663" y="850" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">차단 응답</text>
+</svg>
