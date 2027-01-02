@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 788" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+<marker id="fl_cm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#445E86"/></marker>
+<marker id="fl_key" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#876F33"/></marker>
+<marker id="fl_wave" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8E5840"/></marker>
+<marker id="fl_oci" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2D725C"/></marker>
+</defs>
+<title id="dt">valuesFrom · sync-wave · OCI 필드 연결</title><desc id="dd">kustomization.yaml 의 disableNameSuffixHash 와 configMapGenerator 가 고정 이름 ConfigMap 을 만들고, sync-wave 1 로 지연된 HelmRelease 가 valuesFrom 의 name·valuesKey 로 ConfigMap 을, chart.spec.sourceRef 로 OCI HelmRepository 를 참조하는 YAML 필드 연결도.</desc>
+<rect width="960" height="788" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">GITOPS · 03-02 · FIELD LINKS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">valuesFrom · sync-wave · OCI 필드 연결</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" fill="#8B98A9">같은 색 테두리가 한 쌍입니다. 화살표는 참조·생성 쪽에서 대상 필드로 향합니다</text>
+<rect x="28" y="100" width="352" height="197" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="48" y="121" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">kustomization.yaml</text>
+<text x="48.0" y="147" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">sortOptions:</text>
+<text x="61.2" y="169" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">order: fifo</text>
+<text x="48.0" y="191" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">generatorOptions:</text>
+<rect x="36" y="200.0" width="336" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="61.2" y="213" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">disableNameSuffixHash: true</text>
+<text x="48.0" y="235" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">configMapGenerator:</text>
+<rect x="36" y="244.0" width="336" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="61.2" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">- name: argocd-values-cm</text>
+<rect x="36" y="266.0" width="336" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="74.4" y="279" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">files: [values-cm.yaml]</text>
+<rect x="500" y="144" width="376" height="153" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="520" y="165" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">ConfigMap · wave 0</text>
+<text x="520.0" y="191" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<rect x="508" y="200.0" width="360" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="533.2" y="213" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: argocd-values-cm</text>
+<text x="533.2" y="235" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">namespace: argocd</text>
+<text x="520.0" y="257" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">data:</text>
+<rect x="508" y="266.0" width="360" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="533.2" y="279" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">values-cm.yaml: "..."</text>
+<rect x="500" y="360" width="376" height="351" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="520" y="381" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">HelmRelease · wave 1</text>
+<text x="520.0" y="407" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<text x="533.2" y="429" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">annotations:</text>
+<rect x="508" y="438.0" width="360" height="18" rx="3" fill="#8E584018" stroke="#8E5840" stroke-width="1.4"/>
+<text x="546.4" y="451" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">argocd.argoproj.io/sync-wave: "1"</text>
+<text x="520.0" y="473" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<text x="533.2" y="495" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">valuesFrom:</text>
+<text x="546.4" y="517" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">- kind: ConfigMap</text>
+<rect x="508" y="526.0" width="360" height="18" rx="3" fill="#876F3318" stroke="#876F33" stroke-width="1.0"/>
+<text x="559.6" y="539" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">valuesKey: values-cm.yaml</text>
+<rect x="508" y="548.0" width="360" height="18" rx="3" fill="#445E8618" stroke="#445E86" stroke-width="1.0"/>
+<text x="559.6" y="561" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: argocd-values-cm</text>
+<text x="533.2" y="583" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">chart:</text>
+<text x="546.4" y="605" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<text x="559.6" y="627" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">chart: argo-cd</text>
+<text x="559.6" y="649" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">sourceRef:</text>
+<text x="572.8" y="671" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind: HelmRepository</text>
+<rect x="508" y="680.0" width="360" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="572.8" y="693" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: harbor-oci</text>
+<rect x="28" y="536" width="352" height="175" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<text x="48" y="557" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">HelmRepository · oci</text>
+<text x="48.0" y="583" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">metadata:</text>
+<rect x="36" y="592.0" width="336" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="61.2" y="605" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">name: harbor-oci</text>
+<text x="61.2" y="627" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">namespace: flux-system</text>
+<text x="48.0" y="649" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">spec:</text>
+<rect x="36" y="658.0" width="336" height="18" rx="3" fill="#2D725C18" stroke="#2D725C" stroke-width="1.0"/>
+<text x="61.2" y="671" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#F5F5F3">type: oci</text>
+<text x="61.2" y="693" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">url: oci://harbor.example.com/charts</text>
+<path d="M 372 253 L 440 253 L 440 209 L 506 209" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#fl_cm)"/>
+<path d="M 372 275 L 506 275" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#fl_key)"/>
+<path d="M 868 535 L 904 535 L 904 275 L 870 275" fill="none" stroke="#876F33" stroke-width="1.4" marker-end="url(#fl_key)"/>
+<path d="M 868 557 L 928 557 L 928 209 L 870 209" fill="none" stroke="#445E86" stroke-width="1.4" marker-end="url(#fl_cm)"/>
+<path d="M 508 447 L 440 447 L 440 340 L 688 340 L 688 299" fill="none" stroke="#8E5840" stroke-width="1.4" marker-end="url(#fl_wave)" stroke-dasharray="4 3"/>
+<text x="430" y="396" text-anchor="end" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">wave 0 선행</text>
+<path d="M 508 689 L 440 689 L 440 601 L 374 601" fill="none" stroke="#2D725C" stroke-width="1.4" marker-end="url(#fl_oci)"/>
+<line x1="12" y1="736" x2="912" y2="736" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="758" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="100" y="748" width="14" height="12" rx="2" fill="#445E8622" stroke="#445E86" stroke-width="1.1"/>
+<text x="122" y="758" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">ConfigMap 이름</text>
+<rect x="300" y="748" width="14" height="12" rx="2" fill="#876F3322" stroke="#876F33" stroke-width="1.1"/>
+<text x="322" y="758" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">values 키</text>
+<rect x="448" y="748" width="14" height="12" rx="2" fill="#8E584022" stroke="#8E5840" stroke-width="1.1"/>
+<text x="470" y="758" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">wave 0 선행</text>
+<rect x="609" y="748" width="14" height="12" rx="2" fill="#2D725C22" stroke="#2D725C" stroke-width="1.1"/>
+<text x="631" y="758" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" font-weight="400" fill="#8B98A9">OCI 소스 참조</text>
+</svg>

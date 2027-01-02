@@ -86,3 +86,4 @@
 | 백로그 | [`os-virt-netpath`](tracks/os-virt-netpath/goal.md) | 2주 | VM 라이브 마이그레이션 `dirty rate`/노드 lease·`etcd` 경계·OVS/VXLAN `tcpdump` 사각지대·gVisor/Kata `RuntimeClass` 오버헤드 |
 | 백로그 | [`k8s-serverless-event`](tracks/k8s-serverless-event/goal.md) | 2주 | Knative Serving 불변 Revision·KPA Panic 윈도·JVM Cold Start·`KafkaBroker`/DLQ 전달 보장·(선택) GAIE 추론 라우팅 경계 |
 | 백로그 | [`network-egress-ztna`](tracks/network-egress-ztna/goal.md) | 2주 | Squid·Dante 아웃바운드 허용 목록·SSH `ProxyJump`/ZTNA 역방향 터널·내부 도메인 CT 비노출 ACME `DNS-01`·Netfilter 심화 |
+| 백로그 | [`cicd-stage-immutable`](tracks/cicd-stage-immutable/goal.md) | 3주 | 레거시 드리프트 4분류·Packer Golden Image·CodeDeploy allowlist 롤백·Stage 내부 DNS Proxy·EventBridge 알림 격리·AI 자기 교정 루프 |

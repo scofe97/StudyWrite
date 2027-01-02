@@ -1,18 +1,18 @@
 ---
 title: 07_devops/docs/iac — 인프라 코드화·구성 자동화
-tags: [moc, devops, iac, terraform, atlantis, ansible, crossplane, kro]
+tags: [moc, devops, iac, terraform, atlantis, ansible, crossplane, kro, packer, codedeploy]
 status: draft
 related:
   - ../README.md
   - ../../devops-keywords.md
-updated: 2026-12-19
+updated: 2027-01-01
 ---
 
 # 인프라 코드화·구성 자동화
 
 ---
 
-> 선언형 프로비저닝(Terraform·PR GitOps), 서버 구성 자동화(Ansible), 쿠버네티스 제어 평면 기반 플랫폼 API(Crossplane)를 다룹니다.
+> 선언형 프로비저닝(Terraform·PR GitOps), 서버 구성 자동화(Ansible), 쿠버네티스 제어 평면 기반 플랫폼 API(Crossplane), 불변 VM 이미지·런타임 주입(Packer·CodeDeploy)을 다룹니다.
 
 ## 번호별 주제
 
@@ -26,3 +26,5 @@ updated: 2026-12-19
   - [02-02 Ansible Role·Vault·대규모 운영 패턴](02-02.Ansible%20Role·Vault·대규모%20운영%20패턴.md) — Role·Handlers·Vault 기밀 통제와 `serial` 롤링 배포
 - 03 Crossplane 플랫폼 API
   - [03-01 Crossplane 아키텍처·Composition·Terraform 비교](03-01.Crossplane%20아키텍처·Composition·Terraform%20비교.md) — Provider·XRD·v2 전환, Terraform·kro 경계
+- 04 불변 VM 이미지·런타임 설정 주입
+  - [04-01 Packer 불변 이미지·CodeDeploy 런타임 주입](04-01.Packer%20불변%20이미지·CodeDeploy%20런타임%20주입.md) — 드리프트 4분류, Packer Golden Image, CodeDeploy allowlist 주입·롤백
