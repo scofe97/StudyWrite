@@ -2,10 +2,10 @@
 topic: k8s-cluster-gitops
 scope: durable
 level: 입문
-last_verified: 2027-01-01
-blocked_count: 3
-next_lesson: "G3 Phase 1 — Istio 카나리·ext-authz·Gateway API·426 이론·예측 진입 (첫머리 지연 검증: NFS·CSI 고도화 축)"
-updated: 2027-01-01
+last_verified: 2027-01-02
+blocked_count: 1
+next_lesson: "G3 축 2 Phase 1~2 — 사이드카 CNI·PSA·426·WebSocket·Server-First 이론·예측 (축 1 막힌 축: ext-authz·Lua 계약)"
+updated: 2027-01-02
 ---
 
 # k8s-cluster-gitops 학습 상태
@@ -40,14 +40,14 @@ updated: 2027-01-01
 
 
 ## 현재 난이도 레벨
-2027-01-01 지연 검증 4문항 중 3막힘으로 `입문` 하향(문항 2 통과, 문항 1·3·4 막힘, 고확신 오답 없음). G2 3분 방어 3주제는 꼬리질문 포함 모두 완료했다. 용어 선풀이·도식·1단계 보폭을 유지한다.
+2027-01-02 지연 검증 2문항 중 1막힘으로 `입문` 유지(문항 1 부분 막힘, 문항 2 핵심 독립 통과, 고확신 오답 없음). 용어 선풀이·도식·1단계 보폭을 유지한다.
 
 
 
 ## 막힌 지점
-- 지연 검증(2027-01-01, 2일 경과, 4문항 중 3막힘, `입문` 하향): 문항 2(`delete pod`→`scale rs 0`) 독립 통과다. 문항 1(`VolumeAttachment`·`rollout history`)과 문항 4(`Prune=false`·`readOnly: true` 분리, 방어 3 회복)는 막힘이다. 문항 3(`Bound` PVC 불변 통과·`Retain` 전환 되묻기 2회)은 부분 막힘이며 고확신 오답은 없다.
-- 오늘 막힌 축(2027-01-01): `03-03`·`01-02`·`01-01` — NFS·CSI 고도화(`VolumeAttachment` 대조·`Bound` PVC 불변·`Retain` 전환·공유 `RWX` 보호, 학습자 지정 취약 축).
-- 이력: G1 [STATE-history.md](STATE-history.md), G2 [STATE-history-g2.md](STATE-history-g2.md). 이월: `01-01` 9절(`security-pki-mtls`), Cilium, Istio(G3).
+- 지연 검증(2027-01-02, 1일 경과, `03-03`·`01-02`·`01-01` 2문항 중 1막힘, `입문` 유지, 고확신 오답 없음). 문항 1은 부분 막힘이고 문항 2는 핵심 통과다(상세 [STATE-history-g3.md](STATE-history-g3.md)).
+- 오늘 막힌 축(2027-01-02): `03-02`·`03-01`·`13-02` — `ext-authz`·Lua 계약(`INSERT_BEFORE`·허용 목록·공식 API), `istiod` 병합 전개, `Accepted`/`ResolvedRefs`.
+- 이력: G1 [STATE-history.md](STATE-history.md), G2 [STATE-history-g2.md](STATE-history-g2.md), G3 [STATE-history-g3.md](STATE-history-g3.md). 이월: `01-01` 9절(`security-pki-mtls`), Cilium.
 
 
 
@@ -61,6 +61,8 @@ updated: 2027-01-01
 - **배포 중 `502`·30초 뒤 `Exit 137`** → `06-03`·`02-02`. `preStop` 예산, PID 1 셸, `137` 3갈래.
 - **RWO `ContainerCreating`·`Events: <none>`** → `01-02`·`03-03`. `VolumeAttachment` 대조, `scale rs 0`.
 - **`StatefulSet` 부팅 고착·PVC `SyncError`** → `16-01`·`01-01`. `Parallel`·`publishNotReadyAddresses`, PVC 불변.
+- **Delegate 범위 밖 무시·`ext-authz` 헤더 위조/누락** → `istio/03-01`·`03-02`. `istiod` 부분집합 제외, `INSERT_BEFORE`·`includeRequestHeadersInCheck`.
+- **`HTTPRoute` `apply` 통과 뒤 `HTTP 500`** → `13-02`. `status.parents[]` `Accepted: True`·`ResolvedRefs: False` 대조.
 
 
 
@@ -74,7 +76,7 @@ VM 고정비를 줄이려 이론·예측을 먼저 끝내고 VM(G1 3VM→G2 4VM 
 
 1. **G1 완료 (2026-12-28)**: 정본 8편 이론·지연 검증 2/2, 3VM 실측·3분 방어를 마쳤다([STATE-history.md](STATE-history.md)).
 2. **G2 완료 (2027-01-01)**: 정본 8편 이론·Step 1~5 실측·지연 검증·3분 방어·시나리오 메모를 마쳤다([STATE-history-g2.md](STATE-history-g2.md)).
-3. **다음 · G3 Phase 1**: 미커밋 산출물 검증·커밋 승인 후, 첫머리 지연 검증으로 선행 축(NFS·CSI 고도화)을 확인하고 Istio 카나리·`ext-authz`·Gateway API·`426` 이론·예측에 진입한다.
+3. **진행 중 · G3 축 2 Phase 1~2**: G3 축 1(카나리·Delegate·`ext-authz`·Gateway API) 이론·대조를 마쳤다([STATE-history-g3.md](STATE-history-g3.md)). 다음은 축 2(사이드카 CNI·PSA·`426`·WebSocket·Server-First) 이론·예측이다.
 
 
 
@@ -89,7 +91,7 @@ VM 고정비를 줄이려 이론·예측을 먼저 끝내고 VM(G1 3VM→G2 4VM 
 ## 볼 자료 (셋 이내)
 1. Kubernetes 공식 문서(`kubeadm`·`PodSecurity`·`StatefulSet`·Gateway API)·Calico·Istio·Argo CD 공식 문서 — 1차 · 지금: 원전 대조
 2. G3 필수 정본 10편(Istio 5편·Gateway API 2편·프록시 2편·PSA 1편, 세부 링크는 [goal.md](goal.md)) — 2차 · 다음 열람
-3. `k8s-practice-app` · `k8s-practice-manifest` (묶음 A/B 완료) — 1차 코드 · G2 실측 완료(미커밋, G3 계속)
+3. `k8s-practice-app`(`aeb8711`) · `k8s-practice-manifest`(`4dbdb8c`) — 1차 코드 · G3 사전 산출물 push 완료
 
 
 
@@ -105,3 +107,4 @@ VM 고정비를 줄이려 이론·예측을 먼저 끝내고 VM(G1 3VM→G2 4VM 
 - 2026-12-29 · 같은 범위 · G2 Phase 3 실측
 - 2027-01-01 · 조언 · gate_overdue · 3건(lml ch06 30d·cks ch02 1d·cks ch03 1d) · 학습자 답(답 없음)
 - 2027-01-01 · 조언 · unverified_states · 28개 · 학습자 답(답 없음)
+- 2027-01-02 · 조언 · gate_overdue · 2건(lml ch06 31d·cks ch02 2d) · 학습자 답(답 없음)
