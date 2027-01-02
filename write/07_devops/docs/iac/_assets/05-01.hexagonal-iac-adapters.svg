@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 568" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">헥사고날 IaC 명세 Port와 클라우드·로컬 Adapter 분리</title><desc id="dd">좌측 플랫폼 명세(ClusterSpec Port)에 network·cluster·identity·storage·bootstrap 5모듈 계약을 고정하고, 우측 하단 로컬 검증 Adapter(kind·vcluster)로 apply 전 실제 기동을 확인한 뒤 우측 상단 Pulumi 클라우드 Adapter(AWS 신규·NCP 그린필드)로 승격·반영하는 구조. 기존 AWS Terraform 자산은 별도 유지한다.</desc>
+<rect width="920" height="568" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ARCHITECTURE · 05-01 · HEXAGONAL IAC ADAPTERS</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">헥사고날 IaC 명세 Port와 클라우드·로컬 Adapter 분리</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">spec을 Port 인터페이스로 고정해 apply 전 로컬 Adapter로 기동을 검증하고 클라우드 Adapter로 승격합니다</text>
+<rect x="20" y="108" width="344" height="388" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="32" y="99.0" width="172.0" height="18.0" fill="#0D1117"/>
+<text x="40" y="112.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">플랫폼 명세 (Port)</text>
+<rect x="448" y="108" width="452" height="168" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="460" y="99.0" width="160.0" height="18.0" fill="#0D1117"/>
+<text x="468" y="112.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">클라우드 Adapter</text>
+<rect x="448" y="328" width="452" height="168" rx="8" fill="#F5F5F305" stroke="#F5F5F333" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="460" y="319.0" width="172.0" height="18.0" fill="#0D1117"/>
+<text x="468" y="332.2" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">로컬 검증 Adapter</text>
+<path d="M 192 172 L 192 204" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 344 248 L 404 248 L 404 412 L 448 412" fill="none" stroke="#E3B341" stroke-width="1.6" marker-end="url(#warn)"/>
+<path d="M 728 328 L 728 276" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<path d="M 344 224 L 404 224 L 404 192 L 448 192" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<line x1="192" y1="268" x2="192" y2="292" stroke="#F08A59" stroke-width="1.1" stroke-dasharray="3 3"/>
+<rect x="40" y="132" width="304" height="40" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="192" y="157" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#6A95D8">시작: 인프라 변경 PR</text>
+<rect x="40" y="204" width="304" height="64" rx="6" fill="#0D1117"/>
+<rect x="40" y="204" width="304" height="64" rx="6" fill="#F08A591C" stroke="#F08A59" stroke-width="1.6"/>
+<text x="192" y="230" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="14" font-weight="700" fill="#F08A59">ClusterSpec (Port)</text>
+<text x="192" y="252" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">선언 계약 인터페이스 · 타입 검증</text>
+<rect x="40" y="292" width="304" height="192" rx="6" fill="#0D1117"/>
+<rect x="40" y="292" width="304" height="192" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="192" y="314" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">5모듈 표준 분해 계약</text>
+<rect x="52" y="324" width="132" height="44" rx="5" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="118" y="342" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">network</text>
+<text x="118" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">VPC · 서브넷</text>
+<rect x="200" y="324" width="132" height="44" rx="5" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="266" y="342" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">cluster</text>
+<text x="266" y="360" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">K8s 제어평면</text>
+<rect x="52" y="376" width="132" height="44" rx="5" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="118" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">identity</text>
+<text x="118" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">신원 연합 WIF</text>
+<rect x="200" y="376" width="132" height="44" rx="5" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="266" y="394" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">storage</text>
+<text x="266" y="412" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">DB · 스토리지</text>
+<rect x="52" y="428" width="280" height="44" rx="5" fill="#0D1117" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="192" y="446" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">bootstrap</text>
+<text x="192" y="464" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">ArgoCD · 공통 애드온</text>
+<rect x="464" y="132" width="200" height="84" rx="6" fill="#0D1117"/>
+<rect x="464" y="132" width="200" height="84" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="564" y="157" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">AWS Adapter</text>
+<text x="564" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">Pulumi · AWS 구현</text>
+<text x="564" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">신규 스택용(기존 TF 유지)</text>
+<rect x="684" y="132" width="200" height="84" rx="6" fill="#0D1117"/>
+<rect x="684" y="132" width="200" height="84" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="784" y="157" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#3FB98C">NCP Adapter</text>
+<text x="784" y="180" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">Pulumi · NCP 구현</text>
+<text x="784" y="200" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">그린필드 5모듈 적용</text>
+<rect x="464" y="228" width="420" height="36" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="674" y="251" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">실제 클라우드 API 반영 · IAM · 쿼터 검증</text>
+<rect x="464" y="352" width="200" height="84" rx="6" fill="#0D1117"/>
+<rect x="464" y="352" width="200" height="84" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="564" y="377" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">kind Adapter</text>
+<text x="564" y="400" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">로컬 K8s 노드 기동</text>
+<text x="564" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">리소스 · 의존성 확인</text>
+<rect x="684" y="352" width="200" height="84" rx="6" fill="#0D1117"/>
+<rect x="684" y="352" width="200" height="84" rx="6" fill="#161B22" stroke="#E3B341" stroke-width="1.1"/>
+<text x="784" y="377" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="13" font-weight="600" fill="#E3B341">vcluster Adapter</text>
+<text x="784" y="400" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="500" fill="#F5F5F3">가상 제어평면 격리</text>
+<text x="784" y="420" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">빠른 회귀 테스트</text>
+<rect x="464" y="448" width="420" height="36" rx="6" fill="#E3B34114" stroke="#E3B341" stroke-width="1.1"/>
+<text x="674" y="471" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#E3B341">실행 · 기동 사전 검증 · 클라우드 IAM · 쿼터 제외</text>
+<circle cx="216" cy="188" r="11" fill="#0D1117" stroke="#6A95D8" stroke-width="1.3"/>
+<text x="216" y="192" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">1</text>
+<circle cx="424" cy="388" r="11" fill="#0D1117" stroke="#E3B341" stroke-width="1.3"/>
+<text x="424" y="392" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">2</text>
+<circle cx="704" cy="302" r="11" fill="#0D1117" stroke="#3FB98C" stroke-width="1.3"/>
+<text x="704" y="306" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">3</text>
+<text x="744" y="307" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#3FB98C">로컬 통과 후 승격</text>
+<circle cx="424" cy="168" r="11" fill="#0D1117" stroke="#F08A59" stroke-width="1.3"/>
+<text x="424" y="172" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">4</text>
+<line x1="12" y1="524" x2="900" y2="524" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="546" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="535" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="546" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">명세·5모듈</text>
+<rect x="181.0" y="535" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="201.0" y="546" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">Port 계약(Focal)</text>
+<rect x="329.0" y="535" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="349.0" y="546" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">로컬 검증 Adapter</text>
+<rect x="478.5" y="535" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="498.5" y="546" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">클라우드 Adapter</text>
+</svg>

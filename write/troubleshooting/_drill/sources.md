@@ -7,7 +7,7 @@ source:
 related:
   - ./README.md
   - ./candidates.md
-updated: 2026-09-22
+updated: 2027-01-01
 ---
 
 # 트러블슈팅 드릴 출제 소스
@@ -264,6 +264,8 @@ Bangalore 는 오늘 D3 와 정면으로 이어집니다. 패닉 모드는 건�
 | 계층 | 사고 | 날짜 | 왜 후보인가 |
 |------|------|------|------------|
 | A | [Heroku · Summary of June 10 Outage](https://www.heroku.com/blog/summary-of-june-10-outage/) | 사건 2025-06-10 | 2026-09-21 A 와 방아쇠가 같습니다. 무인 OS 업그레이드가 네트워크 서비스를 재시작시켰고, 첫 부팅 때만 경로를 까는 스크립트 탓에 재시작 뒤 경로가 비었습니다. 증상이 Datadog 과 달라 같은 지식을 다른 증상으로 낼 수 있습니다 |
+| A · B | [아임웹 · 끝난 연결이 노드를 멈춘 밤: Kubernetes … 포화 추적기](https://tech.imweb.me/posts/eks-conntrack-table-full/) | 발표 2026-12-24 | 무관한 시스템 파드 재시작으로 드러난 증상 계층 불일치 사례입니다. 약한 영역인 한도의 출처, 1분 평균 대 15초 관측 시간 창 은폐, 오토스케일링에 의한 다른 노드로의 장애 전이를 한 문항에서 훈련할 수 있습니다. |
+| B · D | [여기어때 · EKS + ALB 환경에서 Argo Rollouts 503 에러 없는 … 적용기](https://techblog.gccompany.co.kr/eks-alb-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-argo-rollouts-503-%EC%97%90%EB%9F%AC-%EC%97%86%EB%8A%94-%EC%B9%B4%EB%82%98%EB%A6%AC-%EB%B0%B0%ED%8F%AC-%EC%A0%81%EC%9A%A9%EA%B8%B0-689eedaf8d1a) | 발표 2026-04-23 | 근거가 얇은 D(클라우드) 계층과 배포 컨트롤러 경계가 맞물리는 사례입니다. 승격 전환 구간의 30초 오류와 진행 중 재배포 구간의 6초 오류가 서로 다른 기전으로 발생해 두 가지 실패 모드를 구분해 묻기 좋습니다. |
 
 ### 아직 안 본 곳
 
@@ -306,5 +308,5 @@ iximiuz Labs, Killercoda, Killer Shell, KodeKloud 는 목록을 확인하지 않
 
 - [드릴 진입점](./README.md) — 루틴, 문항 포맷, 채점 규약
 - [오답 노트](./_mistakes.md) — 막힌 지점의 누적 기록
-- [출제 후보 풀](./candidates.md) — 아직 안 푼 증상 79건. A 41 · B 38
-- [Infratice](https://github.com/kiku99/Infratice) — 그 79건의 원문
+- [출제 후보 풀](./candidates.md) — 후보 총 108건(A 41 · B 38 · C 10 · D 8 · E 11, 미승격 107건 · B `04-01-1` 1건 승격)
+- [Infratice](https://github.com/kiku99/Infratice) — 그중 A·B 79건의 원문

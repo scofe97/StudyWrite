@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 552" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">정적 계획에서 워크로드 수렴까지 4단계 IaC 검증 사슬</title><desc id="dd">1단계 타입·스키마 및 preview/plan, 2단계 로컬 kind·vcluster Adapter 기동, 3단계 클라우드 apply/up, 4단계 ArgoCD 전 앱 Synced·Healthy 수렴 폴링까지 각 단계의 검증 대상, 통과 신호, 놓치는 실패를 슬롯별로 대조한다.</desc>
+<rect width="920" height="552" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">PROCESS · 05-01 · 4-STAGE IAC VERIFICATION CHAIN</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">정적 계획에서 워크로드 수렴까지 4단계 IaC 검증 사슬</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" fill="#8B98A9">각 단계가 앞 단계의 사각지대를 메우며 4단계 ArgoCD 수렴 폴링까지 통과해야 환경이 준비됩니다</text>
+<rect x="116" y="164" width="788" height="108" fill="#F5F5F305"/>
+<line x1="16" y1="164" x2="904" y2="164" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="16" y="176" width="88" height="84" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="60" y="210" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">검증 대상</text>
+<text x="60" y="232" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">TARGET</text>
+<line x1="16" y1="272" x2="904" y2="272" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="16" y="284" width="88" height="84" rx="6" fill="#161B22" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="60" y="318" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">통과 신호</text>
+<text x="60" y="340" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">SIGNAL</text>
+<rect x="116" y="380" width="788" height="108" fill="#F5F5F305"/>
+<line x1="16" y1="380" x2="904" y2="380" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<rect x="16" y="392" width="88" height="84" rx="6" fill="#161B22" stroke="#F0616D" stroke-width="1.0"/>
+<text x="60" y="426" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">놓치는 실패</text>
+<text x="60" y="448" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F0616D">GAP</text>
+<line x1="16" y1="488" x2="904" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<line x1="116" y1="164" x2="116" y2="488" stroke="rgba(191,192,192,0.22)" stroke-width="1.0"/>
+<path d="M 104 120 L 128 120" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 300 120 L 324 120" fill="none" stroke="#3FB98C" stroke-width="1.5" marker-end="url(#ok)"/>
+<path d="M 496 120 L 520 120" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<path d="M 692 120 L 716 120" fill="none" stroke="#F08A59" stroke-width="1.7" marker-end="url(#acc)"/>
+<rect x="16" y="96" width="88" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="60" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#6A95D8">시작: PR</text>
+<text x="60" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">코드 커밋</text>
+<rect x="128" y="96" width="172" height="48" rx="6" fill="#0D1117"/>
+<rect x="128" y="96" width="172" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="214" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">1 · 정적·Plan</text>
+<text x="214" y="135" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">컴파일 · preview</text>
+<rect x="324" y="96" width="172" height="48" rx="6" fill="#0D1117"/>
+<rect x="324" y="96" width="172" height="48" rx="6" fill="#3FB98C14" stroke="#3FB98C" stroke-width="1.2"/>
+<text x="410" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#3FB98C">2 · 로컬 기동</text>
+<text x="410" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">kind · vcluster</text>
+<rect x="520" y="96" width="172" height="48" rx="6" fill="#0D1117"/>
+<rect x="520" y="96" width="172" height="48" rx="6" fill="#6A95D814" stroke="#6A95D8" stroke-width="1.2"/>
+<text x="606" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">3 · 클라우드 적용</text>
+<text x="606" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">pulumi up · apply</text>
+<rect x="716" y="96" width="172" height="48" rx="6" fill="#0D1117"/>
+<rect x="716" y="96" width="172" height="48" rx="6" fill="#F08A591E" stroke="#F08A59" stroke-width="1.6"/>
+<text x="802" y="117" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F08A59">4 · 수렴 폴링</text>
+<text x="802" y="135" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">ArgoCD wait</text>
+<rect x="128" y="176" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="128" y="176" width="172" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="214" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">타입 · 스키마</text>
+<text x="214" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">상태 그래프 차분</text>
+<rect x="324" y="176" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="324" y="176" width="172" height="84" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="410" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">클러스터 · 매니페스트</text>
+<text x="410" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">컴포넌트 실제 기동</text>
+<rect x="520" y="176" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="520" y="176" width="172" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="606" y="208" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">VPC · EKS · IAM</text>
+<text x="606" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">클라우드 API 생성</text>
+<rect x="716" y="176" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="716" y="176" width="172" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="802" y="208" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">전체 Application</text>
+<text x="802" y="234" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">선언 vs 클러스터</text>
+<rect x="128" y="284" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="128" y="284" width="172" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="214" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">빌드 · 단위 테스트</text>
+<text x="214" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">plan · preview 0오류</text>
+<rect x="324" y="284" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="324" y="284" width="172" height="84" rx="6" fill="#161B22" stroke="#3FB98C" stroke-width="1.0"/>
+<text x="410" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">로컬 K8s Ready</text>
+<text x="410" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">의존성 해소 확인</text>
+<rect x="520" y="284" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="520" y="284" width="172" height="84" rx="6" fill="#161B22" stroke="#6A95D8" stroke-width="1.0"/>
+<text x="606" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F5F5F3">API 성공 · State 저장</text>
+<text x="606" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">인프라 리소스 완료</text>
+<rect x="716" y="284" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="716" y="284" width="172" height="84" rx="6" fill="#F08A591E" stroke="#F08A59" stroke-width="1.6"/>
+<text x="802" y="316" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="700" fill="#F08A59">전 앱 Synced</text>
+<text x="802" y="342" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="600" fill="#F5F5F3">전 앱 Healthy</text>
+<rect x="128" y="392" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="128" y="392" width="172" height="84" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="214" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">실제 기동 · 의존성</text>
+<text x="214" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">런타임 연결 오류</text>
+<rect x="324" y="392" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="324" y="392" width="172" height="84" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="410" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">클라우드 IAM · 쿼터</text>
+<text x="410" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">실제 VPC · LB 제약</text>
+<rect x="520" y="392" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="520" y="392" width="172" height="84" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="606" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">앱 미기동 · OOM</text>
+<text x="606" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">시크릿 · Ingress 누락</text>
+<rect x="716" y="392" width="172" height="84" rx="6" fill="#0D1117"/>
+<rect x="716" y="392" width="172" height="84" rx="6" fill="#F0616D10" stroke="#F0616D" stroke-width="1.1"/>
+<text x="802" y="424" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="600" fill="#F0616D">비즈니스 경로 결함</text>
+<text x="802" y="450" text-anchor="middle" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">E2E · 부하 회귀</text>
+<line x1="12" y1="508" x2="900" y2="508" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="530" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="84" y="519" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="104" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">정적·클라우드 적용</text>
+<rect x="229.0" y="519" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="249.0" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">로컬 Adapter 기동</text>
+<rect x="378.5" y="519" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="398.5" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">수렴 폴링(Focal)</text>
+<rect x="520.5" y="519" width="14" height="12" rx="2" fill="#F0616D22" stroke="#F0616D" stroke-width="1.1"/>
+<text x="540.5" y="530" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" font-weight="400" fill="#8B98A9">단계별 사각지대</text>
+</svg>
