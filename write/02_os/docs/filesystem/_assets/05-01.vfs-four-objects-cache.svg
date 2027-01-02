@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 668" width="100%" role="img" aria-labelledby="dt dd">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8B98A9"/></marker>
+<marker id="ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#3FB98C"/></marker>
+<marker id="warn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#E3B341"/></marker>
+<marker id="bad" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F0616D"/></marker>
+<marker id="info" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#6A95D8"/></marker>
+<marker id="acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#F08A59"/></marker>
+<marker id="soft" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5E6B7E"/></marker>
+</defs>
+<title id="dt">VFS 4객체 포인터 연결과 커널 캐시 구조</title><desc id="dd">프로세스 FD 테이블(files_struct)과 VFS 4객체(VFS 1 struct file, VFS 2 struct dentry, 중심 focal VFS 3 struct inode, VFS 4 struct super_block), 단일 페이지 캐시(struct address_space, struct folio)의 포인터 연결(fdt-&gt;fd[], f_path, f_inode, f_mapping, d_inode, i_sb, i_mapping, i_pages)과 카디널리티를 보이는 ER 도식.</desc>
+<rect width="960" height="668" fill="#0D1117"/>
+<text x="12" y="26" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" letter-spacing="0.18em" fill="#5E6B7E">ER · VFS FOUR OBJECTS &amp; KERNEL CACHES</text>
+<text x="12" y="52" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="20" font-weight="600" fill="#F5F5F3">VFS 4객체 포인터 연결과 커널 캐시 구조</text>
+<text x="12" y="74" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" fill="#8B98A9">일반 파일 기준 VFS 1–4가 핵심 4객체이며, 열린 파일(file)과 이름(dentry)은 실체(inode)로 모이고 inode가 단일 페이지 캐시를 가리킵니다</text>
+<path d="M 232 152 L 302 152" fill="none" stroke="#6A95D8" stroke-width="1.5" marker-end="url(#info)"/>
+<text x="242" y="140" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">N</text>
+<text x="292" y="140" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">M</text>
+<text x="268" y="170" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">fdt-&gt;fd[]</text>
+<path d="M 568 160 L 642 160" fill="none" stroke="#E3B341" stroke-width="1.5" marker-end="url(#warn)"/>
+<text x="578" y="148" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">N</text>
+<text x="632" y="148" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#E3B341">1</text>
+<text x="606" y="178" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">f_path</text>
+<path d="M 384 264 L 384 342" fill="none" stroke="#6A95D8" stroke-width="1.4" marker-end="url(#info)" stroke-dasharray="4 3"/>
+<text x="374" y="280" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">N</text>
+<text x="374" y="332" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#6A95D8">1</text>
+<text x="394" y="308" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">f_inode</text>
+<path d="M 760 242 L 760 276 L 508 276 L 508 342" fill="none" stroke="#F08A59" stroke-width="1.6" marker-end="url(#acc)"/>
+<text x="772" y="258" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">N</text>
+<text x="496" y="332" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">0..1</text>
+<text x="684" y="266" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#F08A59">d_inode</text>
+<path d="M 568 224 L 600 224 L 600 312 L 704 312 L 704 342" fill="none" stroke="#3FB98C" stroke-width="1.4" marker-end="url(#ok)" stroke-dasharray="4 3"/>
+<text x="578" y="212" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">N</text>
+<text x="716" y="332" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">1</text>
+<text x="652" y="302" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#3FB98C">f_mapping</text>
+<path d="M 304 428 L 234 428" fill="none" stroke="#8B98A9" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="294" y="416" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#8B98A9">N</text>
+<text x="244" y="416" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#8B98A9">1</text>
+<text x="268" y="446" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#8B98A9">i_sb</text>
+<path d="M 568 404 L 642 404" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="578" y="392" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">1</text>
+<text x="632" y="392" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">1</text>
+<text x="606" y="422" text-anchor="middle" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">i_mapping</text>
+<path d="M 792 464 L 792 510" fill="none" stroke="#3FB98C" stroke-width="1.6" marker-end="url(#ok)"/>
+<text x="780" y="478" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">1</text>
+<text x="780" y="500" text-anchor="end" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="700" fill="#3FB98C">N</text>
+<text x="804" y="492" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="600" fill="#3FB98C">i_pages</text>
+<rect x="24" y="100" width="208" height="98" rx="6" fill="#0D1117"/>
+<rect x="24" y="100" width="208" height="98" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<line x1="24" y1="144" x2="232" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="38" y="116" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#6A95D8">PROCESS · FD</text>
+<text x="38" y="134" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">struct files_struct</text>
+<text x="38" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">fd=3 → file A</text>
+<text x="38" y="184" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">fd=4 → file B</text>
+<rect x="304" y="100" width="264" height="164" rx="6" fill="#0D1117"/>
+<rect x="304" y="100" width="264" height="164" rx="6" fill="#6A95D810" stroke="#6A95D8" stroke-width="1.1"/>
+<line x1="304" y1="144" x2="568" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="318" y="116" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#6A95D8">VFS 1 · OPEN FILE</text>
+<text x="318" y="134" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">struct file</text>
+<text x="318" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">f_pos=4096</text>
+<text x="318" y="184" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">f_flags=O_RDWR</text>
+<text x="318" y="206" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">→ f_path.dentry</text>
+<text x="318" y="228" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">→ f_inode, f_mapping</text>
+<text x="318" y="250" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">f_op</text>
+<rect x="644" y="100" width="292" height="142" rx="6" fill="#0D1117"/>
+<rect x="644" y="100" width="292" height="142" rx="6" fill="#E3B34110" stroke="#E3B341" stroke-width="1.1"/>
+<line x1="644" y1="144" x2="936" y2="144" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="658" y="116" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#E3B341">VFS 2 · DCACHE</text>
+<text x="658" y="134" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">struct dentry</text>
+<text x="658" y="162" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">d_name="app.log"</text>
+<text x="658" y="184" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">→ d_parent</text>
+<text x="658" y="206" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">→ d_inode (NULL=neg)</text>
+<text x="658" y="228" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">d_op</text>
+<rect x="24" y="356" width="208" height="142" rx="6" fill="#0D1117"/>
+<rect x="24" y="356" width="208" height="142" rx="6" fill="#8B98A910" stroke="#8B98A9" stroke-width="1.1"/>
+<line x1="24" y1="400" x2="232" y2="400" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="38" y="372" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#8B98A9">VFS 4 · SUPERBLOCK</text>
+<text x="38" y="390" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">struct super_block</text>
+<text x="38" y="418" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">s_type-&gt;name="ext4"</text>
+<text x="38" y="440" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">s_blocksize=4096</text>
+<text x="38" y="462" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">→ s_root, s_bdev</text>
+<text x="38" y="484" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">s_op</text>
+<rect x="304" y="344" width="264" height="164" rx="6" fill="#0D1117"/>
+<rect x="304" y="344" width="264" height="164" rx="6" fill="#F08A5918" stroke="#F08A59" stroke-width="1.6"/>
+<line x1="304" y1="388" x2="568" y2="388" stroke="#F08A5966" stroke-width="0.9"/>
+<text x="318" y="360" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#F08A59">VFS 3 · ICACHE</text>
+<text x="318" y="378" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F08A59">struct inode</text>
+<text x="318" y="406" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3"># i_ino=131074</text>
+<text x="318" y="428" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">i_nlink=2</text>
+<text x="318" y="450" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">→ i_sb</text>
+<text x="318" y="472" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3">→ i_mapping</text>
+<text x="318" y="494" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">i_op</text>
+<rect x="644" y="344" width="292" height="120" rx="6" fill="#0D1117"/>
+<rect x="644" y="344" width="292" height="120" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<line x1="644" y1="388" x2="936" y2="388" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="658" y="360" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#3FB98C">PAGE CACHE</text>
+<text x="658" y="378" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">struct address_space</text>
+<text x="658" y="406" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="500" fill="#F5F5F3"># host=inode 131074</text>
+<text x="658" y="428" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">i_pages (XArray)</text>
+<text x="658" y="450" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">i_mmap (VMA)</text>
+<rect x="644" y="512" width="292" height="98" rx="6" fill="#0D1117"/>
+<rect x="644" y="512" width="292" height="98" rx="6" fill="#3FB98C10" stroke="#3FB98C" stroke-width="1.1"/>
+<line x1="644" y1="556" x2="936" y2="556" stroke="rgba(191,192,192,0.22)" stroke-width="0.9"/>
+<text x="658" y="528" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="10" font-weight="700" fill="#3FB98C">FOLIO</text>
+<text x="658" y="546" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="12" font-weight="600" fill="#F5F5F3">struct folio</text>
+<text x="658" y="574" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">index=0 [0..4 KiB]</text>
+<text x="658" y="596" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="11" font-weight="400" fill="#8B98A9">index=1 [4..8 KiB] dirty</text>
+<line x1="12" y1="624" x2="940" y2="624" stroke="rgba(191,192,192,0.22)" stroke-width="0.8"/>
+<text x="12" y="646" text-anchor="start" font-family="'Geist Mono','Noto Sans Mono CJK KR',monospace" font-size="8" font-weight="400" fill="#5E6B7E">LEGEND</text>
+<rect x="80" y="635" width="14" height="12" rx="2" fill="#6A95D822" stroke="#6A95D8" stroke-width="1.1"/>
+<text x="100" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">FD·열린 파일</text>
+<rect x="196" y="635" width="14" height="12" rx="2" fill="#E3B34122" stroke="#E3B341" stroke-width="1.1"/>
+<text x="216" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">경로 (dcache)</text>
+<rect x="326" y="635" width="14" height="12" rx="2" fill="#8B98A922" stroke="#8B98A9" stroke-width="1.1"/>
+<text x="346" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">마운트 (SB)</text>
+<rect x="437" y="635" width="14" height="12" rx="2" fill="#F08A5922" stroke="#F08A59" stroke-width="1.1"/>
+<text x="457" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">실체 (inode)</text>
+<rect x="559" y="635" width="14" height="12" rx="2" fill="#3FB98C22" stroke="#3FB98C" stroke-width="1.1"/>
+<text x="579" y="646" text-anchor="start" font-family="'Geist','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" font-weight="400" fill="#8B98A9">페이지 캐시</text>
+</svg>

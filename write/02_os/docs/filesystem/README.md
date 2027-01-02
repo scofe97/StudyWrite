@@ -8,13 +8,13 @@ related:
   - ../kernel/README.md
   - ../../book/learning-modern-linux/05-01.%EB%AA%A8%EB%93%A0%20%EA%B2%83%EC%9D%B4%20%ED%8C%8C%EC%9D%BC%EC%9D%B4%EB%9D%BC%EB%8A%94%20%EB%A7%90%EC%9D%80%20%EC%86%90%EC%9E%A1%EC%9D%B4%EA%B0%80%20%ED%95%98%EB%82%98%EB%9D%BC%EB%8A%94%20%EB%9C%BB%EC%9D%B4%EB%8B%A4.md
   - ../../../08_cloud/docs/kubernetes/storage/01-01.NFS%20CSI%C2%B7PVC%20%EC%88%98%EB%AA%85%C2%B7%EB%B6%88%EB%B3%80%EC%84%B1.md
-updated: "2026-12-31"
+updated: "2027-01-02"
 ---
 
 # docs/filesystem
 ---
 
-> 리눅스 디렉터리·설정 계층(`FHS`·`systemd`·`*.d/` 드롭인), 네트워크 파일시스템(`NFSv4`), 로컬 파일시스템·LVM·ZFS, 블록 계층 암호화(`dm-crypt`·`LUKS`)를 번호 묶음으로 정리합니다. `OverlayFS` 와 `mount propagation` 은 [02_os/docs/kernel/](../kernel/README.md)이 정본입니다.
+> 리눅스 디렉터리·설정 계층(`FHS`·`systemd`·`*.d/` 드롭인), 네트워크 파일시스템(`NFSv4`), 로컬 파일시스템·LVM·ZFS, 블록 계층 암호화(`dm-crypt`·`LUKS`), VFS·커널 캐시를 번호 묶음으로 정리합니다. `OverlayFS` 와 `mount propagation` 은 [02_os/docs/kernel/](../kernel/README.md)이 정본입니다.
 
 ## 번호별 주제
 
@@ -35,11 +35,13 @@ updated: "2026-12-31"
   - [03-04.OpenZFS recordsize·압축·Direct IO](./03-04.OpenZFS%20recordsize%C2%B7%EC%95%95%EC%B6%95%C2%B7Direct%20IO.md) — `recordsize`·`LZ4`/`ZSTD`·`O_DIRECT`·다중 vdev 분산
 - `04` 블록 계층 암호화 (`dm-crypt`·`LUKS`)
   - [04-01.dm-crypt·LUKS·crypttab](./04-01.dm-crypt%C2%B7LUKS%C2%B7crypttab.md) — `dm-crypt`·`LUKS2` 2계층 구조, `cryptsetup` 볼륨 수명주기, 다중 키 슬롯·헤더 백업, `crypttab` 부팅 복호화
-- 후보 — VFS·마운트 체인과 로컬 파일시스템 구현
-  - `VFS 4객체(superblock·inode·dentry·file) 연결과 mount(8) → /sbin/mount.<fstype> · /etc/fstab · .mount 유닛 통합 체인`
+- `05` VFS와 커널 파일시스템 캐시
+  - [05-01.VFS 4객체·페이지 캐시·dentry 캐시](./05-01.VFS%204%EA%B0%9D%EC%B2%B4%C2%B7%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%BA%90%EC%8B%9C%C2%B7dentry%20%EC%BA%90%EC%8B%9C.md) — 4객체 포인터·`dcache`/`icache`·단일 페이지 캐시·블록 RWO 대 NFS RWX
+- 후보 — 마운트 통합 체인과 로컬 파일시스템 구현
+  - `mount(8) → /sbin/mount.<fstype> · /etc/fstab · .mount 유닛 통합 체인`
   - `inode · 저널링 파일시스템 내부 구조 — ext4(블록 그룹·extent·jbd2 3모드)와 XFS(Allocation Group·B+tree)`
   - `tmpfs 대 ramfs(page cache·swap 연동)` 및 `btrfs(CoW·subvolume·snapshot·체크섬·RAID)`
-- 후보 — 쓰기 내구성 경로 (`Page Cache · Writeback · fsync`)
+- 후보 — 쓰기 내구성 경로 (`05-02` 후보: `Page Cache · Writeback · fsync`)
   - `dirty page(vm.dirty_*) → 백그라운드 writeback · 커널 stable page write · 저널 커밋 블로킹 → fsync/fdatasync · O_DIRECT · 디스크 캐시(FUA) 내구성 경계`
 - 후보 — 교차 플랫폼 파일시스템 비교
   - `XFS 읽기 속도 비교(WSL2 wsl --mount·VHDX·9P 대 네이티브 리눅스)`
